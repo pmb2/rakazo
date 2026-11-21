@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { SettingsScope } from "@rakazo/contracts";
-import type { SpeechFeed } from "@rakazo/core";
+import type { SettingsScope } from "@g-bot/contracts";
+import type { SpeechFeed } from "@g-bot/core";
 import {
   createSpeechFeed,
   ensureAiDataConsent,
@@ -10,7 +10,7 @@ import {
   toUtterances,
   VOICE_RESPONSE_TIMEOUT_MS,
   withAbort,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import type * as ExpoSpeech from "expo-speech";
@@ -682,7 +682,7 @@ async function renderUtterance(
           method: "POST",
           headers: {
             "content-type": "application/json",
-            origin: "rakazo://",
+            origin: "gbot://",
             ...requestContext.headers,
           },
           body: JSON.stringify({
@@ -846,7 +846,7 @@ async function playWithNativeAudio(bytes: Uint8Array, session?: HostedSession): 
   });
   const file = new File(
     Paths.cache,
-    `rakazo-voice-${Date.now()}.${speechClipType(bytes).extension}`,
+    `gbot-voice-${Date.now()}.${speechClipType(bytes).extension}`,
   );
   file.create({ overwrite: true });
   file.writeSync(bytesToBase64(bytes), { encoding: "base64" });

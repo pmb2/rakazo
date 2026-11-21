@@ -1,9 +1,9 @@
 import type { AttachmentTransport } from "@chat-adapter/shared";
 import { downloadAttachment, NetworkError } from "@chat-adapter/shared";
 import { WhatsAppAdapter, WhatsAppApiError } from "@chat-adapter/whatsapp";
-import type { MessagingOutboundStatus } from "@rakazo/adapter-kit";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
-import { deadlineSignal, uploadSizeFromEnv } from "@rakazo/core";
+import type { MessagingOutboundStatus } from "@g-bot/adapter-kit";
+import { ATTACHMENT_MAX_BYTES } from "@g-bot/contracts";
+import { deadlineSignal, uploadSizeFromEnv } from "@g-bot/core";
 import type { Attachment } from "chat";
 import { ConsoleLogger, convertEmojiPlaceholders } from "chat";
 import {

@@ -1,11 +1,11 @@
-import { CATALOG_APPROVAL_TOOL } from "@rakazo/contracts";
+import { CATALOG_APPROVAL_TOOL } from "@g-bot/contracts";
 import {
   isToolEffectIdempotencyKey,
   legacyScopedToolEffectIdempotencyKey,
   stableJsonValue,
-} from "@rakazo/core/node/approval-effect-key";
-import type { Prisma } from "@rakazo/db";
-import { assertRunCanWriteHistory, RUN_TURN_CHECKPOINT_KIND } from "@rakazo/db";
+} from "@g-bot/core/node/approval-effect-key";
+import type { Prisma } from "@g-bot/db";
+import { assertRunCanWriteHistory, RUN_TURN_CHECKPOINT_KIND } from "@g-bot/db";
 import {
   boundDirectApprovalDetails,
   catalogApprovalConnectorId,
@@ -29,7 +29,7 @@ export const PASSED_EFFECT_STATUSES = ["approved", "executing", "uncertain", "co
 
 export const APPROVED_EFFECT_REPLAY_ORDER = [{ createdAt: "asc" as const }, { id: "asc" as const }];
 
-export { CATALOG_APPROVAL_TOOL } from "@rakazo/contracts";
+export { CATALOG_APPROVAL_TOOL } from "@g-bot/contracts";
 
 export function approvalReplayEffectToolName(
   liveName: string,

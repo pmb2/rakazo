@@ -1,13 +1,13 @@
-import type { AdapterContext, JobPublisher } from "@rakazo/adapter-kit";
-import { cloudAgentPollJob } from "@rakazo/adapter-kit";
-import { cloudAgentBlockFromPayload } from "@rakazo/core";
-import type { CloudAgent, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { AdapterContext, JobPublisher } from "@g-bot/adapter-kit";
+import { cloudAgentPollJob } from "@g-bot/adapter-kit";
+import { cloudAgentBlockFromPayload } from "@g-bot/core";
+import type { CloudAgent, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { runLeaseFor } from "../runs/assembly/run-messages.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
 import type {

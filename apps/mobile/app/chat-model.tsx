@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { ThinkingLevel } from "@rakazo/contracts";
-import { botModelPick, botModelState, modelOptionKey } from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+import type { ThinkingLevel } from "@g-bot/contracts";
+import { botModelPick, botModelState, modelOptionKey } from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Alert, View } from "react-native";
 import { ModelPickerList } from "../components/models/model-picker-list";

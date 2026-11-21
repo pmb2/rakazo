@@ -1,5 +1,5 @@
 {
-  "name": "@rakazo/core",
+  "name": "@g-bot/core",
   "version": "0.1.0",
   "license": "Apache-2.0",
   "type": "module",
@@ -152,8 +152,8 @@
   },
   "dependencies": {
     "@observablehq/plot": "0.6.19",
-    "@rakazo/contracts": "workspace:*",
-    "@rakazo/ui-tokens": "workspace:*",
+    "@g-bot/contracts": "workspace:*",
+    "@g-bot/ui-tokens": "workspace:*",
     "@tanstack/query-core": "5.107.1",
     "croner": "10.0.1",
     "d3-dsv": "3.0.2",

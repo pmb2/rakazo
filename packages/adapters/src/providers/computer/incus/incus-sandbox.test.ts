@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { PeerCertificate } from "node:tls";
 import { rootCertificates } from "node:tls";
-import type { AdapterContext, ComputerRef, ProcessEvent } from "@rakazo/adapter-kit";
-import { SandboxUnavailableError } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import type { AdapterContext, ComputerRef, ProcessEvent } from "@g-bot/adapter-kit";
+import { SandboxUnavailableError } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import {
   MachineRecords,
@@ -41,7 +41,7 @@ describe("IncusSandboxProvider", () => {
     const fake = new FakeIncus();
     const provider = providerFor(fake, {
       project: "computers",
-      computerImage: "registry.example.test/rakazo/computer:v1",
+      computerImage: "registry.example.test/gbot/computer:v1",
       cpuLimit: "1",
       memoryLimit: "1536MiB",
       processLimit: "512",
@@ -50,7 +50,7 @@ describe("IncusSandboxProvider", () => {
     const created = await provider.provision({ botId: "bot-a", homePath: "/unused" }, context);
 
     expect(created).toMatchObject({ kind: "incus", botId: "bot-a", fresh: true });
-    expect(created.providerRef).toMatch(/^rakazo-[0-9a-f-]{36}$/);
+    expect(created.providerRef).toMatch(/^gbot-[0-9a-f-]{36}$/);
     const create = fake.requests.find(
       (entry) => entry.method === "POST" && entry.path.startsWith("/1.0/instances?"),
     );
@@ -64,10 +64,10 @@ describe("IncusSandboxProvider", () => {
         type: "image",
         protocol: "oci",
         server: "https://registry.example.test",
-        alias: "rakazo/computer:v1",
+        alias: "gbot/computer:v1",
       },
       config: {
-        "user.rakazo-bot-id": "bot-a",
+        "user.gbot-bot-id": "bot-a",
         "limits.cpu": "1",
         "limits.memory": "1536MiB",
         "limits.processes": "512",
@@ -114,7 +114,7 @@ describe("IncusSandboxProvider", () => {
     const fake = new FakeIncus();
     await providerFor(fake).provision({ botId: "bot-a", homePath: "/unused" }, context);
     expect(fake.requests.find((entry) => entry.method === "POST")?.body).toMatchObject({
-      source: { server: "https://ghcr.io", alias: "elie222/rakazo/computer:edge" },
+      source: { server: "https://ghcr.io", alias: "elie222/gbot/computer:edge" },
       config: { "limits.cpu": "2", "limits.memory": "2GiB", "limits.processes": "2048" },
     });
   });
@@ -130,7 +130,7 @@ describe("IncusSandboxProvider", () => {
     });
     await providerFor(fake).provision({ botId: "bot-a", homePath: "/unused" }, context);
     expect(probes).toBe(2);
-    expect(fake.execs[0]?.body).toMatchObject({ user: 1000, group: 1000, cwd: "/home/rakazo" });
+    expect(fake.execs[0]?.body).toMatchObject({ user: 1000, group: 1000, cwd: "/home/gbot" });
   });
 
   it("reconnects to a running instance of the same bot without creating one", async () => {
@@ -538,7 +538,7 @@ describe("IncusSandboxProvider", () => {
     // Setuid programs in the image cannot raise a bot command's privileges.
     expect(exec.command.slice(0, 3)).toEqual(["setpriv", "--no-new-privs", "--"]);
     expect(exec.command).toEqual(
-      expect.arrayContaining(["/home/rakazo/nested", "TEST_VALUE=value", "printf", "done"]),
+      expect.arrayContaining(["/home/gbot/nested", "TEST_VALUE=value", "printf", "done"]),
     );
     // The input stream is closed so commands that read stdin see its end.
     expect(exec.inputClosed).toBe(true);
@@ -746,8 +746,8 @@ describe("IncusSandboxProvider", () => {
     ["fd42::8", "http://[fd42::8]:6100/embed.html", ":::6100"],
   ])("serves screens from the instance address %s", async (address, url, bind) => {
     const fake = new FakeIncus((command) =>
-      command.some((arg) => arg.includes("RAKAZO_DESKTOP="))
-        ? { stdout: "RAKAZO_DESKTOP=0:token\n" }
+      command.some((arg) => arg.includes("GBOT_DESKTOP="))
+        ? { stdout: "GBOT_DESKTOP=0:token\n" }
         : {},
     );
     fake.instances.set("box", running("bot-a", address));
@@ -769,7 +769,7 @@ describe("IncusSandboxProvider", () => {
   });
 
   it("attaches the controlled terminal without replacing the bot run screen fence", async () => {
-    const fake = new FakeIncus(() => ({ stdout: "RAKAZO_DESKTOP=0:view-token\n" }));
+    const fake = new FakeIncus(() => ({ stdout: "GBOT_DESKTOP=0:view-token\n" }));
     fake.instances.set("box", running());
     await providerFor(fake).connectTerminal(
       computer,
@@ -824,7 +824,7 @@ describe("IncusSandboxProvider", () => {
 
 describe("ociImageSource", () => {
   it.each([
-    ["ghcr.io/elie222/rakazo/computer:edge", "https://ghcr.io", "elie222/rakazo/computer:edge"],
+    ["ghcr.io/elie222/gbot/computer:edge", "https://ghcr.io", "elie222/gbot/computer:edge"],
     [
       "registry.example.test:5000/computer@sha256:abc",
       "https://registry.example.test:5000",

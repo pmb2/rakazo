@@ -1,4 +1,4 @@
-import type { PageSectionAnchor } from "@rakazo/contracts";
+import type { PageSectionAnchor } from "@g-bot/contracts";
 import type { ComponentType } from "react";
 import * as React from "react";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
@@ -15,7 +15,7 @@ import { helpers, kit } from "./kit/index.js";
 import { PageLanguage } from "./kit/labels.js";
 import { PAGE_STYLES } from "./kit/styles.js";
 
-/** What the host's boot script passes to `RakazoPage.mount`; `code` comes from `pageViewerCode`. */
+/** What the host's boot script passes to `GBotPage.mount`; `code` comes from `pageViewerCode`. */
 type PageBoot = {
   code: string;
   theme: "light" | "dark";
@@ -30,8 +30,8 @@ type PageFactory = (exports: { default?: unknown }, ...globals: unknown[]) => vo
 
 declare global {
   interface Window {
-    RakazoPage?: { mount: (boot: PageBoot) => void };
-    __rakazoPageFactory?: PageFactory;
+    GBotPage?: { mount: (boot: PageBoot) => void };
+    __gbotPageFactory?: PageFactory;
   }
 }
 
@@ -43,11 +43,11 @@ declare global {
  */
 function loadPage(code: string): ComponentType {
   const script = document.createElement("script");
-  script.text = `window.__rakazoPageFactory=function(exports,require,${PAGE_GLOBALS.join(",")}){(function(){${code}\n})()};`;
+  script.text = `window.__gbotPageFactory=function(exports,require,${PAGE_GLOBALS.join(",")}){(function(){${code}\n})()};`;
   document.head.append(script);
   script.remove();
-  const factory = window.__rakazoPageFactory;
-  delete window.__rakazoPageFactory;
+  const factory = window.__gbotPageFactory;
+  delete window.__gbotPageFactory;
   if (typeof factory !== "function") throw new Error("The page's code could not be run.");
   const exports: { default?: unknown } = {};
   const modules: Record<string, unknown> = {
@@ -82,7 +82,7 @@ const HOOKS: Record<(typeof PAGE_HOOKS)[number], unknown> = {
 function reportHeight() {
   const post = () =>
     window.parent?.postMessage(
-      { type: "rakazo-page:height", height: document.body.scrollHeight },
+      { type: "gbot-page:height", height: document.body.scrollHeight },
       "*",
     );
   if (typeof ResizeObserver === "undefined") {
@@ -126,7 +126,7 @@ function reportSections(host: HTMLElement, anchor?: string, anchorOccurrence?: n
     previous = next;
     // Older clients read the label list; newer clients use the paired anchors.
     window.parent?.postMessage(
-      { type: "rakazo-page:sections", sections: anchors.map(({ section }) => section), anchors },
+      { type: "gbot-page:sections", sections: anchors.map(({ section }) => section), anchors },
       "*",
     );
   };
@@ -180,4 +180,4 @@ const style = document.createElement("style");
 style.textContent = PAGE_STYLES;
 document.head.append(style);
 
-window.RakazoPage = { mount };
+window.GBotPage = { mount };

@@ -10,7 +10,7 @@ import {
   shapes,
 } from "@expo/ui/swift-ui/modifiers";
 import { useLingui } from "@lingui/react/macro";
-import { TICKET_STATUSES } from "@rakazo/contracts";
+import { TICKET_STATUSES } from "@g-bot/contracts";
 import { useEffect } from "react";
 import { AccessibilityInfo } from "react-native";
 import { NativeInsetList, useInsetListEdges } from "../../components/native/native-inset-list";

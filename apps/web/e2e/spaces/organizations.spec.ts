@@ -19,7 +19,7 @@ test.afterEach(async ({ page }) => {
 });
 
 function selectedSpace(page: Page) {
-  return page.evaluate(() => window.localStorage.getItem("rakazo:space-id"));
+  return page.evaluate(() => window.localStorage.getItem("gbot:space-id"));
 }
 
 async function openAvatarMenu(page: Page) {
@@ -64,7 +64,7 @@ async function switchFromAvatarMenu(page: Page, name: string, spaceId: string) {
 
 test("create, switch, rename and delete an organization", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `organizations-${stamp}@rakazo.test`, "password12", "Org Owner");
+  await signup(page, `organizations-${stamp}@gbot.test`, "password12", "Org Owner");
   await completeOnboarding(page);
 
   // One organization: settings show only its name and its members, and the avatar menu names it
@@ -165,7 +165,7 @@ test("create, switch, rename and delete an organization", async ({ page }, testI
 
   const inWork = async <T>(procedure: string, json: unknown) => {
     const response = await page.request.post(`/rpc/${procedure}`, {
-      headers: { "x-rakazo-space-id": work.defaultSpaceId },
+      headers: { "x-gbot-space-id": work.defaultSpaceId },
       data: { json },
     });
     expect(response.ok()).toBe(true);
@@ -245,7 +245,7 @@ test("create, switch, rename and delete an organization", async ({ page }, testI
 test("an organization owner opens the activity log from the organization menu", async ({
   page,
 }, testInfo) => {
-  await signup(page, `audit-log-${Date.now()}@rakazo.test`, "password12", "Audit Owner");
+  await signup(page, `audit-log-${Date.now()}@gbot.test`, "password12", "Audit Owner");
   await completeOnboarding(page);
   await rpc(page, "spaces/create", { name: "Audited space" });
 

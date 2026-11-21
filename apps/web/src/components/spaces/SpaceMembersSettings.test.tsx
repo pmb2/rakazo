@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { SpaceMembers } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { SpaceMembers } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -25,7 +25,7 @@ vi.mock("@lingui/react/macro", () => ({
   }),
   Trans: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@g-bot/ui-web", () => {
   const Plain = ({ children }: { children?: ReactNode }) => <>{children}</>;
   const PlainButton = ({
     variant: _variant,
@@ -161,20 +161,20 @@ it("copies a new invite link, and shows it only when copying fails", async () =>
   Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
   await renderWith({ spaceName: "Home", members: [owner], canManage: true });
   rpc.spaces.invites.create.mockResolvedValue({
-    url: "https://rakazo.example/invite/token-1",
+    url: "https://gbot.example/invite/token-1",
     expiresAt: new Date().toISOString(),
   });
   const linkField = () => host.querySelector<HTMLInputElement>('input[aria-label="Invite link"]');
 
   await act(async () => buttonNamed("Copy invite link")?.click());
   expect(rpc.spaces.invites.create).toHaveBeenCalledWith({ spaceId: space.id });
-  expect(writeText).toHaveBeenCalledWith("https://rakazo.example/invite/token-1");
+  expect(writeText).toHaveBeenCalledWith("https://gbot.example/invite/token-1");
   expect(toast).toHaveBeenCalledWith("Invite link copied");
   expect(linkField()).toBeNull();
 
   writeText.mockRejectedValueOnce(new Error("denied"));
   await act(async () => buttonNamed("Copy invite link")?.click());
-  expect(linkField()?.value).toBe("https://rakazo.example/invite/token-1");
+  expect(linkField()?.value).toBe("https://gbot.example/invite/token-1");
   expect(linkField()?.readOnly).toBe(true);
 });
 
@@ -262,11 +262,11 @@ it("adds someone from the organization, and keeps the link for anyone else", asy
   );
 
   rpc.spaces.invites.create.mockResolvedValue({
-    url: "https://rakazo.example/invite/token-2",
+    url: "https://gbot.example/invite/token-2",
     expiresAt: new Date().toISOString(),
   });
   await act(async () => buttonNamed("Copy invite link")?.click());
-  expect(writeText).toHaveBeenCalledWith("https://rakazo.example/invite/token-2");
+  expect(writeText).toHaveBeenCalledWith("https://gbot.example/invite/token-2");
 });
 
 it("never shows a Space's people once another Space is open, even after an add", async () => {
@@ -330,7 +330,7 @@ it("tags guests, and says before inviting someone by email that they are outside
   expect(host.textContent).toContain(notice);
 
   rpc.spaces.invites.create.mockResolvedValue({
-    url: "https://rakazo.example/invite/token-3",
+    url: "https://gbot.example/invite/token-3",
     expiresAt: new Date().toISOString(),
     emailed: true,
   });

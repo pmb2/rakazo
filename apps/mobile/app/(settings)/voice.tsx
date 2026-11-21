@@ -5,14 +5,14 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   voiceConnectionForm,
-} from "@rakazo/contracts";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
+} from "@g-bot/contracts";
+import { fetchFresh, writeSaved } from "@g-bot/core/query";
 import { isCancelledError } from "@tanstack/react-query";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

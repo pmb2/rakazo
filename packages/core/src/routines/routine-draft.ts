@@ -1,4 +1,4 @@
-import type { Routine, RoutineEmailSenders } from "@rakazo/contracts";
+import type { Routine, RoutineEmailSenders } from "@g-bot/contracts";
 import type { CronPreset } from "./schedule.js";
 import { isOneShotRoutineCrons, presetFromCron } from "./schedule.js";
 

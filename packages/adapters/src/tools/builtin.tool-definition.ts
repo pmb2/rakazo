@@ -1,5 +1,5 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { FLEET_TOOL_NAMES } from "@rakazo/contracts";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import { FLEET_TOOL_NAMES } from "@g-bot/contracts";
 import { meetingTranscriptTool } from "../meetings/meeting-chat.tool-definition.js";
 import { personalCalendarTools } from "../personal-calendar/personal-calendar.tool-definition.js";
 import { computerTools } from "./builtin-computer.tool-definition.js";

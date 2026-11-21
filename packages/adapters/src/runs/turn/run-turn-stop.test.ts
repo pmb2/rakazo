@@ -1,5 +1,5 @@
-import type { AgentRuntimeEvent } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import type { AgentRuntimeEvent } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../assembly/run-context.js";
 import { createReplyState } from "../lifecycle/run-progress.js";

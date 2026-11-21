@@ -9,7 +9,7 @@ import type {
   SandboxProvider,
   SecretStore,
   TransactionalEmailProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import type {
   CloudAgentConnection,
   CodexLiveCatalog,
@@ -35,10 +35,10 @@ import type {
   UserCloudAgents,
   verifyModelServesAgents,
   WorkActivities,
-} from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { LabFeature, ModelCredential, NavLink } from "@rakazo/contracts";
-import type { BoardEvents, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Auth } from "@g-bot/auth";
+import type { LabFeature, ModelCredential, NavLink } from "@g-bot/contracts";
+import type { BoardEvents, PrismaClient, ThreadEvents } from "@g-bot/db";
 import type { BillingService } from "./billing/billing.js";
 import type { VoiceDeps } from "./calls/voice.js";
 import { meetingCalendarRoutes } from "./meetings/calendar/calendar-routes.js";

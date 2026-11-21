@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 
 type RoutineEventBlock = Extract<MessageBlock, { kind: "routine_event" }>;
 

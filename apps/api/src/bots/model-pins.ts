@@ -1,13 +1,13 @@
 import { ORPCError } from "@orpc/server";
-import type { CodexLiveCatalog, parseModelSecret } from "@rakazo/adapters";
+import type { CodexLiveCatalog, parseModelSecret } from "@g-bot/adapters";
 import {
   assertModelProviderAllowed,
   findConnectedModelCredential,
   validateConnectedModelChoice,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { OPENAI_COMPATIBLE_PROVIDER_ID, usableModelId } from "@rakazo/contracts";
-import { modelRoleTarget, runAsSystem } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { OPENAI_COMPATIBLE_PROVIDER_ID, usableModelId } from "@g-bot/contracts";
+import { modelRoleTarget, runAsSystem } from "@g-bot/db";
 import type { RouterDeps } from "../router.js";
 
 /**

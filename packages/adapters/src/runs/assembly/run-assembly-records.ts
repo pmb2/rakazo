@@ -1,6 +1,6 @@
-import type { SemanticMemoryProvider } from "@rakazo/adapter-kit";
-import { hasLab, resolveLabs } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, isMessagingChannelRun, messagingChannelId } from "@rakazo/core";
+import type { SemanticMemoryProvider } from "@g-bot/adapter-kit";
+import { hasLab, resolveLabs } from "@g-bot/contracts";
+import { BACKGROUND_HELPER_TRIGGER, isMessagingChannelRun, messagingChannelId } from "@g-bot/core";
 import {
   effectiveMemoryScope,
   expireRunToolQuestions,
@@ -8,8 +8,8 @@ import {
   loadRunTurnCheckpoint,
   readMessageBlocks,
   teamChatRunFromOwner,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { cloudAgentForActor } from "../../cloud-agents/cloud-agent-service.js";
 import { screenLeaseIdForRun } from "../../computers/computer-lifecycle.js";
 import {

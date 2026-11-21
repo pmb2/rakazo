@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { speechFromBlocks } from "@rakazo/core";
+import type { MessageBlock } from "@g-bot/contracts";
+import { speechFromBlocks } from "@g-bot/core";
 
 const IN_PROGRESS_RUN_STATUSES = new Set(["running", "queued", "leased"]);
 

@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { canonicalPiProviderId } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
+import { canonicalPiProviderId } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   BACKGROUND_HELPER_TRIGGER,
@@ -7,7 +7,7 @@ import {
   isApprovalAskBlock,
   isConversationalRun,
   STOPPED_HELPER_RESULT,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   appendEventInTransaction,
   assertRunCanWriteHistory,
@@ -15,8 +15,8 @@ import {
   createThreadMessageInTransaction,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { resolveModelChoice } from "../models/model-choice.js";
 import {
   PINNED_PROVIDER_NOT_CONNECTED,

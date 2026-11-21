@@ -8,8 +8,8 @@ import type {
   CloudAgentReplyRequest,
   CloudAgentSnapshot,
   CloudAgentStatus,
-} from "@rakazo/adapter-kit";
-import { CloudAgentRequestRejected, CloudAgentRetryLater } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { CloudAgentRequestRejected, CloudAgentRetryLater } from "@g-bot/adapter-kit";
 import { z } from "zod";
 import type { RemoteMcpOptions } from "../../../mcp/remote-mcp.js";
 import { callRemoteMcpTool } from "../../../mcp/remote-mcp.js";

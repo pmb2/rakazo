@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { PageSectionAnchor } from "@rakazo/contracts";
-import type { PageReviewSections } from "@rakazo/core";
-import { pageReviewContent, pageReviewSections } from "@rakazo/core";
+import type { PageSectionAnchor } from "@g-bot/contracts";
+import type { PageReviewSections } from "@g-bot/core";
+import { pageReviewContent, pageReviewSections } from "@g-bot/core";
 import { queryOptions } from "@tanstack/react-query";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";

@@ -1,9 +1,9 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { FakeSandboxProvider } from "@rakazo/adapters";
-import { LOCAL_SIGNUP_COOKIE, localSignupKey } from "@rakazo/core/node/local-signup";
-import { runAsSystem } from "@rakazo/db";
+import { FakeSandboxProvider } from "@g-bot/adapters";
+import { LOCAL_SIGNUP_COOKIE, localSignupKey } from "@g-bot/core/node/local-signup";
+import { runAsSystem } from "@g-bot/db";
 import { expect, it } from "vitest";
 import { sessionCookieHeader } from "../../../../packages/testkit/src/index.js";
 import { createApp } from "../app.js";
@@ -16,7 +16,7 @@ it.skipIf(!databaseUrl).each([
   { sandboxProvider: "docker", nativeToken: false, expected: false },
   { sandboxProvider: "fake", nativeToken: true, expected: false },
 ])("exposes native host choice only on a managed Docker instance (%j)", async (fixture) => {
-  const dataDir = await mkdtemp(join(tmpdir(), "rakazo-host-choice-"));
+  const dataDir = await mkdtemp(join(tmpdir(), "gbot-host-choice-"));
   const email = `host-choice-${fixture.sandboxProvider}-${fixture.nativeToken}@example.test`;
   const handles = await createApp({
     databaseUrl: databaseUrl!,

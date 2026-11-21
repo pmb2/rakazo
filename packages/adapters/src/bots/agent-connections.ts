@@ -1,13 +1,13 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   botMessageHopExhausted,
   buildBotMessageWakePrompt,
   clampBotMessage,
   nextBotMessageHop,
   sanitizeMessagingLabel,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
@@ -15,7 +15,7 @@ import {
   isUniqueViolation,
   runAsSystem,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { currentBotMessageHop } from "../messaging/bot-messages.js";
 import type { MessagingDelivery } from "../messaging/messaging-delivery.js";
 import { runLeaseFor } from "../runs/assembly/run-messages.js";

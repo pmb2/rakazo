@@ -1,11 +1,11 @@
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
+import { MemoryRevisionConflictError } from "@g-bot/adapter-kit";
 import {
   HistoryReadInputSchema,
   HistorySearchInputSchema,
   isDeletableMemoryDocument,
   MEMORY_INDEX_PATH,
-} from "@rakazo/contracts";
-import { readHistory, searchHistory } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { readHistory, searchHistory } from "@g-bot/db";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import { editMemory } from "../../memory/memory-tools.js";
 import { MAX_RECALLED_MEMORIES } from "../../runtime/context/history-compaction.prompt.js";

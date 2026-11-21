@@ -19,7 +19,7 @@ const plist = requireExpoPlugin("@expo/plist").default;
 const sharing = (file) => require(`expo-sharing/plugin/build/ios/${file}`);
 
 function withTemplateProject(run) {
-  const directory = mkdtempSync(join(tmpdir(), "rakazo-share-extension-"));
+  const directory = mkdtempSync(join(tmpdir(), "gbot-share-extension-"));
   try {
     const file = join(directory, "project.pbxproj");
     writeFileSync(
@@ -45,10 +45,10 @@ it("names the pinned expo-sharing extension after the app", () => {
     });
     const original = readFileSync(join(directory, "Info.plist"), "utf8");
     expect(original).toContain("<string>$(PRODUCT_NAME)</string>");
-    const renamed = renameShareExtension(original, "Rakazo");
-    expect(renamed).toMatch(/<key>CFBundleDisplayName<\/key>\s*<string>Rakazo<\/string>/);
+    const renamed = renameShareExtension(original, "GBot");
+    expect(renamed).toMatch(/<key>CFBundleDisplayName<\/key>\s*<string>GBot<\/string>/);
     // The bundle name and everything else are untouched.
-    expect(renamed.replace("Rakazo", "$(PRODUCT_NAME)")).toBe(original);
+    expect(renamed.replace("GBot", "$(PRODUCT_NAME)")).toBe(original);
   });
 });
 

@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
-import type { AccountItem, Actor, AvailabilityKind, SpaceAvailability } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { AccountItem, Actor, AvailabilityKind, SpaceAvailability } from "@g-bot/contracts";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -10,7 +10,7 @@ import {
   runAsSystem,
   runAsSystemInTransaction,
   spaceAvailability,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 /** What a user adds themselves follows them into every space; see VISION.md. */
 export function userAddedAvailability(actor: Pick<Actor, "spaceId">): SpaceAvailability {

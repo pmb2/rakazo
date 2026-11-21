@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import type { Bot, Routine } from "@rakazo/contracts";
+import type { Bot, Routine } from "@g-bot/contracts";
 import {
   activeBotId,
   captureScreenshot,
@@ -13,7 +13,7 @@ import {
 } from "../helpers/helpers";
 
 test("closing an edited new routine asks before discarding changes", async ({ page }, testInfo) => {
-  await signup(page, `routine-discard-${Date.now()}@rakazo.test`, "password12", "Routine draft");
+  await signup(page, `routine-discard-${Date.now()}@gbot.test`, "password12", "Routine draft");
   await completeOnboarding(page);
   await openBotPanel(page);
   await page.getByTestId("routine-create-button").click();
@@ -44,7 +44,7 @@ async function addScheduleTrigger(page: Page, freq: string) {
 test("a delayed schedule is visible only while the routine is active", async ({
   page,
 }, testInfo) => {
-  await signup(page, `routine-delay-${Date.now()}@rakazo.test`, "password12", "Routine delay");
+  await signup(page, `routine-delay-${Date.now()}@gbot.test`, "password12", "Routine delay");
   await completeOnboarding(page);
   const botId = activeBotId(page);
   const routine = await rpc<Routine>(page, "routines/create", {
@@ -101,7 +101,7 @@ test("routine editing updates in place, preserves timezone, deletion persists, a
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `routine-crud-${stamp}@rakazo.test`, "password12", "Routine CRUD");
+  await signup(page, `routine-crud-${stamp}@gbot.test`, "password12", "Routine CRUD");
   await completeOnboarding(page);
   const botId = activeBotId(page);
 
@@ -225,7 +225,7 @@ test("an email trigger claims the bot's address and saves who can start it", asy
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `routine-email-${stamp}@rakazo.test`, "password12", "Routine Email");
+  await signup(page, `routine-email-${stamp}@gbot.test`, "password12", "Routine Email");
   await completeOnboarding(page);
   const botId = activeBotId(page);
   await openBotPanel(page);
@@ -243,10 +243,10 @@ test("an email trigger claims the bot's address and saves who can start it", asy
   await expect(page.getByRole("alert")).toHaveText("That address isn't available");
   await name.fill(`triage-${stamp}`);
   await page.getByRole("button", { name: "Claim" }).click();
-  await expect(page.getByText(`triage-${stamp}@bots.rakazo.test`)).toBeVisible();
+  await expect(page.getByText(`triage-${stamp}@bots.gbot.test`)).toBeVisible();
   await chooseOption(
     page.getByRole("combobox", { name: "Who can start it" }),
-    "Anyone at @rakazo.test",
+    "Anyone at @gbot.test",
   );
   await captureScreenshot(page, testInfo, "routine-email-trigger");
 
@@ -255,8 +255,8 @@ test("an email trigger claims the bot's address and saves who can start it", asy
   const [saved] = await rpc<Routine[]>(page, "routines/list", { botId });
   expect(saved).toMatchObject({ name: "Inbox triage", crons: [], emailSenders: "domain" });
   expect(await rpc(page, "bots/emailAddress", { botId })).toEqual({
-    domain: "bots.rakazo.test",
-    address: `triage-${stamp}@bots.rakazo.test`,
+    domain: "bots.gbot.test",
+    address: `triage-${stamp}@bots.gbot.test`,
   });
 });
 
@@ -264,7 +264,7 @@ test("a successful routine create is not reported as failed when refresh fails",
   tag: "@nightly",
 }, async ({ page }) => {
   const stamp = Date.now();
-  await signup(page, `routine-refresh-${stamp}@rakazo.test`, "password12", "Routine Refresh");
+  await signup(page, `routine-refresh-${stamp}@gbot.test`, "password12", "Routine Refresh");
   await completeOnboarding(page);
   const botId = activeBotId(page);
 
@@ -302,7 +302,7 @@ test("switching bots while a routine save is pending does not reopen stale state
   tag: "@nightly",
 }, async ({ page }) => {
   const stamp = Date.now();
-  await signup(page, `routine-switch-${stamp}@rakazo.test`, "password12", "Routine Switch");
+  await signup(page, `routine-switch-${stamp}@gbot.test`, "password12", "Routine Switch");
   await completeOnboarding(page);
   const firstBotId = activeBotId(page);
   const secondBot = await rpc<Bot>(page, "bots/create", {
@@ -433,7 +433,7 @@ function localSchedule(iso: string, timezone: string) {
 test("change-trigger screenshot walkthrough", { tag: "@nightly" }, async ({ page }, testInfo) => {
   await page.emulateMedia({ colorScheme: "light" });
   const stamp = Date.now();
-  await signup(page, `routine-walkthrough-${stamp}@rakazo.test`, "password12", "Routine Watch");
+  await signup(page, `routine-walkthrough-${stamp}@gbot.test`, "password12", "Routine Watch");
   await completeOnboarding(page);
   const botId = activeBotId(page);
 
@@ -534,7 +534,7 @@ test("change-trigger screenshot walkthrough", { tag: "@nightly" }, async ({ page
 });
 
 test("an HTTPS change trigger saves and reopens", async ({ page }, testInfo) => {
-  await signup(page, `http-watch-${Date.now()}@rakazo.test`, "password12", "Routine Watch");
+  await signup(page, `http-watch-${Date.now()}@gbot.test`, "password12", "Routine Watch");
   await completeOnboarding(page);
   const botId = activeBotId(page);
   await openBotPanel(page);

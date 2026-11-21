@@ -3,9 +3,9 @@ import {
   BUILTIN_AGENT_SKILLS,
   renameSkillInRoutines,
   signalRenamedRoutines,
-} from "@rakazo/adapters";
-import type { Actor, AgentSkill, AgentSkillSource } from "@rakazo/contracts";
-import type { SkillSource } from "@rakazo/core";
+} from "@g-bot/adapters";
+import type { Actor, AgentSkill, AgentSkillSource } from "@g-bot/contracts";
+import type { SkillSource } from "@g-bot/core";
 import {
   buildSkillMd,
   ClientError,
@@ -13,8 +13,8 @@ import {
   isSkillReadOnly,
   mergeBuiltinSkills,
   parseSkillMd,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -23,7 +23,7 @@ import {
   isUniqueViolation,
   runAsSystemInTransaction,
   spaceAvailability,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { userAddedAvailability } from "../spaces/name-claims.js";
 
 type AgentSkillRow = {

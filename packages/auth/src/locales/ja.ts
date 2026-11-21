@@ -1,70 +1,70 @@
 export const JA_MESSAGES: Record<string, string> = {
   "Hi {name},": "{name}さん",
   "Hi there,": "こんにちは",
-  "Verify your Rakazo email": "Rakazoのメールアドレスを確認してください",
+  "Verify your GBot email": "GBotのメールアドレスを確認してください",
   "Verify email": "メールアドレスを確認",
-  "Then return to Rakazo to sign in.": "確認後、Rakazoに戻ってサインインしてください。",
+  "Then return to GBot to sign in.": "確認後、GBotに戻ってサインインしてください。",
   "This link expires in one hour. If you did not register, ignore this email.":
     "このリンクの有効期限は1時間です。登録した覚えがない場合は、このメールを無視してください。",
-  "Your Rakazo sign-in code": "Rakazoのサインインコード",
-  "Enter this code to sign in to Rakazo:":
-    "Rakazoにサインインするには、次のコードを入力してください:",
+  "Your GBot sign-in code": "GBotのサインインコード",
+  "Enter this code to sign in to GBot:":
+    "GBotにサインインするには、次のコードを入力してください:",
   "This code expires in ten minutes. If you did not request it, ignore this email.":
     "このコードの有効期限は10分です。リクエストした覚えがない場合は、このメールを無視してください。",
-  "Reset your Rakazo password": "Rakazoのパスワードをリセット",
-  "Reset your Rakazo password:": "Rakazoのパスワードをリセットしてください:",
+  "Reset your GBot password": "GBotのパスワードをリセット",
+  "Reset your GBot password:": "GBotのパスワードをリセットしてください:",
   "Reset password": "パスワードをリセット",
   "This link expires in one hour. If you did not request this, you can ignore this email.":
     "このリンクの有効期限は1時間です。リクエストした覚えがない場合は、このメールを無視してかまいません。",
-  "Confirm Rakazo account deletion": "Rakazoアカウントの削除を確認",
-  "Enter this code in Rakazo to delete your account:":
-    "アカウントを削除するには、Rakazoで次のコードを入力してください:",
+  "Confirm GBot account deletion": "GBotアカウントの削除を確認",
+  "Enter this code in GBot to delete your account:":
+    "アカウントを削除するには、GBotで次のコードを入力してください:",
   "This code expires in ten minutes. If you did not request deletion, ignore this email.":
     "このコードの有効期限は10分です。削除をリクエストした覚えがない場合は、このメールを無視してください。",
-  "Your Rakazo confirmation code": "Rakazoの確認コード",
-  "Enter this code in Rakazo to confirm it's you:":
-    "ご本人であることを確認するには、Rakazoで次のコードを入力してください:",
-  "Welcome to Rakazo": "Rakazoへようこそ",
-  "Welcome to Rakazo. The people who get the most out of it do three things:":
-    "Rakazo へようこそ。Rakazo を最大限に活用している人は、次の 3 つをしています。",
+  "Your GBot confirmation code": "GBotの確認コード",
+  "Enter this code in GBot to confirm it's you:":
+    "ご本人であることを確認するには、GBotで次のコードを入力してください:",
+  "Welcome to GBot": "GBotへようこそ",
+  "Welcome to GBot. The people who get the most out of it do three things:":
+    "GBot へようこそ。GBot を最大限に活用している人は、次の 3 つをしています。",
   "Get the apps": "アプリを入手する",
-  "Rakazo runs on {platforms}, so your bots can reach you wherever you are.":
-    "Rakazo は {platforms} で使えるので、ボットはどこにいてもあなたに連絡できます。",
+  "GBot runs on {platforms}, so your bots can reach you wherever you are.":
+    "GBot は {platforms} で使えるので、ボットはどこにいてもあなたに連絡できます。",
   "Join the community": "コミュニティに参加する",
   "See what others are building, get help fast, and tell us what to build next on {discord}.":
     "{discord} で、ほかの人が作っているものを見たり、すぐに助けを得たり、次に作ってほしいものを教えてください。",
   "Star us on GitHub": "GitHub でスターを付ける",
-  "Rakazo is open source. {star} helps more people find it.":
-    "Rakazo はオープンソースです。{star} は、より多くの人が Rakazo を見つける助けになります。",
+  "GBot is open source. {star} helps more people find it.":
+    "GBot はオープンソースです。{star} は、より多くの人が GBot を見つける助けになります。",
   "A star on GitHub": "GitHub のスター",
   "Questions? Just reply. I read every one.":
     "質問があれば、このメールに返信してください。すべて読んでいます。",
   Unsubscribe: "配信停止",
   "Invite a friend": "友だちを招待",
-  "Invite a friend to Rakazo: they get {weeks} weeks free, and you earn a free month when they start a qualifying subscription with a new card.":
-    "友だちをRakazoに招待しましょう。友だちは{weeks}週間無料で使え、新しいカードで対象のサブスクリプションを始めると、あなたは1か月無料になります。",
-  "Open Rakazo": "Rakazoを開き",
+  "Invite a friend to GBot: they get {weeks} weeks free, and you earn a free month when they start a qualifying subscription with a new card.":
+    "友だちをGBotに招待しましょう。友だちは{weeks}週間無料で使え、新しいカードで対象のサブスクリプションを始めると、あなたは1か月無料になります。",
+  "Open GBot": "GBotを開き",
   "and choose Invite friends for your link.": "「友だちを招待」を選ぶとリンクを取得できます。",
-  "We received your Rakazo plugin": "Rakazoプラグインを受け付けました",
-  "Thanks for submitting a plugin to the Rakazo marketplace.":
-    "Rakazoマーケットプレイスにプラグインを申請いただきありがとうございます。",
+  "We received your GBot plugin": "GBotプラグインを受け付けました",
+  "Thanks for submitting a plugin to the GBot marketplace.":
+    "GBotマーケットプレイスにプラグインを申請いただきありがとうございます。",
   "We review every submission and will email you when it's done.":
     "すべての申請を審査し、完了したらメールでお知らせします。",
   "If you did not submit a plugin, ignore this email.":
     "プラグインを申請した覚えがない場合は、このメールを無視してください。",
-  "{name} is in the Rakazo marketplace": "{name}がRakazoマーケットプレイスに掲載されました",
-  "Your Rakazo plugin submission: {name}": "Rakazoプラグインの申請: {name}",
-  "{name} is now listed in the Rakazo plugin marketplace.":
-    "{name}はRakazoプラグインマーケットプレイスに掲載されました。",
-  "We couldn't list {name} in the Rakazo plugin marketplace.":
-    "{name}をRakazoプラグインマーケットプレイスに掲載できませんでした。",
-  "Confirm your Rakazo page claim": "Rakazo のページ所有権申請を確認してください",
+  "{name} is in the GBot marketplace": "{name}がGBotマーケットプレイスに掲載されました",
+  "Your GBot plugin submission: {name}": "GBotプラグインの申請: {name}",
+  "{name} is now listed in the GBot plugin marketplace.":
+    "{name}はGBotプラグインマーケットプレイスに掲載されました。",
+  "We couldn't list {name} in the GBot plugin marketplace.":
+    "{name}をGBotプラグインマーケットプレイスに掲載できませんでした。",
+  "Confirm your GBot page claim": "GBot のページ所有権申請を確認してください",
   "Confirm claim": "所有権申請を確認",
   "We review every claim once it's confirmed and will email you when it's done.":
     "所有権申請は確認後にすべて審査し、完了したらメールでお知らせします。",
   "This link expires in one day. If you did not claim a page, ignore this email.":
     "このリンクの有効期限は1日です。ページの所有権を申請していない場合は、このメールを無視してください。",
-  "Your Rakazo page claim: {name}": "Rakazo のページ所有権申請: {name}",
+  "Your GBot page claim: {name}": "GBot のページ所有権申請: {name}",
   "Your changes to the {name} page are approved.": "{name} ページへの変更が承認されました。",
   "We couldn't approve your changes to the {name} page.":
     "{name} ページへの変更を承認できませんでした。",
@@ -73,28 +73,28 @@ export const JA_MESSAGES: Record<string, string> = {
     "再登録しない場合、保存されたコンピューターのファイルは{date}に削除されます。",
   "Your saved computer files will be deleted on {date} unless you choose a plan.":
     "プランを選択しない場合、保存されたコンピューターのファイルは{date}に削除されます。",
-  "{inviter} invited you to {organization} on Rakazo":
-    "{inviter}さんがRakazoの{organization}にあなたを招待しました",
-  "{inviter} invited you to join {organization} on Rakazo.":
-    "{inviter}さんがRakazoの{organization}への参加にあなたを招待しました。",
+  "{inviter} invited you to {organization} on GBot":
+    "{inviter}さんがGBotの{organization}にあなたを招待しました",
+  "{inviter} invited you to join {organization} on GBot.":
+    "{inviter}さんがGBotの{organization}への参加にあなたを招待しました。",
   "Join {organization}": "{organization}に参加",
   "This invitation expires in 7 days. Sign in with this email address to accept it.":
     "この招待は7日後に期限切れになります。承諾するには、このメールアドレスでサインインしてください。",
-  "{inviter} invited you to {space} on Rakazo":
-    "{inviter}さんがRakazoの{space}にあなたを招待しました",
-  "{inviter} invited you to join {space} on Rakazo.":
-    "{inviter}さんがRakazoの{space}への参加にあなたを招待しました。",
+  "{inviter} invited you to {space} on GBot":
+    "{inviter}さんがGBotの{space}にあなたを招待しました",
+  "{inviter} invited you to join {space} on GBot.":
+    "{inviter}さんがGBotの{space}への参加にあなたを招待しました。",
   "Join {space}": "{space}に参加",
   "This invitation expires in 7 days.": "この招待は7日後に期限切れになります。",
-  "Connect a model to start using Rakazo": "Rakazoを使い始めるにはモデルを接続してください",
-  "Your Rakazo plan has started, but your bots can't reply until a model is connected.":
-    "Rakazoのプランは開始していますが、モデルを接続するまでボットは返信できません。",
+  "Connect a model to start using GBot": "GBotを使い始めるにはモデルを接続してください",
+  "Your GBot plan has started, but your bots can't reply until a model is connected.":
+    "GBotのプランは開始していますが、モデルを接続するまでボットは返信できません。",
   "Sign in with your {subscriptions} subscription, or paste an API key.":
     "{subscriptions}のサブスクリプションでサインインするか、APIキーを貼り付けてください。",
   "Connect a model": "モデルを接続",
-  "Bring your old assistant to Rakazo": "これまでのアシスタントを Rakazo に引き継ぎましょう",
-  "Already set up an assistant in {assistants}? Rakazo can bring over its instructions, memory, skills and routines as a new bot, so you don't start again.":
-    "{assistants} ですでにアシスタントを設定していますか？Rakazo はその指示、メモリ、スキル、ルーティンを新しいボットとして引き継げるので、最初からやり直す必要はありません。",
+  "Bring your old assistant to GBot": "これまでのアシスタントを GBot に引き継ぎましょう",
+  "Already set up an assistant in {assistants}? GBot can bring over its instructions, memory, skills and routines as a new bot, so you don't start again.":
+    "{assistants} ですでにアシスタントを設定していますか？GBot はその指示、メモリ、スキル、ルーティンを新しいボットとして引き継げるので、最初からやり直す必要はありません。",
   "It works for any other assistant too: send it one prompt and paste its reply.":
     "ほかのアシスタントでも使えます。プロンプトを 1 つ送り、その返信を貼り付けるだけです。",
   "Import an agent": "エージェントをインポート",

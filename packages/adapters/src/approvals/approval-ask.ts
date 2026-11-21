@@ -1,11 +1,11 @@
-import type { ConnectorTool, ToolBatch } from "@rakazo/adapter-kit";
-import type { AskReceipt, MessageBlock } from "@rakazo/contracts";
+import type { ConnectorTool, ToolBatch } from "@g-bot/adapter-kit";
+import type { AskReceipt, MessageBlock } from "@g-bot/contracts";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   draftBatchEntry,
   OutgoingDraft,
   TEAM_CHAT_RULES_MAX_LENGTH,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   batchActions,
   CARD_TITLE_ESCAPED_CHARACTERS,
@@ -16,8 +16,8 @@ import {
   sanitizeMessagingLabel,
   sliceWellFormed,
   toolRequiresExplicitApproval,
-} from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+} from "@g-bot/core";
+import { urlSite } from "@g-bot/core/egress";
 import {
   USER_COMPUTER_SCREEN_TOOLS,
   userComputerAppName,

@@ -7,13 +7,13 @@ import WatchConnectivity
 @MainActor
 final class WatchRelay: NSObject, WCSessionDelegate {
   static let shared = WatchRelay()
-  private static let logger = Logger(subsystem: "com.rakazo.app", category: "WatchRelay")
+  private static let logger = Logger(subsystem: "com.gbot.app", category: "WatchRelay")
   private var scope: UUID?
   private var identityRevision = UUID()
   private var rosterRevision = UUID()
   private var sessionReady = true
   private var selectedSpace: String?
-  private var scopedSession: RakazoSession?
+  private var scopedSession: GBotSession?
   private var spaceId: String?
   private var chats: [WatchChat] = []
 
@@ -26,7 +26,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
     // The relay lives for the process. Enqueue session changes in order without making
     // the React Native thread wait on the main queue.
     _ = NotificationCenter.default.addObserver(
-      forName: Notification.Name("RakazoWatchChatChanged"), object: nil, queue: nil
+      forName: Notification.Name("GBotWatchChatChanged"), object: nil, queue: nil
     ) { [weak self] notification in
       guard let kind = notification.object as? String, let change = Change(rawValue: kind)
       else { return }
@@ -112,23 +112,23 @@ final class WatchRelay: NSObject, WCSessionDelegate {
     }
   }
 
-  private func sameSession(_ first: RakazoSession, _ second: RakazoSession) -> Bool {
+  private func sameSession(_ first: GBotSession, _ second: GBotSession) -> Bool {
     first.apiBase == second.apiBase && first.token == second.token
       && first.selectedSpaceId == second.selectedSpaceId && first.headers == second.headers
   }
 
-  private func currentSession() throws -> RakazoSession {
+  private func currentSession() throws -> GBotSession {
     guard UIApplication.shared.isProtectedDataAvailable else { throw WatchFailure.unlockPhone }
     guard sessionReady else { throw WatchFailure.signIn }
-    let session = try RakazoSession.load()
+    let session = try GBotSession.load()
     guard let selectedSpace else { return session }
     // The app announces its selection before the Keychain write completes.
-    return RakazoSession(
+    return GBotSession(
       apiBase: session.apiBase, token: session.token,
       selectedSpaceId: selectedSpace.isEmpty ? nil : selectedSpace, headers: session.headers)
   }
 
-  private func verify(_ session: RakazoSession, revision: UUID) throws {
+  private func verify(_ session: GBotSession, revision: UUID) throws {
     guard revision == identityRevision, try sameSession(session, currentSession()) else {
       throw WatchFailure.reload
     }
@@ -204,7 +204,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   }
 
   private func readThread(
-    _ target: [String: String], session: RakazoSession, spaceId: String
+    _ target: [String: String], session: GBotSession, spaceId: String
   ) async throws -> WatchThread {
     do {
       return try await session.rpc("threads/get", target, spaceId: spaceId, timeout: 8)
@@ -222,7 +222,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   }
 
   private func write(
-    _ procedure: String, _ input: [String: Any], session: RakazoSession, spaceId: String,
+    _ procedure: String, _ input: [String: Any], session: GBotSession, spaceId: String,
     failure: WatchFailure
   ) async throws {
     do {

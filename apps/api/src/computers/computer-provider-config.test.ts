@@ -1,11 +1,11 @@
-import type { BackgroundJob, SandboxProvider } from "@rakazo/adapter-kit";
+import type { BackgroundJob, SandboxProvider } from "@g-bot/adapter-kit";
 import {
   computerProviderDescriptors,
   recordSecretCleanup,
   retrySecretCleanup,
   secretCleanupJobKey,
-} from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   effectiveSandboxProvider,

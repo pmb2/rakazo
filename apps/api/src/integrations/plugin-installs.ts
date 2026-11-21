@@ -1,17 +1,17 @@
 import { createHash } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { PluginMcpServerEntry, PluginRepoFetcher } from "@rakazo/adapters";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { PluginMcpServerEntry, PluginRepoFetcher } from "@g-bot/adapters";
 import {
   buildMcpCredentialBlob,
   isPluginLoadFault,
   persistPreparedSecret,
   pluginPreviewDto,
   previewPluginInstall,
-} from "@rakazo/adapters";
-import type { Actor, CapabilityInstall, PluginPart } from "@rakazo/contracts";
-import { ClientError, installedPluginParts } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor, CapabilityInstall, PluginPart } from "@g-bot/contracts";
+import { ClientError, installedPluginParts } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -23,8 +23,8 @@ import {
   readJsonColumn,
   runAsSystemInTransaction,
   spaceAvailability,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 
 export type PluginInstallDeps = {
   prisma: PrismaClient;

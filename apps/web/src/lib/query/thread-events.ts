@@ -4,8 +4,8 @@ import type {
   RunStatus,
   ThreadMessagePage,
   ThreadSnapshot,
-} from "@rakazo/contracts";
-import { activeThreadRuns, isActive, prependThreadHistoryPage } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { activeThreadRuns, isActive, prependThreadHistoryPage } from "@g-bot/core";
 
 const computerStates: ReadonlySet<unknown> = new Set<ComputerStatus["state"]>([
   "stopped",

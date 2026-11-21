@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   bootComputerOnce,
@@ -255,39 +255,39 @@ describe("screen frame reports", () => {
   });
 
   it("accepts only known states and bounds the detail", () => {
-    expect(screenFrameMessage({ rakazoScreen: "connected" })).toEqual({
-      rakazoScreen: "connected",
+    expect(screenFrameMessage({ gbotScreen: "connected" })).toEqual({
+      gbotScreen: "connected",
     });
-    expect(screenFrameMessage({ rakazoScreen: "failed", detail: "  Failed to connect  " })).toEqual(
-      { rakazoScreen: "failed", detail: "Failed to connect" },
+    expect(screenFrameMessage({ gbotScreen: "failed", detail: "  Failed to connect  " })).toEqual(
+      { gbotScreen: "failed", detail: "Failed to connect" },
     );
     expect(
-      screenFrameMessage({ rakazoScreen: "failed", detail: "x".repeat(300) })?.detail,
+      screenFrameMessage({ gbotScreen: "failed", detail: "x".repeat(300) })?.detail,
     ).toHaveLength(200);
-    expect(screenFrameMessage({ rakazoScreen: "failed", detail: 5 })).toEqual({
-      rakazoScreen: "failed",
+    expect(screenFrameMessage({ gbotScreen: "failed", detail: 5 })).toEqual({
+      gbotScreen: "failed",
     });
-    expect(screenFrameMessage({ rakazoScreen: "exploded" })).toBeNull();
+    expect(screenFrameMessage({ gbotScreen: "exploded" })).toBeNull();
     expect(screenFrameMessage("connected")).toBeNull();
     expect(screenFrameMessage(null)).toBeNull();
   });
 
   it("counts only reports past loading as a started page", () => {
-    expect(screenFrameStarted({ rakazoScreen: "loading" })).toBe(false);
-    expect(screenFrameStarted({ rakazoScreen: "connecting" })).toBe(true);
-    expect(screenFrameStarted({ rakazoScreen: "connected" })).toBe(true);
-    expect(screenFrameStarted({ rakazoScreen: "failed" })).toBe(true);
+    expect(screenFrameStarted({ gbotScreen: "loading" })).toBe(false);
+    expect(screenFrameStarted({ gbotScreen: "connecting" })).toBe(true);
+    expect(screenFrameStarted({ gbotScreen: "connected" })).toBe(true);
+    expect(screenFrameStarted({ gbotScreen: "failed" })).toBe(true);
   });
 
   it("turns failures into the error to show and keeps progress silent", () => {
-    expect(screenFrameError({ rakazoScreen: "loading" }, "fallback")).toBeNull();
-    expect(screenFrameError({ rakazoScreen: "connecting" }, "fallback")).toBeNull();
-    expect(screenFrameError({ rakazoScreen: "connected" }, "fallback")).toBeNull();
-    expect(screenFrameError({ rakazoScreen: "failed", detail: "Refused" }, "fallback")).toBe(
+    expect(screenFrameError({ gbotScreen: "loading" }, "fallback")).toBeNull();
+    expect(screenFrameError({ gbotScreen: "connecting" }, "fallback")).toBeNull();
+    expect(screenFrameError({ gbotScreen: "connected" }, "fallback")).toBeNull();
+    expect(screenFrameError({ gbotScreen: "failed", detail: "Refused" }, "fallback")).toBe(
       "fallback",
     );
-    expect(screenFrameError({ rakazoScreen: "failed" }, "fallback")).toBe("fallback");
-    expect(screenFrameError({ rakazoScreen: "disconnected" }, "fallback")).toBe(
+    expect(screenFrameError({ gbotScreen: "failed" }, "fallback")).toBe("fallback");
+    expect(screenFrameError({ gbotScreen: "disconnected" }, "fallback")).toBe(
       "The screen connection closed.",
     );
   });
@@ -541,7 +541,7 @@ describe("giving a reconnected screen the keyboard back", () => {
 describe("screen frame detail emoji limit", () => {
   it("does not cut an emoji in half at the detail limit", () => {
     expect(
-      screenFrameMessage({ rakazoScreen: "failed", detail: `${"a".repeat(199)}😀 tail` })?.detail,
+      screenFrameMessage({ gbotScreen: "failed", detail: `${"a".repeat(199)}😀 tail` })?.detail,
     ).toBe("a".repeat(199));
   });
 });

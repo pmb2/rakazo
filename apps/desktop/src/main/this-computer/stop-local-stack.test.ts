@@ -1,5 +1,5 @@
-import type { DesktopLocalStackPhase, DesktopLocalStackState } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { DesktopLocalStackPhase, DesktopLocalStackState } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { reportDesktopError } from "../system/monitoring.js";
 import {
@@ -112,7 +112,7 @@ describe("stop stack left behind", () => {
     stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://gbot.example",
       stack: running,
       rebuildMenu,
     });
@@ -126,7 +126,7 @@ describe("stop stack left behind", () => {
     stopStackLeftBehind({
       previousMode: "new",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://gbot.example",
       stack: unflagged,
       rebuildMenu: vi.fn(),
     });
@@ -150,7 +150,7 @@ describe("stop stack left behind", () => {
     stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://gbot.example",
       stack: pulling,
       rebuildMenu: vi.fn(),
     });
@@ -164,7 +164,7 @@ describe("stop stack left behind", () => {
     stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://gbot.example",
       stack: missing,
       rebuildMenu: vi.fn(),
     });
@@ -179,7 +179,7 @@ describe("stop stack left behind", () => {
     stopStackLeftBehind({
       previousMode: "existing",
       mode: "existing",
-      serverUrl: "https://rakazo.example",
+      serverUrl: "https://gbot.example",
       stack: idle,
       rebuildMenu: vi.fn(),
     });
@@ -197,7 +197,7 @@ describe("stop stack left behind", () => {
       stopStackLeftBehind({
         previousMode: "existing",
         mode: "existing",
-        serverUrl: "https://rakazo.example",
+        serverUrl: "https://gbot.example",
         stack: rejecting,
         rebuildMenu,
       });

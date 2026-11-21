@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
-import { BOT_COLOR_LIST, BOT_DESCRIPTION_MAX_LENGTH } from "@rakazo/contracts";
-import type { AgentImportAssistant } from "@rakazo/core";
-import { AGENT_IMPORT_ASSISTANTS, AGENT_IMPORT_PROMPT, GROK_BOT_EXPORT_PROMPT } from "@rakazo/core";
-import { Button, CopyTextFallback, Spinner, Textarea, useCopyText } from "@rakazo/ui-web";
+import type { Bot } from "@g-bot/contracts";
+import { BOT_COLOR_LIST, BOT_DESCRIPTION_MAX_LENGTH } from "@g-bot/contracts";
+import type { AgentImportAssistant } from "@g-bot/core";
+import { AGENT_IMPORT_ASSISTANTS, AGENT_IMPORT_PROMPT, GROK_BOT_EXPORT_PROMPT } from "@g-bot/core";
+import { Button, CopyTextFallback, Spinner, Textarea, useCopyText } from "@g-bot/ui-web";
 import { ArrowLeft, Check, Copy, MessagesSquare, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useCallback, useId, useState } from "react";

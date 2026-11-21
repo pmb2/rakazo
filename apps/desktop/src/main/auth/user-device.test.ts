@@ -1,8 +1,8 @@
 import { mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as setupStore from "../setup/setup-store.js";
 import type { DeviceTokenCipher } from "./user-device.js";
@@ -20,7 +20,7 @@ vi.mock("../setup/setup-store.js", async (actual) => {
   return { ...store, writePrivateFile: vi.fn(store.writePrivateFile) };
 });
 
-const origin = "https://rakazo.example.com";
+const origin = "https://gbot.example.com";
 const other = "https://other.example.com";
 
 // Reversible stand-in for OS encryption that still keeps the plaintext off disk.
@@ -32,7 +32,7 @@ const cipher: DeviceTokenCipher = {
 
 let userData: string;
 beforeEach(async () => {
-  userData = await mkdtemp(path.join(tmpdir(), "rakazo-device-"));
+  userData = await mkdtemp(path.join(tmpdir(), "gbot-device-"));
 });
 afterEach(async () => {
   await rm(userData, { recursive: true, force: true, maxRetries: 5 });
@@ -313,7 +313,7 @@ describe("remote computer access", () => {
     const first = clients[0]!.authorize();
     const second = clients[0]!.authorize();
     await vi.waitFor(() => expect(confirm).toHaveBeenCalledTimes(1));
-    expect(confirm).toHaveBeenCalledWith("rakazo.example.com");
+    expect(confirm).toHaveBeenCalledWith("gbot.example.com");
     answer.resolve(true);
     expect(await Promise.all([first, second])).toEqual([true, true]);
     expect(await clients[0]!.authorize()).toBe(true);

@@ -1,6 +1,6 @@
-import type { ModelUsageLookup } from "@rakazo/adapter-kit";
-import type { ModelOAuthSignInMode, ModelRoutingField } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging";
+import type { ModelUsageLookup } from "@g-bot/adapter-kit";
+import type { ModelOAuthSignInMode, ModelRoutingField } from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging";
 import {
   CLAUDE_CODE_CREDENTIAL_SOURCE,
   CLAUDE_CODE_PROVIDER_ID,
@@ -8,7 +8,7 @@ import {
 import { OpenRouterUsageLookup } from "./endpoints/openrouter-usage.js";
 
 /**
- * What Rakazo knows about a model provider beyond the model registry it runs on. A provider
+ * What GBot knows about a model provider beyond the model registry it runs on. A provider
  * without an entry is used exactly as the registry describes it.
  */
 export interface ModelProviderDefinition {
@@ -38,7 +38,7 @@ export interface ModelProviderDefinition {
     /** Resolved when a request is made, so the environment cannot report them up front. */
     resolvedAtRequest?: boolean;
   };
-  /** Subscription sign-in Rakazo offers. */
+  /** Subscription sign-in GBot offers. */
   signIn?: {
     mode: ModelOAuthSignInMode;
     loginLabel: string;
@@ -74,7 +74,7 @@ export const modelProviders = {
       loginLabel: "Sign in with ChatGPT",
       hint: "ChatGPT Plus/Pro",
       billing:
-        "Sign in with ChatGPT Plus or Pro. Uses your OpenAI subscription. Rakazo does not pay.",
+        "Sign in with ChatGPT Plus or Pro. Uses your OpenAI subscription. GBot does not pay.",
       setup: {
         label: "Turn on device code sign-in in ChatGPT security settings",
         url: "https://chatgpt.com/#settings/Security",
@@ -136,7 +136,7 @@ export const modelProviders = {
       mode: "device-code",
       loginLabel: "Sign in with GitHub Copilot",
       hint: "Copilot",
-      billing: "Sign in with GitHub Copilot. Uses your Copilot subscription. Rakazo does not pay.",
+      billing: "Sign in with GitHub Copilot. Uses your Copilot subscription. GBot does not pay.",
     },
   },
   xai: {
@@ -144,7 +144,7 @@ export const modelProviders = {
       mode: "device-code",
       loginLabel: "Sign in with SuperGrok or X Premium",
       hint: "SuperGrok / key",
-      billing: "Sign in with SuperGrok or X Premium, or paste an xAI API key. Rakazo does not pay.",
+      billing: "Sign in with SuperGrok or X Premium, or paste an xAI API key. GBot does not pay.",
     },
   },
   deepseek: {

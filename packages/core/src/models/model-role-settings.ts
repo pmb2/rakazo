@@ -4,8 +4,8 @@ import type {
   ModelRoleSettings,
   ModelRoleView,
   SettingsScope,
-} from "@rakazo/contracts";
-import { modelRoleChoiceKey } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { modelRoleChoiceKey } from "@g-bot/contracts";
 
 /** Account settings lead with connecting a model until the account has a way to run one. */
 export function isFirstModelConnection(

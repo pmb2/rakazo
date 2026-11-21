@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { transcriptTime } from "@rakazo/i18n/meeting";
+import { transcriptTime } from "@g-bot/i18n/meeting";
 import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, View } from "react-native";
 import { SettingsGroup, SettingsRow } from "../components/settings/settings-group";
@@ -43,7 +43,7 @@ export default function MeetingTranscriptScreen() {
   });
   const turns = transcript.error ? undefined : transcript.data?.turns;
   const confirmDelete = () =>
-    Alert.alert(t`Delete this transcript?`, t`The transcript will be removed from Rakazo.`, [
+    Alert.alert(t`Delete this transcript?`, t`The transcript will be removed from GBot.`, [
       { text: t`Cancel`, style: "cancel" },
       { text: t`Delete transcript`, style: "destructive", onPress: () => removal.run() },
     ]);

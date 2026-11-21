@@ -3,13 +3,13 @@ import type {
   AgentImportFile,
   AgentImportMemoryDestination,
   AgentImportPlan,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   GROK_BOT_EXPORT_MAX_LENGTH,
   GROK_BOT_EXPORT_PATH,
-} from "@rakazo/contracts";
-import type { AgentImportReader, GrokBot } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { AgentImportReader, GrokBot } from "@g-bot/core";
 import {
   AGENT_IMPORT_ARCHIVE_LIMITS,
   AGENT_IMPORT_NOT_FOUND,
@@ -26,7 +26,7 @@ import {
   newClientId,
   openAgentImportArchive,
   parseGrokBotExport,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useEffect, useRef, useState } from "react";
 import { readAgentDocument } from "../../../lib/bots/agent-document";
 import { agentImportErrorText, grokBotErrorText } from "../../../lib/bots/agent-import-errors";

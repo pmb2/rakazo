@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Rakazo",
-    "slug": "rakazo",
+    "name": "GBot",
+    "slug": "gbot",
     "owner": "inbox-zero",
-    "scheme": "rakazo",
+    "scheme": "gbot",
     "version": "1.0.17",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
@@ -26,22 +26,22 @@
         "expo-audio",
         {
           "enableBackgroundPlayback": false,
-          "microphonePermission": "Rakazo uses the microphone for voice calls with your bots."
+          "microphonePermission": "GBot uses the microphone for voice calls with your bots."
         }
       ],
       [
         "expo-speech-recognition",
         {
-          "speechRecognitionPermission": "Rakazo turns your speech into messages during voice calls.",
-          "microphonePermission": "Rakazo uses the microphone for voice calls with your bots."
+          "speechRecognitionPermission": "GBot turns your speech into messages during voice calls.",
+          "microphonePermission": "GBot uses the microphone for voice calls with your bots."
         }
       ],
       "expo-localization",
       [
         "expo-calendar",
         {
-          "calendarPermission": "Allow Rakazo to read and add events in calendars you choose for your bots.",
-          "remindersPermission": "Allow Rakazo to create and complete reminders in lists you choose for your bots."
+          "calendarPermission": "Allow GBot to read and add events in calendars you choose for your bots.",
+          "remindersPermission": "Allow GBot to create and complete reminders in lists you choose for your bots."
         }
       ],
       "@react-native-vector-icons/ionicons",
@@ -55,9 +55,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Rakazo uses your photo library so you can attach images to a bot message.",
-          "cameraPermission": "Rakazo uses the camera so you can attach photos to a bot message.",
-          "microphonePermission": "Rakazo uses the microphone for voice calls with your bots."
+          "photosPermission": "GBot uses your photo library so you can attach images to a bot message.",
+          "cameraPermission": "GBot uses the camera so you can attach photos to a bot message.",
+          "microphonePermission": "GBot uses the microphone for voice calls with your bots."
         }
       ],
       "./plugins/with-share-extension",
@@ -66,7 +66,7 @@
         {
           "ios": {
             "enabled": true,
-            "appGroupId": "group.com.rakazo.app",
+            "appGroupId": "group.com.gbot.app",
             "activationRule": {
               "supportsText": true,
               "supportsWebUrlWithMaxCount": 1,
@@ -110,17 +110,17 @@
       "th": "./locales/th.json"
     },
     "ios": {
-      "bundleIdentifier": "com.rakazo.app",
+      "bundleIdentifier": "com.gbot.app",
       "buildNumber": "1",
       "supportsTablet": true,
-      "icon": "../../packages/ui-tokens/assets/Rakazo.icon",
+      "icon": "../../packages/ui-tokens/assets/G-Bot.icon",
       "config": {
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "NSCameraUsageDescription": "Rakazo uses the camera so you can attach photos to a bot message.",
-        "NSPhotoLibraryUsageDescription": "Rakazo uses your photo library so you can attach images to a bot message.",
-        "NSLocalNetworkUsageDescription": "Rakazo connects to a self-hosted Rakazo server on your local network.",
+        "NSCameraUsageDescription": "GBot uses the camera so you can attach photos to a bot message.",
+        "NSPhotoLibraryUsageDescription": "GBot uses your photo library so you can attach images to a bot message.",
+        "NSLocalNetworkUsageDescription": "GBot connects to a self-hosted GBot server on your local network.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
@@ -133,7 +133,7 @@
       }
     },
     "android": {
-      "package": "com.rakazo.app",
+      "package": "com.gbot.app",
       "versionCode": 10,
       "softwareKeyboardLayoutMode": "resize",
       "icon": "./assets/icon.png",
@@ -156,23 +156,23 @@
             "ios": {
               "appExtensions": [
                 {
-                  "targetName": "RakazoWatch",
-                  "bundleIdentifier": "com.rakazo.app.watchkitapp"
+                  "targetName": "GBotWatch",
+                  "bundleIdentifier": "com.gbot.app.watchkitapp"
                 },
                 {
-                  "targetName": "RakazoWidgets",
-                  "bundleIdentifier": "com.rakazo.app.widgets"
+                  "targetName": "GBotWidgets",
+                  "bundleIdentifier": "com.gbot.app.widgets"
                 },
                 {
                   "targetName": "expo-sharing-extension",
-                  "bundleIdentifier": "com.rakazo.app.expo-sharing-extension",
+                  "bundleIdentifier": "com.gbot.app.expo-sharing-extension",
                   "entitlements": {
-                    "com.apple.security.application-groups": ["group.com.rakazo.app"]
+                    "com.apple.security.application-groups": ["group.com.gbot.app"]
                   }
                 },
                 {
                   "targetName": "AgentNotifications",
-                  "bundleIdentifier": "com.rakazo.app.notifications",
+                  "bundleIdentifier": "com.gbot.app.notifications",
                   "entitlements": {
                     "com.apple.developer.usernotifications.communication": true
                   }

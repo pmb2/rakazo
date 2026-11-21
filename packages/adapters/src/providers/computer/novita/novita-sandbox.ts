@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { SandboxRateLimitError } from "@rakazo/adapter-kit";
+import { SandboxRateLimitError } from "@g-bot/adapter-kit";
 import { sandboxIdleMs } from "../../../computers/computer-idle.js";
 import type {
   CommandResult,

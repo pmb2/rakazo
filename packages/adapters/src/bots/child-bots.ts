@@ -6,16 +6,16 @@ import type {
   JobPublisher,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { isSandboxProviderOutage, routineJobKey, runJobKey } from "@rakazo/adapter-kit";
-import type { Actor, Bot, ComputerMode } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import { isSandboxProviderOutage, routineJobKey, runJobKey } from "@g-bot/adapter-kit";
+import type { Actor, Bot, ComputerMode } from "@g-bot/contracts";
 import {
   BOT_DESCRIPTION_MAX_LENGTH,
   BOT_INSTRUCTIONS_MAX_LENGTH,
   GROUP_MEMBER_MIN,
-} from "@rakazo/contracts";
-import { ACTIVE_RUN_STATUSES, retry } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ACTIVE_RUN_STATUSES, retry } from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   cancelRunsInTransaction,
   clearEndedRunState,
@@ -30,8 +30,8 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   teamComputerUserId,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import {
   checkpointAndStopComputer,
   isTeamBotFolderName,

@@ -5,10 +5,10 @@ import type {
   SpendingPayment,
   SpendingPeriod,
   SpendingStatus,
-} from "@rakazo/contracts";
-import { SPENDING_CURRENCIES } from "@rakazo/contracts";
-import { formatMinorAmount, parseLimitInput } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+} from "@g-bot/contracts";
+import { SPENDING_CURRENCIES } from "@g-bot/contracts";
+import { formatMinorAmount, parseLimitInput } from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
 import {
   Button,
   Input,
@@ -18,7 +18,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { formatRelativeTime } from "../../lib/locale/relative-time";

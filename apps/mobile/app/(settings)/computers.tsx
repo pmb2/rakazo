@@ -1,8 +1,8 @@
 import { MenuView } from "@expo/ui/community/menu";
 import { useLingui } from "@lingui/react/macro";
-import type { CloudComputers, ComputerSize, UserDeviceSummary } from "@rakazo/contracts";
-import { ComputerSizeSchema, computerSizeChoice } from "@rakazo/contracts";
-import { computerName, computerSizeLabel } from "@rakazo/i18n/computer-usage";
+import type { CloudComputers, ComputerSize, UserDeviceSummary } from "@g-bot/contracts";
+import { ComputerSizeSchema, computerSizeChoice } from "@g-bot/contracts";
+import { computerName, computerSizeLabel } from "@g-bot/i18n/computer-usage";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {

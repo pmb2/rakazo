@@ -1,5 +1,5 @@
-import type { PageDetail } from "@rakazo/contracts";
-import { isServerUnreachable, pageViewerDocument } from "@rakazo/core";
+import type { PageDetail } from "@g-bot/contracts";
+import { isServerUnreachable, pageViewerDocument } from "@g-bot/core";
 import { rpc } from "../api/api";
 import { registerSessionDiskCache } from "../api/session";
 import { getActiveUiLocale } from "../i18n/i18n";

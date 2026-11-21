@@ -75,7 +75,7 @@ export function openFromSettingsSheet(router: { push(href: Href): void }, href: 
   router.push(href);
 }
 
-/** The screen a link (`rakazo:///models`, `rakazo://models` or `/models`) opens. */
+/** The screen a link (`gbot:///models`, `gbot://models` or `/models`) opens. */
 export function linkScreen(link: string): string {
   return (
     link

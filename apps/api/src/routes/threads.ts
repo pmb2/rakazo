@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { createAdapterContext, runJobKey } from "@rakazo/adapter-kit";
+import { createAdapterContext, runJobKey } from "@g-bot/adapter-kit";
 import {
   claimNativeCalendar,
   finishNativeCalendar,
@@ -8,8 +8,8 @@ import {
   pendingNativeCalendar,
   settleCallRequest,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
 import {
   AttachmentValidationError,
   CALL_CLIENT_NONCE_PREFIX,
@@ -18,8 +18,8 @@ import {
   expandSkillReferencesInPrompt,
   MODEL_REQUIRED_SEND_ERROR,
   QUEUE_HOLDING_RUN_STATUSES,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   AnswerTooLongError,
   answerToolQuestion,
@@ -33,8 +33,8 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   touchGroupUpdatedAt,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { HANG_UP_PROMPT } from "../bots/hidden-turns.prompt.js";
 import { assertTeachingSendAllowed } from "../bots/taught-skills.js";
 import { answerComputerRequest } from "../computers/computer-control.js";

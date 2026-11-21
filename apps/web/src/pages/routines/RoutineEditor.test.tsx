@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import type { Routine } from "@rakazo/contracts";
-import { ONCE_ROUTINE_CRON } from "@rakazo/core";
+import type { Routine } from "@g-bot/contracts";
+import { ONCE_ROUTINE_CRON } from "@g-bot/core";
 import { QueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, useState } from "react";

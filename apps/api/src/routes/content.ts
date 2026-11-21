@@ -1,15 +1,15 @@
-import type { UsageOperationKind } from "@rakazo/adapter-kit";
-import { planLimitsReader, readMemberPlanLimits, resolveBotWorkspacePath } from "@rakazo/adapters";
-import type { ExportManifest } from "@rakazo/contracts";
-import { attachmentMaxBytes, resolveBotAvatarSet } from "@rakazo/contracts";
+import type { UsageOperationKind } from "@g-bot/adapter-kit";
+import { planLimitsReader, readMemberPlanLimits, resolveBotWorkspacePath } from "@g-bot/adapters";
+import type { ExportManifest } from "@g-bot/contracts";
+import { attachmentMaxBytes, resolveBotAvatarSet } from "@g-bot/contracts";
 import {
   AttachmentValidationError,
   ClientError,
   validTimezoneOrUtc,
   wallClock,
   zonedDateTime,
-} from "@rakazo/core";
-import { IsolationError, LISTED_ARTIFACT, Prisma, parseComputerMode } from "@rakazo/db";
+} from "@g-bot/core";
+import { IsolationError, LISTED_ARTIFACT, Prisma, parseComputerMode } from "@g-bot/db";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import {
   createOwnedArtifact,

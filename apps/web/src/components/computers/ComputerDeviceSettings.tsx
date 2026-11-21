@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { RakazoDesktop, UserDeviceSummary } from "@rakazo/contracts";
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
-import { Button, Label, Switch } from "@rakazo/ui-web";
+import type { GBotDesktop, UserDeviceSummary } from "@g-bot/contracts";
+import { secureHttpOrigin } from "@g-bot/contracts/network-host";
+import { Button, Label, Switch } from "@g-bot/ui-web";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { useId } from "react";
@@ -15,7 +15,7 @@ type ThisComputer = { allowed: boolean; setAllowed: (allowed: boolean) => Promis
 
 /** A remote server pairs this computer; the app-managed local stack runs bots on it directly. */
 async function thisComputerAccess(
-  desktop: RakazoDesktop | undefined,
+  desktop: GBotDesktop | undefined,
 ): Promise<ThisComputer | null> {
   const device = desktop?.device;
   const paired = await device?.state().catch(() => null);
@@ -34,7 +34,7 @@ async function thisComputerAccess(
  * A private-LAN HTTP page never becomes the paired computer. `select` drops that origin, so a
  * switch here would call `setAllowed` and do nothing.
  */
-function plainHttpDesktop(desktop: RakazoDesktop | undefined): boolean {
+function plainHttpDesktop(desktop: GBotDesktop | undefined): boolean {
   if (!desktop?.device || typeof window === "undefined") return false;
   return secureHttpOrigin(window.location.origin) === null;
 }

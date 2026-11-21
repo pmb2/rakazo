@@ -1,12 +1,12 @@
-import type { IncomingBotCall } from "@rakazo/contracts";
-import { IncomingBotCallSchema, SpaceChangeKind } from "@rakazo/contracts";
+import type { IncomingBotCall } from "@g-bot/contracts";
+import { IncomingBotCallSchema, SpaceChangeKind } from "@g-bot/contracts";
 import {
   cancelResponseBody,
   displayIdentityEvent,
   IDLE_TIMEOUT_MS,
   isServerUnreachable,
   isUnreachableStatus,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { identityLabels } from "../bots/identity-display";
 import {
   beginMobileAvatarFeed,
@@ -129,7 +129,7 @@ async function subscribeRpcEvents(
       headers: {
         "content-type": "application/json",
         accept: "text/event-stream",
-        origin: "rakazo://",
+        origin: "gbot://",
         ...context.headers,
       },
       body: JSON.stringify({ json: input }),

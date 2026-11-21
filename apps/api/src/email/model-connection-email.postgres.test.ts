@@ -1,13 +1,13 @@
-import type { BackgroundJob, BackgroundJobPayloads } from "@rakazo/adapter-kit";
+import type { BackgroundJob, BackgroundJobPayloads } from "@g-bot/adapter-kit";
 import {
   BillingEmulator,
   createLifecycleEmailSender,
   EmailEmulator,
   LIFECYCLE_EMAIL_GAP_MS,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, billingAccountForOrganization, claimProductEmail, createDb } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { asSystem, billingAccountForOrganization, claimProductEmail, createDb } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createBillingService } from "../billing/billing.js";
 import {
@@ -130,7 +130,7 @@ dbTests("model connection email", () => {
 
     const [message, ...extra] = sentTo(id);
     expect(extra).toHaveLength(0);
-    expect(message!.subject).toBe("Connect a model to start using Rakazo");
+    expect(message!.subject).toBe("Connect a model to start using GBot");
     expect(message!.text).toContain(`${WEB_ORIGIN}/sign-in?next=%2Fonboarding%2Fmodel`);
     expect(message!.text).toContain("ChatGPT or Claude subscription, or paste an API key");
     expect(message!.headers).toEqual({
@@ -284,7 +284,7 @@ dbTests("model connection email", () => {
     await send(importJob);
     const [message, ...extra] = sentTo(id);
     expect(extra).toHaveLength(0);
-    expect(message!.subject).toBe("Bring your old assistant to Rakazo");
+    expect(message!.subject).toBe("Bring your old assistant to GBot");
     expect(message!.text).toContain(`${WEB_ORIGIN}/sign-in?next=%2Fapp%3Fimport`);
   });
 

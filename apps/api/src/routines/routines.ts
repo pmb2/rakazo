@@ -1,14 +1,14 @@
 import { ORPCError } from "@orpc/server";
-import { routineWakeupJob } from "@rakazo/adapter-kit";
+import { routineWakeupJob } from "@g-bot/adapter-kit";
 import {
   firstWatchCheck,
   parseRoutineWatch,
   parseRoutineWatchState,
   routineGroupThreadId,
   routineRunModelPin,
-} from "@rakazo/adapters";
-import type { Actor, CreateRoutineInput, Routine } from "@rakazo/contracts";
-import { canonicalPiProviderId, RoutineEmailSendersSchema } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, CreateRoutineInput, Routine } from "@g-bot/contracts";
+import { canonicalPiProviderId, RoutineEmailSendersSchema } from "@g-bot/contracts";
 import {
   ClientError,
   displayName,
@@ -16,9 +16,9 @@ import {
   isOneShotRoutineCrons,
   nextCronDateAcrossStrict,
   routineScheduleDelayed,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { IsolationError } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { IsolationError } from "@g-bot/db";
 import type { RouterDeps } from "../router.js";
 import type { RouterContext } from "../routes/context.js";
 

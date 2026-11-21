@@ -1,10 +1,10 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { forgetPageShareSecrets } from "@rakazo/adapters";
-import type { Actor, PageDetail, PageSummary, PageVisibility, SharedPage } from "@rakazo/contracts";
-import { pageReviewPath, pageShareTokenFromSlug, pageShareUrl } from "@rakazo/contracts";
-import { ClientError, escapeSearchWildcards } from "@rakazo/core";
-import type { PageShareSecret, Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import { forgetPageShareSecrets } from "@g-bot/adapters";
+import type { Actor, PageDetail, PageSummary, PageVisibility, SharedPage } from "@g-bot/contracts";
+import { pageReviewPath, pageShareTokenFromSlug, pageShareUrl } from "@g-bot/contracts";
+import { ClientError, escapeSearchWildcards } from "@g-bot/core";
+import type { PageShareSecret, Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   cancelPageGrantRequests,
   IsolationError,
@@ -13,8 +13,8 @@ import {
   runAsSystem,
   signalPage,
   signalPageUsers,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 
 const PAGE_SHARE_SECRET_KIND = "page_share";
 const DEFAULT_LIST_LIMIT = 30;

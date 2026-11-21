@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import { AGENT_IMPORT_ASSISTANTS } from "@rakazo/core";
+import type { TransactionalEmail } from "@g-bot/adapter-kit";
+import { AGENT_IMPORT_ASSISTANTS } from "@g-bot/core";
 import { Text } from "react-email";
 import { Button, emailText, greeting, message } from "./email.js";
 
@@ -23,12 +23,12 @@ export function agentImportEmail(
   return message(
     user.email,
     locale,
-    say("Bring your old assistant to Rakazo"),
+    say("Bring your old assistant to GBot"),
     <>
       <Text>{greeting(say, user.name)}</Text>
       <Text>
         {say(
-          "Already set up an assistant in {assistants}? Rakazo can bring over its instructions, memory, skills and routines as a new bot, so you don't start again.",
+          "Already set up an assistant in {assistants}? GBot can bring over its instructions, memory, skills and routines as a new bot, so you don't start again.",
           { assistants },
         )}
       </Text>

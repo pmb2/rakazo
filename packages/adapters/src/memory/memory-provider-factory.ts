@@ -1,8 +1,8 @@
-import type { DurableMemoryScope, SecretStore, SemanticMemoryProvider } from "@rakazo/adapter-kit";
-import type { MemoryProviderDescriptor } from "@rakazo/contracts";
-import { settingsFieldProblem, visibleSettingsFields } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { DurableMemoryScope, SecretStore, SemanticMemoryProvider } from "@g-bot/adapter-kit";
+import type { MemoryProviderDescriptor } from "@g-bot/contracts";
+import { settingsFieldProblem, visibleSettingsFields } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { MemoryProviderDefinition } from "./memory-provider-descriptor.js";
 import { knownMemoryProvider, memoryProviders } from "./memory-providers.js";
 

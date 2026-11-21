@@ -1,4 +1,4 @@
-import { isRetryableError } from "@rakazo/core";
+import { isRetryableError } from "@g-bot/core";
 import { selectedSpaceId } from "../api/api";
 import type { MobileSnapshot } from "../api/mobile-types";
 import { isIntegrationsScopeCurrent } from "../integrations/integrations-cache";

@@ -3,7 +3,7 @@ export const HE_MESSAGES: Record<string, string> = {
   "Check for Updates…": "בדיקת עדכונים…",
   "Computer Access…": "גישה למחשב…",
   "Revoke Local Computer Access": "ביטול הגישה למחשב המקומי",
-  "Change Rakazo Server…": "החלפת שרת Rakazo…",
+  "Change GBot Server…": "החלפת שרת GBot…",
   "Hide {name}": "הסתרת {name}",
   "Hide Others": "הסתרת אחרים",
   "Show All": "הצגת הכל",
@@ -39,23 +39,23 @@ export const HE_MESSAGES: Record<string, string> = {
   "Checking for Updates…": "בודק עדכונים…",
   "Downloading Update…": "מוריד עדכון…",
   "Restart to Update…": "הפעלה מחדש לעדכון…",
-  "Downloading Rakazo {version}…": "מוריד את Rakazo {version}…",
-  "Rakazo {version} is ready to install.": "Rakazo {version} מוכן להתקנה.",
+  "Downloading GBot {version}…": "מוריד את GBot {version}…",
+  "GBot {version} is ready to install.": "GBot {version} מוכן להתקנה.",
   Restart: "הפעלה מחדש",
   Later: "אחר כך",
   "Could not install the update.": "לא ניתן היה להתקין את העדכון.",
   "Could not check for updates.": "לא ניתן היה לבדוק אם יש עדכונים.",
-  "Rakazo is up to date.": "Rakazo מעודכן.",
+  "GBot is up to date.": "GBot מעודכן.",
   "Version {version}": "גרסה {version}",
   "Automatic updates are turned off for this install.": "העדכונים האוטומטיים כבויים בהתקנה הזו.",
   "Automatic updates only run in an installed build.": "עדכונים אוטומטיים פועלים רק בגרסה מותקנת.",
   "No desktop releases are published for this build yet.":
     "עדיין לא פורסמו גרסאות שולחן עבודה עבור ה-build הזה.",
-  "Move Rakazo to Applications to install updates.":
-    "יש להעביר את Rakazo לתיקיית ״יישומים״ כדי להתקין עדכונים.",
+  "Move GBot to Applications to install updates.":
+    "יש להעביר את GBot לתיקיית ״יישומים״ כדי להתקין עדכונים.",
   "Free up disk space to install updates.": "יש לפנות מקום בדיסק כדי להתקין עדכונים.",
-  "This update could not be verified. Reinstall Rakazo from a trusted download.":
-    "לא ניתן היה לאמת את העדכון הזה. יש להתקין מחדש את Rakazo מהורדה מהימנה.",
+  "This update could not be verified. Reinstall GBot from a trusted download.":
+    "לא ניתן היה לאמת את העדכון הזה. יש להתקין מחדש את GBot מהורדה מהימנה.",
   "The update could not be completed. Try again later.":
     "לא ניתן היה להשלים את העדכון. כדאי לנסות שוב מאוחר יותר.",
   "Could not reach the update server.": "לא ניתן היה להתחבר לשרת העדכונים.",
@@ -74,13 +74,13 @@ export const HE_MESSAGES: Record<string, string> = {
     "כבר מתבצע ניסיון התחברות. יש לבטל אותו ולנסות שוב.",
   "Could not open browser sign-in. Close other sign-in attempts and retry.":
     "לא ניתן היה לפתוח התחברות בדפדפן. יש לסגור ניסיונות התחברות אחרים ולנסות שוב.",
-  "Sign-in callback rejected. Return to Rakazo to retry.":
-    "תגובת ההתחברות נדחתה. יש לחזור ל-Rakazo כדי לנסות שוב.",
-  "You can close this tab and return to Rakazo.": "אפשר לסגור את הכרטיסייה הזו ולחזור ל-Rakazo.",
-  "Set up Rakazo": "הגדרת Rakazo",
-  "Quit Rakazo": "יציאה מ-Rakazo",
-  "Welcome to Rakazo": "ברוכים הבאים ל-Rakazo",
-  "Choose where Rakazo runs.": "בחרו איפה Rakazo יפעל.",
+  "Sign-in callback rejected. Return to GBot to retry.":
+    "תגובת ההתחברות נדחתה. יש לחזור ל-GBot כדי לנסות שוב.",
+  "You can close this tab and return to GBot.": "אפשר לסגור את הכרטיסייה הזו ולחזור ל-GBot.",
+  "Set up GBot": "הגדרת GBot",
+  "Quit GBot": "יציאה מ-GBot",
+  "Welcome to GBot": "ברוכים הבאים ל-GBot",
+  "Choose where GBot runs.": "בחרו איפה GBot יפעל.",
   Instance: "מופע",
   "This computer": "המחשב הזה",
   "Existing instance": "מופע קיים",
@@ -93,14 +93,14 @@ export const HE_MESSAGES: Record<string, string> = {
   Continue: "המשך",
   Retry: "ניסיון חוזר",
   "Getting ready…": "מתכוננים…",
-  "Downloading Rakazo…": "מוריד את Rakazo…",
-  "Starting Rakazo…": "מפעיל את Rakazo…",
+  "Downloading GBot…": "מוריד את GBot…",
+  "Starting GBot…": "מפעיל את GBot…",
   "Almost ready…": "כמעט מוכן…",
-  "Rakazo is ready.": "Rakazo מוכן.",
+  "GBot is ready.": "GBot מוכן.",
   "{size} downloaded": "הורדו {size}",
   "Connecting…": "מתחבר…",
   "Checking…": "בודק…",
-  "Rakazo answered at {url}.": "Rakazo הגיב בכתובת {url}.",
+  "GBot answered at {url}.": "GBot הגיב בכתובת {url}.",
   "Enter a server address first.": "יש להזין קודם כתובת שרת.",
   "Could not save that address.": "לא ניתן היה לשמור את הכתובת הזו.",
   "Could not save that address. Try again.": "לא ניתן היה לשמור את הכתובת הזו. כדאי לנסות שוב.",
@@ -110,16 +110,16 @@ export const HE_MESSAGES: Record<string, string> = {
     "לא ניתן היה להפעיל את ה-Stack המקומי. כדאי לנסות שוב.",
   "Could not run the connection check. Try again.": "לא ניתן היה לבדוק את החיבור. כדאי לנסות שוב.",
   "Setup bridge unavailable.": "גשר ההגדרה לא זמין.",
-  "Setup could not start. Quit Rakazo and try again.":
-    "לא ניתן היה להתחיל את ההגדרה. יש לצאת מ-Rakazo ולנסות שוב.",
+  "Setup could not start. Quit GBot and try again.":
+    "לא ניתן היה להתחיל את ההגדרה. יש לצאת מ-GBot ולנסות שוב.",
   "Enter a server address.": "יש להזין כתובת שרת.",
   "Enter a valid http:// or https:// address.": "יש להזין כתובת http:// או https:// תקינה.",
   "Enter a valid server address. Public servers require HTTPS; a new local instance must use localhost.":
     "יש להזין כתובת שרת תקינה. שרתים ציבוריים מחייבים HTTPS; מופע מקומי חדש חייב להשתמש ב-localhost.",
   "Invalid custom headers": "כותרות מותאמות אישית לא תקינות",
-  "That address redirects elsewhere. Enter the final Rakazo server address.":
-    "הכתובת הזו מפנה למקום אחר. יש להזין את הכתובת הסופית של שרת Rakazo.",
-  "That address did not respond like a Rakazo server.": "הכתובת הזו לא הגיבה כמו שרת Rakazo.",
+  "That address redirects elsewhere. Enter the final GBot server address.":
+    "הכתובת הזו מפנה למקום אחר. יש להזין את הכתובת הסופית של שרת GBot.",
+  "That address did not respond like a GBot server.": "הכתובת הזו לא הגיבה כמו שרת GBot.",
   "The server answered with HTTP {status}.": "השרת הגיב עם HTTP {status}.",
   "Timed out reaching that address.": "תם הזמן לחיבור לכתובת הזו.",
   "Nothing is listening at that address yet.": "עדיין אין שום דבר שמאזין בכתובת הזו.",
@@ -144,8 +144,8 @@ export const HE_MESSAGES: Record<string, string> = {
     "לא ניתן היה לשמור את ההגדרה. המופע הקודם שוחזר.",
   "Connected, but could not save setup for the next launch. Try Continue again.":
     "החיבור הצליח, אבל לא ניתן היה לשמור את ההגדרה להפעלה הבאה. יש ללחוץ שוב על ״המשך״.",
-  "The app-managed Rakazo services are not ready. Retry setup.":
-    "שירותי Rakazo שהאפליקציה מנהלת אינם מוכנים. יש לנסות את ההגדרה שוב.",
+  "The app-managed GBot services are not ready. Retry setup.":
+    "שירותי GBot שהאפליקציה מנהלת אינם מוכנים. יש לנסות את ההגדרה שוב.",
   "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.":
     "Docker מותקן, אבל Docker Compose חסר. יש להתקין את Docker Desktop או את docker-compose-plugin.",
   "Could not check Docker Compose. Check the output below, then retry.":
@@ -165,10 +165,10 @@ export const HE_MESSAGES: Record<string, string> = {
     "Docker הפסיק להגיב. יש להפעיל את Docker ולנסות שוב.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose חסר. יש להתקין את Docker Desktop או את docker-compose-plugin ולנסות שוב.",
-  "Downloading Rakazo images failed. Check the output below, then retry.":
-    "הורדת האימג׳ים של Rakazo נכשלה. יש לעיין בפלט שלמטה ולנסות שוב.",
-  "Rakazo services did not start. Check the output below, then retry.":
-    "שירותי Rakazo לא הופעלו. יש לעיין בפלט שלמטה ולנסות שוב.",
+  "Downloading GBot images failed. Check the output below, then retry.":
+    "הורדת האימג׳ים של GBot נכשלה. יש לעיין בפלט שלמטה ולנסות שוב.",
+  "GBot services did not start. Check the output below, then retry.":
+    "שירותי GBot לא הופעלו. יש לעיין בפלט שלמטה ולנסות שוב.",
   "The stack started but the web app did not answer. Retry, and check the output below.":
     "ה-Stack הופעל, אבל אפליקציית האינטרנט לא הגיבה. יש לנסות שוב ולעיין בפלט שלמטה.",
   "Could not prepare the local stack. Retry.":
@@ -192,15 +192,15 @@ export const HE_MESSAGES: Record<string, string> = {
   "Chat Details": "פרטי הצ׳אט",
   Help: "עזרה",
   "Keyboard Shortcuts": "קיצורי מקלדת",
-  "Downloading Rakazo failed. Check the internet connection, then retry.":
-    "ההורדה של Rakazo נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.",
+  "Downloading GBot failed. Check the internet connection, then retry.":
+    "ההורדה של GBot נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.",
   "Could not move your data from Docker. Check the output below, then retry.":
     "לא ניתן להעביר את הנתונים מ-Docker. בדקו את הפלט למטה ונסו שוב.",
   "The computer runtime already running is too old. Update or quit it, then retry.":
     "סביבת ההרצה של המחשבים שכבר פועלת ישנה מדי. עדכנו או סגרו אותה ונסו שוב.",
-  "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.":
-    "הנתונים שלכם ב-Rakazo נמצאים בסביבת הרצה אחרת של המחשבים. סגרו את זו שפועלת ונסו שוב.",
-  "Run Rakazo without Docker?": "להפעיל את Rakazo בלי Docker?",
+  "Your GBot data is in a different computer runtime. Quit the one running, then retry.":
+    "הנתונים שלכם ב-GBot נמצאים בסביבת הרצה אחרת של המחשבים. סגרו את זו שפועלת ונסו שוב.",
+  "Run GBot without Docker?": "להפעיל את GBot בלי Docker?",
   "Your bots and data move over. Docker is stopped, not removed.":
     "הבוטים והנתונים שלכם יועברו. Docker ייעצר, לא יוסר.",
   Move: "העברה",
@@ -209,11 +209,11 @@ export const HE_MESSAGES: Record<string, string> = {
   "Your data stays on this computer.": "הנתונים שלכם נשארים במחשב הזה.",
   "Connect to a server you or your team already run.":
     "התחברות לשרת שאתם או הצוות שלכם כבר מפעילים.",
-  "Rakazo needs Docker Desktop to run on this computer.":
-    "Rakazo צריך את Docker Desktop כדי לפעול במחשב הזה.",
-  "Rakazo needs Docker to run on this computer.": "Rakazo צריך את Docker כדי לפעול במחשב הזה.",
-  "Docker Desktop is a free app that runs Rakazo in the background. Install it and open it once.":
-    "Docker Desktop היא אפליקציה חינמית שמפעילה את Rakazo ברקע. מתקינים ופותחים אותה פעם אחת.",
+  "GBot needs Docker Desktop to run on this computer.":
+    "GBot צריך את Docker Desktop כדי לפעול במחשב הזה.",
+  "GBot needs Docker to run on this computer.": "GBot צריך את Docker כדי לפעול במחשב הזה.",
+  "Docker Desktop is a free app that runs GBot in the background. Install it and open it once.":
+    "Docker Desktop היא אפליקציה חינמית שמפעילה את GBot ברקע. מתקינים ופותחים אותה פעם אחת.",
   "Install Docker Engine and start it.": "מתקינים את Docker Engine ומפעילים אותו.",
   "Download Docker Desktop": "הורדת Docker Desktop",
   "Install Docker": "התקנת Docker",
@@ -222,14 +222,14 @@ export const HE_MESSAGES: Record<string, string> = {
   "Starting {app}…": "{app} מופעל…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker מותקן אבל לא פועל. יש להפעיל את שירות Docker כדי להמשיך.",
-  "Rakazo stopped unexpectedly.": "Rakazo נעצר באופן בלתי צפוי.",
+  "GBot stopped unexpectedly.": "GBot נעצר באופן בלתי צפוי.",
   Reload: "טען מחדש",
   "Mac app control": "שליטה ביישומי Mac",
   "Set up Mac app control": "הגדרת שליטה ביישומי Mac",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
-    "פקודות כבר פועלות. כדי להשתמש ביישומים, אפשרו ל-Rakazo גישה לנגישות ולהקלטת מסך בהגדרות המערכת, ואז הפעילו מחדש את Rakazo.",
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for GBot in System Settings, then restart GBot.":
+    "פקודות כבר פועלות. כדי להשתמש ביישומים, אפשרו ל-GBot גישה לנגישות ולהקלטת מסך בהגדרות המערכת, ואז הפעילו מחדש את GBot.",
   "Open System Settings": "פתיחת הגדרות המערכת",
-  "Restart Rakazo": "הפעלה מחדש של Rakazo",
+  "Restart GBot": "הפעלה מחדש של GBot",
   "Not Now": "לא עכשיו",
-  "Restart Rakazo to finish setup": "הפעילו מחדש את Rakazo כדי להשלים את ההגדרה",
+  "Restart GBot to finish setup": "הפעילו מחדש את GBot כדי להשלים את ההגדרה",
 };

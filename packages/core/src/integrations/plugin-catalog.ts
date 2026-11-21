@@ -1,5 +1,5 @@
-import type { PluginMarketplaceEntry, PluginPart } from "@rakazo/contracts";
-import { PluginPartSchema } from "@rakazo/contracts";
+import type { PluginMarketplaceEntry, PluginPart } from "@g-bot/contracts";
+import { PluginPartSchema } from "@g-bot/contracts";
 
 export const PLUGIN_CATEGORIES = [
   "productivity",

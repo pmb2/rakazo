@@ -1,9 +1,9 @@
-import type { ArtifactStore } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { attachmentComputerPath } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError } from "@rakazo/db";
+import type { ArtifactStore } from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
+import { attachmentComputerPath } from "@g-bot/core";
+import { deferred, flush } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
+import { IsolationError } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { InboundAttachmentUnavailableError } from "../messaging/inbound-attachments.js";
 import type { DownloadBudget } from "../messaging/intake/download-budget.js";

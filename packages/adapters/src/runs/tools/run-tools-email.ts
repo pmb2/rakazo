@@ -3,14 +3,14 @@ import {
   BOT_EMAIL_NAME_TAKEN,
   BotEmailNameSchema,
   BotEmailRecipientSchema,
-} from "@rakazo/contracts";
-import { attachmentComputerPath, matchesSearchQuery, redactSecrets } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { attachmentComputerPath, matchesSearchQuery, redactSecrets } from "@g-bot/core";
 import {
   claimBotEmailName,
   contentEncryptionOf,
   reserveBotEmailSend,
   storedEmailAttachments,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { z } from "zod";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import type { RunContext } from "../assembly/run-context.js";

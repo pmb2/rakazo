@@ -1,6 +1,6 @@
-import { BACKGROUND_HELPER_TRIGGER, isTerminal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { expireComputerExecutionLeases } from "@rakazo/db";
+import { BACKGROUND_HELPER_TRIGGER, isTerminal } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { expireComputerExecutionLeases } from "@g-bot/db";
 import { EXECUTION_LEASE_MS } from "../../computers/computer-lifecycle.js";
 
 type RecoveryRun = {

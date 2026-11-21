@@ -1,7 +1,7 @@
 import type { BoatApi } from "@boatdev/sdk";
-import { SandboxRateLimitError } from "@rakazo/adapter-kit";
-import { abortableDelay, deadlineSignal } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { SandboxRateLimitError } from "@g-bot/adapter-kit";
+import { abortableDelay, deadlineSignal } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { sandboxNotFoundError } from "../../../computers/sandbox/sandbox-errors.js";
 import { withAbort } from "../../../web/web-ssrf.js";
 import {

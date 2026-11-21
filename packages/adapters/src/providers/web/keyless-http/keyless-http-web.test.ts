@@ -1,6 +1,6 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { expectLinearTime } from "@rakazo/contracts/test-timing";
-import { deferred } from "@rakazo/core/test-async";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import { expectLinearTime } from "@g-bot/contracts/test-timing";
+import { deferred } from "@g-bot/core/test-async";
 import { describe, expect, it } from "vitest";
 import {
   clampMaxChars,

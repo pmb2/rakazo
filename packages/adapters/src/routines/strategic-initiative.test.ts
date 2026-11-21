@@ -1,8 +1,8 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { flush } from "@rakazo/core/test-async";
-import type * as Db from "@rakazo/db";
-import type { PrismaClient } from "@rakazo/db";
-import { memberHasModelAccess } from "@rakazo/db";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { flush } from "@g-bot/core/test-async";
+import type * as Db from "@g-bot/db";
+import type { PrismaClient } from "@g-bot/db";
+import { memberHasModelAccess } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   createStrategicInitiativeReconciler,
@@ -12,7 +12,7 @@ import {
   strategicInitiativeToolAllowed,
 } from "./strategic-initiative.js";
 
-vi.mock("@rakazo/db", async (importOriginal) => ({
+vi.mock("@g-bot/db", async (importOriginal) => ({
   ...(await importOriginal<typeof Db>()),
   memberHasModelAccess: vi.fn(async () => true),
 }));

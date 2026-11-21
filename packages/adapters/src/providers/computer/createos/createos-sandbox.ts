@@ -16,15 +16,15 @@ import type {
   ScreenSession,
   UnreferencedMachine,
   UnreferencedMachineRecords,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError, SandboxUnavailableError } from "@rakazo/adapter-kit";
-import { cancelResponseBody, ResponseTooLargeError } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { SandboxFileTooLargeError, SandboxUnavailableError } from "@g-bot/adapter-kit";
+import { cancelResponseBody, ResponseTooLargeError } from "@g-bot/core";
 import {
   browserProfilePathForScreen,
   DEFAULT_DESKTOP_ENV,
   quiesceBrowserProfilesCommand,
-} from "@rakazo/core/node/desktop-runtime";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+} from "@g-bot/core/node/desktop-runtime";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
 import { computerIdleSleepEnabled, sandboxIdleMs } from "../../../computers/computer-idle.js";
 import { PORTABLE_TRANSFER_BATCH_BYTES } from "../../../computers/computer-workspace.js";
 import {
@@ -51,7 +51,7 @@ import {
 import { shouldSkipPortableWorkspaceFile } from "../../../storage/workspace-save-policy.js";
 import { readBodyCapped } from "../../../web/web-ssrf.js";
 
-const CREATEOS_WORKSPACE = "/home/desktop/rakazo-home";
+const CREATEOS_WORKSPACE = "/home/desktop/gbot-home";
 const CREATEOS_BROWSER_PROFILES = `${CREATEOS_WORKSPACE}/.browser-profiles`;
 const CREATEOS_FIREFOX_PROFILE = `${CREATEOS_BROWSER_PROFILES}/firefox`;
 
@@ -69,8 +69,8 @@ function createosChromiumProfile(screenId: string) {
   return browserProfilePathForScreen(screenId, createosDesktopEnv());
 }
 const CREATEOS_DRAINING_SCREEN = "draining:";
-const CREATEOS_SCREEN_MAP_PATH = `${CREATEOS_WORKSPACE}/.rakazo/screens.json`;
-export const CREATEOS_SCREEN_MAP_SENTINEL = "RAKAZO_SCREEN_MAP_V1";
+const CREATEOS_SCREEN_MAP_PATH = `${CREATEOS_WORKSPACE}/.gbot/screens.json`;
+export const CREATEOS_SCREEN_MAP_SENTINEL = "GBOT_SCREEN_MAP_V1";
 const CREATEOS_SCREEN_MAP_NEED_CREATE = "NEED_CREATE";
 const DEFAULT_CREATEOS_BASE_URL = "https://api.sb.createos.sh";
 const CREATEOS_INGRESS_ZONE = "sb.createos.sh";
@@ -1224,7 +1224,7 @@ print(json.dumps(out))
         `--user-data-dir=${profileQuoted}`,
         "--new-tab",
         shellQuote(uri),
-        ">/tmp/rakazo-chrome.log 2>&1 </dev/null &",
+        ">/tmp/gbot-chrome.log 2>&1 </dev/null &",
       ].join(" "),
       "else",
       `python3 -c ${shellQuote(CHROME_STOP_PROFILE_SCRIPT)} ${profileQuoted}`,
@@ -1257,7 +1257,7 @@ print(json.dumps(out))
         "--remote-debugging-port=$debug_port",
         `--user-data-dir=${profileQuoted}`,
         shellQuote(uri),
-        ">/tmp/rakazo-chrome.log 2>&1 </dev/null &",
+        ">/tmp/gbot-chrome.log 2>&1 </dev/null &",
       ].join(" "),
       "probe=0",
       'while [ "$probe" -lt 8 ]; do',
@@ -1827,7 +1827,7 @@ function isTransientCreateOSHttpStatus(status: number): boolean {
 }
 
 function shouldSkipCreateOSWorkspaceFile(relative: string, isDirectory = false): boolean {
-  if (relative === ".rakazo" || relative.startsWith(".rakazo/")) return true;
+  if (relative === ".gbot" || relative.startsWith(".gbot/")) return true;
   return shouldSkipPortableWorkspaceFile(relative, isDirectory);
 }
 

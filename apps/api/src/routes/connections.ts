@@ -1,10 +1,10 @@
-import type { ConnectorCatalogItem } from "@rakazo/adapter-kit";
-import { planLiveConnectionSync } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { availableChatApps, isAvailableChatApp } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { IsolationError, recordSecurityEvent } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { ConnectorCatalogItem } from "@g-bot/adapter-kit";
+import { planLiveConnectionSync } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { availableChatApps, isAvailableChatApp } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
+import { IsolationError, recordSecurityEvent } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import {
   beginConnection,

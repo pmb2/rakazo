@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
-import { MessagingInstallRefusedError } from "@rakazo/adapter-kit";
-import { ClientError, displayName } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { MessagingInstallRefusedError } from "@g-bot/adapter-kit";
+import { ClientError, displayName } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   crossSpaceCommunicationAllowed,
   formatMessagingLinkCode,
@@ -9,7 +9,7 @@ import {
   isUniqueViolation,
   runAsSystem,
   spaceIsShared,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { RouterContext } from "./context.js";
 
 export function messagingRoutes(ctx: RouterContext) {

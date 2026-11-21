@@ -5,7 +5,7 @@ import type {
   BotSection,
   MessageBlock,
   SpaceBot,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   canonicalPiProviderId,
   DEFAULT_NEW_BOT_AVATAR_SET,
@@ -13,8 +13,8 @@ import {
   InstructionVersionSchema,
   initialBotMemory,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
-import { displayName, phoneCallSettings, ringingCall } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { displayName, phoneCallSettings, ringingCall } from "@g-bot/core";
 import type { ComputerMode } from "../computers/computers.js";
 import {
   ensureComputerRecord,
@@ -83,6 +83,7 @@ function mapBot(
     color: string;
     avatarSet?: string;
     notifyOnFinish: boolean;
+    shareConversationContext?: boolean | null;
     pinned: boolean;
     sectionId: string | null;
     archivedAt: Date | null;
@@ -127,6 +128,7 @@ function mapBot(
     color: bot.color,
     avatarSet: resolveBotAvatarSet(bot.avatarSet),
     notifyOnFinish: bot.notifyOnFinish,
+    shareConversationContext: bot.shareConversationContext ?? null,
     pinned: bot.pinned,
     sectionId: bot.sectionId,
     archivedAt: bot.archivedAt?.toISOString() ?? null,

@@ -1,5 +1,5 @@
-import type { SpaceChangeKind } from "@rakazo/contracts";
-import { abortableDelay, isRetryableError, reconnectDelayMs, retryDelayMs } from "@rakazo/core";
+import type { SpaceChangeKind } from "@g-bot/contracts";
+import { abortableDelay, isRetryableError, reconnectDelayMs, retryDelayMs } from "@g-bot/core";
 import { useEffect, useRef } from "react";
 import { computerUpdates } from "../computers/computer-updates";
 import { invalidateWatchChat } from "../notifications/watch-chat";

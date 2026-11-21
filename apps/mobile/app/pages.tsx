@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { PageIcon } from "@rakazo/chat-ui/native";
-import type { PageSummary } from "@rakazo/contracts";
-import { PAGE_TITLE_MAX_LENGTH } from "@rakazo/contracts";
-import { pageSharingLabel } from "@rakazo/i18n/page-review";
+import { PageIcon } from "@g-bot/chat-ui/native";
+import type { PageSummary } from "@g-bot/contracts";
+import { PAGE_TITLE_MAX_LENGTH } from "@g-bot/contracts";
+import { pageSharingLabel } from "@g-bot/i18n/page-review";
 import * as Clipboard from "expo-clipboard";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";

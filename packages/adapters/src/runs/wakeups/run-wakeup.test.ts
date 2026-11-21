@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { BackgroundJobHandlers, JobPublisher, JobQueueOrder } from "@rakazo/adapter-kit";
-import { runContinueJob } from "@rakazo/adapter-kit";
-import { deferred, flush } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { currentDbContext } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { BackgroundJobHandlers, JobPublisher, JobQueueOrder } from "@g-bot/adapter-kit";
+import { runContinueJob } from "@g-bot/adapter-kit";
+import { deferred, flush } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
+import { currentDbContext } from "@g-bot/db";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryRealtimeFanout } from "../../notifications/realtime.js";
 import { RunExecutionHost } from "../lifecycle/run-execution.js";

@@ -1,13 +1,13 @@
-import type { AgentRunRequest, AgentRuntimeEvent, BackgroundJob } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { AppendEventInput, Prisma } from "@rakazo/db";
+import type { AgentRunRequest, AgentRuntimeEvent, BackgroundJob } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
+import type { AppendEventInput, Prisma } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   partialReplyClientNonce,
   RunHistoryWriteError,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type * as ComputerLifecycleModule from "../../computers/computer-lifecycle.js";
 import { PARTIAL_REPLY_NOTE } from "../../messaging/automated-messages.prompt.js";

@@ -1,5 +1,5 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type * as ComputerLifecycleModule from "../../computers/computer-lifecycle.js";
 import { withModelRoles } from "../../models/model-roles.test-support.js";

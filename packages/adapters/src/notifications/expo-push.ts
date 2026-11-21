@@ -6,10 +6,10 @@ import type {
   JobPublisher,
   NotificationMessage,
   NotificationProvider,
-} from "@rakazo/adapter-kit";
-import { pushReceiptJob } from "@rakazo/adapter-kit";
-import { ResponseTooLargeError } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { pushReceiptJob } from "@g-bot/adapter-kit";
+import { ResponseTooLargeError } from "@g-bot/core";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { IncomingCallPush, VoipPushProvider } from "../calls/apns-voip.js";
 import { combineSignals } from "../integrations/connector-safety.js";
 import { credentialDigest } from "../secrets/credential-digest.js";

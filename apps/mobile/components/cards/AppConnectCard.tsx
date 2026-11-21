@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { MessageBlock } from "@rakazo/contracts";
-import { appConnectedInput, appConnectLabel, waitForSignIn } from "@rakazo/core";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+import type { MessageBlock } from "@g-bot/contracts";
+import { appConnectedInput, appConnectLabel, waitForSignIn } from "@g-bot/core";
+import { fontWeight, typeScale } from "@g-bot/ui-tokens";
 import { useEffect, useRef, useState } from "react";
 import type { ViewProps } from "react-native";
 import { AppState, Linking, Text, View } from "react-native";

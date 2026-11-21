@@ -2,22 +2,22 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: rakazo-migrate
+  name: gbot-migrate
   labels:
-    rakazo.example/phase: migrate
-  namespace: rakazo
+    gbot.example/phase: migrate
+  namespace: gbot
 spec:
   backoffLimit: 1
   template:
     metadata:
       labels:
-        app: rakazo-migrate
+        app: gbot-migrate
     spec:
       restartPolicy: Never
       automountServiceAccountToken: false
       containers:
         - name: migrate
-          image: ghcr.io/elie222/rakazo/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
+          image: ghcr.io/elie222/gbot/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -41,18 +41,18 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: rakazo-secrets
+                  name: gbot-secrets
                   key: DATABASE_URL
             - name: DATABASE_MIGRATION_URL
               valueFrom:
                 secretKeyRef:
-                  name: rakazo-secrets
+                  name: gbot-secrets
                   key: DATABASE_MIGRATION_URL
-            - name: RAKAZO_DEPLOYED_MIGRATIONS
+            - name: GBOT_DEPLOYED_MIGRATIONS
               valueFrom:
                 configMapKeyRef:
-                  name: rakazo-migration-state
-                  key: RAKAZO_DEPLOYED_MIGRATIONS
+                  name: gbot-migration-state
+                  key: GBOT_DEPLOYED_MIGRATIONS
           command:
             - node
             - dist/cli/migrate-database.js

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import type { Routine } from "@rakazo/contracts";
+import type { Routine } from "@g-bot/contracts";
 import {
   activeBotId,
   captureScreenshot,
@@ -10,7 +10,7 @@ import {
 } from "../helpers/helpers";
 
 test("routine changes leave one-line rows in the chat", async ({ page }, testInfo) => {
-  await signup(page, `routine-rows-${Date.now()}@rakazo.test`, "password12", "Routine rows");
+  await signup(page, `routine-rows-${Date.now()}@gbot.test`, "password12", "Routine rows");
   await completeOnboarding(page);
   const botId = activeBotId(page);
   const rows = page.getByTestId("routine-event-row");

@@ -1,7 +1,7 @@
-import { QUEUE_HOLDING_RUN_STATUSES } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { HOLDS_CHAT, handQueuedRunToWorkingRun } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { QUEUE_HOLDING_RUN_STATUSES } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
+import { HOLDS_CHAT, handQueuedRunToWorkingRun } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { dueRoutineHandoverPrompt } from "../../routines/routine-conversation.prompt.js";
 import { ROUTINE_WATCH_NOTE_START } from "../../routines/routine-watch.prompt.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { BackgroundJob } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { BackgroundJob } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   appendEvent,
   asSystem,
@@ -11,7 +11,7 @@ import {
   runAsSystem,
   SpaceDeletionInProgressError,
   sendUserMessage,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { routineGroupThreadId } from "../../routines/routine-thread.js";
 import { createRunExecutor } from "../executor/executor.js";
@@ -25,7 +25,7 @@ describePostgres("routine tick prompt and model consistency (PostgreSQL)", () =>
   let db: ReturnType<typeof createDb>;
   let system: PrismaClient;
   let identity: { userId: string; spaceId: string; botId: string; threadId: string };
-  const address = `routine-prompt-${randomUUID()}@rakazo.test`;
+  const address = `routine-prompt-${randomUUID()}@gbot.test`;
   beforeAll(async () => {
     db = createDb(url!);
     system = asSystem(db.prisma);

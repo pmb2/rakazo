@@ -1,6 +1,6 @@
 import type { Route } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { captureScreenshot, completeOnboarding, openBotPanel, signup } from "../helpers/helpers";
 
 async function patchJson(route: Route, patch: (body: { json?: Record<string, unknown> }) => void) {
@@ -22,7 +22,7 @@ function stopComputer(computer: unknown) {
 }
 
 test("unavailable computers say so plainly and link setup help", async ({ page }, testInfo) => {
-  await signup(page, `computers-off-${Date.now()}@rakazo.test`, "password12", "Computers Off");
+  await signup(page, `computers-off-${Date.now()}@gbot.test`, "password12", "Computers Off");
   await completeOnboarding(page);
   let sandboxProvider = "none";
   let meFails = false;
@@ -71,7 +71,7 @@ test("unavailable computers say so plainly and link setup help", async ({ page }
   await expect(hint.getByRole("button", { name: "Open computer settings" })).toBeVisible();
   await expect(hint.getByRole("link", { name: "Setup help" })).toHaveAttribute(
     "href",
-    "https://github.com/elie222/rakazo/blob/main/docs/self-host-sandbox-providers.md",
+    "https://github.com/elie222/gbot/blob/main/docs/self-host-sandbox-providers.md",
   );
   await expect(preview.getByTestId("computer-preview-open")).toHaveCount(0);
   await captureScreenshot(page, testInfo, "computers-unavailable-preview");

@@ -1,4 +1,4 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
 import {
   expandSkillReferencesInPrompt,
   formatSkillRunPrompt,
@@ -6,9 +6,9 @@ import {
   promptInvokesSkill,
   redactSecrets,
   renderBotDirectory,
-} from "@rakazo/core";
-import { mayBeChannelMessage } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import { mayBeChannelMessage } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { loadBotGroupDirectory } from "../../bots/group-handoff.js";
 import { parsePlaybook } from "../../bots/teaching-session.js";
 import { lateRoutineRunInstruction } from "../../routines/routine-lateness.prompt.js";
@@ -425,7 +425,15 @@ export async function buildTurnPrompt(
         context,
       )
     : history;
-  const runtimeHistory = [...historicalContext, ...historyWithImages];
+  // Cloud providers get no prior conversation unless the owner explicitly allows it.
+  // Local endpoints are trusted with the thread by default.
+  const resolvedBaseUrl = "baseUrl" in resolved ? resolved.baseUrl : undefined;
+  const shareConversationContext =
+    ctx.bot.shareConversationContext ?? isLocalModelEndpoint(resolvedBaseUrl);
+  const sharedHistoricalContext = shareConversationContext ? historicalContext : [];
+  const runtimeHistory = shareConversationContext
+    ? [...historicalContext, ...historyWithImages]
+    : [];
   const groupDirectory = conversationThread.groupId
     ? undefined
     : await loadBotGroupDirectory(deps.prisma, run);
@@ -438,7 +446,7 @@ export async function buildTurnPrompt(
     agentSkillsLine,
     taskPrompt,
     prompt,
-    historicalContext,
+    historicalContext: sharedHistoricalContext,
     runtimeHistory,
     botDirectory,
     turnCheckpoint,
@@ -458,4 +466,26 @@ export function previousMessageAt(
     if (!latest || message.createdAt > latest) latest = message.createdAt;
   }
   return latest;
+}
+
+/** Loopback, container-local, or RFC 1918 endpoints stay on this machine. */
+function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
+  if (!baseUrl) return false;
+  let host: string;
+  try {
+    host = new URL(baseUrl).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  return (
+    host === "localhost" ||
+    host === "0.0.0.0" ||
+    host === "::1" ||
+    host === "host.docker.internal" ||
+    host.endsWith(".local") ||
+    host.startsWith("127.") ||
+    host.startsWith("10.") ||
+    host.startsWith("192.168.") ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+  );
 }

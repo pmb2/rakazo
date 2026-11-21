@@ -1,15 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { Bot, Ticket, TicketPriority, TicketStatus } from "@rakazo/contracts";
+import { ChatMarkdown } from "@g-bot/chat-ui/web";
+import type { Bot, Ticket, TicketPriority, TicketStatus } from "@g-bot/contracts";
 import {
   TICKET_COMMENT_MAX_LENGTH,
   TICKET_DESCRIPTION_MAX_LENGTH,
   TICKET_PRIORITIES,
   TICKET_STATUSES,
   TICKET_TITLE_MAX_LENGTH,
-} from "@rakazo/contracts";
-import { abortableDelay, isRetryableError, reconnectDelayMs, retryDelayMs } from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
+} from "@g-bot/contracts";
+import { abortableDelay, isRetryableError, reconnectDelayMs, retryDelayMs } from "@g-bot/core";
+import { fetchFresh, writeSaved } from "@g-bot/core/query";
 import {
   Button,
   buttonVariants,
@@ -24,7 +24,7 @@ import {
   OptionSelect,
   Textarea,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { isCancelledError, skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, MessageCircle } from "lucide-react";
 import { useEffect, useId, useState } from "react";

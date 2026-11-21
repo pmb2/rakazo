@@ -156,3 +156,59 @@ it("keeps a short role list usable from the keyboard without search", async () =
   );
   expect(onConnect).toHaveBeenCalledWith(providers[0]);
 });
+
+it("shows suggested role models first without duplicating their provider rows", async () => {
+  const onPick = vi.fn();
+  const longList = Array.from({ length: 12 }, (_, index) => ({
+    id: index === 0 ? "model-a" : index === 1 ? "model-b" : `model-${index}`,
+    label: index === 0 ? "Model A" : index === 1 ? "Model B" : `Model ${index}`,
+    provider: "fixture",
+    providerName: "Café",
+    billing: "API key",
+  }));
+  await act(async () =>
+    root.render(
+      <RoleModelPicker
+        trigger={<button type="button">Choose</button>}
+        label="Choose"
+        options={longList}
+        providers={[]}
+        suggestions={[
+          {
+            provider: "fixture",
+            modelId: "model-b",
+            label: "Model B",
+            reason: "recent",
+            recentRuns: 3,
+            successRatePct: 100,
+            lastUsedAt: null,
+          },
+        ]}
+        onPick={onPick}
+        onConnect={() => {}}
+      />,
+    ),
+  );
+  await click("Choose");
+  // Every model stays listed once: the shortcut row replaces the provider copy.
+  const listed = options();
+  expect(listed).toHaveLength(12);
+  expect(listed[0]).toBe("Model B");
+  expect(new Set(listed).size).toBe(12);
+  const headings = [...document.querySelectorAll("[cmdk-group-heading]")].map(
+    (node) => node.textContent,
+  );
+  expect(headings[0]).toBe("Suggested");
+  expect(headings).toContain("Café");
+  // A search still finds every model, suggestions included.
+  await type("model a");
+  expect(options()).toEqual(["Model A"]);
+  await type("");
+  expect(options()[0]).toBe("Model B");
+  await act(async () =>
+    [...document.querySelectorAll<HTMLElement>("[cmdk-item]")]
+      .find((row) => row.textContent === "Model B")!
+      .click(),
+  );
+  expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ id: "model-b" }));
+});

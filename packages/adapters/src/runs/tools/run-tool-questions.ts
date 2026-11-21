@@ -1,10 +1,10 @@
-import type { ToolAsk } from "@rakazo/adapter-kit";
-import type { ToolQuestion, ToolQuestionAnswer } from "@rakazo/contracts";
-import { checkToolQuestionValues } from "@rakazo/contracts";
-import { deadlineSignal, displayName } from "@rakazo/core";
-import { createSealedBoxKey } from "@rakazo/core/node/sealed-box";
-import { takeToolQuestionAnswer } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { ToolAsk } from "@g-bot/adapter-kit";
+import type { ToolQuestion, ToolQuestionAnswer } from "@g-bot/contracts";
+import { checkToolQuestionValues } from "@g-bot/contracts";
+import { deadlineSignal, displayName } from "@g-bot/core";
+import { createSealedBoxKey } from "@g-bot/core/node/sealed-box";
+import { takeToolQuestionAnswer } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { RunContext } from "../assembly/run-context.js";
 import { publishMessage } from "../assembly/run-messages.js";
 import { notifyRun } from "../lifecycle/run-notifications.js";

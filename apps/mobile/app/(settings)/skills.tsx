@@ -1,7 +1,7 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { CapabilityInstall } from "@rakazo/contracts";
-import { pluginSite } from "@rakazo/core";
+import type { CapabilityInstall } from "@g-bot/contracts";
+import { pluginSite } from "@g-bot/core";
 import { useQuery } from "@tanstack/react-query";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";

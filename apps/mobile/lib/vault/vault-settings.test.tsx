@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { VAULT_ITEM_LIMIT } from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { VAULT_ITEM_LIMIT } from "@g-bot/contracts";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect, useState } from "react";
 import type { Root } from "react-dom/client";
@@ -102,7 +102,7 @@ vi.mock("../messages/message-action-sheet", () => ({
 }));
 // The real retry rule from contracts, with the device prompt replaced by `confirmIdentity`.
 vi.mock("../../components/vault/confirm-identity", async () => {
-  const { runWithIdentityConfirmation } = await import("@rakazo/contracts");
+  const { runWithIdentityConfirmation } = await import("@g-bot/contracts");
   return {
     useIdentityConfirmation: () => ({
       withIdentityConfirmation: <T,>(action: () => Promise<T>) =>

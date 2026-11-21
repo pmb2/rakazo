@@ -1,6 +1,6 @@
-import { botMessageAllowsSilence, userTurnMessageForRun } from "@rakazo/core";
-import { isPartialReplyClientNonce, storedMessageBlocks } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import { botMessageAllowsSilence, userTurnMessageForRun } from "@g-bot/core";
+import { isPartialReplyClientNonce, storedMessageBlocks } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { loadAgentMemoryContext } from "../../memory/memory-context.js";
 import { PARTIAL_REPLY_NOTE } from "../../messaging/automated-messages.prompt.js";
 import {

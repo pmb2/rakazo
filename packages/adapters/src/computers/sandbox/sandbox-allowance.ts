@@ -1,11 +1,11 @@
-import type { ComputerRef, SandboxProvider } from "@rakazo/adapter-kit";
+import type { ComputerRef, SandboxProvider } from "@g-bot/adapter-kit";
 import {
   ComputerSizeSchema,
   SANDBOX_HOURLY_COST_MICROS,
   SANDBOX_SIZE_HOURLY_COST_MICROS,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { MICROS_PER_DOLLAR, sandboxAllowancePlan, sandboxRunHours } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { MICROS_PER_DOLLAR, sandboxAllowancePlan, sandboxRunHours } from "@g-bot/db";
 import { sandboxKindCapabilities } from "./sandbox-kind-capabilities.js";
 
 type AllowanceDeps = { prisma: PrismaClient; sandbox: SandboxProvider };

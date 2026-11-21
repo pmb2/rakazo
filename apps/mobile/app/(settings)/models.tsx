@@ -5,10 +5,10 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   providerDisplayName,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
-import { isFirstModelConnection, popularModelProvidersFirst } from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@g-bot/contracts";
+import { isFirstModelConnection, popularModelProvidersFirst } from "@g-bot/core";
+import { fetchFresh } from "@g-bot/core/query";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import { isCancelledError, useQuery } from "@tanstack/react-query";
 import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";

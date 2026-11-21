@@ -9,20 +9,20 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   BillingCheckoutCompletedError,
   BillingCustomerNotFoundError,
   BillingNoMonthlyCreditsError,
   BillingPaymentNotCompletedError,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   holdsBillingSubscription,
   sandboxAllowance,
   sandboxDisplayedHourMicros,
   sandboxHoursLeft,
   sandboxKindCapabilities,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   BillingStatus,
@@ -30,16 +30,16 @@ import type {
   ByokTier,
   CloudComputers,
   ComputerSize,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   BYOK_TIERS,
   byokTierPriceCents,
   INVITED_TRIAL_WEEKS,
   SANDBOX_SIZE_HOURLY_COST_MICROS,
   TRIAL_DAYS,
-} from "@rakazo/contracts";
-import { ClientError, retry } from "@rakazo/core";
-import type { BillingAccount, PrismaClient } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ClientError, retry } from "@g-bot/core";
+import type { BillingAccount, PrismaClient } from "@g-bot/db";
 import {
   billingAccountForOrganization,
   byokFreeUntil,
@@ -64,8 +64,8 @@ import {
   syncBillingSnapshot,
   syncCreditPurchases,
   unexpiredCreditAccount,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { applyAccessGrants } from "../auth/access-grants.js";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import { createExperiments } from "../telemetry/experiments.js";

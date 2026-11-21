@@ -1,4 +1,4 @@
-import type { ConnectionCatalogItem, MessageBlock } from "@rakazo/contracts";
+import type { ConnectionCatalogItem, MessageBlock } from "@g-bot/contracts";
 import { connectionLabelFrom } from "./connection-catalog.js";
 import { featuredConnectorProvidersMatch } from "./featured-connectors.js";
 

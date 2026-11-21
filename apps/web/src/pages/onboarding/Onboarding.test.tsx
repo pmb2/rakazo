@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -77,7 +77,7 @@ it("marks onboarding as usable for the desktop only once a step shows", async ()
       </MemoryRouter>,
     ),
   );
-  const marked = () => host.querySelector('[data-rakazo-surface="onboarding"]');
+  const marked = () => host.querySelector('[data-gbot-surface="onboarding"]');
   expect(marked()).toBeNull();
 
   await act(async () =>

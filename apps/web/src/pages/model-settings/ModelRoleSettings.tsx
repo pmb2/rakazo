@@ -1,4 +1,3 @@
-import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   ModelBackupChoice,
   ModelCredential,
@@ -7,13 +6,13 @@ import type {
   ModelRoleSettings as ModelRoleSettingsValue,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   connectedBackupOptions,
   MAX_MODEL_BACKUPS,
   modelConnectionNames,
   modelRoleChoiceKey,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   catalogEntryFor,
   connectionForModelChoice,
@@ -21,8 +20,8 @@ import {
   modelRoleListPatch,
   modelSettingsEditable,
   modelThinkingLevels,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import {
   Button,
   DropdownMenu,
@@ -36,7 +35,8 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   SectionHeading,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { GripVertical, MoreHorizontal, Plus } from "lucide-react";
 import type { ReactNode } from "react";
@@ -177,6 +177,14 @@ export function ModelRoleSettings({
     );
   }, [queryClient, rpc, userId, spaceId, scope, role]);
   const state = useSyncExternalStore(controller.subscribe, controller.snapshot);
+  // Refreshed on a timer while the screen is open: the suggested rows re-rank when
+  // a provider starts failing or recovers, without reopening a picker.
+  const suggestions = useQuery({
+    queryKey: spaceQueries(userId, spaceId).models.suggested.queryKey({ input: {} }),
+    queryFn: () => rpc.models.suggested({}, { context: { spaceId } }),
+    enabled: Boolean(userId && spaceId),
+    refetchInterval: 30_000,
+  }).data?.suggestions;
   // The list as it reads mid-drag: the dragged row moves through it, and the order saves on drop.
   const [drag, setDrag] = useState<{
     key: string;
@@ -212,7 +220,7 @@ export function ModelRoleSettings({
       billing: "",
     }),
     creditOfferingId: choice.creditOfferingId,
-    providerName: choice.creditOfferingId ? t`Rakazo credits` : choice.connectionName,
+    providerName: choice.creditOfferingId ? t`GBot credits` : choice.connectionName,
     ...(choice.credentialId ? { credentialId: choice.credentialId } : {}),
   }));
   // A pinned row runs on its connection; others on the provider's newest.
@@ -225,7 +233,7 @@ export function ModelRoleSettings({
       : [];
   const providerName = (choice: ModelRoleChoice) => {
     const named =
-      (choice.creditOfferingId ? t`Rakazo credits` : undefined) ||
+      (choice.creditOfferingId ? t`GBot credits` : undefined) ||
       (choice.credentialId &&
         options.find((option) => option.credentialId === choice.credentialId)?.providerName);
     if (named) return named;
@@ -361,6 +369,7 @@ export function ModelRoleSettings({
               label={hideHeading ? defaultLabel : t`Change ${title}`}
               options={options}
               providers={providers}
+              suggestions={suggestions}
               disabled={pickerLocked}
               onPick={(option) => (option ? void setPrimary(choiceOf(option)) : null)}
               onConnect={connectFor("primary")}
@@ -439,6 +448,7 @@ export function ModelRoleSettings({
                     : undefined
                 }
                 providers={providers}
+                suggestions={suggestions}
                 disabled={pickerLocked}
                 onPick={(option) =>
                   option
@@ -566,6 +576,7 @@ export function ModelRoleSettings({
                 rows.every((row) => !sameChoice(row, choiceOf(option))),
               )}
               providers={providers}
+              suggestions={suggestions}
               disabled={pickerLocked}
               onPick={(option) => (option ? void place("add", choiceOf(option)) : null)}
               onConnect={connectFor("add")}

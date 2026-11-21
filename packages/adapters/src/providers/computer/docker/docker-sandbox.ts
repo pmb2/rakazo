@@ -16,7 +16,7 @@ import type {
   ScreenSession,
   TerminalRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   INVALID_BROWSER_REQUEST,
   SandboxDamagedError,
@@ -24,12 +24,12 @@ import {
   SandboxRequestRejectedError,
   SandboxUnresponsiveError,
   WorkspaceTooLargeError,
-} from "@rakazo/adapter-kit";
-import { COMPUTER_UNRESPONSIVE_ERROR } from "@rakazo/contracts";
-import { cancelResponseBody, ResponseTooLargeError, requestDeadline } from "@rakazo/core";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
-import { resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
-import { outgoingCorrelationHeaders } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { COMPUTER_UNRESPONSIVE_ERROR } from "@g-bot/contracts";
+import { cancelResponseBody, ResponseTooLargeError, requestDeadline } from "@g-bot/core";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
+import { resolveSupervisorToken } from "@g-bot/core/node/secrets-guard";
+import { outgoingCorrelationHeaders } from "@g-bot/logging";
 import { sandboxCommandArgv } from "../../../computers/sandbox/sandbox-command-environment.js";
 import {
   isSandboxGoneError,
@@ -157,12 +157,12 @@ export class DockerSandboxProvider implements SandboxProvider {
   private headers(context: AdapterContext, botId?: string) {
     return {
       authorization: `Bearer ${this.supervisorToken}`,
-      "x-rakazo-space-id": context.spaceId,
+      "x-gbot-space-id": context.spaceId,
       ...outgoingCorrelationHeaders(),
-      ...(botId ? { "x-rakazo-bot-id": botId } : {}),
-      ...(context.botId ? { "x-rakazo-screen-id": context.botId } : {}),
-      ...(context.screenLeaseId ? { "x-rakazo-screen-lease-id": context.screenLeaseId } : {}),
-      ...(context.cancelRunWork ? { "x-rakazo-cancel-run-work": "1" } : {}),
+      ...(botId ? { "x-gbot-bot-id": botId } : {}),
+      ...(context.botId ? { "x-gbot-screen-id": context.botId } : {}),
+      ...(context.screenLeaseId ? { "x-gbot-screen-lease-id": context.screenLeaseId } : {}),
+      ...(context.cancelRunWork ? { "x-gbot-cancel-run-work": "1" } : {}),
     };
   }
 
@@ -295,7 +295,7 @@ export class DockerSandboxProvider implements SandboxProvider {
       body: JSON.stringify({
         ...request,
         argv: sandboxCommandArgv(request),
-        cwd: workspaceCwd("/home/rakazo", request.cwd),
+        cwd: workspaceCwd("/home/gbot", request.cwd),
         timeoutMs,
       }),
       signal: streamSignal,
@@ -652,7 +652,7 @@ export class DockerSandboxProvider implements SandboxProvider {
           headers: {
             ...this.headers(context, computer.botId),
             ...(context.keepScreenWarm && !context.cancelRunWork && !context.signal.aborted
-              ? { "x-rakazo-preserve-screen": "1" }
+              ? { "x-gbot-preserve-screen": "1" }
               : {}),
           },
           signal: deadline.signal,
@@ -679,7 +679,7 @@ export class DockerSandboxProvider implements SandboxProvider {
       method: "POST",
       headers: {
         ...this.headers(context, computer.botId),
-        ...(options?.discardUnsaved ? { "x-rakazo-discard-unsaved": "1" } : {}),
+        ...(options?.discardUnsaved ? { "x-gbot-discard-unsaved": "1" } : {}),
       },
       signal: context.signal,
     });

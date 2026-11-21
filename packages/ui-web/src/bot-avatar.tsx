@@ -1,6 +1,6 @@
-import type { BotAvatarSet, BotColorDef } from "@rakazo/contracts";
-import { BOT_COLOR_LIST, BOT_COLORS } from "@rakazo/contracts";
-import type { AvatarEyes, LogoAvatarActivity } from "@rakazo/core";
+import type { BotAvatarSet, BotColorDef } from "@g-bot/contracts";
+import { BOT_COLOR_LIST, BOT_COLORS } from "@g-bot/contracts";
+import type { AvatarEyes, LogoAvatarActivity } from "@g-bot/core";
 import {
   avatarEyeRects,
   avatarIdentitySeed,
@@ -17,7 +17,7 @@ import {
   SHIPPED_BOT_AVATAR_SHAPES,
   SHIPPED_BOT_AVATAR_VIEWBOX,
   shippedBotAvatarShapePath,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { ComponentProps, CSSProperties } from "react";
 import { memo, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useBotAvatarActivity } from "./bot-avatar-activity.js";
@@ -108,16 +108,16 @@ export const BotAvatar = memo(function BotAvatar({
   if (parsed.isImage && parsed.imageUrl) {
     return (
       <div
-        className={cn("rakazo-bot-avatar relative shrink-0 select-none", className)}
+        className={cn("gbot-bot-avatar relative shrink-0 select-none", className)}
         data-working={isWorking}
         style={{ width: size, height: size }}
       >
-        <div className="rakazo-bot-avatar-picture relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-border bg-secondary">
+        <div className="gbot-bot-avatar-picture relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-border bg-secondary">
           <img src={parsed.imageUrl} alt="" className="h-full w-full object-cover" />
         </div>
         {isWorking ? (
           <svg
-            className="rakazo-bot-avatar-ring rakazo-bot-avatar-ring-working absolute pointer-events-none"
+            className="gbot-bot-avatar-ring gbot-bot-avatar-ring-working absolute pointer-events-none"
             style={{
               inset: -4,
               width: size + 8,
@@ -142,7 +142,7 @@ export const BotAvatar = memo(function BotAvatar({
     );
   }
 
-  if (parsed.shapeIndex === undefined && avatarSet === "rakazo") {
+  if (parsed.shapeIndex === undefined && avatarSet === "gbot") {
     const Avatar = activity === undefined ? LiveLogoAvatar : LogoAvatar;
     return (
       <Avatar
@@ -176,12 +176,12 @@ export const BotAvatar = memo(function BotAvatar({
       eyes={SHIPPED_BOT_AVATAR_EYES}
       size={size}
       isWorking={isWorking}
-      className={cn("rakazo-shape-avatar", className)}
+      className={cn("gbot-shape-avatar", className)}
     />
   );
 });
 
-/** Only live Rakazo consumers subscribe to public activity updates. */
+/** Only live GBot consumers subscribe to public activity updates. */
 function LiveLogoAvatar({
   status,
   ...props
@@ -213,7 +213,7 @@ function OrganicAvatar({
       viewBox={ORGANIC_AVATAR_VIEWBOX}
       eyes={ORGANIC_AVATAR_EYES}
       eyeTilt={organicAvatarEyeTilt(seed)}
-      className={cn("rakazo-organic-avatar", className)}
+      className={cn("gbot-organic-avatar", className)}
     />
   );
 }
@@ -262,7 +262,7 @@ function MascotAvatar({
       ref={ref}
       viewBox={viewBox}
       aria-hidden="true"
-      className={cn("rakazo-mascot-avatar overflow-visible select-none", className)}
+      className={cn("gbot-mascot-avatar overflow-visible select-none", className)}
       data-working={isWorking}
       data-paused={!visible}
       data-shape-family={seed % 10}
@@ -273,23 +273,23 @@ function MascotAvatar({
           width: size,
           height: size,
           flex: "none",
-          "--rakazo-mascot-unit": `${unit}px`,
+          "--gbot-mascot-unit": `${unit}px`,
         } as CSSProperties
       }
     >
       {(["idle", "working"] as const).map((mode) => (
         <path
           key={mode}
-          className={`rakazo-mascot-avatar-body rakazo-mascot-avatar-body-${mode}`}
+          className={`gbot-mascot-avatar-body gbot-mascot-avatar-body-${mode}`}
           d={body}
           fill={color}
           style={
             {
-              "--rakazo-mascot-path": `path("${body}")`,
+              "--gbot-mascot-path": `path("${body}")`,
               filter:
                 mode === "working"
                   ? `drop-shadow(0 0 ${Math.round(size * 0.16 * unit)}px ${color})`
-                  : "drop-shadow(0 calc(2 * var(--rakazo-mascot-unit)) calc(3 * var(--rakazo-mascot-unit)) rgba(0,0,0,.34))",
+                  : "drop-shadow(0 calc(2 * var(--gbot-mascot-unit)) calc(3 * var(--gbot-mascot-unit)) rgba(0,0,0,.34))",
             } as CSSProperties
           }
         >
@@ -308,7 +308,7 @@ function MascotAvatar({
         {(["idle", "working"] as const).map((mode) => (
           <g
             key={mode}
-            className={`rakazo-mascot-avatar-eyes rakazo-mascot-avatar-eyes-${mode} ${eyeFill(color)}`}
+            className={`gbot-mascot-avatar-eyes gbot-mascot-avatar-eyes-${mode} ${eyeFill(color)}`}
             style={{ transformOrigin: eyeOrigin }}
           >
             <BarEyes eyes={eyes} />
@@ -405,7 +405,7 @@ export function Wordmark({ className }: { className?: string }) {
       </div>
       {/* off-scale: wordmark sized to the 44px logo mark */}
       <span className="font-[Aeonik,ui-sans-serif] text-[28px] tracking-tight text-foreground">
-        Rakazo
+        GBot
       </span>
     </div>
   );

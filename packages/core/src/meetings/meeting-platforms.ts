@@ -1,4 +1,4 @@
-import type { MeetingPlatform } from "@rakazo/contracts";
+import type { MeetingPlatform } from "@g-bot/contracts";
 
 export const meetingPlatformNames: Record<MeetingPlatform, string> = {
   zoom: "Zoom",

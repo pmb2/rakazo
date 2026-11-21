@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { AgentImportSettings, ImportedMcpServer } from "@rakazo/adapters";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { AgentImportSettings, ImportedMcpServer } from "@g-bot/adapters";
 import {
   BUILTIN_AGENT_SKILLS,
   isCatalogModelChoice,
   readAgentImportSettings,
   readGrokBotImportSettings,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   AgentImportCreateInput,
@@ -25,14 +25,14 @@ import type {
   CreateRoutineInput as CreateRoutineInputType,
   McpServerConfigInput,
   MessageBlock,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   CreateRoutineInput,
   isValidTimeZone,
   MEMORY_INDEX_PATH,
-} from "@rakazo/contracts";
-import type { RoutineTriggersAvailable, SkillFiles } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { RoutineTriggersAvailable, SkillFiles } from "@g-bot/core";
 import {
   agentImportLeftoverMessages,
   combineImportedInstructions,
@@ -43,8 +43,8 @@ import {
   readGrokBotExportJson,
   renameRoutineSkillMentions,
   resolveAgentImportNames,
-} from "@rakazo/core";
-import type { McpServer as McpServerRow, Prisma, PrismaClient, Routine } from "@rakazo/db";
+} from "@g-bot/core";
+import type { McpServer as McpServerRow, Prisma, PrismaClient, Routine } from "@g-bot/db";
 import {
   appendEventInTransaction,
   availableInSpace,
@@ -53,8 +53,8 @@ import {
   JsonColumnMismatchError,
   readJsonColumn,
   reportJsonColumnOnce,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { z } from "zod";
 
 type Reader = Pick<Prisma.TransactionClient, "memoryDocument" | "agentSkill" | "mcpServer">;

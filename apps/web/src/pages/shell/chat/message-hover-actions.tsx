@@ -1,8 +1,8 @@
 import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MessageReaction, ThreadMessage } from "@rakazo/contracts";
-import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@rakazo/contracts";
-import { canMarkMessageUnread, copyableMessageText, formatTimeSeparator } from "@rakazo/core";
+import type { MessageReaction, ThreadMessage } from "@g-bot/contracts";
+import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@g-bot/contracts";
+import { canMarkMessageUnread, copyableMessageText, formatTimeSeparator } from "@g-bot/core";
 import {
   CopyTextFallback,
   DropdownMenu,
@@ -13,7 +13,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   useCopyText,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { Check, Copy, MessageSquareDot, MoreHorizontal, Reply, Smile } from "lucide-react";
 import { useState } from "react";
 import { MessageHoverMetadata } from "../../../components/messages/MessageHoverMetadata";

@@ -1,4 +1,4 @@
-import type { PageDetail } from "@rakazo/contracts";
+import type { PageDetail } from "@g-bot/contracts";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../api/api", () => ({ rpc: vi.fn() }));
@@ -67,7 +67,7 @@ describe("pageCardState", () => {
 
 describe("pageMessage", () => {
   it("reads a WebView message, and nothing from text that is not one", () => {
-    const link = { type: "rakazo-page:open-link", url: "https://example.com/" };
+    const link = { type: "gbot-page:open-link", url: "https://example.com/" };
     expect(pageMessage(JSON.stringify(link))).toEqual(link);
     expect(pageMessage("not json")).toBeNull();
   });

@@ -12,7 +12,7 @@ import type {
   ToolQuestion,
   ToolQuestionAnswer,
   VoiceAccountErrorCode,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 
 export interface AdapterContext {
   operationId: string;

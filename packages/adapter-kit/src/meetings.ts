@@ -1,4 +1,4 @@
-import type { MeetingPlatform, MeetingStatus, MeetingTurn } from "@rakazo/contracts";
+import type { MeetingPlatform, MeetingStatus, MeetingTurn } from "@g-bot/contracts";
 import type { AdapterDescriptor } from "./types.js";
 
 export interface MeetingJoinRequest {

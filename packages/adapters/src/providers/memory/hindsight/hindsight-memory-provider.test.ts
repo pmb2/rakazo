@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { AdapterContext, SemanticMemoryConversationRequest } from "@rakazo/adapter-kit";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { AdapterContext, SemanticMemoryConversationRequest } from "@g-bot/adapter-kit";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ResolveHostname } from "../../../network/network-address.js";
 import { MemoryProviderPrivateEndpointRequiredError } from "../serenity/serenity-memory-provider.js";
@@ -23,7 +23,7 @@ const context: AdapterContext = {
   signal: new AbortController().signal,
 };
 
-const TEAM_BANK = `rakazo-${createHash("sha256").update("space-1").digest("hex")}`;
+const TEAM_BANK = `gbot-${createHash("sha256").update("space-1").digest("hex")}`;
 const OWN_BANK = `${TEAM_BANK}-${createHash("sha256").update("bot-1").digest("hex")}`;
 
 interface RecordedRequest {
@@ -73,8 +73,8 @@ function hindsightFake(
     const { bank, session, count } = options.turnDocuments;
     const ids = documents.get(bank) ?? new Set<string>();
     for (let index = 0; index < count; index++) {
-      ids.add(`rakazo-turn-run-${index}`);
-      tags.set(`${bank}\nrakazo-turn-run-${index}`, [`session:${session}`]);
+      ids.add(`gbot-turn-run-${index}`);
+      tags.set(`${bank}\ngbot-turn-run-${index}`, [`session:${session}`]);
     }
     documents.set(bank, ids);
   }
@@ -257,7 +257,7 @@ describe("Hindsight saves", () => {
         {
           content: "Prefers tea.",
           context:
-            "A fact a Rakazo AI assistant chose to remember about the people it works for and their work",
+            "A fact a GBot AI assistant chose to remember about the people it works for and their work",
           timestamp: expect.any(String),
         },
       ],
@@ -715,7 +715,7 @@ describe("Hindsight conversations", () => {
       { role: "assistant", content: "Congratulations!", timestamp: "2026-11-11T10:00:03.000Z" },
     ],
   };
-  const SESSION = "rakazo-thread-1-3-bot-1";
+  const SESSION = "gbot-thread-1-3-bot-1";
 
   /** Submits the turn, then checks once whether it settled. */
   async function retainAndCheck(
@@ -758,7 +758,7 @@ describe("Hindsight conversations", () => {
               timestamp: "2026-11-11T10:00:03.000Z",
             },
           ]),
-          context: "Conversation in Rakazo with Sam, Ada and Bob",
+          context: "Conversation in GBot with Sam, Ada and Bob",
           timestamp: "2026-11-11T10:00:03.000Z",
           document_id: SESSION,
           update_mode: "append",
@@ -989,8 +989,8 @@ describe("Hindsight conversations", () => {
       "not json",
       "[]",
       JSON.stringify([{ bank: OWN_BANK, operationId: "x" }]),
-      JSON.stringify([{ bank: "rakazo-space-2-bot-1", operationId }]),
-      JSON.stringify([{ bank: "rakazo-space-2", operationId, team: true }]),
+      JSON.stringify([{ bank: "gbot-space-2-bot-1", operationId }]),
+      JSON.stringify([{ bank: "gbot-space-2", operationId, team: true }]),
     ]) {
       await expect(memory.retainedConversationSettled(pending, context)).resolves.toEqual({
         ok: false,
@@ -1018,22 +1018,22 @@ describe("Hindsight conversations", () => {
     expect(writes(fake.requests).map((request) => request.body?.items)).toEqual([
       [
         expect.objectContaining({
-          context: "Chat in Rakazo between Sam and Ada, an AI assistant",
+          context: "Chat in GBot between Sam and Ada, an AI assistant",
         }),
       ],
       [
         expect.objectContaining({
-          context: "Conversation in Rakazo with Sam, Ada and Bob",
+          context: "Conversation in GBot with Sam, Ada and Bob",
         }),
       ],
       [
         expect.objectContaining({
-          context: "Conversation in Rakazo with Sam, Ada, Bob and Carol",
+          context: "Conversation in GBot with Sam, Ada, Bob and Carol",
         }),
       ],
       [
         expect.objectContaining({
-          context: "Group chat in Rakazo with Sam, Ada, Bob and Carol",
+          context: "Group chat in GBot with Sam, Ada, Bob and Carol",
         }),
       ],
     ]);
@@ -1049,13 +1049,13 @@ describe("Hindsight conversations", () => {
     );
     expect(items.map((item) => [item.document_id, item.update_mode, item.tags])).toEqual([
       [SESSION, "append", [`session:${SESSION}`]],
-      ["rakazo-turn-run-1", undefined, [`session:${SESSION}`]],
+      ["gbot-turn-run-1", undefined, [`session:${SESSION}`]],
       // The bank is remembered: the next turn goes straight to its own document.
-      ["rakazo-turn-run-2", undefined, [`session:${SESSION}`]],
+      ["gbot-turn-run-2", undefined, [`session:${SESSION}`]],
     ]);
     expect([...(fake.documents.get(OWN_BANK) ?? [])]).toEqual([
-      "rakazo-turn-run-1",
-      "rakazo-turn-run-2",
+      "gbot-turn-run-1",
+      "gbot-turn-run-2",
     ]);
 
     await expect(
@@ -1077,9 +1077,9 @@ describe("Hindsight conversations", () => {
     );
     expect(items.map((item) => item.document_id)).toEqual([
       SESSION,
-      "rakazo-turn-run-1",
+      "gbot-turn-run-1",
       SESSION,
-      "rakazo-turn-run-2",
+      "gbot-turn-run-2",
     ]);
   });
 
@@ -1095,8 +1095,8 @@ describe("Hindsight conversations", () => {
   it("purges the cleared conversations from the bot's own and team banks", async () => {
     const fake = hindsightFake({
       documents: {
-        [OWN_BANK]: ["rakazo-thread-1-2-bot-1", "rakazo-thread-1-4-bot-1"],
-        [TEAM_BANK]: ["rakazo-thread-1-3-bot-1", "rakazo-thread-1-2-bot-2"],
+        [OWN_BANK]: ["gbot-thread-1-2-bot-1", "gbot-thread-1-4-bot-1"],
+        [TEAM_BANK]: ["gbot-thread-1-3-bot-1", "gbot-thread-1-2-bot-2"],
       },
     });
     await expect(
@@ -1112,15 +1112,15 @@ describe("Hindsight conversations", () => {
         .sort(),
     ).toEqual(
       [
-        `${OWN_BANK}/documents/rakazo-thread-1-2-bot-1`,
-        `${TEAM_BANK}/documents/rakazo-thread-1-2-bot-1`,
-        `${OWN_BANK}/documents/rakazo-thread-1-3-bot-1`,
-        `${TEAM_BANK}/documents/rakazo-thread-1-3-bot-1`,
+        `${OWN_BANK}/documents/gbot-thread-1-2-bot-1`,
+        `${TEAM_BANK}/documents/gbot-thread-1-2-bot-1`,
+        `${OWN_BANK}/documents/gbot-thread-1-3-bot-1`,
+        `${TEAM_BANK}/documents/gbot-thread-1-3-bot-1`,
       ].sort(),
     );
     expect(fake.requests.filter((request) => request.method === "GET")).toHaveLength(4);
-    expect([...(fake.documents.get(OWN_BANK) ?? [])]).toEqual(["rakazo-thread-1-4-bot-1"]);
-    expect([...(fake.documents.get(TEAM_BANK) ?? [])]).toEqual(["rakazo-thread-1-2-bot-2"]);
+    expect([...(fake.documents.get(OWN_BANK) ?? [])]).toEqual(["gbot-thread-1-4-bot-1"]);
+    expect([...(fake.documents.get(TEAM_BANK) ?? [])]).toEqual(["gbot-thread-1-2-bot-2"]);
   });
 
   it("shares one cleanup deadline across deletes and later document listings", async () => {
@@ -1160,7 +1160,7 @@ describe("Hindsight conversations", () => {
     let peak = 0;
     const fetch: typeof globalThis.fetch = async (input, init) => {
       const perTurn =
-        init?.method === "DELETE" && String(input).includes("/documents/rakazo-turn-");
+        init?.method === "DELETE" && String(input).includes("/documents/gbot-turn-");
       if (perTurn) {
         active++;
         peak = Math.max(peak, active);
@@ -1484,16 +1484,16 @@ describe("Hindsight connection", () => {
       ).rejects.toThrow("recallBanks may not include . or ..");
     }
     for (const recallBanks of [
-      "rakazo-0123456789abcdef0123456789ABCDEF",
-      "rakazo-clegacyspaceid",
-      "rakazo-private-team-bot-1",
-      "RAKAZO-legacy-organization",
-      "notes,rakazo-notes",
-      "notes,rakazo-01234567-89ab-cdef-0123-456789abcdef-bot-9",
+      "gbot-0123456789abcdef0123456789ABCDEF",
+      "gbot-clegacyspaceid",
+      "gbot-private-team-bot-1",
+      "GBOT-legacy-organization",
+      "notes,gbot-notes",
+      "notes,gbot-01234567-89ab-cdef-0123-456789abcdef-bot-9",
     ]) {
       await expect(
         prepareHindsightConnection({ recallBanks }, { apiKey: "hsk-test-key" }, { fetch }),
-      ).rejects.toThrow("Bank names starting with rakazo- are reserved.");
+      ).rejects.toThrow("Bank names starting with gbot- are reserved.");
     }
     expect(fetch).not.toHaveBeenCalled();
   });
@@ -1501,10 +1501,10 @@ describe("Hindsight connection", () => {
   it("rejects the reserved namespace in persisted settings before making requests", () => {
     expect(() =>
       createHindsightProvider(
-        { recallBanks: "rakazo-legacy-organization" },
+        { recallBanks: "gbot-legacy-organization" },
         { apiKey: "hsk-test-key" },
       ),
-    ).toThrow("Bank names starting with rakazo- are reserved.");
+    ).toThrow("Bank names starting with gbot- are reserved.");
   });
 
   it("validates recall settings and keeps only those that differ from the defaults", async () => {

@@ -1,4 +1,4 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@g-bot/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ResolveHostname } from "../../../network/network-address.js";
 import { MemoryProviderPrivateEndpointRequiredError } from "../serenity/serenity-memory-provider.js";
@@ -51,8 +51,8 @@ describe("SupermemoryMemoryProvider", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(fetchMock.mock.calls.map((call) => namespaceOf(call[0]))).toEqual([
-      "rakazo:workspace:workspace-1",
-      "rakazo:bot-1",
+      "gbot:workspace:workspace-1",
+      "gbot:bot-1",
     ]);
   });
 
@@ -77,8 +77,8 @@ describe("SupermemoryMemoryProvider", () => {
     );
 
     expect(fetchMock.mock.calls.map((call) => namespaceOf(call[0]))).toEqual([
-      "rakazo:bot-1",
-      "rakazo:bot-1:history:3",
+      "gbot:bot-1",
+      "gbot:bot-1:history:3",
     ]);
   });
 
@@ -118,8 +118,8 @@ describe("SupermemoryMemoryProvider", () => {
     );
 
     expect(fetchMock.mock.calls.map((call) => namespaceOf(call[0]))).toEqual([
-      "rakazo:workspace:workspace-1",
-      "rakazo:bot-1",
+      "gbot:workspace:workspace-1",
+      "gbot:bot-1",
     ]);
   });
 
@@ -166,8 +166,8 @@ describe("SupermemoryMemoryProvider", () => {
     await provider().purgeHistory({ botId: "bot-1", generations: [2, 3, 3] }, context);
 
     expect(fetchMock.mock.calls.map((call) => call[0])).toEqual([
-      "http://localhost:6767/ns/rakazo%3Abot-1%3Ahistory%3A2",
-      "http://localhost:6767/ns/rakazo%3Abot-1%3Ahistory%3A3",
+      "http://localhost:6767/ns/gbot%3Abot-1%3Ahistory%3A2",
+      "http://localhost:6767/ns/gbot%3Abot-1%3Ahistory%3A3",
     ]);
   });
 
@@ -257,7 +257,7 @@ describe("Supermemory connection setup", () => {
       [
         "DELETE",
         expect.stringMatching(
-          /^https:\/\/api\.supermemory\.ai\/ns\/rakazo%3Adelete-probe%3A[0-9a-f-]{36}$/,
+          /^https:\/\/api\.supermemory\.ai\/ns\/gbot%3Adelete-probe%3A[0-9a-f-]{36}$/,
         ),
       ],
     ]);

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { NavLink } from "@rakazo/contracts";
-import { ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
+import type { NavLink } from "@g-bot/contracts";
+import { ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@g-bot/contracts";
 import {
   AppMarkStack,
   Button,
@@ -8,7 +8,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import {
   BookOpen,
   Building2,
@@ -281,7 +281,7 @@ export function SidebarFooter({
             ) : null}
             <a
               className={`${buttonVariants({ variant: "ghost", size: "lg" })} w-full justify-start gap-2.5 font-normal`}
-              href="https://github.com/elie222/rakazo/blob/main/docs/self-host.md"
+              href="https://github.com/elie222/gbot/blob/main/docs/self-host.md"
               target="_blank"
               rel="noreferrer"
             >

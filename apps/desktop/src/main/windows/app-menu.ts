@@ -1,4 +1,4 @@
-import type { DesktopMenuCommand, DesktopUpdateState } from "@rakazo/contracts";
+import type { DesktopMenuCommand, DesktopUpdateState } from "@g-bot/contracts";
 import { app, dialog, Menu } from "electron";
 import { desktop } from "../desktop-state.js";
 import { desktopLocale, t } from "../i18n.js";
@@ -27,7 +27,7 @@ async function runMenuUpdateCheck() {
   if (state.phase === "available" || state.phase === "downloading") {
     // Say so now: the download can take minutes, and the menu click has no other answer.
     const downloading = alert({
-      message: t("Downloading Rakazo {version}…", { version: state.availableVersion ?? "" }),
+      message: t("Downloading GBot {version}…", { version: state.availableVersion ?? "" }),
     });
     state = await desktop.desktopUpdater.download();
     // The result waits for that alert, so the two never show at once.
@@ -35,7 +35,7 @@ async function runMenuUpdateCheck() {
   }
   if (state.phase === "ready") {
     const { response } = await alert({
-      message: t("Rakazo {version} is ready to install.", {
+      message: t("GBot {version} is ready to install.", {
         version: state.availableVersion ?? "",
       }),
       buttons: [t("Restart"), t("Later")],
@@ -61,7 +61,7 @@ async function runMenuUpdateCheck() {
     });
   } else if (state.phase === "idle") {
     await alert({
-      message: t("Rakazo is up to date."),
+      message: t("GBot is up to date."),
       detail: t("Version {version}", { version: state.currentVersion }),
     });
   }
@@ -132,8 +132,8 @@ export function applicationMenuInstaller({
       click: () => void checkForUpdatesFromMenu(),
     };
     const changeServer: Electron.MenuItemConstructorOptions = {
-      id: "change-rakazo-server",
-      label: t("Change Rakazo Server…"),
+      id: "change-gbot-server",
+      label: t("Change GBot Server…"),
       accelerator: "CmdOrCtrl+Shift+K",
       click: () => showSetupWindow(),
     };

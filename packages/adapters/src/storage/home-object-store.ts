@@ -8,9 +8,9 @@ import type {
   ObjectStorage,
   PortableFile,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { retry } from "@rakazo/core";
-import type { ContentKeyRing, ContentLocation, DataKey, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { retry } from "@g-bot/core";
+import type { ContentKeyRing, ContentLocation, DataKey, PrismaClient } from "@g-bot/db";
 import {
   ContentDecryptionError,
   ciphertextKeyId,
@@ -20,8 +20,8 @@ import {
   openArtifact,
   runAsSystem,
   sealArtifact,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { sandboxKindCapabilities } from "../computers/sandbox/sandbox-kind-capabilities.js";
 import { createObjectStorage } from "./create-object-storage.js";
 import { LocalAgentHomeStore, newRevision } from "./home.js";

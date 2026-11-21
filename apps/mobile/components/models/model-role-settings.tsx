@@ -12,7 +12,7 @@ import type {
   ModelRoleSettings as Settings,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   backupChoiceKey,
   connectedBackupOptions,
@@ -20,7 +20,7 @@ import {
   modelConnectionNames,
   modelRoleChoiceKey,
   withConnectionName,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   catalogEntryFor,
   connectionForModelChoice,
@@ -28,8 +28,8 @@ import {
   modelRoleListPatch,
   modelSettingsEditable,
   modelThinkingLevels,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import type { Href } from "expo-router";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -176,7 +176,7 @@ export function ModelRoleSettings({
   // The deployment pays for its default, so it reads as included rather than as a provider bill.
   const included = state.settings?.deploymentIncluded ? t`Included` : undefined;
   const connectionName = (choice: ModelRoleChoice) =>
-    choice.creditOfferingId ? t`Rakazo credits` : namesFor(choice).connectionName;
+    choice.creditOfferingId ? t`GBot credits` : namesFor(choice).connectionName;
   const isPrimarySlot = (slot: Slot) => slot === "empty" || (slot === 0 && primary !== null);
 
   const thinkingLevels =
@@ -299,10 +299,10 @@ export function ModelRoleSettings({
             key: modelRoleChoiceKey(option),
             label: withConnectionName(
               option.label,
-              option.creditOfferingId ? t`Rakazo credits` : option.connectionName,
+              option.creditOfferingId ? t`GBot credits` : option.connectionName,
             ),
             modelLabel: option.label,
-            providerLabel: option.creditOfferingId ? t`Rakazo credits` : option.connectionName,
+            providerLabel: option.creditOfferingId ? t`GBot credits` : option.connectionName,
             provider: option.provider,
             modelId: option.modelId,
           })),

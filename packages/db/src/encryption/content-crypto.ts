@@ -148,7 +148,7 @@ const MAX_PREFIX = 10;
 const MIN_PREFIX = 2;
 
 function searchKey(key: DataKey): Buffer {
-  return Buffer.from(hkdfSync("sha256", key.key, Buffer.alloc(0), "rakazo/search/v1", 32));
+  return Buffer.from(hkdfSync("sha256", key.key, Buffer.alloc(0), "gbot/search/v1", 32));
 }
 
 export function searchTerms(text: string): string[] {

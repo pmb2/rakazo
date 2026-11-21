@@ -1,12 +1,12 @@
-import type { ConnectorProvider, JobPublisher, SecretStore } from "@rakazo/adapter-kit";
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
-import type { RoutineWatch } from "@rakazo/contracts";
+import type { ConnectorProvider, JobPublisher, SecretStore } from "@g-bot/adapter-kit";
+import { routineJobKey, routineWakeupJob } from "@g-bot/adapter-kit";
+import type { RoutineWatch } from "@g-bot/contracts";
 import {
   ROUTINE_WATCH_MIN_MINUTES,
   RoutineEmailSendersSchema,
   RoutineWatchSchema,
   TimeZoneSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   cronFromPreset,
   formatCron,
@@ -18,10 +18,10 @@ import {
   unevenInterval,
   wallClock,
   zonedDateTime,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { Prisma, runAsSystemInTransaction } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { Prisma, runAsSystemInTransaction } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { postRoutineNotice, routineEditChange, routineEdited } from "../routines/routine-notice.js";
 import type { RoutineEvents } from "../routines/routine-triggers.js";
 import {

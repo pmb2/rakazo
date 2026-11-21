@@ -1,7 +1,7 @@
-import type { BillingProvider } from "@rakazo/adapter-kit";
-import { BillingPaymentNotCompletedError } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { BillingProvider } from "@g-bot/adapter-kit";
+import { BillingPaymentNotCompletedError } from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { createBillingService } from "./billing.js";
 import { trialOutcome } from "./trial-outcome.js";
@@ -9,7 +9,7 @@ import { trialOutcome } from "./trial-outcome.js";
 const actor: Actor = {
   userId: "user-1",
   spaceId: "space-1",
-  email: "user@rakazo.test",
+  email: "user@gbot.test",
   isDeploymentOwner: false,
 };
 const price = { amount: 1000, currency: "usd", interval: "month" as const, intervalCount: 1 };

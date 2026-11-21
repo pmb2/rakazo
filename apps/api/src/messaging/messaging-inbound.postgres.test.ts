@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { MessagingInboundMessage, MessagingSurface } from "@rakazo/adapter-kit";
-import { messagingInboundSettleJob, messagingInboundSettleJobKey } from "@rakazo/adapter-kit";
+import type { MessagingInboundMessage, MessagingSurface } from "@g-bot/adapter-kit";
+import { messagingInboundSettleJob, messagingInboundSettleJobKey } from "@g-bot/adapter-kit";
 import {
   GraphileJobPublisher,
   MessagingDelivery,
@@ -8,9 +8,9 @@ import {
   ownerStopKey,
   sealSettleText,
   settleInboundMessage,
-} from "@rakazo/adapters";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   createDb,
@@ -18,7 +18,7 @@ import {
   provisionMessagingIdentity,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createMessagingInboundHandler } from "./messaging-inbound.js";
 
@@ -121,7 +121,7 @@ describe.skipIf(!enabled)("group roster versioning under concurrency (PostgreSQL
         data: {
           id: ids.userId,
           name: ids.userId,
-          email: `${ids.userId}@rakazo.test`,
+          email: `${ids.userId}@gbot.test`,
           emailVerified: false,
         },
       });

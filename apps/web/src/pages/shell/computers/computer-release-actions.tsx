@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import type { ComputerReleaseReason } from "@rakazo/contracts";
-import { Button } from "@rakazo/ui-web";
+import type { ComputerReleaseReason } from "@g-bot/contracts";
+import { Button } from "@g-bot/ui-web";
 
 export function ComputerReleaseActions({
   takeoverRequested,

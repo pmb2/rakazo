@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { canDeleteOrganization, canManageOrganizationMembers } from "@rakazo/core";
+import { canDeleteOrganization, canManageOrganizationMembers } from "@g-bot/core";
 import {
   Button,
   DropdownMenu,
@@ -9,7 +9,7 @@ import {
   Field,
   FieldLabel,
   Input,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { AuditLog } from "../../components/audit/AuditLog";

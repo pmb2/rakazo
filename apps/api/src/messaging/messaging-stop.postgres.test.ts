@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import { MessagingDelivery } from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
+import type { MessagingInboundMessage } from "@g-bot/adapter-kit";
+import { MessagingDelivery } from "@g-bot/adapters";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   createDb,
   createThreadEvents,
   provisionMessagingIdentity,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { STOPPED_BY_MESSAGE_NOTE } from "../threads/thread-stop.js";
 import { createMessagingInboundHandler } from "./messaging-inbound.js";
@@ -222,7 +222,7 @@ describe.skipIf(!enabled)("a linked owner's stop command (PostgreSQL)", () => {
     expect(sandbox.execute).toHaveBeenCalledWith(
       expect.objectContaining({ providerRef: `ref-${running.id}` }),
       expect.objectContaining({
-        argv: expect.arrayContaining(["rakazo-cancel-run-work", computer.id, running.id]),
+        argv: expect.arrayContaining(["gbot-cancel-run-work", computer.id, running.id]),
       }),
       expect.objectContaining({ cancelRunWork: true, runId: running.id }),
     );

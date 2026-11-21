@@ -1,8 +1,8 @@
-import type { MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import { unavailableFileLine } from "@rakazo/adapters";
-import { isAttachmentAudioMimeType } from "@rakazo/contracts";
-import { AttachmentValidationError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { MessagingInboundAttachment } from "@g-bot/adapter-kit";
+import { unavailableFileLine } from "@g-bot/adapters";
+import { isAttachmentAudioMimeType } from "@g-bot/contracts";
+import { AttachmentValidationError } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 
 type InboundArtifact = { id: string; name: string; mimeType: string; size: number };
 

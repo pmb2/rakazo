@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import type { Bot, ComputerStatus, Me, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import { THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@rakazo/contracts";
-import { flush as flushTimer } from "@rakazo/core/test-async";
+import type { Bot, ComputerStatus, Me, ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
+import { THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@g-bot/contracts";
+import { flush as flushTimer } from "@g-bot/core/test-async";
 import { act } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";

@@ -6,8 +6,8 @@ import type {
   WebProvider,
   WebSearchHit,
   WebSearchRequest,
-} from "@rakazo/adapter-kit";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
+} from "@g-bot/adapter-kit";
+import { resolveEncryptionKey } from "@g-bot/core/node/secrets-guard";
 import { z } from "zod";
 import { combineSignals } from "../../../integrations/connector-safety.js";
 import type { RemoteTransportDependencies } from "../../../mcp/remote-mcp.js";
@@ -21,7 +21,7 @@ import {
 import { assertSafeWebUrl, withAbort } from "../../../web/web-ssrf.js";
 
 const ENDPOINT = "https://search.parallel.ai/mcp";
-const USER_AGENT = "Rakazo/0.1 (+https://github.com/elie222/rakazo; web tools)";
+const USER_AGENT = "GBot/0.1 (+https://github.com/elie222/gbot; web tools)";
 const MAX_SNIPPET_CHARS = 8_000;
 const pageSchema = z.object({
   url: z.string().max(8_192),
@@ -129,7 +129,7 @@ export class ParallelWebProvider implements WebProvider {
     signal.throwIfAborted();
     // Scope conversation accounting to this deployment without disclosing raw IDs.
     const sessionId = createHmac("sha256", this.sessionKey)
-      .update("rakazo:parallel:web-session:v1\0")
+      .update("gbot:parallel:web-session:v1\0")
       .update(
         JSON.stringify([
           context.spaceId,

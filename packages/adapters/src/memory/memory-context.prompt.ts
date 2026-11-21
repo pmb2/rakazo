@@ -1,6 +1,6 @@
-import type { MemoryPromptBudget, MemoryPromptDocumentUse } from "@rakazo/contracts";
-import { BOT_MEMORY_MAX_BYTES, MEMORY_INDEX_PATH } from "@rakazo/contracts";
-import { byteLength, escapePromptData, truncateUtf8 } from "@rakazo/core";
+import type { MemoryPromptBudget, MemoryPromptDocumentUse } from "@g-bot/contracts";
+import { BOT_MEMORY_MAX_BYTES, MEMORY_INDEX_PATH } from "@g-bot/contracts";
+import { byteLength, escapePromptData, truncateUtf8 } from "@g-bot/core";
 
 /** How much durable memory a prompt carries before the rest is left out. */
 export const AGENT_MEMORY_MAX_BYTES = 32 * 1024;

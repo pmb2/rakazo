@@ -1,4 +1,4 @@
-import type { AdapterContext, ComputerRef, PageBrowserCommand } from "@rakazo/adapter-kit";
+import type { AdapterContext, ComputerRef, PageBrowserCommand } from "@g-bot/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createBrowserProvider,

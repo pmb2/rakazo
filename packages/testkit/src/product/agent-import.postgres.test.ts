@@ -1,13 +1,13 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { EncryptedSecretStore, InMemoryRealtimeFanout } from "@rakazo/adapters";
-import type { AgentImportPlan, Bot, MemoryDocument } from "@rakazo/contracts";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { createDb } from "@rakazo/db";
+import { EncryptedSecretStore, InMemoryRealtimeFanout } from "@g-bot/adapters";
+import type { AgentImportPlan, Bot, MemoryDocument } from "@g-bot/contracts";
+import { resolveEncryptionKey } from "@g-bot/core/node/secrets-guard";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { createDb } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-// The app's own logger module (the API resolves `@rakazo/logging` to this file).
+// The app's own logger module (the API resolves `@g-bot/logging` to this file).
 import { createLogger, createTestSink, installLogger } from "../../../logging/src/index.js";
 import { sessionCookieHeader } from "../index.js";
 import { asSystem } from "../system-db.js";
@@ -112,10 +112,10 @@ describeIntegration("agent import", () => {
   let db: PrismaClient;
   let stop: () => Promise<void>;
   const stamp = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const dataDir = mkdtempSync(path.join(tmpdir(), "rakazo-agent-import-"));
+  const dataDir = mkdtempSync(path.join(tmpdir(), "gbot-agent-import-"));
 
   beforeAll(async () => {
-    const { createApp } = await import("@rakazo/api/app");
+    const { createApp } = await import("@g-bot/api/app");
     const handles = await createApp({
       databaseUrl: process.env.DATABASE_URL!,
       dataDir,
@@ -144,7 +144,7 @@ describeIntegration("agent import", () => {
   });
 
   it("previews, then creates the bot with only the chosen items and no overwrites", async () => {
-    const cookie = await signup(app, `import-${stamp}@rakazo.test`, "Import User");
+    const cookie = await signup(app, `import-${stamp}@gbot.test`, "Import User");
     const existingSkill = await rpc<{ id: string; content: string }>(
       app,
       cookie,
@@ -230,7 +230,7 @@ describeIntegration("agent import", () => {
   });
 
   it("creates nothing that runs or acts unless each one is selected", async () => {
-    const cookie = await signup(app, `import-consent-${stamp}@rakazo.test`, "Consent User");
+    const cookie = await signup(app, `import-consent-${stamp}@gbot.test`, "Consent User");
     const files = [
       ...settingsHome,
       { path: ".openclaw/skills/notes/SKILL.md", content: skill("notes", "Take notes") },
@@ -272,7 +272,7 @@ describeIntegration("agent import", () => {
   });
 
   it("refuses unknown selections and oversized instructions without creating a bot", async () => {
-    const cookie = await signup(app, `import-reject-${stamp}@rakazo.test`, "Reject User");
+    const cookie = await signup(app, `import-reject-${stamp}@gbot.test`, "Reject User");
     const before = await rpc<Bot[]>(app, cookie, "bots/list", {});
     const unknown = await raw(app, cookie, "bots/importCreate", {
       files: workspace,
@@ -299,7 +299,7 @@ describeIntegration("agent import", () => {
   });
 
   it("keeps imported curated memory in the bot's context when daily logs are large", async () => {
-    const cookie = await signup(app, `import-memory-${stamp}@rakazo.test`, "Memory User");
+    const cookie = await signup(app, `import-memory-${stamp}@gbot.test`, "Memory User");
     const days = Array.from({ length: 5 }, (_, index) => ({
       path: `workspace/memory/2026-01-0${index + 1}.md`,
       content: `Day ${index + 1}. ${"Notes. ".repeat(1_500)}\n`,
@@ -348,7 +348,7 @@ describeIntegration("agent import", () => {
   });
 
   it("imports model, MCP servers, routines and opted-in API keys through the existing paths", async () => {
-    const cookie = await signup(app, `import-settings-${stamp}@rakazo.test`, "Settings User");
+    const cookie = await signup(app, `import-settings-${stamp}@gbot.test`, "Settings User");
     const firstBot = await rpc<Bot>(app, cookie, "bots/create", { name: "First" });
     const owner = await db.bot.findUniqueOrThrow({
       where: { id: firstBot.id },
@@ -562,7 +562,7 @@ describeIntegration("agent import", () => {
     expect((await state()).serverIds[servers[0]!.id]).toBe(true);
     await db.routine.update({ where: { id: routineRows[0]!.id }, data: { active: false } });
     // Another user reads nothing of these.
-    const stranger = await signup(app, `import-state-other-${stamp}@rakazo.test`, "Stranger");
+    const stranger = await signup(app, `import-state-other-${stamp}@gbot.test`, "Stranger");
     expect(
       await rpc(app, stranger, "bots/importSetupState", {
         botId: bot.id,
@@ -616,19 +616,19 @@ describeIntegration("agent import", () => {
     expect([plain.headers, plain.secretId]).toEqual([{}, null]);
 
     // Another user sees none of it.
-    const other = await signup(app, `import-settings-other-${stamp}@rakazo.test`, "Other");
+    const other = await signup(app, `import-settings-other-${stamp}@gbot.test`, "Other");
     expect(await rpc<unknown[]>(app, other, "mcp/servers/list", {})).toEqual([]);
     expect(await rpc<unknown[]>(app, other, "models/credentials", {})).toEqual([]);
     expect((await raw(app, other, "routines/list", { botId: bot.id })).status).not.toBe(200);
   });
 
   it("honors a deployment model provider allowlist on connect and import", async () => {
-    const savedAllowlist = process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST;
-    process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST = "google";
+    const savedAllowlist = process.env.GBOT_MODEL_PROVIDER_ALLOWLIST;
+    process.env.GBOT_MODEL_PROVIDER_ALLOWLIST = "google";
     try {
-      const cookie = await signup(app, `import-allowlist-${stamp}@rakazo.test`, "Allowlist User");
+      const cookie = await signup(app, `import-allowlist-${stamp}@gbot.test`, "Allowlist User");
       const user = await db.user.findUniqueOrThrow({
-        where: { email: `import-allowlist-${stamp}@rakazo.test` },
+        where: { email: `import-allowlist-${stamp}@gbot.test` },
       });
       const botsBefore = await db.bot.count();
 
@@ -681,13 +681,13 @@ describeIntegration("agent import", () => {
       expect(create.status).toBe(400);
       expect(await db.bot.count()).toBe(botsBefore);
     } finally {
-      if (savedAllowlist === undefined) delete process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST;
-      else process.env.RAKAZO_MODEL_PROVIDER_ALLOWLIST = savedAllowlist;
+      if (savedAllowlist === undefined) delete process.env.GBOT_MODEL_PROVIDER_ALLOWLIST;
+      else process.env.GBOT_MODEL_PROVIDER_ALLOWLIST = savedAllowlist;
     }
   });
 
   it("writes nothing at all when the last write of the import fails", async () => {
-    const cookie = await signup(app, `import-rollback-${stamp}@rakazo.test`, "Rollback User");
+    const cookie = await signup(app, `import-rollback-${stamp}@gbot.test`, "Rollback User");
     const firstBot = await rpc<Bot>(app, cookie, "bots/create", { name: "First" });
     const owner = await db.bot.findUniqueOrThrow({
       where: { id: firstBot.id },
@@ -749,7 +749,7 @@ describeIntegration("agent import", () => {
   });
 
   it("points an imported routine at its skill when the skill is renamed on a clash", async () => {
-    const cookie = await signup(app, `import-rename-${stamp}@rakazo.test`, "Rename");
+    const cookie = await signup(app, `import-rename-${stamp}@gbot.test`, "Rename");
     await rpc(app, cookie, "agentSkills/create", { content: skill("garden", "Already here") });
     const files = [
       { path: ".openclaw/workspace/SOUL.md", content: "Calm.\n" },
@@ -789,7 +789,7 @@ describeIntegration("agent import", () => {
   });
 
   it("refuses a key the provider rejects, in words the client chooses, writing nothing", async () => {
-    const cookie = await signup(app, `import-key-rejected-${stamp}@rakazo.test`, "Rejected User");
+    const cookie = await signup(app, `import-key-rejected-${stamp}@gbot.test`, "Rejected User");
     const files = [
       { path: ".openclaw/workspace/SOUL.md", content: "Calm.\n" },
       { path: ".openclaw/.env", content: "OPENROUTER_API_KEY=placeholder-rejected-key\n" },
@@ -822,7 +822,7 @@ describeIntegration("agent import", () => {
   });
 
   it("never replaces a key connected after the import checked it", async () => {
-    const cookie = await signup(app, `import-key-race-${stamp}@rakazo.test`, "Key Race User");
+    const cookie = await signup(app, `import-key-race-${stamp}@gbot.test`, "Key Race User");
     const files = [
       { path: ".openclaw/workspace/SOUL.md", content: "Calm.\n" },
       { path: ".openclaw/.env", content: "OPENROUTER_API_KEY=placeholder-imported-key\n" },
@@ -861,7 +861,7 @@ describeIntegration("agent import", () => {
   });
 
   it("keeps a connection made between preview and Create, and still creates the bot", async () => {
-    const cookie = await signup(app, `import-key-between-${stamp}@rakazo.test`, "Between User");
+    const cookie = await signup(app, `import-key-between-${stamp}@gbot.test`, "Between User");
     const files = [
       { path: ".openclaw/workspace/SOUL.md", content: "Calm.\n" },
       { path: ".openclaw/.env", content: "OPENROUTER_API_KEY=placeholder-imported-key\n" },
@@ -923,7 +923,7 @@ describeIntegration("agent import", () => {
   });
 
   it("returns the same bot for a retried create and refuses a reused key", async () => {
-    const cookie = await signup(app, `import-retry-${stamp}@rakazo.test`, "Retry User");
+    const cookie = await signup(app, `import-retry-${stamp}@gbot.test`, "Retry User");
     const files = [{ path: "workspace/SOUL.md", content: "Calm.\n" }];
     const plan = await rpc<AgentImportPlan>(app, cookie, "bots/importPreview", { files });
     const request = {
@@ -956,7 +956,7 @@ describeIntegration("agent import", () => {
   });
 
   it("ignores disallowed fields a client sends anyway", async () => {
-    const cookie = await signup(app, `import-raw-${stamp}@rakazo.test`, "Raw User");
+    const cookie = await signup(app, `import-raw-${stamp}@gbot.test`, "Raw User");
     const files = [
       { path: ".openclaw/workspace/SOUL.md", content: "Calm.\n" },
       {
@@ -1022,7 +1022,7 @@ describeIntegration("agent import", () => {
   });
 
   it("counts an MCP server as set up only with non-blank values for every name it needs", async () => {
-    const cookie = await signup(app, `import-blank-${stamp}@rakazo.test`, "Blank User");
+    const cookie = await signup(app, `import-blank-${stamp}@gbot.test`, "Blank User");
     const files = [
       { path: ".openclaw/workspace/SOUL.md", content: "Calm.\n" },
       {
@@ -1089,7 +1089,7 @@ describeIntegration("agent import", () => {
     // Short enough that a JSON parse error quotes it whole, so a leaked error would show it.
     const canary = "ph7f3e9";
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-api", sinks: [sink] }));
     try {
       for (const ciphertext of [
         (await store.put(`${canary} is not JSON`, putContext, { recordId: secret.id })).ciphertext,
@@ -1123,7 +1123,7 @@ describeIntegration("agent import", () => {
         "imported mcp server credential could not be read",
       );
     } finally {
-      installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] }));
+      installLogger(createLogger({ service: "gbot-api", level: "off", sinks: [] }));
     }
 
     // A record without the requirements it was shown (older data) counts as not done.
@@ -1153,13 +1153,13 @@ describeIntegration("agent import", () => {
   });
 
   it("keeps imports apart between two members of one space", async () => {
-    const owner = await signup(app, `import-shared-owner-${stamp}@rakazo.test`, "Owner");
+    const owner = await signup(app, `import-shared-owner-${stamp}@gbot.test`, "Owner");
     const shared = await rpc<{ id: string }>(app, owner, "spaces/create", { name: "Shared" });
     const { organizationId } = await db.space.findUniqueOrThrow({
       where: { id: shared.id },
       select: { organizationId: true },
     });
-    const member = await signup(app, `import-shared-member-${stamp}@rakazo.test`, "Member");
+    const member = await signup(app, `import-shared-member-${stamp}@gbot.test`, "Member");
     const memberActor = await rpc<{ userId: string }>(app, member, "me");
     await db.member.deleteMany({ where: { userId: memberActor.userId } });
     await db.member.create({
@@ -1250,8 +1250,8 @@ describeIntegration("agent import", () => {
   });
 
   it("keeps each import inside the actor's own space", async () => {
-    const ownerCookie = await signup(app, `import-owner-${stamp}@rakazo.test`, "Owner");
-    const otherCookie = await signup(app, `import-other-${stamp}@rakazo.test`, "Other");
+    const ownerCookie = await signup(app, `import-owner-${stamp}@gbot.test`, "Owner");
+    const otherCookie = await signup(app, `import-other-${stamp}@gbot.test`, "Other");
     await rpc(app, ownerCookie, "agentSkills/create", { content: skill("watering", "Owner") });
 
     const otherPlan = await rpc<AgentImportPlan>(app, otherCookie, "bots/importPreview", {
@@ -1315,7 +1315,7 @@ async function raw(app: App, cookie: string, proc: string, body: unknown, spaceI
       "content-type": "application/json",
       cookie,
       origin: "http://127.0.0.1:5173",
-      ...(spaceId ? { "x-rakazo-space-id": spaceId } : {}),
+      ...(spaceId ? { "x-gbot-space-id": spaceId } : {}),
     },
     body: JSON.stringify({ json: body }),
   });

@@ -1,6 +1,6 @@
 import { createRouterClient } from "@orpc/server";
-import type { Actor } from "@rakazo/contracts";
-import { pageChangesScope } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import { pageChangesScope } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -9,7 +9,7 @@ import { spaceChangesFor } from "./space-change-procedures.js";
 const actor: Actor = {
   spaceId: "space-1",
   userId: "user-1",
-  email: "user@rakazo.test",
+  email: "user@gbot.test",
   isDeploymentOwner: true,
 };
 

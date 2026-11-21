@@ -1,4 +1,4 @@
-import type { ByokTier, ComputerSize } from "@rakazo/contracts";
+import type { ByokTier, ComputerSize } from "@g-bot/contracts";
 import {
   BYOK_TIERS,
   ByokTierSchema,
@@ -6,7 +6,7 @@ import {
   CREDITS_SANDBOX_ALLOWANCE_PERCENT,
   computerSizesUpTo,
   TRIAL_SANDBOX_ALLOWANCE_CENTS,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { runAsSystem, runAsSystemInTransaction } from "../database/row-security.js";

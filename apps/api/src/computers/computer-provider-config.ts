@@ -1,11 +1,11 @@
 import { ORPCError } from "@orpc/server";
-import type { SandboxProvider, SecretStore } from "@rakazo/adapter-kit";
+import type { SandboxProvider, SecretStore } from "@g-bot/adapter-kit";
 import type {
   ResolveHostname,
   SecretCleanup,
   SecretCleanupDeps,
   StoredComputerSettings,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   assertSafeWebUrl,
   COMPUTER_PROVIDER_SECRET_KIND,
@@ -20,12 +20,12 @@ import {
   recordSecretCleanup,
   refreshComputerProvider,
   savedSecretIn,
-} from "@rakazo/adapters";
-import type { Actor, ComputerProviderSettings, ComputerProviderUpdate } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { Prisma, runAsSystem, withTransactionRetry } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import type { Actor, ComputerProviderSettings, ComputerProviderUpdate } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { Prisma, runAsSystem, withTransactionRetry } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { requireAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 

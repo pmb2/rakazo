@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type * as UiWeb from "@rakazo/ui-web";
+import type * as UiWeb from "@g-bot/ui-web";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -35,7 +35,7 @@ vi.mock("@lingui/react/macro", () => {
   const t = (parts: TemplateStringsArray) => parts.join("");
   return { useLingui: () => ({ t }), Trans: ({ children }: { children: ReactNode }) => children };
 });
-vi.mock("@rakazo/ui-web", async (importOriginal) => {
+vi.mock("@g-bot/ui-web", async (importOriginal) => {
   const { OptionSelect } = await importOriginal<typeof UiWeb>();
   const Container = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {

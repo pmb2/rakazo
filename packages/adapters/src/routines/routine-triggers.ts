@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import type { RoutineEmailSenders } from "@rakazo/contracts";
-import { RoutineEmailSendersSchema } from "@rakazo/contracts";
-import { messagingProviderName, messagingProviderNamed } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext, SecretStore } from "@g-bot/adapter-kit";
+import type { RoutineEmailSenders } from "@g-bot/contracts";
+import { RoutineEmailSendersSchema } from "@g-bot/contracts";
+import { messagingProviderName, messagingProviderNamed } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 
 export const EMAIL_NOT_RECEIVED = "This server doesn't receive email.";
 

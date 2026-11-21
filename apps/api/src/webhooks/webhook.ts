@@ -1,5 +1,5 @@
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { hasValidBearerToken } from "@rakazo/core/node/secrets-guard";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import { hasValidBearerToken } from "@g-bot/core/node/secrets-guard";
 import type { Hono } from "hono";
 import { readBoundedBody } from "../http/http-body.js";
 import { formatWebhookPrompt } from "../messaging/inbound-delivery.prompt.js";

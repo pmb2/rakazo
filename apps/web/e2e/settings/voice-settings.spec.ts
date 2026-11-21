@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { AI_DISCLOSURE_VERSION, AI_PRIVACY_URL } from "@rakazo/contracts";
+import { AI_DISCLOSURE_VERSION, AI_PRIVACY_URL } from "@g-bot/contracts";
 import {
   captureScreenshot,
   chooseOption,
@@ -14,7 +14,7 @@ test("a self-hosted voice connection offers a separate transcription server", as
 }, testInfo) => {
   // The screenshot never submits the form or contacts a speech server.
   const stamp = Date.now();
-  await signup(page, `voice-stt-${stamp}@rakazo.test`, "password12", "Voice Transcription Preview");
+  await signup(page, `voice-stt-${stamp}@gbot.test`, "password12", "Voice Transcription Preview");
   await completeOnboarding(page);
   await openUserSettings(page, "voice");
   const voice = page.getByTestId("voice-settings");
@@ -33,7 +33,7 @@ test("read-aloud asks before sharing voice data and cancel sends no speech", asy
   const stamp = Date.now();
   await signup(
     page,
-    `voice-consent-${stamp}@rakazo.test`,
+    `voice-consent-${stamp}@gbot.test`,
     "password12",
     "Voice Disclosure Preview",
   );

@@ -1,5 +1,5 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { LoginField, LoginSecretValue, PurchaseCardField } from "@rakazo/contracts";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { LoginField, LoginSecretValue, PurchaseCardField } from "@g-bot/contracts";
 import {
   authenticatorKey,
   BotSecretAuth,
@@ -9,9 +9,9 @@ import {
   decodeLoginSecret,
   OneTimeCodeTarget,
   sameLoginFieldLabel,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { runLoginKind } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { runLoginKind } from "@g-bot/db";
 import { z } from "zod";
 import {
   isCommandCredential,

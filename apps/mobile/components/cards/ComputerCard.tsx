@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/native";
-import type { ComputerReleaseReason, MessageBlock } from "@rakazo/contracts";
+import { ChatMarkdown } from "@g-bot/chat-ui/native";
+import type { ComputerReleaseReason, MessageBlock } from "@g-bot/contracts";
 import {
   plainTextFromMarkdown,
   TAKEOVER_COMPUTER_DONE_STATE,
   TAKEOVER_COMPUTER_PENDING_STATE,
   TAKEOVER_COMPUTER_SKIPPED_STATE,
-} from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { typeScale } from "@g-bot/ui-tokens";
 import { useState } from "react";
 import type { ViewProps } from "react-native";
 import { Alert, Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";

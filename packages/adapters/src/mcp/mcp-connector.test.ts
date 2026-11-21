@@ -7,8 +7,8 @@ import {
   ServerError,
   TooManyRequestsError,
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import { deferred, flush } from "@g-bot/core/test-async";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { ConnectorRegistry } from "../integrations/connector-registry.js";
 import { InstalledConnectorProvider } from "../integrations/installed-connectors.js";
@@ -37,7 +37,7 @@ afterEach(() => vi.unstubAllGlobals());
 const unavailableOnly = (slug = "demo") => [
   expect.objectContaining({
     name: `mcp__${slug}__unavailable`,
-    route: expect.objectContaining({ toolName: "__rakazo_unavailable" }),
+    route: expect.objectContaining({ toolName: "__gbot_unavailable" }),
   }),
 ];
 
@@ -3518,7 +3518,7 @@ describe("MCP connector stdio credential files", () => {
   }
 
   const credentialDirs = () =>
-    readdirSync(credentialRoot).filter((name) => name.startsWith("rakazo-mcp-"));
+    readdirSync(credentialRoot).filter((name) => name.startsWith("gbot-mcp-"));
 
   afterEach(() => {
     vi.restoreAllMocks();
@@ -3691,7 +3691,7 @@ describe("MCP connector stdio credential files", () => {
     const file = launch?.files.MAIL_CREDENTIALS;
     expect(launch?.env.MAIL_REGION).toBe("eu");
     expect(launch?.env.MAIL_CREDENTIALS).toMatch(/\/MAIL_CREDENTIALS$/);
-    expect(file?.dir.startsWith(`${credentialRoot}/rakazo-mcp-`)).toBe(true);
+    expect(file?.dir.startsWith(`${credentialRoot}/gbot-mcp-`)).toBe(true);
     expect(file?.dirMode).toBe(0o700);
     expect(file?.mode).toBe(0o600);
     expect(JSON.parse(file?.content ?? "")).toEqual({

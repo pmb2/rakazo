@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import type { BrowserWindow } from "electron";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { desktop } from "../desktop-state.js";
@@ -20,7 +20,7 @@ vi.mock("electron", () => ({
 vi.mock("../system/monitoring.js", () => ({ reportDesktopError: vi.fn() }));
 vi.mock("./setup-store.js", () => ({ writeSetup: vi.fn() }));
 
-const SERVER = "https://rakazo.example";
+const SERVER = "https://gbot.example";
 const FAILURE = "Could not open that server. The server page did not become ready.";
 
 function fakeWindow() {

@@ -10,12 +10,12 @@ import {
   prepareGraphqlInstall,
   previewPluginInstall,
   verifyMcpInstall,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { ClientError, comparePlugins, containsSecret, matchesPluginQuery } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { AVAILABILITY_SELECT, availableInSpace, itemSecretIn, spaceAvailability } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { ConnectionSetupError } from "@g-bot/contracts";
+import { ClientError, comparePlugins, containsSecret, matchesPluginQuery } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
+import { AVAILABILITY_SELECT, availableInSpace, itemSecretIn, spaceAvailability } from "@g-bot/db";
 import { requireAdmin } from "../auth/admins.js";
 import { searchIntegrationCatalog } from "../integrations/integration-catalog.js";
 import { assertMcpRemoteEndpoint, mayUsePrivateEndpoint } from "../integrations/mcp-servers.js";

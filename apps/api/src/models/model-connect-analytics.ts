@@ -1,21 +1,21 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import type { PiOAuthEnded, PiOAuthMeasure, PiOAuthPending } from "@rakazo/adapters";
-import { listPiCatalog } from "@rakazo/adapters";
+import type { ProductAnalytics } from "@g-bot/adapter-kit";
+import type { PiOAuthEnded, PiOAuthMeasure, PiOAuthPending } from "@g-bot/adapters";
+import { listPiCatalog } from "@g-bot/adapters";
 import type {
   Actor,
   AnalyticsErrorKind,
   AnalyticsModelConnectMethod,
   AnalyticsModelSignInFlow,
   AnalyticsModelSignInStep,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   AnalyticsSurface,
   canonicalPiProviderId,
   MODEL_KEY_REJECTED_ERROR,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import { normalizeRunError } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { normalizeRunError } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import type { RouterDeps } from "../router.js";
 import { modelSetup } from "../routes/shared.js";
 

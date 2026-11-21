@@ -15,7 +15,7 @@ const xcode = createRequire(require.resolve("@expo/config-plugins", { paths: [di
 );
 
 it("embeds one watch app with the correct sources, icon, and companion identity", () => {
-  const directory = mkdtempSync(join(tmpdir(), "rakazo-watch-target-"));
+  const directory = mkdtempSync(join(tmpdir(), "gbot-watch-target-"));
   try {
     const file = join(directory, "project.pbxproj");
     const name = "HelloWorld";
@@ -38,13 +38,13 @@ it("embeds one watch app with the correct sources, icon, and companion identity"
     addWatchTarget(regenerated, directory, name, config.expo);
     const { PBXCopyFilesBuildPhase, PBXNativeTarget } = regenerated.hash.project.objects;
     const [target] = Object.values(PBXNativeTarget).filter(
-      (entry) => entry.name?.replaceAll('"', "") === "RakazoWatch",
+      (entry) => entry.name?.replaceAll('"', "") === "GBotWatch",
     );
     expect(
       existsSync(
         join(
           directory,
-          "RakazoWatch",
+          "GBotWatch",
           "WatchAssets.xcassets",
           "AppIcon.appiconset",
           "app-icon.png",
@@ -62,10 +62,10 @@ it("embeds one watch app with the correct sources, icon, and companion identity"
       2,
     );
     const watchSigning = config.expo.extra.eas.build.experimental.ios.appExtensions.find(
-      ({ targetName }) => targetName === "RakazoWatch",
+      ({ targetName }) => targetName === "GBotWatch",
     );
     const settings = Object.values(regenerated.pbxXCBuildConfigurationSection()).filter(
-      (entry) => entry.buildSettings?.PRODUCT_NAME?.replaceAll('"', "") === "RakazoWatch",
+      (entry) => entry.buildSettings?.PRODUCT_NAME?.replaceAll('"', "") === "GBotWatch",
     );
     expect(settings).toHaveLength(2);
     for (const { buildSettings } of settings) {
@@ -77,7 +77,7 @@ it("embeds one watch app with the correct sources, icon, and companion identity"
       );
     }
 
-    const bundleIdentifier = "com.example.rakazo-custom";
+    const bundleIdentifier = "com.example.gbot-custom";
     addWatchTarget(regenerated, directory, name, {
       ...config.expo,
       ios: { ...config.expo.ios, bundleIdentifier },

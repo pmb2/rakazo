@@ -1,8 +1,8 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { sandboxKindsWhere } from "@rakazo/adapters";
-import type { HomeDeletionReason } from "@rakazo/auth";
-import { emailLocale, homeDeletionEmail } from "@rakazo/auth";
-import type { PrismaClient } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { sandboxKindsWhere } from "@g-bot/adapters";
+import type { HomeDeletionReason } from "@g-bot/auth";
+import { emailLocale, homeDeletionEmail } from "@g-bot/auth";
+import type { PrismaClient } from "@g-bot/db";
 import {
   assertLeaseHeld,
   hasModelAccess,
@@ -11,8 +11,8 @@ import {
   Prisma,
   runAsSystem,
   withLease,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PLAN_ENDED_DAYS = 30;

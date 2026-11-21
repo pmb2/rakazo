@@ -1,15 +1,15 @@
-import type { BackgroundJob, JobTransaction } from "@rakazo/adapter-kit";
+import type { BackgroundJob, JobTransaction } from "@g-bot/adapter-kit";
 import {
   messagingReplyJob,
   messagingReplyJobKey,
   teamChatAmbientJob,
   teamChatEngageJob,
   teamChatEngageJobKey,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { teamChatAmbientPrompt, teamChatPrompt } from "@rakazo/core";
-import type { Prisma, PrismaClient, SendUserMessageInput, SendUserMessageResult } from "@rakazo/db";
-import { SendClaimLostError, SpaceDeletionInProgressError } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
+import { teamChatAmbientPrompt, teamChatPrompt } from "@g-bot/core";
+import type { Prisma, PrismaClient, SendUserMessageInput, SendUserMessageResult } from "@g-bot/db";
+import { SendClaimLostError, SpaceDeletionInProgressError } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   inboundDeliveryClientNonce,

@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro";
-import type { Routine, RoutineWatch, RoutineWatchInput } from "@rakazo/contracts";
-import { ROUTINE_WATCH_DEFAULT_MINUTES, RoutineWatchSchema } from "@rakazo/contracts";
-import type { RoutineDraft } from "@rakazo/core";
-import { draftFromRoutine, emptyRoutineDraft, isOneShotRoutineCrons } from "@rakazo/core";
+import type { Routine, RoutineWatch, RoutineWatchInput } from "@g-bot/contracts";
+import { ROUTINE_WATCH_DEFAULT_MINUTES, RoutineWatchSchema } from "@g-bot/contracts";
+import type { RoutineDraft } from "@g-bot/core";
+import { draftFromRoutine, emptyRoutineDraft, isOneShotRoutineCrons } from "@g-bot/core";
 import { modelOptionKey } from "../models/model-catalog";
 
 function toDatetimeLocalValue(date: Date): string {

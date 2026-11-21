@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerStatus } from "@rakazo/contracts";
-import { Button, Label, Popover, PopoverContent, PopoverTrigger, Textarea } from "@rakazo/ui-web";
+import type { ComputerStatus } from "@g-bot/contracts";
+import { Button, Label, Popover, PopoverContent, PopoverTrigger, Textarea } from "@g-bot/ui-web";
 import { useEffect, useRef, useState } from "react";
 import { runsOnUserMachine } from "../../lib/computers/computer-sandbox";
 import { rpc } from "../../lib/query/rpc";

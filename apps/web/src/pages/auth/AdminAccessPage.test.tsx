@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { AccessGrant } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { AccessGrant } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -46,7 +46,7 @@ vi.mock("@lingui/react/macro", () => ({
   Trans: ({ children }: { children: ReactNode }) => children,
   Plural: ({ value }: { value: number }) => value,
 }));
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@g-bot/ui-web", () => {
   const Pass = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {
     Badge: Pass,

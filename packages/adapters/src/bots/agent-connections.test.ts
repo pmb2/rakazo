@@ -1,5 +1,5 @@
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { RunHistoryWriteError } from "@rakazo/db";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { RunHistoryWriteError } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { AgentConnectionDeps } from "./agent-connections.js";
 import {

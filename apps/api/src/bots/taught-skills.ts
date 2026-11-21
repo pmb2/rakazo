@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@rakazo/adapter-kit";
+import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@g-bot/adapter-kit";
 import {
   createAdapterContext,
   skillTeachingExpireJob,
   skillTeachingExpireJobKey,
-} from "@rakazo/adapter-kit";
-import type { TaughtSkillRow, TeachComputerInput } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import type { TaughtSkillRow, TeachComputerInput } from "@g-bot/adapters";
 import {
   acquireComputerExecutionLease,
   anotherPersonHoldsControl,
@@ -27,9 +27,9 @@ import {
   sandboxKindCapabilities,
   screenLeaseIdForRun,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor, MessageBlock, TaughtSkill } from "@rakazo/contracts";
-import type { SkillPlaybook, TeachRecordingEvent } from "@rakazo/core";
+} from "@g-bot/adapters";
+import type { Actor, MessageBlock, TaughtSkill } from "@g-bot/contracts";
+import type { SkillPlaybook, TeachRecordingEvent } from "@g-bot/core";
 import {
   ACTIVE_RUN_STATUSES,
   buildPlaybookFromRecording,
@@ -37,8 +37,8 @@ import {
   computerUsingRuns,
   formatSkillRunPrompt,
   teachRecordingTtlMs,
-} from "@rakazo/core";
-import type { createRepos, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { createRepos, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   changeMessageBlocks,
   clearEndedRunState,
@@ -46,8 +46,8 @@ import {
   IsolationError,
   isUniqueViolation,
   storedMessageBlocks,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { takeComputerControl } from "../computers/computer-control.js";
 
 export interface TaughtSkillsDeps {

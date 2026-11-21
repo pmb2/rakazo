@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { ComputerExecutionLease } from "@rakazo/adapters";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import type { ComputerExecutionLease } from "@g-bot/adapters";
 import {
   acquireComputerExecutionLease,
   anotherPersonHoldsControl,
@@ -20,12 +20,12 @@ import {
   scheduleComputerControlExpiry,
   scheduleComputerSleep,
   screenLeaseIdForRun,
-} from "@rakazo/adapters";
-import type { Actor, ComputerStatus } from "@rakazo/contracts";
-import { ACTIVE_RUN_STATUSES } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { createRepos, IsolationError, recordComputerRunEnd, spaceIsShared } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import type { Actor, ComputerStatus } from "@g-bot/contracts";
+import { ACTIVE_RUN_STATUSES } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { createRepos, IsolationError, recordComputerRunEnd, spaceIsShared } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";
 import { resolveComputerWork, toComputerStatus } from "./computer-status.js";

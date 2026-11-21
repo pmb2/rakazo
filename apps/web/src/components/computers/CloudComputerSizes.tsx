@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CloudComputers, ComputerSize } from "@rakazo/contracts";
-import { ComputerSizeSchema, computerSizeChoice } from "@rakazo/contracts";
-import { computerName, computerSizeLabel } from "@rakazo/i18n/computer-usage";
-import { Button, OptionSelect } from "@rakazo/ui-web";
+import type { CloudComputers, ComputerSize } from "@g-bot/contracts";
+import { ComputerSizeSchema, computerSizeChoice } from "@g-bot/contracts";
+import { computerName, computerSizeLabel } from "@g-bot/i18n/computer-usage";
+import { Button, OptionSelect } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

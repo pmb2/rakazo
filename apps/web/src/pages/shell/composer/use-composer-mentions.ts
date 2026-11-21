@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Bot, Connection, ConnectionCatalogItem, Group, Routine } from "@rakazo/contracts";
+import type { Bot, Connection, ConnectionCatalogItem, Group, Routine } from "@g-bot/contracts";
 import {
   buildComposerMentionOptions,
   connectedAppMarks,
   createRoutineMentionBatcher,
   mentionConnectorsFrom,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { SpaceQueries } from "../../../lib/query/query";

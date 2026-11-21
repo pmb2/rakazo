@@ -15,7 +15,6 @@ import {
   normalizeSecretDestination,
   pageUrlOrigin,
   relabelVaultItem,
-  revealBotSecret,
   SpaceVaultNotInUseError,
   stopCancelledGroupRuns,
   storeBotSecret,
@@ -26,7 +25,7 @@ import {
   VaultRetryError,
   validateBotModelChange,
   wakeRun,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   Bot,
@@ -36,7 +35,7 @@ import type {
   VaultImportReason,
   VaultImportResult,
   VaultPutInput,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   BotSecretAuth,
   noneSkipped,
@@ -44,9 +43,9 @@ import {
   VaultPolicy,
   vaultImportLogin,
   vaultImportOrigin,
-} from "@rakazo/contracts";
-import { ClientError, displayName } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ClientError, displayName } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   botProfileLabelsChanged,
   commitBotUpdate,
@@ -56,8 +55,8 @@ import {
   restoreBotUnderComputerQuota,
   settingsTarget,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { managedAppCatalog } from "../account/onboarding.js";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import type { AgentImportServices } from "../bots/agent-import.js";
@@ -468,6 +467,9 @@ export function botsRoutes(ctx: RouterContext) {
             description: input.description,
             instructions: input.instructions,
             notifyOnFinish: input.notifyOnFinish,
+            ...(input.shareConversationContext !== undefined
+              ? { shareConversationContext: input.shareConversationContext }
+              : {}),
             color: input.color,
             avatarSet: input.avatarSet,
             avatarSetPinned,
@@ -801,29 +803,9 @@ export function botsRoutes(ctx: RouterContext) {
       put: authed.vault.put.handler(({ context, input }) =>
         saveVaultCredential(deps, vaultScope(context.actor, input.scope), input),
       ),
-      reveal: authed.vault.reveal.handler(async ({ context, input }) => {
-        await requireIdentityConfirmation(deps.auth, context);
-        // Resolved here, so the event names the vault that was read even when scope is omitted.
-        const scope = await settingsTarget(deps.prisma, context.actor, "credentials", input.scope);
-        const revealed = await revealBotSecret({
-          prisma: deps.prisma,
-          secretStore: deps.secrets,
-          scope: vaultScope(context.actor, scope),
-          name: input.name,
-        });
-        if (!revealed) throw new ORPCError("NOT_FOUND", { message: "Credential not found" });
-        await recordSecurityEvent({
-          type: "credential.revealed",
-          userId: context.actor.userId,
-          spaceId: context.actor.spaceId,
-          metadata: {
-            procedure: "vault.reveal",
-            kind: "vault_credential",
-            scope,
-            name: input.name,
-          },
-        });
-        return revealed;
+      // Vault values are write-only: bots use them, nobody reads them back.
+      reveal: authed.vault.reveal.handler(() => {
+        throw new ORPCError("FORBIDDEN", { message: "Vault values cannot be revealed." });
       }),
       import: authed.vault.import.handler(({ context, input }) =>
         importVaultLogins(deps, context.actor, input),

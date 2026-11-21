@@ -1,5 +1,5 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { startHourlySweep } from "../http/hourly-sweep.js";
 import { unsubscribeUrl } from "./marketing-email.js";

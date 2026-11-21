@@ -1,4 +1,4 @@
-import type { CalendarResponse, NativeCalendarRequest } from "@rakazo/contracts";
+import type { CalendarResponse, NativeCalendarRequest } from "@g-bot/contracts";
 import { useEffect, useRef } from "react";
 import { AppState } from "react-native";
 import { captureApiRequestContext, currentApiBase, rpc, selectedSpaceId } from "../api/api";

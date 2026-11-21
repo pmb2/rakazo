@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
+import { MemoryRevisionConflictError } from "@g-bot/adapter-kit";
 import {
   buildAgentMemoryPrompt,
   isScratchpadStatus,
@@ -7,10 +7,10 @@ import {
   mapScratchpadItem,
   memoryProviderDescriptors,
   readAgentMemory,
-} from "@rakazo/adapters";
-import { isDeletableMemoryDocument } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { findSpaceMemoryConfig, IsolationError } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { isDeletableMemoryDocument } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { findSpaceMemoryConfig, IsolationError } from "@g-bot/db";
 import {
   disconnectMemoryProvider,
   persistMemoryProviderConfig,

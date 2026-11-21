@@ -1,8 +1,8 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { PlanLimits, UsageSummary } from "@rakazo/contracts";
-import { hasLab, modelCreditsUsd } from "@rakazo/contracts";
-import { accountDisplay, formatTimeUntil } from "@rakazo/core";
+import type { PlanLimits, UsageSummary } from "@g-bot/contracts";
+import { hasLab, modelCreditsUsd } from "@g-bot/contracts";
+import { accountDisplay, formatTimeUntil } from "@g-bot/core";
 import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { ComponentProps } from "react";
@@ -426,7 +426,7 @@ export default function Account() {
               <SettingsRow
                 accessibilityRole="button"
                 leading={icon({ ios: "heart", android: "heart-outline" })}
-                title={t`Support Rakazo`}
+                title={t`Support GBot`}
                 onPress={showSelfHostedSupport}
               />
             ) : null}
@@ -434,7 +434,7 @@ export default function Account() {
               <SettingsRow
                 accessibilityRole="button"
                 leading={icon({ ios: "star", android: "star-outline" })}
-                title={t`Rate Rakazo`}
+                title={t`Rate GBot`}
                 onPress={openWriteReview}
               />
             ) : null}

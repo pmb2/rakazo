@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { AccountSecurity, BotAvatarSet, SignInProvider } from "@rakazo/contracts";
+import type { AccountSecurity, BotAvatarSet, SignInProvider } from "@g-bot/contracts";
 import {
   APP_LOCALE_LABELS,
   accountDisplay,
@@ -8,7 +8,7 @@ import {
   MAX_PASSWORD_LENGTH,
   MIN_PASSWORD_LENGTH,
   sameTimeZone,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Button,
   Field,
@@ -19,7 +19,7 @@ import {
   Switch,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useEffect, useId, useRef, useState } from "react";
 import { AccountAccess, LinkSsoRow } from "../../components/account/AccountAccess";
 import { PasskeySettings } from "../../components/account/PasskeySettings";
@@ -321,10 +321,10 @@ export function GeneralSettingsPanels({
                     <Trans>Original</Trans>
                   </ToggleGroupItem>
                   <ToggleGroupItem
-                    value="rakazo"
+                    value="gbot"
                     className="text-body-sm aria-pressed:bg-background aria-pressed:shadow-sm"
                   >
-                    <Trans>Rakazo</Trans>
+                    <Trans>GBot</Trans>
                   </ToggleGroupItem>
                 </ToggleGroup>
                 {botStyleError ? (

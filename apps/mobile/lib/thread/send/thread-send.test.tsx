@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import type { MessageBlock } from "@rakazo/contracts";
-import { THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { MessageBlock } from "@g-bot/contracts";
+import { THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { Alert } from "react-native";

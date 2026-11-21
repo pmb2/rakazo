@@ -1,8 +1,8 @@
-import type { AgentToolExecutionResult } from "@rakazo/adapter-kit";
-import { ModelOutputError } from "@rakazo/adapter-kit";
-import { FLEET_WRITE_TOOL_NAMES } from "@rakazo/contracts";
-import { APPROVED_ACTION_NOT_RUN_ERROR } from "@rakazo/core";
-import { APPROVAL_EXPIRED_RESULT } from "@rakazo/db";
+import type { AgentToolExecutionResult } from "@g-bot/adapter-kit";
+import { ModelOutputError } from "@g-bot/adapter-kit";
+import { FLEET_WRITE_TOOL_NAMES } from "@g-bot/contracts";
+import { APPROVED_ACTION_NOT_RUN_ERROR } from "@g-bot/core";
+import { APPROVAL_EXPIRED_RESULT } from "@g-bot/db";
 import { argumentGiven } from "../bots/update-bot-patch.js";
 
 export type ApprovalPausedToolResult = AgentToolExecutionResult & { terminate: true };

@@ -1,12 +1,12 @@
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
+import { SandboxFileTooLargeError } from "@g-bot/adapter-kit";
 import {
   anySignal,
   cancelResponseBody,
   deadlineSignal,
   ResponseTooLargeError,
   readResponseWithin,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import type { BoatSandboxSdk } from "./boat-client.js";
 import { BoatApiError } from "./boat-errors.js";
 

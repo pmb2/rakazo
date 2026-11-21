@@ -4,8 +4,8 @@ import type {
   AdapterContext,
   BackgroundJobPayloads,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
-import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@g-bot/adapter-kit";
 import {
   authorizationInUse,
   CONNECTION_CLEANUP_BACKUP_MS,
@@ -20,12 +20,12 @@ import {
   providerLockTransaction,
   providerScopeKey,
   tryLockProviderConnectionScope,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, matchFeaturedConnectorId } from "@rakazo/core";
-import { normalizedHttpUrl } from "@rakazo/core/egress";
-import { IsolationError, ProviderTransactionBusyError, recordSecurityEvent } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError, matchFeaturedConnectorId } from "@g-bot/core";
+import { normalizedHttpUrl } from "@g-bot/core/egress";
+import { IsolationError, ProviderTransactionBusyError, recordSecurityEvent } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import type { RouterDeps } from "../router.js";
 import { recordToolConnected } from "./tool-connect-analytics.js";

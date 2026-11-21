@@ -1,9 +1,9 @@
 import { setTimeout as sleep } from "node:timers/promises";
-import type { JobPublisher, JobQueueOrder, JobWorkerHost } from "@rakazo/adapter-kit";
-import { liveModelCatalogEnabled, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { configuredMeetingMedia } from "@rakazo/adapters/meeting-media";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import { stopOnShutdownSignals } from "@rakazo/core/node/shutdown-signals";
+import type { JobPublisher, JobQueueOrder, JobWorkerHost } from "@g-bot/adapter-kit";
+import { liveModelCatalogEnabled, unwrapEnvFromKeyManager } from "@g-bot/adapters";
+import { configuredMeetingMedia } from "@g-bot/adapters/meeting-media";
+import { loadRootEnv } from "@g-bot/core/node/load-root-env";
+import { stopOnShutdownSignals } from "@g-bot/core/node/shutdown-signals";
 import { startWorkerHealth } from "./health.js";
 import { createWorkerSecretStore } from "./secret-store.js";
 
@@ -73,13 +73,13 @@ import {
   withRunWorker,
   withSecretPersistence,
   withSecretWriteAhead,
-} from "@rakazo/adapters";
-import { abortableDelay, parseEnvFlag } from "@rakazo/core";
+} from "@g-bot/adapters";
+import { abortableDelay, parseEnvFlag } from "@g-bot/core";
 import {
   MAX_SANDBOX_COMMAND_TIMEOUT_MS,
   sandboxCommandTimeoutExceedsMax,
-} from "@rakazo/core/node/sandbox-command";
-import { resolveMeetingSigningKey, resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
+} from "@g-bot/core/node/sandbox-command";
+import { resolveMeetingSigningKey, resolveSupervisorToken } from "@g-bot/core/node/secrets-guard";
 import {
   createBoardEvents,
   createDb,
@@ -96,11 +96,11 @@ import {
   runAsSystem,
   timeZoneWarning,
   verifyContentKeys,
-} from "@rakazo/db";
-import { bestEffort, SERVICE_NAMES } from "@rakazo/logging";
-import { createRootLogger } from "@rakazo/logging/axiom";
-import { watchEventLoopStalls } from "@rakazo/logging/event-loop";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@g-bot/db";
+import { bestEffort, SERVICE_NAMES } from "@g-bot/logging";
+import { createRootLogger } from "@g-bot/logging/axiom";
+import { watchEventLoopStalls } from "@g-bot/logging/event-loop";
+import { MarkdownMemoryStore } from "@g-bot/memory";
 
 const logger = await createRootLogger(SERVICE_NAMES.worker);
 
@@ -122,7 +122,7 @@ async function main() {
   // A larger max competes for Postgres max_connections (53300).
   const created = createDb(databaseUrl, {
     poolMax,
-    applicationName: "rakazo-worker",
+    applicationName: "gbot-worker",
     keyProvider: contentKeyProviderFromEnv(),
   });
   const { pool } = created;

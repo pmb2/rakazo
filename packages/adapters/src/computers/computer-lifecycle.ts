@@ -5,7 +5,7 @@ import type {
   ComputerRef,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   computerControlExpireJobKey,
   machineCleanupJobKey,
@@ -14,9 +14,9 @@ import {
   SandboxSizeUnavailableError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { ComputerSize, ComputerUpdate } from "@rakazo/contracts";
-import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { ComputerSize, ComputerUpdate } from "@g-bot/contracts";
+import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   abortableDelay,
@@ -24,9 +24,9 @@ import {
   computerUsingRuns,
   isRetryableError,
   pollUntil,
-} from "@rakazo/core";
-import { parseScreenLeaseId, screenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import { parseScreenLeaseId, screenLeaseId } from "@g-bot/core/node/screen-lease";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   expireComputerExecutionLeases,
   isUniqueViolation,
@@ -36,8 +36,8 @@ import {
   recordComputerRunStart,
   spaceTakesWork,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { resolveAgentHomePath } from "../storage/home.js";
 import { ObjectAgentHomeStore } from "../storage/home-object-store.js";
 import {

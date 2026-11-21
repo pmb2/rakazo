@@ -2,17 +2,17 @@ import type {
   BillingByokCheckoutRequest,
   BillingCheckoutRequest,
   BillingCreditCheckoutRequest,
-} from "@rakazo/adapter-kit";
-import { BillingEmulator } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { BillingEmulator } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   billingAccountForOrganization,
   createBillingAccount,
   createDb,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createBillingService } from "./billing.js";
 import { expireCheckoutLease, watchCheckoutLeaseClaims } from "./checkout-lease.test-support.js";
@@ -50,7 +50,7 @@ dbTests("billing checkout coordination", () => {
   const actor: Actor = {
     userId,
     spaceId,
-    email: `checkout-${stamp}@rakazo.test`,
+    email: `checkout-${stamp}@gbot.test`,
     isDeploymentOwner: false,
   };
   let prisma: PrismaClient, db: ReturnType<typeof createDb>;
@@ -192,7 +192,7 @@ dbTests("checkout and organization deletion", () => {
     const actor: Actor = {
       userId,
       spaceId,
-      email: `deletion-${stamp}@rakazo.test`,
+      email: `deletion-${stamp}@gbot.test`,
       isDeploymentOwner: false,
     };
     return { organizationId, spaceId, actor };
@@ -205,7 +205,7 @@ dbTests("checkout and organization deletion", () => {
       data: {
         id: userId,
         name: "Deletion owner",
-        email: `deletion-${stamp}@rakazo.test`,
+        email: `deletion-${stamp}@gbot.test`,
         emailVerified: false,
       },
     });

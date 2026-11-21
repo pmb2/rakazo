@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { RpcInput, RpcOutput, RpcPath } from "@rakazo/contracts";
-import { refreshQueriesAfterSignal } from "@rakazo/core";
+import type { RpcInput, RpcOutput, RpcPath } from "@g-bot/contracts";
+import { refreshQueriesAfterSignal } from "@g-bot/core";
 import type { DataTag, QueryFilters, QueryFunction, QueryKey } from "@tanstack/react-query";
 import { QueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -43,7 +43,7 @@ function spaceScope(spaceId?: string): string[] {
  */
 function requestScope(context: ApiRequestContext, account: boolean): string {
   const session = [`server:${context.apiBase}`, `session:${context.sessionGeneration}`];
-  const space = `space:${context.headers["x-rakazo-space-id"] ?? ""}`;
+  const space = `space:${context.headers["x-gbot-space-id"] ?? ""}`;
   return (account ? session : [...session, space]).join("\n");
 }
 

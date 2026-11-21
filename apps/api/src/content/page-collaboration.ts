@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { Actor, PageComment, PageReview } from "@rakazo/contracts";
-import { PageRevisionStatus } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { Actor, PageComment, PageReview } from "@g-bot/contracts";
+import { PageRevisionStatus } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   cancelPageGrantRequests,
   canPageRequestRevision,
@@ -15,7 +15,7 @@ import {
   signalPage,
   signalPageUsers,
   verifiedPageAccount,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 const LIST_SIZE = 40;
 const MAX_GRANTS = 50;

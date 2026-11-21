@@ -1,8 +1,8 @@
 import { createRouterClient, onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import { screenLeaseIdForRun } from "@rakazo/adapters";
-import type { Actor, Bot } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import { screenLeaseIdForRun } from "@g-bot/adapters";
+import type { Actor, Bot } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { botIntroPrompt } from "../router.js";
@@ -24,7 +24,7 @@ describe("bot intro run", () => {
   const actor = {
     spaceId: "space-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: true,
   } satisfies Actor;
   const bot = { id: "bot-1", threadId: "thread-1" } as unknown as Bot;
@@ -203,7 +203,7 @@ describe("group restore with archived bots", () => {
     const call = async () =>
       handle(
         handler,
-        new Request("http://rakazo.test/rpc/groups/restore", {
+        new Request("http://gbot.test/rpc/groups/restore", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ json: { groupId: "group-1" } }),
@@ -332,14 +332,14 @@ describe("groups.archive", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
       sandbox: { releaseScreen, execute },
       jobs: { cancel: vi.fn().mockResolvedValue(undefined) },
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       isDeploymentOwner: true,
     } satisfies Actor;
 
@@ -475,7 +475,7 @@ describe("groups.remove", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
       sandbox: { releaseScreen, execute },
       jobs: { cancel: vi.fn().mockResolvedValue(undefined) },
       artifacts: { remove: vi.fn() },
@@ -583,7 +583,7 @@ describe("groups.remove", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
       sandbox: { releaseScreen: vi.fn(), execute: vi.fn(() => []) },
       jobs: { cancel: vi.fn().mockResolvedValue(undefined) },
       artifacts: { remove: removeArtifact },
@@ -623,7 +623,7 @@ describe("boards.rename", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: true,
   } satisfies Actor;
 
@@ -779,7 +779,7 @@ describe("boards.tickets.list", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: true,
   } satisfies Actor;
 
@@ -825,7 +825,7 @@ describe("boards.tickets.list", () => {
 });
 
 describe("shared space bot permissions", () => {
-  const actor = { userId: "user-1", spaceId: "space-1", email: "user@rakazo.test" };
+  const actor = { userId: "user-1", spaceId: "space-1", email: "user@gbot.test" };
 
   function sharedBotClient(role: string) {
     const bot = {

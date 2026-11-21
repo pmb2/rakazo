@@ -1,8 +1,8 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import type { McpServer } from "@rakazo/db";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import type { McpServer } from "@g-bot/db";
 
 /** Route name of the stand-in tool for an assigned server whose discovery failed. */
-export const UNAVAILABLE_TOOL = "__rakazo_unavailable";
+export const UNAVAILABLE_TOOL = "__gbot_unavailable";
 
 /** Stand-in for an assigned server whose tools could not be listed, so the model can say
  * why instead of concluding the server is not assigned. Calling it returns the reason. */

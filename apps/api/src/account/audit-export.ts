@@ -1,7 +1,7 @@
-import type { Actor } from "@rakazo/contracts";
-import { AuditEventFilterSchema } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { auditLogAccess, auditLogScope, exportAuditEvents, recordAuditEvent } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import { AuditEventFilterSchema } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { auditLogAccess, auditLogScope, exportAuditEvents, recordAuditEvent } from "@g-bot/db";
 import type { Hono } from "hono";
 
 /**
@@ -43,7 +43,7 @@ export function mountAuditExportRoute(
       headers: {
         ...headers,
         "content-type": "application/x-ndjson",
-        "content-disposition": `attachment; filename="rakazo-audit-log-${new Date().toISOString().slice(0, 10)}.jsonl"`,
+        "content-disposition": `attachment; filename="gbot-audit-log-${new Date().toISOString().slice(0, 10)}.jsonl"`,
       },
     });
   });

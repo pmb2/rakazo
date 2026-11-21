@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ConnectionModel } from "@rakazo/core";
-import { ListSearchInput, SectionHeading } from "@rakazo/ui-web";
+import type { ConnectionModel } from "@g-bot/core";
+import { ListSearchInput, SectionHeading } from "@g-bot/ui-web";
 import type { ReactNode } from "react";
 import { SettingsPageHeader } from "../../components/settings/SettingsPageHeader";
 import { useListSearch } from "../../lib/use-list-search";

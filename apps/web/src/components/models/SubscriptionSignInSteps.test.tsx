@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { ModelOAuthBegin } from "@rakazo/contracts";
+import type { ModelOAuthBegin } from "@g-bot/contracts";
 import type { ReactNode } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";

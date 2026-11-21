@@ -3,26 +3,26 @@
 // then connect with DATABASE_URL and only get the runtime grants.
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { migrateJobQueue, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
+import { migrateJobQueue, unwrapEnvFromKeyManager } from "@g-bot/adapters";
+import { loadRootEnv } from "@g-bot/core/node/load-root-env";
 import {
   databaseUrls,
   deployMigrations,
   provisionRuntimeRole,
   RUNTIME_ROLE,
   SINGLE_DATABASE_URL_WARNING,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 loadRootEnv();
 await unwrapEnvFromKeyManager();
 const urls = databaseUrls(process.env);
 await deployMigrations({
   migrationUrl: urls.migrationUrl,
-  previousMigrations: process.env.RAKAZO_DEPLOYED_MIGRATIONS?.split(","),
+  previousMigrations: process.env.GBOT_DEPLOYED_MIGRATIONS?.split(","),
   // A packaged server has no pnpm, so it names the database package's folder itself.
-  dbPackageDir: process.env.RAKAZO_DB_PACKAGE_DIR
-    ? path.resolve(process.env.RAKAZO_DB_PACKAGE_DIR)
-    : execFileSync("pnpm", ["--filter", "@rakazo/db", "exec", "pwd"], {
+  dbPackageDir: process.env.GBOT_DB_PACKAGE_DIR
+    ? path.resolve(process.env.GBOT_DB_PACKAGE_DIR)
+    : execFileSync("pnpm", ["--filter", "@g-bot/db", "exec", "pwd"], {
         encoding: "utf8",
       }).trim(),
 });

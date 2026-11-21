@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { ArtifactStore, MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import { createAdapterContext } from "@rakazo/adapter-kit";
-import { inboundAttachmentMimeType, inboundAttachmentRefusal } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+import type { ArtifactStore, MessagingInboundAttachment } from "@g-bot/adapter-kit";
+import { createAdapterContext } from "@g-bot/adapter-kit";
+import { inboundAttachmentMimeType, inboundAttachmentRefusal } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
 import {
   ARTIFACT_NAME_MAX_LENGTH,
   ATTACHMENT_MAX_BYTES,
@@ -12,7 +12,7 @@ import {
   isAttachmentAudioMimeType,
   isStepScreenshotMimeType,
   STEP_SCREENSHOT_MIME_TYPES,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   AttachmentValidationError,
   ClientError,
@@ -24,15 +24,15 @@ import {
   retry,
   validateAttachmentMimeType,
   withAbort,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   HIDDEN_ARTIFACT_MIME_TYPES,
   IsolationError,
   isRecordNotFound,
   Prisma,
   withResolvedArtifactVersion,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { InboundAttachmentUnavailableError } from "../messaging/inbound-attachments.js";
 import type { DownloadBudget } from "../messaging/intake/download-budget.js";
 

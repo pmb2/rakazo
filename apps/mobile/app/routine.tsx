@@ -1,14 +1,14 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { Routine } from "@rakazo/contracts";
-import { ROUTINE_NAME_MAX_LENGTH } from "@rakazo/contracts";
+import type { Routine } from "@g-bot/contracts";
+import { ROUTINE_NAME_MAX_LENGTH } from "@g-bot/contracts";
 import {
   defaultCronPreset,
   draftFromRoutine,
   emptyRoutineDraft,
   isOneShotRoutineCrons,
   routineCopy,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Alert, BackHandler, ScrollView, Text, View } from "react-native";

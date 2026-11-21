@@ -1,4 +1,4 @@
-import { SandboxRateLimitError } from "@rakazo/adapter-kit";
+import { SandboxRateLimitError } from "@g-bot/adapter-kit";
 import type {
   RemoteDesktop,
   RemoteDesktopSdk,

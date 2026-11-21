@@ -1,5 +1,5 @@
-import type { MeetingCalendarService } from "@rakazo/adapters";
-import type { Actor, MeetingCalendarOAuthError } from "@rakazo/contracts";
+import type { MeetingCalendarService } from "@g-bot/adapters";
+import type { Actor, MeetingCalendarOAuthError } from "@g-bot/contracts";
 import {
   DESKTOP_MEETING_CALENDAR_DENIED,
   DESKTOP_MEETING_CALENDAR_FAILED,
@@ -8,8 +8,8 @@ import {
   MEETING_CALENDAR_CALLBACK_PATH,
   MEETING_CALENDAR_RETURN_PARAM,
   MOBILE_MEETING_CALENDAR_CALLBACK_URL,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import type { Hono } from "hono";
 import { clientErrorStatus } from "../../client-error-status.js";
 import { readBoundedBody } from "../../http/http-body.js";
@@ -109,7 +109,7 @@ export function mountMeetingCalendarHttp(
     const target = await service.authorization.launchDesktop(state);
     return target
       ? c.redirect(target, 303)
-      : c.text("Return to Rakazo and start calendar sign-in again.", 400);
+      : c.text("Return to GBot and start calendar sign-in again.", 400);
   });
 
   app.get(MEETING_CALENDAR_CALLBACK_PATH, async (c) => {
@@ -146,7 +146,7 @@ export function mountMeetingCalendarHttp(
     if (!code || failure) return c.text("Calendar authorization did not complete.", 400);
     const actor = await sessionActor(c.req.raw);
     if (!actor)
-      return c.text("Open Rakazo in this browser and sign in, then connect your calendar.", 401);
+      return c.text("Open GBot in this browser and sign in, then connect your calendar.", 401);
     try {
       const botId = await service.authorization.completeFromBrowser(actor.userId, state, code);
       return c.redirect(

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ModelApiProtocol, ModelHeaderRow } from "@rakazo/contracts";
-import { isUnlistedCompatibleModel, toggleEnabledModelId } from "@rakazo/core";
+import type { ModelApiProtocol, ModelHeaderRow } from "@g-bot/contracts";
+import { isUnlistedCompatibleModel, toggleEnabledModelId } from "@g-bot/core";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { native, useThemedStyles } from "../../lib/native/native";

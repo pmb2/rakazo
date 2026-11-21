@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { artifactTypeLabel } from "@rakazo/core";
+import { artifactTypeLabel } from "@g-bot/core";
 import {
   useFocusEffect,
   useIsFocused,

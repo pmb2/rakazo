@@ -1,17 +1,17 @@
 import { useLingui } from "@lingui/react/macro";
-import type { RpcOutput } from "@rakazo/contracts";
+import type { RpcOutput } from "@g-bot/contracts";
 import {
   MeetingCalendarOAuthErrorSchema,
   MOBILE_MEETING_CALENDAR_CALLBACK_URL,
-} from "@rakazo/contracts";
-import type { MeetingCalendarAction } from "@rakazo/i18n/meeting";
+} from "@g-bot/contracts";
+import type { MeetingCalendarAction } from "@g-bot/i18n/meeting";
 import {
   meetingCalendarActionLabel,
   meetingCalendarActions,
   meetingCalendarSharingNotice,
   meetingCalendarStatusLabel,
   meetingPlatformLabel,
-} from "@rakazo/i18n/meeting";
+} from "@g-bot/i18n/meeting";
 import { useIsFocused, useLocalSearchParams } from "expo-router";
 import { ActivityIndicator, Alert, Platform, ScrollView } from "react-native";
 import { SettingsFooter, SettingsGroup, SettingsRow } from "../components/settings/settings-group";

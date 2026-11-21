@@ -1,8 +1,8 @@
-import { Label } from "@rakazo/ui-web/components/ui/label";
-import { Separator } from "@rakazo/ui-web/components/ui/separator";
-import { Switch } from "@rakazo/ui-web/components/ui/switch";
+import { Label } from "@g-bot/ui-web/components/ui/label";
+import { Separator } from "@g-bot/ui-web/components/ui/separator";
+import { Switch } from "@g-bot/ui-web/components/ui/switch";
 
-import { cn } from "@rakazo/ui-web/lib/utils";
+import { cn } from "@g-bot/ui-web/lib/utils";
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import { useId, useMemo } from "react";

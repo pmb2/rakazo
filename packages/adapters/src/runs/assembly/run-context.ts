@@ -9,23 +9,23 @@ import type {
   SandboxProvider,
   SemanticMemoryProvider,
   WebProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import type {
   AttachmentImageMimeType,
   ComputerMode,
   MessageBlock,
   ReplyMode,
   ToolStepCall,
-} from "@rakazo/contracts";
-import type { ToolStepOutcome } from "@rakazo/core";
-import { createStreamingRedactor, toolResultTaintsRun } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ToolStepOutcome } from "@g-bot/core";
+import { createStreamingRedactor, toolResultTaintsRun } from "@g-bot/core";
 import {
   isToolEffectIdempotencyKey,
   toolEffectIdempotencyKey,
-} from "@rakazo/core/node/approval-effect-key";
-import type { Bot, Computer, effectiveMemoryScope, Run, Task, Thread } from "@rakazo/db";
-import { dropRunTurnCheckpoint, saveRunTurnCheckpoint } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core/node/approval-effect-key";
+import type { Bot, Computer, effectiveMemoryScope, Run, Task, Thread } from "@g-bot/db";
+import { dropRunTurnCheckpoint, saveRunTurnCheckpoint } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type {
   ApprovalPausedToolResult,
   ApprovedEffectReplayQueue,

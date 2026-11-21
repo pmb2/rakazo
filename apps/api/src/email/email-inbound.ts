@@ -1,20 +1,20 @@
 import { createHash } from "node:crypto";
-import type { MessagingInboundAttachment } from "@rakazo/adapter-kit";
-import type { InboundEmail } from "@rakazo/adapters";
-import { INBOUND_EMAIL_MAX_BYTES, readInboundEmail } from "@rakazo/adapters";
-import type { RoutineEmailSenders } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
-import { AttachmentValidationError, sanitizeMessagingLabel } from "@rakazo/core";
-import { hasValidBearerToken } from "@rakazo/core/node/secrets-guard";
-import type { EmailAttachment, ThreadEvents } from "@rakazo/db";
+import type { MessagingInboundAttachment } from "@g-bot/adapter-kit";
+import type { InboundEmail } from "@g-bot/adapters";
+import { INBOUND_EMAIL_MAX_BYTES, readInboundEmail } from "@g-bot/adapters";
+import type { RoutineEmailSenders } from "@g-bot/contracts";
+import { ATTACHMENT_MAX_COUNT } from "@g-bot/contracts";
+import { AttachmentValidationError, sanitizeMessagingLabel } from "@g-bot/core";
+import { hasValidBearerToken } from "@g-bot/core/node/secrets-guard";
+import type { EmailAttachment, ThreadEvents } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   isUniqueViolation,
   SpaceDeletionInProgressError,
   storedEmailAttachments,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { Hono } from "hono";
 import { cancelBody, readBoundedBytes } from "../http/http-body.js";
 import {

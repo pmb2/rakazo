@@ -7,7 +7,7 @@ export const AGENT_DISCOVERY_LINKS =
 
 const home = getHomeCopy("en");
 
-export const HOME_MARKDOWN = `# Rakazo
+export const HOME_MARKDOWN = `# GBot
 
 ${home.hero.eyebrow}
 
@@ -57,44 +57,44 @@ ${getHomeCopy("en")
 
 ${home.cta.copy}
 
-- [Agent setup prompt](https://github.com/elie222/rakazo/blob/main/SETUP_PROMPT.md)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
-- [Full self-hosting reference](https://github.com/elie222/rakazo/blob/main/docs/self-host.md)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Source code](https://github.com/elie222/rakazo)
+- [Agent setup prompt](https://github.com/elie222/gbot/blob/main/SETUP_PROMPT.md)
+- [Self-hosting guide](https://gbot.backus.agency/self-hosted-ai-agent/)
+- [Full self-hosting reference](https://github.com/elie222/gbot/blob/main/docs/self-host.md)
+- [OpenClaw comparison](https://gbot.backus.agency/openclaw-alternative/)
+- [Source code](https://github.com/elie222/gbot)
 
 ## Site index
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Self-hosted AI agent](https://rakazo.com/self-hosted-ai-agent/)
-- [OpenClaw comparison](https://rakazo.com/openclaw-alternative/)
-- [Alternatives](https://rakazo.com/alternatives/)
-- [Docs](https://rakazo.com/docs/)
-- [Integrations](https://rakazo.com/integrations/)
-- [Sandboxes for AI agents](https://rakazo.com/sandboxes/)
-- [Integration platforms for AI agents](https://rakazo.com/integration-platforms/)
-- [Voice providers for AI agents](https://rakazo.com/voice-providers/)
-- [Blog](https://rakazo.com/blog/)
-- [Grok Bot alternatives](https://rakazo.com/grok-bot-alternative/)
-- [Pricing](https://rakazo.com/pricing/): free to self-host, or hosted with your own model or Rakazo credits.
-- [Enterprise](https://rakazo.com/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
-- [Download](https://rakazo.com/download/): desktop, mobile, and web apps.
-- [About](https://rakazo.com/about/)
-- [Brand](https://rakazo.com/brand/)
-- [Support](https://rakazo.com/support/)
-- [Privacy](https://rakazo.com/privacy/)
-- [Terms](https://rakazo.com/terms/)
-- [Sitemap](https://rakazo.com/sitemap-index.xml)
+- [Agent instructions](https://gbot.backus.agency/llms.txt)
+- [Self-hosted AI agent](https://gbot.backus.agency/self-hosted-ai-agent/)
+- [OpenClaw comparison](https://gbot.backus.agency/openclaw-alternative/)
+- [Alternatives](https://gbot.backus.agency/alternatives/)
+- [Docs](https://gbot.backus.agency/docs/)
+- [Integrations](https://gbot.backus.agency/integrations/)
+- [Sandboxes for AI agents](https://gbot.backus.agency/sandboxes/)
+- [Integration platforms for AI agents](https://gbot.backus.agency/integration-platforms/)
+- [Voice providers for AI agents](https://gbot.backus.agency/voice-providers/)
+- [Blog](https://gbot.backus.agency/blog/)
+- [Grok Bot alternatives](https://gbot.backus.agency/grok-bot-alternative/)
+- [Pricing](https://gbot.backus.agency/pricing/): free to self-host, or hosted with your own model or GBot credits.
+- [Enterprise](https://gbot.backus.agency/enterprise/): SSO, SCIM, audit log, encryption at rest, and approval rules on your own infrastructure.
+- [Download](https://gbot.backus.agency/download/): desktop, mobile, and web apps.
+- [About](https://gbot.backus.agency/about/)
+- [Brand](https://gbot.backus.agency/brand/)
+- [Support](https://gbot.backus.agency/support/)
+- [Privacy](https://gbot.backus.agency/privacy/)
+- [Terms](https://gbot.backus.agency/terms/)
+- [Sitemap](https://gbot.backus.agency/sitemap-index.xml)
 `;
 
 export const NOT_FOUND_MARKDOWN = `# Page not found
 
-The requested Rakazo page does not exist.
+The requested GBot page does not exist.
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Site map](https://rakazo.com/sitemap-index.xml)
-- [Home](https://rakazo.com/)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
+- [Agent instructions](https://gbot.backus.agency/llms.txt)
+- [Site map](https://gbot.backus.agency/sitemap-index.xml)
+- [Home](https://gbot.backus.agency/)
+- [Self-hosting guide](https://gbot.backus.agency/self-hosted-ai-agent/)
 `;
 
 type MediaPreference = {

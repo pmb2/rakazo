@@ -1,8 +1,8 @@
-import type { AgentRunRequest, AgentToolCompletion } from "@rakazo/adapter-kit";
-import type { ToolStepCall } from "@rakazo/contracts";
-import { storedImageMimeType } from "@rakazo/contracts";
-import { redactSecrets } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunRequest, AgentToolCompletion } from "@g-bot/adapter-kit";
+import type { ToolStepCall } from "@g-bot/contracts";
+import { storedImageMimeType } from "@g-bot/contracts";
+import { redactSecrets } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { redactToolArgsForReview } from "../../approvals/auto-review.js";
 import { sanitizeConnectorError } from "../../integrations/connector-safety.js";
 import { READ_MEETING_TRANSCRIPT } from "../../meetings/meeting-chat.tool-definition.js";

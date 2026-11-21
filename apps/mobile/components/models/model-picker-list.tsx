@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import { withConnectionName } from "@rakazo/contracts";
-import type { ChatModelChoice } from "@rakazo/core";
-import { groupModelChoices, modelChoiceSearchText, modelMark } from "@rakazo/core";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import { withConnectionName } from "@g-bot/contracts";
+import type { ChatModelChoice } from "@g-bot/core";
+import { groupModelChoices, modelChoiceSearchText, modelMark } from "@g-bot/core";
 import { useNavigation } from "expo-router";
 import type { ReactElement } from "react";
 import {

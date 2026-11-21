@@ -1,5 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import { modelCatalogSearchText, newestModelsFirst } from "@rakazo/core";
+import type { ModelSuggestion } from "@g-bot/contracts";
+import { modelCatalogSearchText, newestModelsFirst } from "@g-bot/core";
 import {
   Command,
   CommandEmpty,
@@ -12,7 +12,8 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
 import type { ReactElement } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ModelCatalogEntry } from "../../lib/models/model-auth";
@@ -39,6 +40,7 @@ export function RoleModelPicker({
   label,
   options,
   providers,
+  suggestions,
   defaultOption,
   disabled,
   onPick,
@@ -50,6 +52,8 @@ export function RoleModelPicker({
   label: string;
   options: RoleModelOption[];
   providers: ConnectableProvider[];
+  /** Recently used, currently available models shown first. */
+  suggestions?: readonly ModelSuggestion[];
   /** The deployment's model, offered to clear the slot back to it; `included` when it pays. */
   defaultOption?: { label: string; included?: boolean };
   disabled?: boolean;
@@ -73,19 +77,46 @@ export function RoleModelPicker({
   const { query, setQuery, showSearch, visible } = useListSearch(rows, {
     text: (row) => (row.option ? modelCatalogSearchText(row.option) : row.provider!.name),
   });
+  const suggestedOptions = useMemo(() => {
+    if (!suggestions?.length) return [];
+    const byKey = new Map(options.map((option) => [`${option.provider}:${option.id}`, option]));
+    const seen = new Set<string>();
+    const rows: RoleModelOption[] = [];
+    for (const entry of suggestions) {
+      const option = byKey.get(`${entry.provider}:${entry.modelId}`);
+      if (!option) continue;
+      const value = optionValue(option);
+      if (seen.has(value)) continue;
+      seen.add(value);
+      rows.push(option);
+    }
+    return rows;
+  }, [options, suggestions]);
+  const suggestedKeys = useMemo(
+    () => new Set((suggestions ?? []).map((entry) => `${entry.provider}:${entry.modelId}`)),
+    [suggestions],
+  );
   const groups = useMemo(() => {
+    // Suggestions are a shortcut, not a duplicate section: while not searching,
+    // their rows leave the provider groups. A search still finds every copy.
+    const listed = query
+      ? visible
+      : visible.filter(
+          (row) => !(row.option && suggestedKeys.has(`${row.option.provider}:${row.option.id}`)),
+        );
     const grouped = new Map<string, RoleModelOption[]>();
-    for (const row of visible) {
+    for (const row of listed) {
       if (!row.option) continue;
       const option = row.option;
       const name = option.providerName ?? option.provider;
       grouped.set(name, [...(grouped.get(name) ?? []), option]);
     }
     return [...grouped].map(([name, entries]) => [name, newestModelsFirst(entries)] as const);
-  }, [visible]);
+  }, [query, visible, suggestedKeys]);
   const needle = query.trim();
   const matchingProviders = visible.flatMap((row) => (row.provider ? [row.provider] : []));
   const values = [
+    ...(!needle ? suggestedOptions.map(optionValue) : []),
     ...(defaultOption && !needle ? ["default"] : []),
     ...groups.flatMap(([, entries]) => entries.map(optionValue)),
     ...matchingProviders.map((provider) => `connect:${provider.id}:${provider.baseUrl ?? ""}`),
@@ -163,6 +194,22 @@ export function RoleModelPicker({
             <CommandEmpty>
               <Trans>No matching models</Trans>
             </CommandEmpty>
+            {!needle && suggestedOptions.length ? (
+              <CommandGroup heading={t`Suggested`}>
+                {suggestedOptions.map((option) => (
+                  <CommandItem
+                    key={optionValue(option)}
+                    value={optionValue(option)}
+                    onSelect={() => {
+                      onPick(option);
+                      close();
+                    }}
+                  >
+                    <span className="min-w-0 truncate">{option.label}</span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            ) : null}
             {defaultOption && !needle ? (
               <CommandGroup>
                 <CommandItem

@@ -5,10 +5,10 @@ import type {
   ComputerMode,
   ModelCatalogEntry,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@rakazo/contracts";
-import { botModelState, modelOptionKey } from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@g-bot/contracts";
+import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@g-bot/contracts";
+import { botModelState, modelOptionKey } from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import {
   Button,
   DropdownMenu,
@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger,
   Input,
   SectionHeading,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronLeft, ChevronRight, MoreHorizontal, Plus, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
@@ -187,6 +187,9 @@ export function BotSettings({
     bot.modelProvider && bot.modelId ? modelOptionKey(bot.modelProvider, bot.modelId) : "",
   );
   const [thinkingLevel, setThinkingLevel] = useState(bot.thinkingLevel ?? "");
+  const [shareContext, setShareContext] = useState<boolean | null>(
+    bot.shareConversationContext ?? null,
+  );
   const [disabledBuiltinTools, setDisabledBuiltinTools] = useState<string[]>(
     bot.disabledBuiltinTools ?? [],
   );
@@ -208,6 +211,13 @@ export function BotSettings({
   const voices = useQuery({ ...queries.voice.voices.queryOptions({ input: {} }), ...refresh }).data;
   const credentialsQuery = useQuery({ ...queries.models.credentials.queryOptions(), ...refresh });
   const catalogQuery = useQuery({ ...queries.models.list.queryOptions(), ...refresh });
+  // Refreshed on a timer while settings are open: the three rows re-rank when a
+  // provider starts failing or recovers, without the member reopening the picker.
+  const suggestionsQuery = useQuery({
+    ...queries.models.suggested.queryOptions(),
+    ...refresh,
+    refetchInterval: 30_000,
+  });
   const meQuery = useQuery({ ...queries.me.queryOptions(), ...refresh });
   const credentials = credentialsQuery.data ?? NO_CREDENTIALS;
   const catalog = catalogQuery.data ?? NO_CATALOG;
@@ -281,6 +291,7 @@ export function BotSettings({
     selectedModel,
     selectedModelKey,
     choices: modelChoices,
+    nothingConnected,
     thinkingLevels: thinkingOptions,
     defaultThinkingLevel,
   } = botModelState({
@@ -290,6 +301,8 @@ export function BotSettings({
     modelKey,
     spaceDefaultLabel: t`Space default`,
   });
+  const selectedCredential = credentials.find((c) => c.provider === selectedModel?.provider);
+  const sharesConversation = shareContext ?? isLocalModelEndpoint(selectedCredential?.baseUrl);
 
   async function executeSave(
     patchOverrides?: {
@@ -298,6 +311,7 @@ export function BotSettings({
       color?: string;
       avatarSet?: BotAvatarSet;
       notifyOnFinish?: boolean;
+      shareConversationContext?: boolean | null;
       fleetManagement?: boolean;
       crossSpaceCommunication?: boolean;
       dailyCheckIns?: boolean;
@@ -346,6 +360,7 @@ export function BotSettings({
           ? { avatarSet: nextAvatarSet }
           : {}),
         notifyOnFinish: nextNotify,
+        shareConversationContext: patchOverrides?.shareConversationContext ?? shareContext,
         computerMode,
         autoSpeak,
         voiceId: voiceId || null,
@@ -670,19 +685,46 @@ export function BotSettings({
           {/* Stays mounted so an instructions or description draft survives folding it away. */}
           <div id={`${ids}-settings`} hidden={!settingsOpen} className="space-y-6 pt-2">
             <SettingsCard>
-              <ModelRow
-                ids={ids}
-                containerRef={modelRef}
-                choices={modelChoices}
-                value={selectedModelKey}
-                onModelChange={(key) => {
-                  setModelKey(key);
+              <SwitchRow
+                id={`${ids}-space-model`}
+                label={<Trans>Use the Space's model</Trans>}
+                checked={modelKey === ""}
+                disabled={nothingConnected}
+                onChange={(useSpace) => {
                   setThinkingLevel("");
+                  if (useSpace) {
+                    setModelKey("");
+                    return;
+                  }
+                  const first = modelChoices.find((choice) => choice.key !== "");
+                  setModelKey(first?.key ?? "");
                 }}
-                thinkingOptions={thinkingOptions}
-                thinkingLevel={thinkingLevel}
-                defaultThinkingLevel={defaultThinkingLevel}
-                onThinkingLevelChange={setThinkingLevel}
+              />
+              {modelKey === "" ? null : (
+                <ModelRow
+                  ids={ids}
+                  containerRef={modelRef}
+                  choices={modelChoices}
+                  suggestions={suggestionsQuery.data?.suggestions}
+                  value={selectedModelKey}
+                  onModelChange={(key) => {
+                    setModelKey(key);
+                    setThinkingLevel("");
+                  }}
+                  thinkingOptions={thinkingOptions}
+                  thinkingLevel={thinkingLevel}
+                  defaultThinkingLevel={defaultThinkingLevel}
+                  onThinkingLevelChange={setThinkingLevel}
+                />
+              )}
+              <SwitchRow
+                id={`${ids}-share-context`}
+                label={<Trans>Share conversation context</Trans>}
+                checked={sharesConversation}
+                onChange={(checked) => {
+                  setShareContext(checked);
+                  void enqueueSave({ shareConversationContext: checked });
+                }}
               />
               <SwitchRow
                 id={`${ids}-notify-finish`}
@@ -854,5 +896,27 @@ function InlineProfileField({
     >
       {value}
     </button>
+  );
+}
+
+/** Loopback, container-local, or RFC 1918 endpoints stay on this machine. */
+function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
+  if (!baseUrl) return false;
+  let host: string;
+  try {
+    host = new URL(baseUrl).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  return (
+    host === "localhost" ||
+    host === "0.0.0.0" ||
+    host === "::1" ||
+    host === "host.docker.internal" ||
+    host.endsWith(".local") ||
+    host.startsWith("127.") ||
+    host.startsWith("10.") ||
+    host.startsWith("192.168.") ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
   );
 }

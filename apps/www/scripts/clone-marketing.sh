@@ -4,7 +4,7 @@
 set -eu
 
 MARKETING_DIR="src/marketing"
-REPO="github.com/rakazobot/marketing.git"
+REPO="github.com/gbotbot/marketing.git"
 
 if [ -z "${GITHUB_MARKETING_TOKEN:-}" ]; then
   if [ "${VERCEL_ENV:-}" = "production" ]; then

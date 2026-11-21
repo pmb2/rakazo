@@ -10,8 +10,8 @@ test("photo working avatars show a visible ring while idle avatars stay plain", 
   const working = page.locator(".avatar-working");
   await expect(working).toBeVisible();
   await expect(working).toHaveAttribute("data-working", "true");
-  const picture = working.locator(".rakazo-bot-avatar-picture");
-  const ring = working.locator(".rakazo-bot-avatar-ring");
+  const picture = working.locator(".gbot-bot-avatar-picture");
+  const ring = working.locator(".gbot-bot-avatar-ring");
   await expect(picture).toBeVisible();
   await expect(ring).toBeVisible();
 
@@ -30,9 +30,9 @@ test("photo working avatars show a visible ring while idle avatars stay plain", 
   });
   expect(overflow).not.toBe("hidden");
   expect(pictureOverflow).toBe("hidden");
-  expect(ringAnimation).toBe("rakazo-avatar-spin");
+  expect(ringAnimation).toBe("gbot-avatar-spin");
   expect(ringColor).toBe(workingColor);
-  expect(pictureAnimation).toBe("rakazo-avatar-breathe");
+  expect(pictureAnimation).toBe("gbot-avatar-breathe");
   const firstPictureTransform = await picture.evaluate((el) => getComputedStyle(el).transform);
   await page.waitForTimeout(300);
   const secondPictureTransform = await picture.evaluate((el) => getComputedStyle(el).transform);
@@ -40,8 +40,8 @@ test("photo working avatars show a visible ring while idle avatars stay plain", 
 
   const idle = page.locator(".avatar-idle");
   await expect(idle).toHaveAttribute("data-working", "false");
-  await expect(idle.locator(".rakazo-bot-avatar-ring")).toHaveCount(0);
-  await expect(idle.locator(".rakazo-bot-avatar-picture")).toHaveCSS("animation-name", "none");
+  await expect(idle.locator(".gbot-bot-avatar-ring")).toHaveCount(0);
+  await expect(idle.locator(".gbot-bot-avatar-picture")).toHaveCSS("animation-name", "none");
   await captureScreenshot(page, testInfo, "avatar-photo-working-and-idle");
 });
 
@@ -53,8 +53,8 @@ test("photo avatar animations stay still when reduced motion is enabled", async 
   await expect(avatar).toBeVisible();
   await expect(avatar).toHaveAttribute("data-working", "true");
 
-  const ring = avatar.locator(".rakazo-bot-avatar-ring");
-  const picture = avatar.locator(".rakazo-bot-avatar-picture");
+  const ring = avatar.locator(".gbot-bot-avatar-ring");
+  const picture = avatar.locator(".gbot-bot-avatar-picture");
   await expect(ring).toBeVisible();
   const snapshot = () =>
     Promise.all([
@@ -83,11 +83,11 @@ test("working studio shapes move their body like organic avatars, with no ring",
   await page.goto("/e2e/fixtures/avatar-motion.html");
   const shape = page.locator(".avatar-shape-working");
   await expect(shape).toHaveAttribute("data-working", "true");
-  await expect(page.locator(".rakazo-bot-avatar-ring")).toHaveCount(1);
-  await expect(shape.locator(".rakazo-mascot-avatar-body-working")).toHaveCSS("opacity", "1");
-  await expect(shape.locator(".rakazo-mascot-avatar-body-working")).toHaveCSS(
+  await expect(page.locator(".gbot-bot-avatar-ring")).toHaveCount(1);
+  await expect(shape.locator(".gbot-mascot-avatar-body-working")).toHaveCSS("opacity", "1");
+  await expect(shape.locator(".gbot-mascot-avatar-body-working")).toHaveCSS(
     "animation-name",
-    /rakazo-mascot-/,
+    /gbot-mascot-/,
   );
 });
 
@@ -103,7 +103,7 @@ test("organic avatars hold still while idle and stop working motion while offscr
       const states = (mode: string) =>
         [
           ...svg.querySelectorAll(
-            `.rakazo-mascot-avatar-body-${mode}, .rakazo-mascot-avatar-eyes-${mode}`,
+            `.gbot-mascot-avatar-body-${mode}, .gbot-mascot-avatar-eyes-${mode}`,
           ),
         ].flatMap((element) =>
           element
@@ -114,7 +114,7 @@ test("organic avatars hold still while idle and stop working motion while offscr
       return {
         clockPaused: svg.animationsPaused(),
         morphing: ["idle", "working"].filter((mode) =>
-          svg.querySelector(`.rakazo-mascot-avatar-body-${mode} animate`),
+          svg.querySelector(`.gbot-mascot-avatar-body-${mode} animate`),
         ),
         idle: [...new Set(states("idle"))],
         working: [...new Set(states("working"))],
@@ -136,7 +136,7 @@ test("organic avatars hold still while idle and stop working motion while offscr
   // The working morph joins the running svg clock instead of restarting it, and fades in.
   const handoff = await avatar.evaluate(async (svg: SVGSVGElement) => {
     const body = (mode: string) =>
-      svg.querySelector<SVGPathElement>(`.rakazo-mascot-avatar-body-${mode}`)!;
+      svg.querySelector<SVGPathElement>(`.gbot-mascot-avatar-body-${mode}`)!;
     const before = svg.getCurrentTime();
     svg.parentElement!.querySelector("button")!.click();
     await new Promise((resolve) => setTimeout(resolve, 0));

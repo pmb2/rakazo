@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MessageBlock, PageSectionAnchor } from "@rakazo/contracts";
-import { PAGE_RUNTIME_PATH, pageReply, pageReplyText, pageViewerDocument } from "@rakazo/core";
+import type { MessageBlock, PageSectionAnchor } from "@g-bot/contracts";
+import { PAGE_RUNTIME_PATH, pageReply, pageReplyText, pageViewerDocument } from "@g-bot/core";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createContext,

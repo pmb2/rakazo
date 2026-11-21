@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { isUnlistedCompatibleModel, toggleEnabledModelId } from "@rakazo/core";
+import { isUnlistedCompatibleModel, toggleEnabledModelId } from "@g-bot/core";
 import {
   Button,
   Checkbox,
@@ -8,7 +8,7 @@ import {
   Label,
   ListSearchInput,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import type { ReactNode } from "react";
 import { ModelHeadersEditor } from "../../components/models/ModelHeadersEditor";
 import { useListSearch } from "../../lib/use-list-search";

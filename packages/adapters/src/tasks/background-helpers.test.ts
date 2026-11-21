@@ -1,7 +1,7 @@
-import { runContinueJob } from "@rakazo/adapter-kit";
-import { settleRunSubagents } from "@rakazo/core";
-import type * as Db from "@rakazo/db";
-import { appendEventInTransaction, createThreadMessageInTransaction } from "@rakazo/db";
+import { runContinueJob } from "@g-bot/adapter-kit";
+import { settleRunSubagents } from "@g-bot/core";
+import type * as Db from "@g-bot/db";
+import { appendEventInTransaction, createThreadMessageInTransaction } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../runs/assembly/run-context.js";
 import type { ToolCall } from "../runs/tools/run-tool-gate.js";
@@ -10,7 +10,7 @@ import { fleetTools } from "../tools/builtin-fleet.tool-definition.js";
 import { returnHelperOutcome, startBackgroundHelper } from "./background-helpers.js";
 import { startedNote } from "./background-helpers.prompt.js";
 
-vi.mock("@rakazo/db", async (original) => ({
+vi.mock("@g-bot/db", async (original) => ({
   ...(await original<typeof Db>()),
   assertRunCanWriteHistory: vi.fn(async () => undefined),
   createThreadMessageInTransaction: vi.fn(async () => ({ id: "card" })),

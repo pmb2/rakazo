@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ORPCError } from "@orpc/client";
-import type { BillingStatus, ByokInterval, ByokTier, HeldCreditAmount } from "@rakazo/contracts";
+import type { BillingStatus, ByokInterval, ByokTier, HeldCreditAmount } from "@g-bot/contracts";
 import {
   ByokIntervalSchema,
   ByokTierSchema,
@@ -14,8 +14,8 @@ import {
   isCancelledTrial,
   MODEL_CREDIT_AMOUNTS,
   ModelCreditAmountSchema,
-} from "@rakazo/contracts";
-import { tierComputerDescription, tierComputerSummary } from "@rakazo/i18n/computer-usage";
+} from "@g-bot/contracts";
+import { tierComputerDescription, tierComputerSummary } from "@g-bot/i18n/computer-usage";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -43,8 +43,8 @@ import {
   SelectValue,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
-import { cn } from "@rakazo/ui-web/lib/utils";
+} from "@g-bot/ui-web";
+import { cn } from "@g-bot/ui-web/lib/utils";
 import { Check, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSignOut } from "../../lib/auth/sign-out";
@@ -482,7 +482,7 @@ export function CreditChoice({
         <AccountMenu disabled={pending} signingOut={signingOut} onLogOut={() => void logOut()} />
       )}
       <h1 className={cn("text-heading1 font-medium", tiers.length > 1 && "text-center")}>
-        <Trans>Choose how to use Rakazo</Trans>
+        <Trans>Choose how to use GBot</Trans>
       </h1>
       {tiers.length > 1 ? (
         <TierPlans
@@ -1063,7 +1063,7 @@ export function ModelCreditsSettings({
             })
           }
         >
-          <Trans>Use Rakazo credits</Trans>
+          <Trans>Use GBot credits</Trans>
         </Button>
       ) : null}
       {status.canManage && status.funding !== "byok" && (!recurring || status.cancelAtPeriodEnd) ? (

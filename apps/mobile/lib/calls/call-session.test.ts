@@ -1,14 +1,14 @@
-import type { AiConsentStatus, MessageBlock } from "@rakazo/contracts";
-import { AI_CONSENT_REQUIRED } from "@rakazo/contracts";
+import type { AiConsentStatus, MessageBlock } from "@g-bot/contracts";
+import { AI_CONSENT_REQUIRED } from "@g-bot/contracts";
 import {
   AiConsentBlocked,
   CALL_FAREWELL_TIMEOUT_MS,
   callIdFromClientNonce,
   ensureAiDataConsent,
   INTERIM_BARGE_IN_MS,
-} from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
+} from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hapticImpact, hapticSuccess } from "../native/haptics";
 
@@ -3107,7 +3107,7 @@ describe("mobile call on a session change", () => {
     // organization's Space, which changes no session generation.
     vi.mocked(captureApiRequestContext).mockImplementation(async () => ({
       apiBase: "https://api.example.test",
-      headers: { "x-rakazo-space-id": "space-b" },
+      headers: { "x-gbot-space-id": "space-b" },
       sessionGeneration: currentSessionGeneration(),
     }));
     const fake = fakes();
@@ -3119,7 +3119,7 @@ describe("mobile call on a session change", () => {
         botName: "Ada",
         requestContext: {
           apiBase: "https://api.example.test",
-          headers: { "x-rakazo-space-id": "space-a" },
+          headers: { "x-gbot-space-id": "space-a" },
           sessionGeneration: currentSessionGeneration(),
         },
       },
@@ -3141,7 +3141,7 @@ describe("mobile call on a session change", () => {
       .mocked(rpc)
       .mock.calls.map(([path, , options]) => [
         path,
-        options?.requestContext?.headers["x-rakazo-space-id"],
+        options?.requestContext?.headers["x-gbot-space-id"],
       ]);
     expect(sent).toEqual([
       ["threads/send", "space-a"],

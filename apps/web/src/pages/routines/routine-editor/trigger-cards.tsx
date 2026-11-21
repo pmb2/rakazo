@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Routine, RoutineEmailSenders } from "@rakazo/contracts";
-import { ROUTINE_WATCH_MIN_MINUTES } from "@rakazo/contracts";
+import type { Routine, RoutineEmailSenders } from "@g-bot/contracts";
+import { ROUTINE_WATCH_MIN_MINUTES } from "@g-bot/contracts";
 import {
   Button,
   DropdownMenu,
@@ -11,7 +11,7 @@ import {
   OptionSelect,
   Switch,
   Textarea,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import {
   Check,
   Copy,

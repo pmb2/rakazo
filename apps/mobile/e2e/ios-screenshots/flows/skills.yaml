@@ -1,20 +1,20 @@
-appId: com.rakazo.app
+appId: com.gbot.app
 name: Skills
 ---
 - runFlow:
     file: ../subflows/sign-in.yaml
     env:
-      RAKAZO_ACTIVE_EMAIL: ${RAKAZO_SCREENSHOT_EMAIL}
-- openLink: "rakazo:///skills"
+      GBOT_ACTIVE_EMAIL: ${GBOT_SCREENSHOT_EMAIL}
+- openLink: "gbot:///skills"
 - extendedWaitUntil:
     visible: ".*Review Kit.*"
     timeout: 20000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 01-skills
-- tapOn: "Rakazo"
+- tapOn: "GBot"
 - extendedWaitUntil:
-    visible: ".*name: Rakazo.*"
+    visible: ".*name: GBot.*"
     timeout: 15000
 - waitForAnimationToEnd:
     timeout: 3000
@@ -27,7 +27,7 @@ name: Skills
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 03-new-skill
-- openLink: "rakazo:///skills"
+- openLink: "gbot:///skills"
 - tapOn: ".*Review Kit.*"
 - extendedWaitUntil:
     visible: ".*Install.*|.*Add.*"
@@ -35,7 +35,7 @@ name: Skills
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 04-plugin
-- openLink: "rakazo:///bot-templates"
+- openLink: "gbot:///bot-templates"
 - extendedWaitUntil:
     visible: "Morning briefing"
     timeout: 15000

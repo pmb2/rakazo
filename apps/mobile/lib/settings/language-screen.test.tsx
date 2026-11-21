@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import { APP_LOCALE_LABELS } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import { APP_LOCALE_LABELS } from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { setItemAsync } from "expo-secure-store";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -18,13 +18,13 @@ import { resumeLiveNotifications } from "../notifications/live-notifications";
 vi.mock("../layout/side-insets", () => ({ useSideInsets: () => ({}) }));
 const scope = vi.hoisted(() => ({ spaceId: "space-1" }));
 vi.mock("../api/api", () => ({
-  currentApiBase: () => "https://rakazo.test",
+  currentApiBase: () => "https://gbot.test",
   rpc: vi.fn(async () => ({})),
   selectedSpaceId: () => scope.spaceId,
   captureApiRequestContext: async (spaceId: string | null = scope.spaceId) => ({
-    apiBase: "https://rakazo.test",
+    apiBase: "https://gbot.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-gbot-space-id": spaceId } : {},
   }),
 }));
 vi.mock("../api/session", () => ({
@@ -77,9 +77,9 @@ vi.mock("react-native", () => {
 /** What every write carries: the server, session and space its save was started in. */
 const pinned = {
   requestContext: {
-    apiBase: "https://rakazo.test",
+    apiBase: "https://gbot.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": "space-1" },
+    headers: { "x-gbot-space-id": "space-1" },
   },
 };
 let container: HTMLDivElement;
@@ -147,7 +147,7 @@ it.each(["ru", "de", "zh-TW"] as const)(
       await vi.mocked(i18n.setUiLocale).mock.results[0]!.value;
     });
     expect(i18n.getActiveUiLocale()).toBe(locale);
-    expect(resumeLiveNotifications).toHaveBeenCalledWith("https://rakazo.test", "token", "space-1");
+    expect(resumeLiveNotifications).toHaveBeenCalledWith("https://gbot.test", "token", "space-1");
     expect(rpc).toHaveBeenCalledExactlyOnceWith("preferences/update", { locale }, pinned);
     expectSelected(APP_LOCALE_LABELS[locale]);
     expect(row("English").getAttribute("aria-pressed")).toBe("false");

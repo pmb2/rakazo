@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { PageIcon } from "@rakazo/chat-ui/native";
-import type { MessageBlock, PageDetail } from "@rakazo/contracts";
-import { pageCardSuperseded } from "@rakazo/core";
-import { pageSharingLabel } from "@rakazo/i18n/page-review";
+import { PageIcon } from "@g-bot/chat-ui/native";
+import type { MessageBlock, PageDetail } from "@g-bot/contracts";
+import { pageCardSuperseded } from "@g-bot/core";
+import { pageSharingLabel } from "@g-bot/i18n/page-review";
 import { useRouter } from "expo-router";
 import { createContext, useContext, useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";

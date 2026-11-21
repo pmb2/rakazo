@@ -1,19 +1,19 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@g-bot/adapter-kit";
 import {
   pageRevisionAuthorized,
   pageRevisionJob,
   pageRevisionRequestSelect,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   canPageRequestRevision,
   IsolationError,
   pageRevisionPendingCutoff,
   signalPage,
   verifiedPageAccount,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { RouterDeps } from "../router.js";
 import { readPageReview, StalePageReviewError, writePageReview } from "./page-collaboration.js";
 

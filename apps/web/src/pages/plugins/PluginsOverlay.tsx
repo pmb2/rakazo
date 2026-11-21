@@ -5,16 +5,16 @@ import type {
   IntegrationCatalogResult,
   IntegrationCatalogSurface,
   McpSourcePreset,
-} from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@rakazo/contracts";
-import type { connectedAppMarks } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@g-bot/contracts";
+import type { connectedAppMarks } from "@g-bot/core";
 import {
   CONNECTION_CATALOG_PAGE_SIZE,
   catalogItemKey,
   customMcpServerInput,
   installedPluginParts,
   managedAppFor,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Button,
   Dialog,
@@ -28,7 +28,7 @@ import {
   DropdownMenuTrigger,
   Input,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ChevronDown, ChevronRight, LayoutTemplate, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { IntegrationSetup } from "../../components/integrations/IntegrationSetup";

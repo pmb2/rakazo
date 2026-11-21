@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { McpOAuthBroker, McpOAuthSummary, McpStdioPolicy } from "@rakazo/adapters";
+import type { McpOAuthBroker, McpOAuthSummary, McpStdioPolicy } from "@g-bot/adapters";
 import {
   assertNoMcpEndpointCredential,
   assertSafeRemoteUrl,
@@ -8,12 +8,12 @@ import {
   mcpStdioRefusal,
   recordMcpServerHealth,
   removeMcpServerInTransaction,
-} from "@rakazo/adapters";
-import type { Actor, McpServer, McpServerConfigInput } from "@rakazo/contracts";
-import { ConnectionSetupError, mcpOAuthEnvReferences } from "@rakazo/contracts";
-import type { McpServer as McpServerRow, Prisma } from "@rakazo/db";
-import { assertNameFreeWhereAvailable, itemSecretIn, spaceAvailability } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import type { Actor, McpServer, McpServerConfigInput } from "@g-bot/contracts";
+import { ConnectionSetupError, mcpOAuthEnvReferences } from "@g-bot/contracts";
+import type { McpServer as McpServerRow, Prisma } from "@g-bot/db";
+import { assertNameFreeWhereAvailable, itemSecretIn, spaceAvailability } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { isAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";

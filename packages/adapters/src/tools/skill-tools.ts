@@ -1,4 +1,4 @@
-import type { SkillRecord, SkillSource } from "@rakazo/core";
+import type { SkillRecord, SkillSource } from "@g-bot/core";
 import {
   buildSkillMd,
   findSkillByName,
@@ -6,8 +6,8 @@ import {
   mergeBuiltinSkills,
   parseSkillMd,
   renameRoutineSkillMentions,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -16,7 +16,7 @@ import {
   NameTakenError,
   runAsSystemInTransaction,
   spaceAvailability,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { BUILTIN_AGENT_SKILLS } from "./builtin-skills.prompt.js";
 
 export const SKILL_TOOL_NAMES = new Set([

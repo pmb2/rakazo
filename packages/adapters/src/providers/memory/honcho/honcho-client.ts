@@ -1,5 +1,5 @@
-import { truncateUtf8 } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { truncateUtf8 } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import type { LocalServiceConnection } from "../../../network/local-service-endpoint.js";
 import { fetchLocalService } from "../../../network/local-service-endpoint.js";
 import { readBodyCapped } from "../../../web/web-ssrf.js";

@@ -1,5 +1,5 @@
-import type { IntegrationCatalogResult } from "@rakazo/contracts";
-import { McpRemoteEndpointSchema } from "@rakazo/contracts";
+import type { IntegrationCatalogResult } from "@g-bot/contracts";
+import { McpRemoteEndpointSchema } from "@g-bot/contracts";
 
 export type SignInMcpServer = { name: string; endpoint: string };
 

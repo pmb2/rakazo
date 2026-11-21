@@ -5,10 +5,10 @@ import type {
   Me,
   Space,
   SpaceMemoryConfig,
-} from "@rakazo/contracts";
-import { parseLabs } from "@rakazo/contracts";
-import type { connectedAppMarks } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+} from "@g-bot/contracts";
+import { parseLabs } from "@g-bot/contracts";
+import type { connectedAppMarks } from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
 import type { RefObject } from "react";
 import { lazyOverlay } from "../../components/ErrorBoundary";
 import { setLabs } from "../../lib/bootstrap";

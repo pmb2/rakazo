@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
-import type { ModelMark } from "@rakazo/core";
-import { botModelState, modelOptionKey } from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+import type { ModelMark } from "@g-bot/core";
+import { botModelState, modelOptionKey } from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import { useRouter } from "expo-router";
 import { useSyncExternalStore } from "react";
 import type { MobileMe, MobileModel, MobileModelCredential } from "../api/mobile-types";

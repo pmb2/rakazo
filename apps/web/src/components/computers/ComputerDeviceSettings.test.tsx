@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import type { RakazoDesktop } from "@rakazo/contracts";
-import { flush } from "@rakazo/core/test-async";
+import type { GBotDesktop } from "@g-bot/contracts";
+import { flush } from "@g-bot/core/test-async";
 import { QueryClient } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -19,7 +19,7 @@ vi.mock("@lingui/react/macro", () => ({
   }),
   Trans: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@g-bot/ui-web", () => ({
   Button: ({
     variant: _variant,
     size: _size,
@@ -77,7 +77,7 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   host.remove();
-  delete window.rakazoDesktop;
+  delete window.gbotDesktop;
   if (window.location.href !== initialDocument) pointDocumentAt(initialDocument);
   vi.unstubAllGlobals();
 });
@@ -85,8 +85,8 @@ afterEach(async () => {
 const laptop = { deviceId: "d1", name: "Laptop", connected: true };
 const desk = { deviceId: "d2", name: "Desk PC", connected: false };
 
-function desktopWith(device: NonNullable<RakazoDesktop["device"]>) {
-  window.rakazoDesktop = { platform: "darwin", device } as RakazoDesktop;
+function desktopWith(device: NonNullable<GBotDesktop["device"]>) {
+  window.gbotDesktop = { platform: "darwin", device } as GBotDesktop;
 }
 
 /** The web build compiles macros onto the real hook, which throws without this provider. */
@@ -212,11 +212,11 @@ it("turns this computer on and off for the app-managed local server", async () =
     }),
     onConfigure: () => () => undefined,
   };
-  window.rakazoDesktop = {
+  window.gbotDesktop = {
     platform: "darwin",
     computer,
     device: { state: async () => null, setAllowed: vi.fn() },
-  } as unknown as RakazoDesktop;
+  } as unknown as GBotDesktop;
   await renderSettings();
   const toggle = host.querySelector<HTMLInputElement>('[data-testid="this-computer-toggle"]')!;
   expect(toggle.checked).toBe(false);
@@ -236,11 +236,11 @@ it("stays hidden on a server that does not run bots on this computer", async () 
     canChooseHostComputer: false,
     computerHost: null,
   } as Awaited<ReturnType<typeof rpc.me>>);
-  window.rakazoDesktop = {
+  window.gbotDesktop = {
     platform: "darwin",
     computer: { managesHostChoice: true },
     device: { state: async () => null },
-  } as unknown as RakazoDesktop;
+  } as unknown as GBotDesktop;
   await renderSettings();
   expect(host.innerHTML).toBe("");
 });
@@ -260,11 +260,11 @@ it("keeps the local switch when a later profile read fails", async () => {
     }),
     onConfigure: () => () => undefined,
   };
-  window.rakazoDesktop = {
+  window.gbotDesktop = {
     platform: "darwin",
     computer,
     device: { state: async () => null, setAllowed: vi.fn() },
-  } as unknown as RakazoDesktop;
+  } as unknown as GBotDesktop;
   await renderSettings();
   await act(async () =>
     host.querySelector<HTMLInputElement>('[data-testid="this-computer-toggle"]')!.click(),

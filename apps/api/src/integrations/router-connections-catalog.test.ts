@@ -1,5 +1,5 @@
 import { createRouterClient } from "@orpc/server";
-import type { PrismaClient } from "@rakazo/db";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router-test-support.js";
@@ -35,7 +35,7 @@ function catalogClient(messaging: RouterDeps["messaging"]) {
         actor: {
           spaceId: "workspace-1",
           userId: "user-1",
-          email: "user@rakazo.test",
+          email: "user@gbot.test",
           isDeploymentOwner: true,
         },
       } as never,

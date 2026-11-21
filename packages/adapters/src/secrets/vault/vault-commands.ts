@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { BotSecretDestination } from "@rakazo/contracts";
-import { commandVariableName, commandVariableProblem } from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { BotSecretDestination } from "@g-bot/contracts";
+import { commandVariableName, commandVariableProblem } from "@g-bot/contracts";
+import { mapConcurrent } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import { isCommandCredential } from "../bot-secret-destination.js";
 import type { BotSecretScope, VaultItemUse } from "./vault-access.js";
 import {

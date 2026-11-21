@@ -1,12 +1,12 @@
-import type { MeetingCalendarService, PushTokenStore } from "@rakazo/adapters";
-import type { DirectoryAccountChange } from "@rakazo/auth";
-import type { PrismaClient, SpaceDeparture, ThreadEvents } from "@rakazo/db";
+import type { MeetingCalendarService, PushTokenStore } from "@g-bot/adapters";
+import type { DirectoryAccountChange } from "@g-bot/auth";
+import type { PrismaClient, SpaceDeparture, ThreadEvents } from "@g-bot/db";
 import {
   cancelDeactivatedAccountRuns,
   leaveInvitedSpaces,
   recordSecurityEvent,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { DeviceStore } from "../auth/user-devices.js";
 import { revokeUserDevices } from "../auth/user-devices.js";
 

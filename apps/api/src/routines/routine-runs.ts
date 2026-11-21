@@ -1,9 +1,9 @@
 import { ORPCError } from "@orpc/server";
-import type { Actor, RoutineHistory, RoutineRun, RoutineRunCursor } from "@rakazo/contracts";
-import { ROUTINE_HISTORY_PAGE_SIZE } from "@rakazo/contracts";
-import { runFailureError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { Prisma } from "@rakazo/db";
+import type { Actor, RoutineHistory, RoutineRun, RoutineRunCursor } from "@g-bot/contracts";
+import { ROUTINE_HISTORY_PAGE_SIZE } from "@g-bot/contracts";
+import { runFailureError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { Prisma } from "@g-bot/db";
 
 export async function listRoutineRuns(
   prisma: PrismaClient,

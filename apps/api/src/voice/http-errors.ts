@@ -1,12 +1,12 @@
 import { ORPCError } from "@orpc/server";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { NoVoiceConfigured } from "@rakazo/adapters";
-import type { VoiceAccountErrorCode } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { IsolationError } from "@rakazo/db";
-import { getLogContext, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+import { VoiceAccountError } from "@g-bot/adapter-kit";
+import { NoVoiceConfigured } from "@g-bot/adapters";
+import type { VoiceAccountErrorCode } from "@g-bot/contracts";
+import { ConnectionSetupError } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { IsolationError } from "@g-bot/db";
+import { getLogContext, getLogger } from "@g-bot/logging";
+import { markExpectedFailure } from "@g-bot/logging/hono";
 import type { Context } from "hono";
 import { clientErrorStatus } from "../client-error-status.js";
 

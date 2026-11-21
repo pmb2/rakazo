@@ -1,4 +1,4 @@
-import type { PageVisibility } from "@rakazo/contracts";
+import type { PageVisibility } from "@g-bot/contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../assembly/run-context.js";
 

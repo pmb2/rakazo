@@ -3,8 +3,8 @@ import {
   isSignInRetryRequest,
   isTransientModelError,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { CatalogReads, PiOAuthPersist } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import type { CatalogReads, PiOAuthPersist } from "@g-bot/adapters";
 import {
   assertModelProviderAllowed,
   compatibleEndpointPreset,
@@ -22,17 +22,17 @@ import {
   storedOpenAiCompatibleProbeHeaders,
   storedOpenAiCompatibleProbeKey,
   UNAVAILABLE_MODEL_FOR_AUTH_MESSAGE,
-} from "@rakazo/adapters";
-import type { Actor, ModelCredential, ThinkingLevel } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, ModelCredential, ThinkingLevel } from "@g-bot/contracts";
 import {
   backupChoiceKey,
   ConnectionSetupError,
   canonicalPiProviderId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,
-} from "@rakazo/contracts";
-import { ClientError, clampCatalogThinkingLevel } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ClientError, clampCatalogThinkingLevel } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   appliedModelRole,
   comparePreferenceOrder,
@@ -49,9 +49,9 @@ import {
   updateModelRole,
   withTransactionRetry,
   writeModelRole,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
+import { markExpectedFailure } from "@g-bot/logging/hono";
 import { assertCompatibleDefaultChange } from "../bots/model-pins.js";
 import { mayUsePrivateEndpoint } from "../integrations/mcp-servers.js";
 import {
@@ -70,6 +70,7 @@ import {
   saveConnectionModelSettings,
   throwIfAborted,
 } from "../models/model-credentials.js";
+import { buildModelSuggestions, SUGGESTION_WINDOW_DAYS } from "../models/model-suggestions.js";
 import type { RouterContext } from "./context.js";
 
 /** A secret store outage is answered as one the member waits out; any other failure is unchanged. */
@@ -154,6 +155,17 @@ export function modelsRoutes(ctx: RouterContext) {
     models: {
       list: authed.models.list.handler(async ({ context }) =>
         withServingConnections(context.actor, await chatCatalog(context.actor)),
+      ),
+      suggested: authed.models.suggested.handler(async ({ context }) =>
+        buildModelSuggestions(
+          deps.prisma,
+          context.actor.userId,
+          await chatCatalog(context.actor),
+        ).then((suggestions) => ({
+          checkedAt: new Date().toISOString(),
+          windowDays: SUGGESTION_WINDOW_DAYS,
+          suggestions,
+        })),
       ),
       credentials: authed.models.credentials.handler(async ({ context }) => {
         const [rows, main] = await Promise.all([

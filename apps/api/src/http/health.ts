@@ -1,5 +1,5 @@
-import { isPrivateNetworkAddress } from "@rakazo/contracts/network-host";
-import { logSinkHealth } from "@rakazo/logging";
+import { isPrivateNetworkAddress } from "@g-bot/contracts/network-host";
+import { logSinkHealth } from "@g-bot/logging";
 import { Hono } from "hono";
 import { socketPeer } from "./socket-peer.js";
 

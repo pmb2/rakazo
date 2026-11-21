@@ -1,13 +1,13 @@
-import type { BillingSubscriptionSnapshot } from "@rakazo/adapter-kit";
-import type { AnalyticsEvent, ByokInterval } from "@rakazo/contracts";
+import type { BillingSubscriptionSnapshot } from "@g-bot/adapter-kit";
+import type { AnalyticsEvent, ByokInterval } from "@g-bot/contracts";
 import {
   BYOK_TIERS,
   ByokTierSchema,
   byokTierPriceCents,
   sandboxAllowanceHours,
-} from "@rakazo/contracts";
-import type { BillingAccount } from "@rakazo/db";
-import { hasBillingAccess, needsBillingPortal } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { BillingAccount } from "@g-bot/db";
+import { hasBillingAccess, needsBillingPortal } from "@g-bot/db";
 
 /**
  * Only the own-key plan has a trial: credits are resold at cost. An organization that has

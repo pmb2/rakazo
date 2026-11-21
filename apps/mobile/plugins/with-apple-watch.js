@@ -3,7 +3,7 @@ const path = require("node:path");
 const { IOSConfig, withAppDelegate, withXcodeProject } = require("expo/config-plugins");
 const { addPbxGroupWithOwnFiles } = require("./pbx-group");
 
-const TARGET = "RakazoWatch";
+const TARGET = "GBotWatch";
 const WATCH = path.join(__dirname, "..", "ios-watch");
 const RELAY = path.join(__dirname, "..", "native", "watch");
 const SHARED = "WatchExchange.swift";
@@ -65,7 +65,7 @@ function addWatchTarget(project, root, name, config) {
     project.addBuildPhase([], "PBXFrameworksBuildPhase", "Frameworks", uuid);
     project.addBuildPhase(["WatchAssets.xcassets"], "PBXResourcesBuildPhase", "Resources", uuid);
   }
-  for (const filepath of [SHARED, "RakazoWatch.swift"]) {
+  for (const filepath of [SHARED, "GBotWatch.swift"]) {
     IOSConfig.XcodeUtils.addBuildSourceFileToGroup({
       filepath,
       groupName: TARGET,

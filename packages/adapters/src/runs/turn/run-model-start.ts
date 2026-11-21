@@ -1,10 +1,10 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { isModelCredentialRejected } from "@rakazo/adapter-kit";
-import type { ModelRoleChoice } from "@rakazo/contracts";
-import { creditOfferingFromConnectionId, modelRoleConnectionId } from "@rakazo/contracts";
-import { MISSING_MODEL_RUN_ERROR, MODEL_ACCESS_REQUIRED_RUN_ERROR } from "@rakazo/core";
-import { memberHasModelAccess } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { isModelCredentialRejected } from "@g-bot/adapter-kit";
+import type { ModelRoleChoice } from "@g-bot/contracts";
+import { creditOfferingFromConnectionId, modelRoleConnectionId } from "@g-bot/contracts";
+import { MISSING_MODEL_RUN_ERROR, MODEL_ACCESS_REQUIRED_RUN_ERROR } from "@g-bot/core";
+import { memberHasModelAccess } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { HostedModelCreditsRequiredError } from "../../models/credits/model-credit-observer.js";
 import type { DeploymentModelDefaults } from "../../models/model-roles.js";
 import { effectiveModelRole } from "../../models/model-roles.js";

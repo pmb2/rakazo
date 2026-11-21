@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
-import type { MeetingPlatform, MeetingStatus } from "@rakazo/contracts";
-import { meetingPlatformNames } from "@rakazo/core";
+import type { MeetingPlatform, MeetingStatus } from "@g-bot/contracts";
+import { meetingPlatformNames } from "@g-bot/core";
 
 export function meetingPlatformLabel(platform: MeetingPlatform): string {
   return meetingPlatformNames[platform];

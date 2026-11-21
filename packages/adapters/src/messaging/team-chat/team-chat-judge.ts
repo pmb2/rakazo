@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import type { AgentRunModel, AgentRuntime, SecretStore } from "@rakazo/adapter-kit";
-import { redactSecrets } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { findModelCredential, recordUsage } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentRunModel, AgentRuntime, SecretStore } from "@g-bot/adapter-kit";
+import { redactSecrets } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { findModelCredential, recordUsage } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import {
   approvedModelCreditOffering,
   modelCreditOfferings,

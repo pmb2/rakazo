@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { SearchHit } from "@rakazo/contracts";
-import { SEARCH_QUERY_MAX_LENGTH } from "@rakazo/contracts";
+import type { SearchHit } from "@g-bot/contracts";
+import { SEARCH_QUERY_MAX_LENGTH } from "@g-bot/contracts";
 import { act, createElement } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";

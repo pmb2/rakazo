@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ConnectionModel } from "@rakazo/core";
+import type { ConnectionModel } from "@g-bot/core";
 import { useEffect } from "react";
 import { AccessibilityInfo } from "react-native";
 import { useListSearch } from "../../lib/search/use-list-search";

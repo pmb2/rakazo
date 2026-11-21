@@ -1,7 +1,7 @@
-import type { TextDirection } from "@rakazo/core/text-direction";
-import { textDirectionForLocale } from "@rakazo/core/text-direction";
-import { translate } from "@rakazo/core/translate";
-import { matchUiLocale } from "@rakazo/core/ui-locale";
+import type { TextDirection } from "@g-bot/core/text-direction";
+import { textDirectionForLocale } from "@g-bot/core/text-direction";
+import { translate } from "@g-bot/core/translate";
+import { matchUiLocale } from "@g-bot/core/ui-locale";
 import { DE_MESSAGES } from "./locales/de.js";
 import { ES_MESSAGES } from "./locales/es.js";
 import { FR_MESSAGES } from "./locales/fr.js";

@@ -1,11 +1,11 @@
 import path from "node:path";
-import type { AdapterContext, ComputerRef, SandboxProvider } from "@rakazo/adapter-kit";
-import { isSandboxProviderOutage, SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import type { ComputerMode } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
-import { redactSecrets } from "@rakazo/core";
-import { PLOT_TOOL_GUIDE, searchChartCatalog } from "@rakazo/core/plot-catalog";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, ComputerRef, SandboxProvider } from "@g-bot/adapter-kit";
+import { isSandboxProviderOutage, SandboxFileTooLargeError } from "@g-bot/adapter-kit";
+import type { ComputerMode } from "@g-bot/contracts";
+import { ATTACHMENT_MAX_BYTES } from "@g-bot/contracts";
+import { redactSecrets } from "@g-bot/core";
+import { PLOT_TOOL_GUIDE, searchChartCatalog } from "@g-bot/core/plot-catalog";
+import { getLogger } from "@g-bot/logging";
 import { JSDOM } from "jsdom";
 import {
   displayBotWorkspacePath,

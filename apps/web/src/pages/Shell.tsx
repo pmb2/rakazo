@@ -5,8 +5,8 @@ import type {
   SpaceMemoryConfig,
   ThreadMessage,
   VoiceStatus,
-} from "@rakazo/contracts";
-import { DEFAULT_NEW_BOT_AVATAR_SET, hasLab } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { DEFAULT_NEW_BOT_AVATAR_SET, hasLab } from "@g-bot/contracts";
 import {
   activeThreadRuns,
   answerableAskMessageIds,
@@ -22,10 +22,10 @@ import {
   newClientId,
   otherAuthor,
   workingRoutineName,
-} from "@rakazo/core";
-import type { GroupAvatarMember } from "@rakazo/ui-web";
-import { Button } from "@rakazo/ui-web";
-import { useIsMobile } from "@rakazo/ui-web/hooks/use-mobile";
+} from "@g-bot/core";
+import type { GroupAvatarMember } from "@g-bot/ui-web";
+import { Button } from "@g-bot/ui-web";
+import { useIsMobile } from "@g-bot/ui-web/hooks/use-mobile";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import {

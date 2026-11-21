@@ -7,7 +7,7 @@ import type {
   MessageReaction,
   ThreadMessage,
   ThreadSnapshot,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   attachmentMaxBytes,
   attachmentMaxCount,
@@ -15,8 +15,8 @@ import {
   isAttachmentImageMimeType,
   messageTextFits,
   THREAD_MESSAGE_TEXT_MAX_LENGTH,
-} from "@rakazo/contracts";
-import type { ComposerMention } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ComposerMention } from "@g-bot/core";
 import {
   applyThreadSendReceipt,
   attachmentsForThread,
@@ -24,7 +24,7 @@ import {
   isImageInputConfirmation,
   newClientId,
   resolveComposerSendPlan,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { readSeenRunErrorIds, rememberSeenRunErrorId } from "../../../lib/chat/run-error-storage";

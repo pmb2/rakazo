@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { BLOCKED_ITEM_ANSWER, UNCHOSEN_ITEM_ANSWER } from "@rakazo/contracts";
+import { BLOCKED_ITEM_ANSWER, UNCHOSEN_ITEM_ANSWER } from "@g-bot/contracts";
 import type { CSSProperties, ReactNode, Ref } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";
@@ -158,7 +158,7 @@ vi.mock("../native/native-switch", () => ({
   ),
 }));
 
-import type { LoginFieldInput } from "@rakazo/contracts";
+import type { LoginFieldInput } from "@g-bot/contracts";
 import { resetI18nForTests } from "../../lib/i18n/i18n";
 import { SecretAskSheet } from "./secret-ask-sheet";
 

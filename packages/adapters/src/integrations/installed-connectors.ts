@@ -6,12 +6,12 @@ import type {
   ConnectorProvider,
   ConnectorTool,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { McpSourcePreset } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { cancelResponseBody } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { availableInSpace, itemSecretIn } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import type { McpSourcePreset } from "@g-bot/contracts";
+import { ConnectionSetupError } from "@g-bot/contracts";
+import { cancelResponseBody } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { availableInSpace, itemSecretIn } from "@g-bot/db";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 import { readMcpApp } from "../mcp/mcp-app.js";

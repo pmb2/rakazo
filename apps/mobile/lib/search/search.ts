@@ -1,6 +1,6 @@
-import type { SearchHit } from "@rakazo/contracts";
-import { SEARCH_QUERY_MAX_LENGTH } from "@rakazo/contracts";
-import { sliceWellFormed } from "@rakazo/core";
+import type { SearchHit } from "@g-bot/contracts";
+import { SEARCH_QUERY_MAX_LENGTH } from "@g-bot/contracts";
+import { sliceWellFormed } from "@g-bot/core";
 import { rpc } from "../api/api";
 
 /** The exact query the server receives after trimming and safely cutting the raw input. */

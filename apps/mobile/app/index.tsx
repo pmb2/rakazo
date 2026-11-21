@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { SpaceBot, SpaceGroup } from "@rakazo/contracts";
-import { accountDisplay, chatSnoozed } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { SpaceBot, SpaceGroup } from "@g-bot/contracts";
+import { accountDisplay, chatSnoozed } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Href } from "expo-router";
 import {
   Redirect,

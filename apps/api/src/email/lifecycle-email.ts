@@ -1,8 +1,8 @@
-import type { JobPublisher, TransactionalEmail } from "@rakazo/adapter-kit";
-import { lifecycleEmailJob } from "@rakazo/adapter-kit";
-import { agentImportEmail, emailLocale, modelConnectionEmail } from "@rakazo/auth";
-import type { LifecycleEmailKind } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { JobPublisher, TransactionalEmail } from "@g-bot/adapter-kit";
+import { lifecycleEmailJob } from "@g-bot/adapter-kit";
+import { agentImportEmail, emailLocale, modelConnectionEmail } from "@g-bot/auth";
+import type { LifecycleEmailKind } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import { unsubscribeUrl } from "./marketing-email.js";
 
 /** How long after a plan starts the model-connection mail is due. */

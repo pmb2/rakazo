@@ -1,6 +1,6 @@
-import type { AppBootstrap, LabFeature, Me } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES, attachmentMaxBytes, parseLabs } from "@rakazo/contracts";
-import { displayIdentityResult } from "@rakazo/core";
+import type { AppBootstrap, LabFeature, Me } from "@g-bot/contracts";
+import { ATTACHMENT_MAX_BYTES, attachmentMaxBytes, parseLabs } from "@g-bot/contracts";
+import { displayIdentityResult } from "@g-bot/core";
 import { initialBootstrapTarget } from "./bootstrap-target";
 import { identityLabels } from "./bots/identity-display";
 import { markOnce } from "./platform/performance";
@@ -39,7 +39,7 @@ let primedBootstrap: {
 
 const initialTarget = initialBootstrapTarget(
   window.location.pathname,
-  Boolean(window.rakazoDesktop),
+  Boolean(window.gbotDesktop),
 );
 if (initialTarget) {
   const { botId, groupId } = initialTarget;

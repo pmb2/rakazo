@@ -1,8 +1,8 @@
-import type { Actor, Bot } from "@rakazo/contracts";
-import { BOT_COLOR_LIST } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { Actor, Bot } from "@g-bot/contracts";
+import { BOT_COLOR_LIST } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { runAsSystem } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 
 const FIRST_BOT_NAME = "Chief";
 /** Also the key earlier web clients created it with, so their Chief is found, never duplicated. */

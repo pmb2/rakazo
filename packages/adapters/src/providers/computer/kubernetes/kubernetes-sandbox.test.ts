@@ -3,10 +3,10 @@ import { link, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { Exec, V1Pod } from "@kubernetes/client-node";
-import type { AdapterContext, ComputerRef, ProcessEvent } from "@rakazo/adapter-kit";
-import { shellQuote } from "@rakazo/core/node/desktop-runtime";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { AdapterContext, ComputerRef, ProcessEvent } from "@g-bot/adapter-kit";
+import { shellQuote } from "@g-bot/core/node/desktop-runtime";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { encodeTarEntry, TarReader } from "../../../computers/sandbox/exec-computer.js";
 import { isSandboxGoneError } from "../../../computers/sandbox/sandbox-errors.js";
@@ -103,7 +103,7 @@ describe("KubernetesSandboxProvider", () => {
       expect(failure).toMatchObject({ message: "Kubernetes computer pod no longer exists" });
       expect((failure as Error).cause).toBe(reason);
       expect(readNamespacedPod).toHaveBeenCalledWith(
-        { name: "pod", namespace: "rakazo-sandboxes" },
+        { name: "pod", namespace: "gbot-sandboxes" },
         expect.anything(),
       );
     });
@@ -186,9 +186,9 @@ describe("KubernetesSandboxProvider", () => {
       metadata: {
         annotations: { "example.test/policy": "sandbox" },
         labels: {
-          "app.kubernetes.io/name": "rakazo-computer",
+          "app.kubernetes.io/name": "gbot-computer",
           "example.test/tier": "computer",
-          "rakazo-bot-id": "bot-a",
+          "gbot-bot-id": "bot-a",
         },
       },
       spec: {
@@ -258,7 +258,7 @@ describe("KubernetesSandboxProvider", () => {
       { type: "exit", code: 7 },
     ]);
     expect(exec).toHaveBeenCalledWith(
-      "rakazo-sandboxes",
+      "gbot-sandboxes",
       "pod",
       "computer",
       expect.arrayContaining(["TEST_VALUE=value", "OLD_VALUE", "printf", "done"]),
@@ -271,7 +271,7 @@ describe("KubernetesSandboxProvider", () => {
   });
 
   it("attaches the controlled terminal without replacing the bot run screen fence", async () => {
-    const exec = successfulExec("RAKAZO_DESKTOP=0:view-token\n");
+    const exec = successfulExec("GBOT_DESKTOP=0:view-token\n");
     const provider = providerFor({}, exec);
 
     await provider.connectTerminal(
@@ -295,7 +295,7 @@ describe("KubernetesSandboxProvider", () => {
     });
     const result = await provider.provision({ botId: "bot-a", homePath: "/unused" }, context);
     expect(result.fresh).toBe(false);
-    expect(result.providerRef).toMatch(/^rakazo-bot-a-/);
+    expect(result.providerRef).toMatch(/^gbot-bot-a-/);
     expect(create).not.toHaveBeenCalled();
   });
 
@@ -315,7 +315,7 @@ describe("KubernetesSandboxProvider", () => {
     const read = vi
       .fn()
       .mockRejectedValueOnce(Object.assign(new Error("missing"), { code: 404 }))
-      .mockResolvedValue({ ...readyPod, metadata: { labels: { "rakazo-bot-id": "bot-b" } } });
+      .mockResolvedValue({ ...readyPod, metadata: { labels: { "gbot-bot-id": "bot-b" } } });
     const create = vi.fn().mockRejectedValue(Object.assign(new Error("conflict"), { code: 409 }));
     const provider = providerFor({ readNamespacedPod: read, createNamespacedPod: create });
     await expect(
@@ -326,8 +326,8 @@ describe("KubernetesSandboxProvider", () => {
   describe("mounted home", () => {
     const home = {
       homeClaim: "data-claim",
-      homeColocateNamespace: "rakazo",
-      homeColocateLabels: { app: "rakazo-api" },
+      homeColocateNamespace: "gbot",
+      homeColocateLabels: { app: "gbot-api" },
     };
 
     it("mounts only the bot's home directory and pins the pod beside the volume", async () => {
@@ -351,8 +351,8 @@ describe("KubernetesSandboxProvider", () => {
           podAffinity: {
             requiredDuringSchedulingIgnoredDuringExecution: [
               {
-                namespaces: ["rakazo"],
-                labelSelector: { matchLabels: { app: "rakazo-api" } },
+                namespaces: ["gbot"],
+                labelSelector: { matchLabels: { app: "gbot-api" } },
                 topologyKey: "kubernetes.io/hostname",
               },
             ],
@@ -360,7 +360,7 @@ describe("KubernetesSandboxProvider", () => {
         },
         containers: [
           {
-            volumeMounts: [{ name: "home", mountPath: "/home/rakazo", subPath: "homes/team-ab12" }],
+            volumeMounts: [{ name: "home", mountPath: "/home/gbot", subPath: "homes/team-ab12" }],
           },
         ],
       });
@@ -423,7 +423,7 @@ describe("KubernetesSandboxProvider", () => {
                     : [
                         {
                           name: "home",
-                          mountPath: kind === "wrong-path" ? "/other" : "/home/rakazo",
+                          mountPath: kind === "wrong-path" ? "/other" : "/home/gbot",
                           subPath: kind === "wrong-home" ? "homes/other" : "homes/bot-a",
                         },
                       ],
@@ -449,7 +449,7 @@ describe("KubernetesSandboxProvider", () => {
           containers: [
             {
               name: "computer",
-              volumeMounts: [{ name: "home", mountPath: "/home/rakazo", subPath: "homes/bot-a" }],
+              volumeMounts: [{ name: "home", mountPath: "/home/gbot", subPath: "homes/bot-a" }],
             },
           ],
         },
@@ -471,7 +471,7 @@ describe("KubernetesSandboxProvider", () => {
           containers: [
             {
               name: "computer",
-              volumeMounts: [{ name: "home", mountPath: "/home/rakazo", subPath: "homes/bot-a" }],
+              volumeMounts: [{ name: "home", mountPath: "/home/gbot", subPath: "homes/bot-a" }],
             },
           ],
         },
@@ -519,7 +519,7 @@ describe("KubernetesSandboxProvider", () => {
     const provider = providerFor({
       readNamespacedPod: vi
         .fn()
-        .mockResolvedValue({ ...readyPod, metadata: { labels: { "rakazo-bot-id": "bot-b" } } }),
+        .mockResolvedValue({ ...readyPod, metadata: { labels: { "gbot-bot-id": "bot-b" } } }),
     });
     await expect(
       provider.provision(
@@ -706,7 +706,7 @@ describe("KubernetesSandboxProvider", () => {
       /* consume */
     }
     const command = exec.mock.calls[0]?.[3];
-    expect(command).toContain("/home/rakazo/nested/dir");
+    expect(command).toContain("/home/gbot/nested/dir");
     expect(command).toContain("OK_1=yes");
     expect(command).toContain("2s");
     const invalid = provider
@@ -917,7 +917,7 @@ describe("KubernetesSandboxProvider", () => {
       ["10.0.0.8", "10.0.0.8"],
       ["2001:db8::1", "[2001:db8::1]"],
     ] as const) {
-      const exec = successfulExec("RAKAZO_DESKTOP=0:token");
+      const exec = successfulExec("GBOT_DESKTOP=0:token");
       const provider = providerFor(
         { readNamespacedPod: vi.fn().mockResolvedValue(screenPod(ip)) },
         exec,
@@ -937,7 +937,7 @@ describe("KubernetesSandboxProvider", () => {
     await expect(
       providerFor(
         { readNamespacedPod: vi.fn().mockResolvedValue(screenPod(undefined)) },
-        successfulExec("RAKAZO_DESKTOP=0:token"),
+        successfulExec("GBOT_DESKTOP=0:token"),
       ).connectScreen(computer, { view: "stream", interactive: false }, context),
     ).rejects.toThrow("no pod IP");
   });
@@ -1094,7 +1094,7 @@ describe("KubernetesSandboxProvider", () => {
   it.skipIf(process.platform !== "linux")(
     "exports real GNU tar long paths and hardlinks intact",
     async () => {
-      const root = await mkdtemp(path.join(tmpdir(), "rakazo-tar-"));
+      const root = await mkdtemp(path.join(tmpdir(), "gbot-tar-"));
       try {
         const long = `nested/${"a".repeat(110)}.txt`;
         await mkdir(path.join(root, "nested"));
@@ -1108,7 +1108,7 @@ describe("KubernetesSandboxProvider", () => {
               args[4]?.write(
                 execFileSync("bash", [
                   "-c",
-                  script.replace(`cd ${shellQuote("/home/rakazo")}`, `cd ${shellQuote(root)}`),
+                  script.replace(`cd ${shellQuote("/home/gbot")}`, `cd ${shellQuote(root)}`),
                 ]),
               );
             } else if (args[6]) {

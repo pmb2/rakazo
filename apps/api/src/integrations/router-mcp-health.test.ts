@@ -1,11 +1,11 @@
 import { createRouterClient } from "@orpc/server";
-import type { McpOAuthSummary } from "@rakazo/adapters";
-import { McpOAuthClientRequiredError, McpOAuthRefusedError } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
-import { flush } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { McpOAuthSummary } from "@g-bot/adapters";
+import { McpOAuthClientRequiredError, McpOAuthRefusedError } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@g-bot/contracts";
+import { flush } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { appHandler, createRouter, handle } from "../router-test-support.js";
@@ -82,9 +82,9 @@ describe("MCP server health", () => {
       mcpServerSpace: { findMany: vi.fn(async () => []) },
       secret: { findFirst: vi.fn(), create: vi.fn(), deleteMany: vi.fn() },
       user: {
-        findUnique: vi.fn(async () => ({ email: "owner@rakazo.test", emailVerified: true })),
+        findUnique: vi.fn(async () => ({ email: "owner@gbot.test", emailVerified: true })),
         findUniqueOrThrow: vi.fn(async () => ({
-          email: "owner@rakazo.test",
+          email: "owner@gbot.test",
           name: "Owner",
           secrets: [],
         })),
@@ -111,9 +111,9 @@ describe("MCP server health", () => {
         sandboxProvider: "fake",
         mcpStdioEnabled: true,
         mcpStdioAllowedCommands: ["npx"],
-        adminEmails: ["owner@rakazo.test"],
+        adminEmails: ["owner@gbot.test"],
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
     } as unknown as RouterDeps;
     const clientFor = (actor: Partial<Actor> = {}) =>
       createRouterClient(createRouter(deps), {
@@ -121,7 +121,7 @@ describe("MCP server health", () => {
           actor: {
             spaceId: "workspace-1",
             userId: "owner-1",
-            email: "owner@rakazo.test",
+            email: "owner@gbot.test",
             isDeploymentOwner: true,
             ...actor,
           },
@@ -140,7 +140,7 @@ describe("MCP server health", () => {
             actor: {
               spaceId: "workspace-1",
               userId: "owner-1",
-              email: "owner@rakazo.test",
+              email: "owner@gbot.test",
               isDeploymentOwner: true,
             },
           } as never,
@@ -188,7 +188,7 @@ describe("MCP server health", () => {
 
   it("lets only admins add or change stdio servers", async () => {
     const h = harness();
-    Object.assign(h.deps.env, { adminEmails: ["someone-else@rakazo.test"] });
+    Object.assign(h.deps.env, { adminEmails: ["someone-else@gbot.test"] });
     const refusal = { code: "FORBIDDEN", message: "Only admins can add local MCP servers" };
 
     expect((await h.client.me()).mcpStdioEnabled).toBe(false);
@@ -507,7 +507,7 @@ describe("MCP server health", () => {
               actor: {
                 spaceId: "workspace-1",
                 userId: "owner-1",
-                email: "owner@rakazo.test",
+                email: "owner@gbot.test",
                 isDeploymentOwner: true,
               },
             },
@@ -552,7 +552,7 @@ describe("MCP server health", () => {
           actor: {
             spaceId: "workspace-1",
             userId: "owner-1",
-            email: "owner@rakazo.test",
+            email: "owner@gbot.test",
             isDeploymentOwner: true,
           },
         } as never,
@@ -595,7 +595,7 @@ describe("MCP server health", () => {
           actor: {
             spaceId: "workspace-1",
             userId: "owner-1",
-            email: "owner@rakazo.test",
+            email: "owner@gbot.test",
             isDeploymentOwner: true,
           },
         } as never,
@@ -618,7 +618,7 @@ describe("MCP server health", () => {
           actor: {
             spaceId: "workspace-1",
             userId: "owner-1",
-            email: "owner@rakazo.test",
+            email: "owner@gbot.test",
             isDeploymentOwner: true,
           },
         } as never,
@@ -648,7 +648,7 @@ describe("MCP server health", () => {
           actor: {
             spaceId: "workspace-1",
             userId: "owner-1",
-            email: "owner@rakazo.test",
+            email: "owner@gbot.test",
             isDeploymentOwner: true,
           },
         } as never,
@@ -869,7 +869,7 @@ describe("private API connectors", () => {
         sandboxProvider: "fake",
         mcpAllowPrivateEndpoint,
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
     } as unknown as RouterDeps;
     return { create, handler: appHandler(deps) };
   }
@@ -878,7 +878,7 @@ describe("private API connectors", () => {
     return {
       spaceId: "workspace-1",
       userId: isDeploymentOwner ? "owner-1" : "member-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       isDeploymentOwner,
     };
   }
@@ -932,7 +932,7 @@ describe("private API connectors", () => {
   ])("refuses a GraphQL credential with %s without repeating it", async (_label, credential) => {
     const sink = createTestSink();
     const previous = getLogger();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-api", sinks: [sink] }));
     onTestFinished(() => installLogger(previous));
     const { create, handler } = privateDeps();
     const response = await handle(

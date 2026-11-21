@@ -4,7 +4,7 @@ import type {
   ThreadMessage,
   ToolHistory,
   ToolStepCall,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { preserveIdentitySource } from "../bots/identity-source.js";
 import { cloudAgentBlockFromPayload } from "../integrations/cloud-agent.js";
 import { sliceWellFormed } from "../primitives/utf8.js";
@@ -232,7 +232,7 @@ export function isRunTerminalEvent(event: { type: string }): boolean {
   );
 }
 
-export const RESPONSE_STREAMING_STORAGE_KEY = "rakazo.responseStreaming";
+export const RESPONSE_STREAMING_STORAGE_KEY = "gbot.responseStreaming";
 export type ResponseStreamingPreference = "on" | "off";
 
 /** Missing and unknown values stay off; only an explicit "on" enables streaming. */

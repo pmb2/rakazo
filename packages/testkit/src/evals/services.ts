@@ -4,13 +4,13 @@ import type {
   ConnectorCall,
   ConnectorEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   ComposioConnector,
   FakeComposioClient,
   FakeWebProvider,
-  RAKAZO_DOCS_URLS,
-} from "@rakazo/adapters";
+  GBOT_DOCS_URLS,
+} from "@g-bot/adapters";
 import { CUSTOMER_SUPPORT_PROVIDERS, CUSTOMER_SUPPORT_TOOLS } from "./service-contract.js";
 
 export const INBOX = [
@@ -37,11 +37,11 @@ export type ServiceCall = {
   botId?: string;
 };
 
-/** The offline web, except that the docs pages the Rakazo skill links serve this checkout's docs. */
+/** The offline web, except that the docs pages the GBot skill links serve this checkout's docs. */
 export function evalWeb(): FakeWebProvider {
   const web = new FakeWebProvider();
   const docs = new URL("../../../../docs/", import.meta.url);
-  for (const url of RAKAZO_DOCS_URLS) {
+  for (const url of GBOT_DOCS_URLS) {
     // The site serves its first page, getting-started, at /docs.md.
     const slug =
       new URL(url).pathname.replace(/^\/docs\/?/, "").replace(/\.md$/, "") || "getting-started";

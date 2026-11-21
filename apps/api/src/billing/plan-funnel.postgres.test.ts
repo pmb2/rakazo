@@ -1,9 +1,9 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import { BillingEmulator } from "@rakazo/adapters";
-import type { Actor, AnalyticsEvent } from "@rakazo/contracts";
-import { BYOK_TIERS } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, billingAccountForOrganization, createDb } from "@rakazo/db";
+import type { ProductAnalytics } from "@g-bot/adapter-kit";
+import { BillingEmulator } from "@g-bot/adapters";
+import type { Actor, AnalyticsEvent } from "@g-bot/contracts";
+import { BYOK_TIERS } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { asSystem, billingAccountForOrganization, createDb } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createExperiments } from "../telemetry/experiments.js";
 import { createBillingService, TRIAL_DAYS } from "./billing.js";
@@ -18,7 +18,7 @@ dbTests("plan choice funnel", () => {
   const actor: Actor = {
     userId,
     spaceId,
-    email: `funnel-${stamp}@rakazo.test`,
+    email: `funnel-${stamp}@gbot.test`,
     isDeploymentOwner: false,
   };
   const provider = new BillingEmulator({ modelCredits: true, namespace: `funnel-${stamp}` });

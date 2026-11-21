@@ -1,16 +1,16 @@
-import type { McpTransport, MessageBlock } from "@rakazo/contracts";
-import { McpRemoteEndpointSchema, McpTransportSchema } from "@rakazo/contracts";
-import { deriveMcpSlug } from "@rakazo/core";
-import type { McpServer } from "@rakazo/db";
-import { availableInSpace, isUniqueViolation } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { McpTransport, MessageBlock } from "@g-bot/contracts";
+import { McpRemoteEndpointSchema, McpTransportSchema } from "@g-bot/contracts";
+import { deriveMcpSlug } from "@g-bot/core";
+import type { McpServer } from "@g-bot/db";
+import { availableInSpace, isUniqueViolation } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { toStringRecord } from "../memory/memory-provider-factory.js";
 import { persistMessageInTransaction, runLeaseFor } from "../runs/assembly/run-messages.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
 import { removeMcpServerInTransaction } from "./mcp-server-removal.js";
 import { assertNoMcpEndpointCredential, assertSafeRemoteUrl } from "./remote-mcp.js";
 
-export { deriveMcpSlug } from "@rakazo/core";
+export { deriveMcpSlug } from "@g-bot/core";
 
 const MAX_HEADERS = 32;
 

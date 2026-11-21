@@ -1,16 +1,16 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { BotSecretDestination, LoginField } from "@rakazo/contracts";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { BotSecretDestination, LoginField } from "@g-bot/contracts";
 import {
   authenticatorKey,
   BotSecretAuth,
   decodeCardSecret,
   decodeLoginSecret,
   ONE_TIME_CODE_MIN_LENGTH,
-} from "@rakazo/contracts";
-import { mapConcurrent } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { ContentDecryptionError, ciphertextKeyId } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { mapConcurrent } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { ContentDecryptionError, ciphertextKeyId } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { credentialHeader, percentEncoded } from "../bot-secret-destination.js";
 import type { BotSecretScope } from "./vault-access.js";
 import { VAULT_UNLOCK_CONCURRENCY, vaultFields, vaultRow } from "./vault-access.js";

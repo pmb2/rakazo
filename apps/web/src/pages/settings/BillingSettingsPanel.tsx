@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { Button, SectionHeading, Skeleton } from "@rakazo/ui-web";
+import { Button, SectionHeading, Skeleton } from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ModelCreditsSettings } from "../../components/billing/ModelCredits";
 import { billingDateLabel, formatBillingPrice } from "../../lib/billing/billing";

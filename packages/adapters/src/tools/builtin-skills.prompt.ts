@@ -1,44 +1,44 @@
-import { buildSkillMd } from "@rakazo/core";
+import { buildSkillMd } from "@g-bot/core";
 
-const RAKAZO_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
-  ["Getting started, first bot, what Rakazo does", "https://rakazo.com/docs.md"],
+const GBOT_DOCS: ReadonlyArray<readonly [topics: string, url: string]> = [
+  ["Getting started, first bot, what GBot does", "https://gbot.backus.agency/docs.md"],
   [
     "Creating bots, chatting, bot settings, sidebar, search",
-    "https://rakazo.com/docs/bots-and-chats.md",
+    "https://gbot.backus.agency/docs/bots-and-chats.md",
   ],
   [
     "Importing an OpenClaw, Hermes, Grok Bot or ChatGPT agent",
-    "https://rakazo.com/docs/import-an-agent.md",
+    "https://gbot.backus.agency/docs/import-an-agent.md",
   ],
   [
     "Connecting apps and integrations (Gmail, GitHub, MCP tools)",
-    "https://rakazo.com/docs/integrations.md",
+    "https://gbot.backus.agency/docs/integrations.md",
   ],
-  ["Slack, Telegram, WhatsApp and other chat apps", "https://rakazo.com/docs/messaging-apps.md"],
-  ["Routines, schedules and triggers", "https://rakazo.com/docs/routines.md"],
-  ["The bot's computer, files, using your own computer", "https://rakazo.com/docs/computer.md"],
-  ["Memory", "https://rakazo.com/docs/memory.md"],
-  ["Skills", "https://rakazo.com/docs/skills.md"],
-  ["Approvals, Allow and Block lists", "https://rakazo.com/docs/approvals.md"],
-  ["Group chats, bots working together, subagents", "https://rakazo.com/docs/groups.md"],
-  ["Voice, calls, spoken replies", "https://rakazo.com/docs/voice-and-calls.md"],
-  ["Models, providers, API keys, fallbacks, usage", "https://rakazo.com/docs/models.md"],
-  ["Spaces", "https://rakazo.com/docs/spaces.md"],
-  ["Saved credentials and website logins", "https://rakazo.com/docs/bot-secrets.md"],
+  ["Slack, Telegram, WhatsApp and other chat apps", "https://gbot.backus.agency/docs/messaging-apps.md"],
+  ["Routines, schedules and triggers", "https://gbot.backus.agency/docs/routines.md"],
+  ["The bot's computer, files, using your own computer", "https://gbot.backus.agency/docs/computer.md"],
+  ["Memory", "https://gbot.backus.agency/docs/memory.md"],
+  ["Skills", "https://gbot.backus.agency/docs/skills.md"],
+  ["Approvals, Allow and Block lists", "https://gbot.backus.agency/docs/approvals.md"],
+  ["Group chats, bots working together, subagents", "https://gbot.backus.agency/docs/groups.md"],
+  ["Voice, calls, spoken replies", "https://gbot.backus.agency/docs/voice-and-calls.md"],
+  ["Models, providers, API keys, fallbacks, usage", "https://gbot.backus.agency/docs/models.md"],
+  ["Spaces", "https://gbot.backus.agency/docs/spaces.md"],
+  ["Saved credentials and website logins", "https://gbot.backus.agency/docs/bot-secrets.md"],
   [
     "Account, preferences, data export, credits, plans, billing",
-    "https://rakazo.com/docs/account.md",
+    "https://gbot.backus.agency/docs/account.md",
   ],
-  ["Desktop app", "https://rakazo.com/docs/desktop-app.md"],
-  ["Mobile app", "https://rakazo.com/docs/mobile-app.md"],
-  ["Bots that create and manage bots", "https://rakazo.com/docs/fleet-management.md"],
-  ["Building a plugin", "https://rakazo.com/docs/build-a-plugin.md"],
-  ["Self-hosting", "https://rakazo.com/docs/self-host.md"],
-  ["Self-hosted server configuration", "https://rakazo.com/docs/self-host-configuration.md"],
+  ["Desktop app", "https://gbot.backus.agency/docs/desktop-app.md"],
+  ["Mobile app", "https://gbot.backus.agency/docs/mobile-app.md"],
+  ["Bots that create and manage bots", "https://gbot.backus.agency/docs/fleet-management.md"],
+  ["Building a plugin", "https://gbot.backus.agency/docs/build-a-plugin.md"],
+  ["Self-hosting", "https://gbot.backus.agency/docs/self-host.md"],
+  ["Self-hosted server configuration", "https://gbot.backus.agency/docs/self-host-configuration.md"],
 ];
 
 /** Fixed URLs, so fetching one can't carry anything out of a run. */
-export const RAKAZO_DOCS_URLS = RAKAZO_DOCS.map(([, url]) => url);
+export const GBOT_DOCS_URLS = GBOT_DOCS.map(([, url]) => url);
 
 /**
  * Built-in Agent Skills (SKILL.md recipes) available to every user.
@@ -62,13 +62,13 @@ const SKILLS: Array<{ name: string; description: string; body: string }> = [
 4. Synthesize a verdict: ship, ship after fixes, or do not ship. List the confirmed findings ordered by severity, each with its location and failure scenario, then any open questions. If nothing survived verification, say so plainly instead of inventing nitpicks.`,
   },
   {
-    name: "Rakazo",
-    description: "What Rakazo is and how to use it: chat apps, computers, billing, hosting",
-    body: `Answer questions about Rakazo itself from its docs. Fetch the matching page with web_fetch before answering, then answer briefly in your own words and link the page. If fetching fails or is unavailable, answer only what this index says and link the page. Never invent menus, buttons, or steps the page doesn't show. Account-specific facts (credit balance, plan, usage) aren't in the docs: point to the screen that shows them.
+    name: "GBot",
+    description: "What GBot is and how to use it: chat apps, computers, billing, hosting",
+    body: `Answer questions about GBot itself from its docs. Fetch the matching page with web_fetch before answering, then answer briefly in your own words and link the page. If fetching fails or is unavailable, answer only what this index says and link the page. Never invent menus, buttons, or steps the page doesn't show. Account-specific facts (credit balance, plan, usage) aren't in the docs: point to the screen that shows them.
 
-${RAKAZO_DOCS.map(([topics, url]) => `- ${topics}: ${url}`).join("\n")}
+${GBOT_DOCS.map(([topics, url]) => `- ${topics}: ${url}`).join("\n")}
 
-Rakazo is open source; its code is at github.com/elie222/rakazo.`,
+GBot is open source; its code is at github.com/elie222/gbot.`,
   },
 ];
 

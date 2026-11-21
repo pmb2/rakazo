@@ -1,6 +1,6 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { BOT_MEMORY_MAX_BYTES } from "@rakazo/contracts";
-import { byteLength } from "@rakazo/core";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import { BOT_MEMORY_MAX_BYTES } from "@g-bot/contracts";
+import { byteLength } from "@g-bot/core";
 
 const SEMANTIC_MEMORY_TOOL_NAMES = new Set([
   "recall_memory",

@@ -17,7 +17,7 @@ import {
 
 let dir: string;
 beforeEach(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), "rakazo-move-"));
+  dir = await mkdtemp(path.join(tmpdir(), "gbot-move-"));
 });
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true });
@@ -130,10 +130,10 @@ describe("settleStackWhenNeeded", () => {
 
 const target = (dataDir: string) => ({
   cli: "/usr/local/bin/container",
-  container: "rakazo-postgres",
+  container: "gbot-postgres",
   env: { PATH: "/usr/bin:/bin" },
-  user: "rakazo",
-  database: "rakazo",
+  user: "gbot",
+  database: "gbot",
   dataDir,
   signal: new AbortController().signal,
   onLine: () => undefined,
@@ -184,14 +184,14 @@ describe("moveDockerStack", () => {
           : `${call.binary} ${call.args.slice(0, 3).join(" ")}`.trim(),
       ),
     ).toEqual([
-      "compose docker-compose.images.yml --project-name rakazo-desktop stop web",
-      "compose docker-compose.images.yml --project-name rakazo-desktop start postgres",
-      "compose docker-compose.images.yml --project-name rakazo-desktop exec -T",
-      "/usr/local/bin/container exec --interactive rakazo-postgres",
+      "compose docker-compose.images.yml --project-name gbot-desktop stop web",
+      "compose docker-compose.images.yml --project-name gbot-desktop start postgres",
+      "compose docker-compose.images.yml --project-name gbot-desktop exec -T",
+      "/usr/local/bin/container exec --interactive gbot-postgres",
       "pipe",
-      "compose docker-compose.images.yml --project-name rakazo-desktop ps --all",
+      "compose docker-compose.images.yml --project-name gbot-desktop ps --all",
       `cp abc123:/data/. ${dataDir}`,
-      "compose docker-compose.images.yml --project-name rakazo-desktop stop",
+      "compose docker-compose.images.yml --project-name gbot-desktop stop",
     ]);
     expect(calls[3]?.input).toContain("CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS");
     const [from, to] = piped[0]!;
@@ -209,14 +209,14 @@ describe("moveDockerStack", () => {
       args: [
         "exec",
         "--interactive",
-        "rakazo-postgres",
+        "gbot-postgres",
         "pg_restore",
         "--no-owner",
         "--exit-on-error",
         "-U",
-        "rakazo",
+        "gbot",
         "-d",
-        "rakazo",
+        "gbot",
       ],
       env: { PATH: "/usr/bin:/bin" },
     });

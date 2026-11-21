@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
-import type { CloudComputers } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { CloudComputers } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, useEffect } from "react";
@@ -31,7 +31,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = "space-fixture") => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-gbot-space-id": spaceId } : {},
   }),
   rpc: (method: string, body: unknown) => {
     if (method === "cloudComputers/list") return mocks.cloud();

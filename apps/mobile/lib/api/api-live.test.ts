@@ -1,6 +1,6 @@
 vi.mock("../settings/ai-consent", () => ({ promptAiConsent: vi.fn() }));
 
-import { IDLE_TIMEOUT_MS } from "@rakazo/core";
+import { IDLE_TIMEOUT_MS } from "@g-bot/core";
 import * as SecureStore from "expo-secure-store";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MAX_MOBILE_RPC_RESPONSE_BYTES } from "./api.js";
@@ -37,7 +37,7 @@ describe("mobile thread subscription", () => {
       spaceId: "space-1",
       name: "Caller",
       color: "",
-      avatarSet: "rakazo",
+      avatarSet: "gbot",
       incomingCall: {
         callId: "call-1",
         reason: "Review",

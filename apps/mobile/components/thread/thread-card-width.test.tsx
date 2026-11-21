@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { MessageBlock } from "@rakazo/contracts";
-import { separateAskAnswers } from "@rakazo/core";
+import type { MessageBlock } from "@g-bot/contracts";
+import { separateAskAnswers } from "@g-bot/core";
 import type { ComponentProps, ReactNode, Ref } from "react";
 import { act, createContext } from "react";
 import type { Root } from "react-dom/client";
@@ -99,7 +99,7 @@ vi.mock("../../lib/native/native", () => ({
 
 const linkConfirm = vi.hoisted(() => vi.fn());
 
-vi.mock("@rakazo/chat-ui/native", () => ({
+vi.mock("@g-bot/chat-ui/native", () => ({
   MarkdownLongPressContext: createContext(undefined),
   ChatMarkdown: ({ children }: { children: string }) => <p>{children}</p>,
   withBlockMentions: <T,>(blocks: T) => blocks,

@@ -1,14 +1,14 @@
-import type { SettingsScope, VaultPolicy } from "@rakazo/contracts";
+import type { SettingsScope, VaultPolicy } from "@g-bot/contracts";
 import {
   BLOCKED_ITEM_ANSWER,
   BotSecretAuth,
   FULL_VAULT_ANSWER,
   otherSiteOrigin,
   UNCHOSEN_ITEM_ANSWER,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { currentDbContext, lockSpaceSettings, settingsTarget } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { currentDbContext, lockSpaceSettings, settingsTarget } from "@g-bot/db";
 
 /**
  * The member a credential call acts for, in one Space. `vault` picks the account's vault or the

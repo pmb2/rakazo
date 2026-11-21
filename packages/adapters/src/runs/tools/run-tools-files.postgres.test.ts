@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { deferred } from "@rakazo/core/test-async";
-import { createDb, createThreadEvents, runAsSystem } from "@rakazo/db";
+import { deferred } from "@g-bot/core/test-async";
+import { createDb, createThreadEvents, runAsSystem } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { LocalArtifactStore } from "../../storage/artifacts.js";
 import type { RunContext } from "../assembly/run-context.js";
@@ -27,10 +27,10 @@ postgres("attach_file (PostgreSQL)", () => {
   let bytes = new Uint8Array();
 
   beforeAll(async () => {
-    root = await mkdtemp(path.join(tmpdir(), "rakazo-attach-file-"));
+    root = await mkdtemp(path.join(tmpdir(), "gbot-attach-file-"));
     run = await fixture(async () => {
       await prisma.user.create({
-        data: { id: userId, name: "Attach tester", email: `${id}@rakazo.test` },
+        data: { id: userId, name: "Attach tester", email: `${id}@gbot.test` },
       });
       await prisma.organization.create({
         data: { id: organizationId, name: "Attach tests", slug: id, createdAt: new Date() },

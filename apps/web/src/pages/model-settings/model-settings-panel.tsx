@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ModelCredential, ModelSettings } from "@rakazo/contracts";
-import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@rakazo/contracts";
-import type { ModelSettingsFields as Fields } from "@rakazo/core";
+import type { ModelCredential, ModelSettings } from "@g-bot/contracts";
+import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@g-bot/contracts";
+import type { ModelSettingsFields as Fields } from "@g-bot/core";
 import {
   credentialModelSettings,
   modelCapabilitiesConfigurable,
@@ -9,9 +9,9 @@ import {
   modelSettingsDefaults,
   modelSettingsFields,
   modelSettingsRequest,
-} from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { Button, ModelSettingsFields } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
+import { Button, ModelSettingsFields } from "@g-bot/ui-web";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import type { ModelCatalogEntry } from "../../lib/models/model-auth";

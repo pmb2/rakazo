@@ -3,8 +3,8 @@ import type {
   IntegrationCatalogResult,
   IntegrationCatalogSurface,
   McpSourcePreset,
-} from "@rakazo/contracts";
-import { Button, Field, FieldDescription, FieldLabel, Input, OptionSelect } from "@rakazo/ui-web";
+} from "@g-bot/contracts";
+import { Button, Field, FieldDescription, FieldLabel, Input, OptionSelect } from "@g-bot/ui-web";
 import { useState } from "react";
 import { ViewTitle } from "./parts";
 

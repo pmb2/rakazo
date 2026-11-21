@@ -1,9 +1,9 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { LIFECYCLE_EMAIL_GAP_MS } from "@rakazo/adapters";
-import { emailLocale, referralEmail } from "@rakazo/auth";
-import { ActorSchema } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { claimProductEmail } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { LIFECYCLE_EMAIL_GAP_MS } from "@g-bot/adapters";
+import { emailLocale, referralEmail } from "@g-bot/auth";
+import { ActorSchema } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { claimProductEmail } from "@g-bot/db";
 import { unsubscribeUrl } from "./marketing-email.js";
 
 const HOUR_MS = 60 * 60 * 1000;

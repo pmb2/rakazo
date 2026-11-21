@@ -6,14 +6,14 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   voiceConnectionForm,
-} from "@rakazo/contracts";
-import { fetchFresh } from "@rakazo/core/query";
+} from "@g-bot/contracts";
+import { fetchFresh } from "@g-bot/core/query";
 import {
   Button,
   Dialog,
@@ -25,7 +25,7 @@ import {
   Input,
   OptionSelect,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQueryClient } from "@tanstack/react-query";
 import { XIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";

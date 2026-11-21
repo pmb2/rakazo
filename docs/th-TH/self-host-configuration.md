@@ -1,12 +1,12 @@
 # การตั้งค่า
 
-Rakazo อ่านจากตัวแปรสภาพแวดล้อม ปกติเก็บใน `.env` ข้างไฟล์ Compose แก้แล้ว restart บริการที่อ่านค่านั้น **อย่า commit `.env`**
+GBot อ่านจากตัวแปรสภาพแวดล้อม ปกติเก็บใน `.env` ข้างไฟล์ Compose แก้แล้ว restart บริการที่อ่านค่านั้น **อย่า commit `.env`**
 
 ## ที่อยู่การตั้งค่า
 
 ดูรายการหลักใน `.env.example` (checkout) หรือ `.env.images.example` (published images)
 
-ชื่อที่คุณตั้งเอง เช่น `TELEGRAM_BOT_TOKEN_<NAME>` ต้องใส่ในบล็อก `environment` ของ `api` และ `worker` ใน `docker-compose.override.yml` แล้วชี้ `-f docker-compose.override.yml` หลังไฟล์หลัก updater ต้องรวม override ใน `RAKAZO_COMPOSE_FILE` ด้วย
+ชื่อที่คุณตั้งเอง เช่น `TELEGRAM_BOT_TOKEN_<NAME>` ต้องใส่ในบล็อก `environment` ของ `api` และ `worker` ใน `docker-compose.override.yml` แล้วชี้ `-f docker-compose.override.yml` หลังไฟล์หลัก updater ต้องรวม override ใน `GBOT_COMPOSE_FILE` ด้วย
 
 ## ค่าหลักที่มักปรับ
 

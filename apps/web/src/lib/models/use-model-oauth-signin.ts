@@ -1,13 +1,13 @@
 import { t } from "@lingui/core/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
 import type {
   AnalyticsModelSignInStep,
   ModelOAuthBegin,
   ModelSignInCancelReason,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@g-bot/core";
 import { useEffect, useRef, useState } from "react";
 import {
   analyticsSurface,

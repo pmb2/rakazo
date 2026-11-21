@@ -5,11 +5,11 @@ import {
   persistPreparedSecret,
   recordMcpServerHealth,
   wakeRun,
-} from "@rakazo/adapters";
-import type { Actor, McpOAuthClientKind } from "@rakazo/contracts";
-import { MCP_OAUTH_REDIRECT_MISMATCH, McpServerConfigInput } from "@rakazo/contracts";
-import { ClientError, customMcpServerInput } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor, McpOAuthClientKind } from "@g-bot/contracts";
+import { MCP_OAUTH_REDIRECT_MISMATCH, McpServerConfigInput } from "@g-bot/contracts";
+import { ClientError, customMcpServerInput } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   assertNameFreeWhereAvailable,
@@ -18,8 +18,8 @@ import {
   isUniqueViolation,
   itemSecretIn,
   lockOwner,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import {
   queueMcpConnectedRun,
   resolveMcpApprovalCards,

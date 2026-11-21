@@ -1,7 +1,7 @@
-import type { VoiceUsage } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { admitSpeech, settleSpeech } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { VoiceUsage } from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
+import { admitSpeech, settleSpeech } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { VoiceDeps } from "../calls/voice.js";
 import { requireDeploymentVoiceConsent } from "./deployment-consent.js";
 

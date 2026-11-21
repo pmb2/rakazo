@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["GBotPdfViewModule"]
+  },
+  "android": {
+    "modules": ["com.gbot.pdfview.GBotPdfViewModule"]
+  }
+}

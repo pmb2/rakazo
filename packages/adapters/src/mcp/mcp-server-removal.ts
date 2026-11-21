@@ -1,6 +1,6 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { Prisma } from "@rakazo/db";
-import { appendEventInTransaction, changeMessageBlocks } from "@rakazo/db";
+import type { MessageBlock } from "@g-bot/contracts";
+import type { Prisma } from "@g-bot/db";
+import { appendEventInTransaction, changeMessageBlocks } from "@g-bot/db";
 
 type OwnerScope = { spaceId: string; userId: string };
 type ApprovalBlock = Extract<MessageBlock, { kind: "mcp_approval" }>;

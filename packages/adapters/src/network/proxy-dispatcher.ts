@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { ipVersion } from "@rakazo/contracts";
+import { ipVersion } from "@g-bot/contracts";
 import type { Dispatcher } from "undici";
 import { Agent, EnvHttpProxyAgent, Pool } from "undici";
 import type { ResolvedAddress, ResolveHostname } from "./network-address.js";
@@ -24,7 +24,7 @@ const tunnelRequest = new AsyncLocalStorage<TunnelRequest>();
  * requests are tunneled with CONNECT to the checked IP, so the proxy never resolves the hostname
  * itself and DNS rebinding cannot reach past it.
  *
- * `RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS` lists hosts a proxy classifies by name. A listed host
+ * `GBOT_PROXY_CONNECT_BY_HOSTNAME_HOSTS` lists hosts a proxy classifies by name. A listed host
  * is tunneled by hostname only for HTTPS with normal certificate verification, after the same
  * public-address check, and never when the host matches NO_PROXY. Everything else stays pinned
  * to the checked IP. Unset, the list is empty and every tunnel target is the checked IP.
@@ -42,7 +42,7 @@ export function createCheckedProxyDispatcher(
   }
   // Parsed before the direct-route return so a bad list is refused however the proxy is set.
   const connectByHostname = parseProxyConnectHostPatterns(
-    env.RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS,
+    env.GBOT_PROXY_CONNECT_BY_HOSTNAME_HOSTS,
   );
   const connect = {
     ...(connectTimeout === undefined ? {} : { timeout: connectTimeout }),

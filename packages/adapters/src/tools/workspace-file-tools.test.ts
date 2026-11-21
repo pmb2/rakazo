@@ -1,6 +1,6 @@
-import type { AdapterContext, ComputerRef, SandboxProvider } from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { redactSecrets } from "@rakazo/core";
+import type { AdapterContext, ComputerRef, SandboxProvider } from "@g-bot/adapter-kit";
+import { SandboxFileTooLargeError } from "@g-bot/adapter-kit";
+import { redactSecrets } from "@g-bot/core";
 import { describe, expect, it } from "vitest";
 import { TOOL_RESULT_TEXT_LIMIT } from "../runtime/pi/pi-runtime-limits.js";
 import type { RunWorkspace } from "./workspace-file-tools.js";

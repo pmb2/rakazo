@@ -1,8 +1,8 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import type { ConnectionCatalogItem } from "@rakazo/contracts";
-import { CONNECTION_LABEL_MAX_LENGTH } from "@rakazo/contracts";
-import { appToolLabel, catalogItemAccounts, catalogItemKey } from "@rakazo/core";
-import { Badge, Button, Disclosure, Input } from "@rakazo/ui-web";
+import type { ConnectionCatalogItem } from "@g-bot/contracts";
+import { CONNECTION_LABEL_MAX_LENGTH } from "@g-bot/contracts";
+import { appToolLabel, catalogItemAccounts, catalogItemKey } from "@g-bot/core";
+import { Badge, Button, Disclosure, Input } from "@g-bot/ui-web";
 import { ChevronLeft, Plus } from "lucide-react";
 import { ChatAppLink } from "./parts";
 import type { PluginConnections } from "./use-plugin-connections";

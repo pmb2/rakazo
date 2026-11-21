@@ -1,4 +1,4 @@
-import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@rakazo/adapters";
+import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@g-bot/adapters";
 import {
   createUserDeviceToken,
   hashUserDeviceToken,
@@ -8,17 +8,17 @@ import {
   userDeviceDisconnectBody,
   userDeviceForwardBody,
   validUserDeviceForwardSecret,
-} from "@rakazo/adapters";
-import type { UserDeviceList, UserDevicePairResponse } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { UserDeviceList, UserDevicePairResponse } from "@g-bot/contracts";
 import {
   USER_DEVICE_CONNECT_PATH,
   USER_DEVICE_PAIR_PATH,
   USER_DEVICE_PATH,
   USER_DEVICE_SESSION_PATH,
   userDevicePairRequest,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { lockOwner, recordSecurityEvent, runAsSystem } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { lockOwner, recordSecurityEvent, runAsSystem } from "@g-bot/db";
 import type { Hono } from "hono";
 import { readBoundedBody } from "../http/http-body.js";
 

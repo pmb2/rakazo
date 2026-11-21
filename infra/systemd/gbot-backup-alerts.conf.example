@@ -1,0 +1,9 @@
+# Optional drop-in: /etc/systemd/system/gbot-backup.service.d/alerts.conf
+[Unit]
+OnFailure=gbot-backup-alert.service
+
+[Service]
+ExecStartPost=-/usr/local/sbin/gbot-host-alert backup-failure ""
+ReadWritePaths=/var/lib/gbot/alerts
+StateDirectory=gbot/alerts
+StateDirectoryMode=0700

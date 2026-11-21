@@ -23,7 +23,7 @@ test("onboarding cannot continue with an empty or failed model catalog", async (
     unavailable === "failed" ? route.abort() : route.fulfill({ json: { json: [] } }),
   );
   const stamp = Date.now();
-  await signup(page, `catalog-${stamp}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `catalog-${stamp}@gbot.test`, "password12", "Model setup");
 
   for (const next of ["empty", "failed"] as const) {
     if (next === "failed") {
@@ -51,7 +51,7 @@ test("hosted compatible providers appear in onboarding and require a key", async
     return route.fulfill({ json: { json: { models: ["first-model", "second-model"] } } });
   });
   const stamp = Date.now();
-  await signup(page, `hosted-models-${stamp}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `hosted-models-${stamp}@gbot.test`, "password12", "Model setup");
   await expect(page.getByRole("heading", { name: "Connect a model" })).toBeVisible();
   const providerPicker = page.getByRole("combobox", { name: "Provider" });
   const continueButton = page.getByRole("button", { name: "Continue", exact: true });
@@ -90,7 +90,7 @@ test("hosted compatible providers appear in onboarding and require a key", async
   await expect(continueButton).toBeDisabled();
 });
 
-test("Rakazo credits are chosen like a provider, with nothing else to fill in", async ({
+test("GBot credits are chosen like a provider, with nothing else to fill in", async ({
   page,
 }, testInfo) => {
   await page.route("**/rpc/me", async (route) => {
@@ -106,15 +106,15 @@ test("Rakazo credits are chosen like a provider, with nothing else to fill in", 
     funding = route.request().postDataJSON().json;
     await route.fulfill({ json: { json: { ok: true } } });
   });
-  await signup(page, `credits-${Date.now()}@rakazo.test`, "password12", "Credits");
+  await signup(page, `credits-${Date.now()}@gbot.test`, "password12", "Credits");
   await expect(page.getByRole("heading", { name: "Connect a model" })).toBeVisible({
     timeout: 20_000,
   });
   await page.getByRole("combobox", { name: "Provider" }).click();
-  await page.getByRole("option", { name: "Rakazo credits", exact: true }).click();
+  await page.getByRole("option", { name: "GBot credits", exact: true }).click();
   await expect(page.getByRole("combobox", { name: "Model", exact: true })).toHaveCount(0);
   await expect(page.getByLabel(/API key/)).toHaveCount(0);
-  await captureScreenshot(page, testInfo, "onboarding-rakazo-credits");
+  await captureScreenshot(page, testInfo, "onboarding-gbot-credits");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect.poll(() => funding).toEqual({ funding: "credits", surface: "web" });
 });

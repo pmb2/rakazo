@@ -1,9 +1,9 @@
-import { createSpaceForMember, recordAuditEvent, SpaceLimitError } from "@rakazo/db";
+import { createSpaceForMember, recordAuditEvent, SpaceLimitError } from "@g-bot/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fleetTools } from "./run-tools-fleet.js";
 
 // Creating a Space needs its tables; what this file checks is what the tool reports about it.
-vi.mock("@rakazo/db", async (importOriginal) => ({
+vi.mock("@g-bot/db", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   createSpaceForMember: vi.fn(async (_prisma: unknown, input: { name: string }) => ({
     id: "space-2",

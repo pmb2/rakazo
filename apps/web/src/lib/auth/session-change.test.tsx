@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import type { Bot } from "@rakazo/contracts";
-import type * as CoreModule from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
+import type { Bot } from "@g-bot/contracts";
+import type * as CoreModule from "@g-bot/core";
+import { deferred } from "@g-bot/core/test-async";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -27,7 +27,7 @@ vi.mock("@lingui/react/macro", () => ({
       "message" in parts ? parts.message : String.raw(parts, ...values),
   }),
 }));
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@g-bot/ui-web", () => ({
   BotAvatar: () => null,
   defaultBotAvatarValue: () => "",
   Button: ({ children, ...props }: { children: ReactNode }) => (
@@ -35,7 +35,7 @@ vi.mock("@rakazo/ui-web", () => ({
   ),
 }));
 vi.mock("./auth", () => ({ authClient: { signOut: mocks.signOut } }));
-vi.mock("@rakazo/core", async (importOriginal) => ({
+vi.mock("@g-bot/core", async (importOriginal) => ({
   ...(await importOriginal<typeof CoreModule>()),
   runThreadSubscription: vi.fn(async () => undefined),
 }));
@@ -245,7 +245,7 @@ it.each([null, "user-b"])(
 );
 
 it.each([
-  ["another tab switches the account", () => storageEvent("rakazo.signedInUser", "user-b")],
+  ["another tab switches the account", () => storageEvent("gbot.signedInUser", "user-b")],
   ["this tab signs out", (signOut: (to: string) => Promise<void>) => signOut("/")],
 ])(
   "reloads with an answer pending when %s, and the late answer starts no call",

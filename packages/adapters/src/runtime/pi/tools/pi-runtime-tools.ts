@@ -9,10 +9,10 @@ import type {
   AgentToolExecutionResult,
   ConnectorTool,
   ModelCallObserver,
-} from "@rakazo/adapter-kit";
-import { DEFAULT_CONTEXT_STRATEGY } from "@rakazo/adapter-kit";
-import { FLEET_TOOL_NAMES } from "@rakazo/contracts";
-import { batchActions, humanizeToolName, redactSecrets } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { DEFAULT_CONTEXT_STRATEGY } from "@g-bot/adapter-kit";
+import { FLEET_TOOL_NAMES } from "@g-bot/contracts";
+import { batchActions, humanizeToolName, redactSecrets } from "@g-bot/core";
 import { MAX_APPROVAL_DETAIL_LENGTH } from "../../../approvals/approval-ask.js";
 import {
   isInternalTermination,

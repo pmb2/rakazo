@@ -5,13 +5,13 @@ import type {
   ModelBilling,
   ModelCredentialFailedState,
   ModelCredentialRetireReason,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   canonicalPiProviderId,
   creditOfferingFromConnectionId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import { MISSING_MODEL_RUN_ERROR } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { MISSING_MODEL_RUN_ERROR } from "@g-bot/core";
 import {
   approvedModelCreditOffering,
   modelCreditOfferings,

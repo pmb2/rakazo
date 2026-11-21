@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { AI_PRIVACY_URL } from "@rakazo/contracts";
-import { pageRevisionDataDisclosure } from "@rakazo/i18n/page-review";
+import { AI_PRIVACY_URL } from "@g-bot/contracts";
+import { pageRevisionDataDisclosure } from "@g-bot/i18n/page-review";
 import type { VoiceConsentRequest } from "../../lib/calls/voice-consent";
 import { ConfirmDialog } from "../ConfirmDialog";
 

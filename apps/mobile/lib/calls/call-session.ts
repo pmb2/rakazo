@@ -1,6 +1,6 @@
 import { ph, t } from "@lingui/core/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import type { CallExchange } from "@rakazo/core";
+import type { BotAvatarSet } from "@g-bot/contracts";
+import type { CallExchange } from "@g-bot/core";
 import {
   ACTIVE_RUN_STATUSES,
   AiConsentBlocked,
@@ -28,7 +28,7 @@ import {
   spokenMemory,
   WAITING_ON_USER_RUN_STATUSES,
   withBotSpeech,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { AudioRecorder } from "expo-audio";
 import { File } from "expo-file-system";
 import { useSyncExternalStore } from "react";
@@ -1165,7 +1165,7 @@ export async function transcribeClip(
     `${apiBase}/api/voice/transcribe`,
     {
       method: "POST",
-      headers: { "content-type": "application/json", origin: "rakazo://", ...headers },
+      headers: { "content-type": "application/json", origin: "gbot://", ...headers },
       body: JSON.stringify({
         audioBase64: clip.base64,
         mimeType: clip.mimeType,

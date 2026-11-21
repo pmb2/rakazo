@@ -1,6 +1,6 @@
 import { ph, t } from "@lingui/core/macro";
-import type { CronLabels, CronUnit } from "@rakazo/core";
-import { ENGLISH_CRON_LABELS, localizedClock, polishInterval, russianInterval } from "@rakazo/core";
+import type { CronLabels, CronUnit } from "@g-bot/core";
+import { ENGLISH_CRON_LABELS, localizedClock, polishInterval, russianInterval } from "@g-bot/core";
 import { getActiveUiLocale } from "../i18n/i18n";
 import type { UiLocale } from "../i18n/ui-locale";
 

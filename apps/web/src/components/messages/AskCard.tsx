@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { AskReceipt, LoginFieldInput, ThreadMessage } from "@rakazo/contracts";
-import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@rakazo/contracts";
+import { ChatMarkdown } from "@g-bot/chat-ui/web";
+import type { AskReceipt, LoginFieldInput, ThreadMessage } from "@g-bot/contracts";
+import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@g-bot/contracts";
 import {
   isApprovalAskBlock,
   isQuestionAskBlock,
@@ -10,8 +10,8 @@ import {
   receiptItems,
   resolveAskChoice,
   selectedAskActionLabel,
-} from "@rakazo/core";
-import { Button, cn, Textarea } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { Button, cn, Textarea } from "@g-bot/ui-web";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import type { RpcClient } from "../../lib/query/rpc";
