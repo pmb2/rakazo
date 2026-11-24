@@ -6,10 +6,10 @@ import {
   BUILTIN_TOOL_NAMES,
 } from "@g-bot/contracts";
 import type { ChatModelChoice } from "@g-bot/core";
+import { thinkingLevelLabel } from "@g-bot/i18n/thinking-level";
 import { Button, OptionSelect, SectionHeading, Switch, Textarea, Toggle } from "@g-bot/ui-web";
 import { X } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
-import { thinkingLevelLabel } from "../../../lib/models/model-catalog";
 import { ChatModelPicker } from "../chat/chat-model-picker";
 
 export function ComputerModePicker({

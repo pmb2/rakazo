@@ -21,7 +21,7 @@ import {
 } from "@g-bot/ui-web/components/ui/table";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { RefObject } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSpaceQueries } from "../../lib/query/query";
 import { usageModelKey, usageModelLabels } from "./usage-model-labels";
 
@@ -49,7 +49,19 @@ export function UsageSettingsPanel({ panelRef }: { panelRef?: RefObject<HTMLDivE
   });
 
   const catalogQuery = useQuery(queries.models.list.queryOptions());
-  const catalog = catalogQuery.data ?? NO_CATALOG;
+  // Image and video models are not chat models, so their names come from the media lists.
+  const { data: media } = useQuery(queries.models.media.queryOptions({ input: {} }));
+  const catalog = useMemo(
+    () => [
+      ...(catalogQuery.data ?? NO_CATALOG),
+      ...(media ? [...media.image.options, ...media.video.options] : []).map((option) => ({
+        provider: option.provider,
+        id: option.modelId,
+        label: option.label,
+      })),
+    ],
+    [catalogQuery.data, media],
+  );
   const fallbackLabel =
     catalogQuery.data !== undefined
       ? t`Unlisted model`
@@ -175,7 +187,10 @@ export function UsageSettingsPanel({ panelRef }: { panelRef?: RefObject<HTMLDivE
       <dl className="grid grid-cols-3 gap-3">
         {[
           { label: t`Runs`, value: number(totals?.runs) },
-          { label: t`Tokens`, value: number(totals?.totalTokens) },
+          {
+            label: t`Tokens`,
+            value: `${number(totals?.totalTokens)}${totals?.tokensPartial ? "+" : ""}`,
+          },
           { label: t`Cost`, value: cost(totals?.costUsd) },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl border border-border px-4 py-3">
@@ -254,6 +269,9 @@ export function UsageSettingsPanel({ panelRef }: { panelRef?: RefObject<HTMLDivE
                   <Trans>Input</Trans>
                 </TableHead>
                 <TableHead className="text-right text-muted-foreground">
+                  <Trans>Cached</Trans>
+                </TableHead>
+                <TableHead className="text-right text-muted-foreground">
                   <Trans>Output</Trans>
                 </TableHead>
                 <TableHead className="text-right text-muted-foreground">
@@ -280,6 +298,9 @@ export function UsageSettingsPanel({ panelRef }: { panelRef?: RefObject<HTMLDivE
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {number(row.inputTokens)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {number(row.cachedTokens)}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {number(row.outputTokens)}

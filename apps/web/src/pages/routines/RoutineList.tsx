@@ -3,10 +3,10 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { Routine } from "@g-bot/contracts";
 import type { CronLabels } from "@g-bot/core";
 import { ENGLISH_CRON_LABELS, formatCron, isOneShotRoutineCrons } from "@g-bot/core";
+import { cronLabels } from "@g-bot/i18n/cron";
 import { Button, Empty, EmptyHeader, EmptyMedia, EmptyTitle, Switch } from "@g-bot/ui-web";
 import type { LucideIcon } from "lucide-react";
 import { Clock, Eye, GitBranch, Globe, Mail, MessageSquare, Plus, Repeat } from "lucide-react";
-import { cronLabels } from "../../lib/routines/cron";
 import { OwnerLabel } from "./routine-editor/access-note";
 
 export function routineTriggerSummary(

@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "GBot משתמשת במצלמה כדי שתוכלו לצרף תמונות להודעה לבוט.",
+    "NSPhotoLibraryUsageDescription": "GBot משתמשת בספריית התמונות שלכם כדי שתוכלו לצרף תמונות להודעה לבוט.",
+    "NSPhotoLibraryAddUsageDescription": "GBot שומרת בספריית התמונות שלכם תמונות וסרטונים שהורדתם מהתוצרים.",
+    "NSLocalNetworkUsageDescription": "GBot מתחברת לשרת GBot באירוח עצמי ברשת המקומית שלכם.",
+    "NSMicrophoneUsageDescription": "GBot משתמשת במיקרופון לשיחות קוליות עם הבוטים שלכם.",
+    "NSSpeechRecognitionUsageDescription": "GBot הופכת את הדיבור שלכם להודעות במהלך שיחות קוליות.",
+    "NSFaceIDUsageDescription": "אפשרו ל-GBot להשתמש ב-Face ID."
+  }
+}

@@ -3,6 +3,7 @@ import { ChatMarkdown } from "@g-bot/chat-ui/web";
 import type { Bot, BotTemplateListing, ConnectionCatalogItem } from "@g-bot/contracts";
 import { isBotTemplateChanged } from "@g-bot/contracts";
 import { botTemplateApps, formatCron } from "@g-bot/core";
+import { cronLabels } from "@g-bot/i18n/cron";
 import {
   Button,
   Dialog,
@@ -32,7 +33,6 @@ import {
 import { useId, useState } from "react";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
 import { errorDetails } from "../../lib/query/user-error";
-import { cronLabels } from "../../lib/routines/cron";
 import { ErrorNotice } from "../ErrorNotice";
 import { PluginLogo, ROW_HOVER } from "../integrations/plugin-marketplace";
 import { useBotTemplateCopy } from "./bot-template-copy";

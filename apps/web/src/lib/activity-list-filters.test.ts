@@ -1,9 +1,9 @@
 import { t } from "@lingui/core/macro";
 import type { RunActivityRow } from "@g-bot/contracts";
+import { activityPreview } from "@g-bot/i18n/activity";
 import { describe, expect, it, vi } from "vitest";
 import {
   activityFiltersActive,
-  activityPreview,
   clearActivityFilterField,
   emptyActivityFilters,
   filterActivityRuns,

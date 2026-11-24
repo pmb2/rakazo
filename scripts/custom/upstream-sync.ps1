@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Continue'
-$repo = 'C:\Users\TBA\Projects\rakazo'
-$dest = 'C:\Users\TBA\Projects\rakazo-sync'
-$deploy = 'C:\Users\TBA\rakazo'
+$repo = 'C:\Users\TBA\Projects\gbot'
+$dest = 'C:\Users\TBA\Projects\gbot-sync'
+$deploy = 'C:\Users\TBA\gbot'
 $log = 'C:\Users\TBA\gbot-ops\upstream-sync.log'
 $marker = 'C:\Users\TBA\gbot-ops\upstream-synced.txt'
 

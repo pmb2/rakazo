@@ -157,58 +157,141 @@ it("keeps a short role list usable from the keyboard without search", async () =
   expect(onConnect).toHaveBeenCalledWith(providers[0]);
 });
 
-it("shows suggested role models first without duplicating their provider rows", async () => {
-  const onPick = vi.fn();
-  const longList = Array.from({ length: 12 }, (_, index) => ({
-    id: index === 0 ? "model-a" : index === 1 ? "model-b" : `model-${index}`,
-    label: index === 0 ? "Model A" : index === 1 ? "Model B" : `Model ${index}`,
-    provider: "fixture",
-    providerName: "Café",
-    billing: "API key",
-  }));
+// Enough rows for the search box to show.
+const currentModels = [
+  "Newest",
+  "Older",
+  ...Array.from({ length: 10 }, (_, i) => `Other ${i}`),
+].map((label) => ({
+  id: label.toLowerCase().replace(" ", "-"),
+  label,
+  provider: "fixture",
+  providerName: "Fixture",
+  billing: "",
+}));
+async function renderCurrent(onPick: () => void) {
   await act(async () =>
     root.render(
       <RoleModelPicker
         trigger={<button type="button">Choose</button>}
         label="Choose"
-        options={longList}
+        options={currentModels}
         providers={[]}
-        suggestions={[
-          {
-            provider: "fixture",
-            modelId: "model-b",
-            label: "Model B",
-            reason: "recent",
-            recentRuns: 3,
-            successRatePct: 100,
-            lastUsedAt: null,
-          },
-        ]}
+        current={{ provider: "fixture", modelId: "older" }}
         onPick={onPick}
         onConnect={() => {}}
       />,
     ),
   );
   await click("Choose");
-  // Every model stays listed once: the shortcut row replaces the provider copy.
-  const listed = options();
-  expect(listed).toHaveLength(12);
-  expect(listed[0]).toBe("Model B");
-  expect(new Set(listed).size).toBe(12);
-  const headings = [...document.querySelectorAll("[cmdk-group-heading]")].map(
-    (node) => node.textContent,
+}
+const rowState = () =>
+  [...document.querySelectorAll("[cmdk-item]")].flatMap((row) =>
+    row.getAttribute("data-checked") === "true" || row.getAttribute("aria-selected") === "true"
+      ? [[row.textContent, row.getAttribute("data-checked"), row.getAttribute("aria-selected")]]
+      : [],
   );
-  expect(headings[0]).toBe("Suggested");
-  expect(headings).toContain("Café");
-  // A search still finds every model, suggestions included.
-  await type("model a");
-  expect(options()).toEqual(["Model A"]);
-  await type("");
-  expect(options()[0]).toBe("Model B");
+
+it("checks the model in use and starts on it, so Enter keeps it without saving", async () => {
+  const onPick = vi.fn();
+  await renderCurrent(onPick);
+  expect(rowState()).toEqual([["Older", "true", "true"]]);
   await act(async () =>
-    [...document.querySelectorAll<HTMLElement>("[cmdk-item]")]
-      .find((row) => row.textContent === "Model B")!
-      .click(),
+    document
+      .querySelector<HTMLElement>("[cmdk-root]")!
+      .dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
   );
-  expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ id: "model-b" }));
+  expect(onPick).not.toHaveBeenCalled();
+});
+
+it("moves the active row to the first match when searching", async () => {
+  const onPick = vi.fn();
+  await renderCurrent(onPick);
+  await type("newest");
+  expect(rowState()).toEqual([["Newest", "false", "true"]]);
+  await act(async () =>
+    document
+      .querySelector<HTMLElement>("[cmdk-root]")!
+      .dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+  );
+  expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ id: "newest" }));
+});
+
+it("returns the active row to the model in use when the search is cleared", async () => {
+  const onPick = vi.fn();
+  await renderCurrent(onPick);
+  await type("newest");
+  await type("");
+  expect(rowState()).toEqual([["Older", "true", "true"]]);
+  await act(async () =>
+    document
+      .querySelector<HTMLElement>("[cmdk-root]")!
+      .dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+  );
+  expect(onPick).not.toHaveBeenCalled();
+});
+
+it("does not mark or pick a connection of your own when the included model is in use", async () => {
+  const onPick = vi.fn();
+  await act(async () =>
+    root.render(
+      <RoleModelPicker
+        trigger={<button type="button">Choose</button>}
+        label="Choose"
+        options={[
+          {
+            id: "included",
+            label: "Own",
+            provider: "fixture",
+            providerName: "Fixture",
+            billing: "",
+            credentialId: "cred-1",
+          },
+          ...currentModels.slice(0, 1),
+        ]}
+        providers={[]}
+        defaultOption={{ label: "Included" }}
+        current={{ provider: "fixture", modelId: "included" }}
+        onPick={onPick}
+        onConnect={() => {}}
+      />,
+    ),
+  );
+  await click("Choose");
+  expect(document.querySelector('[data-checked="true"]')).toBeNull();
+  expect(rowState().some(([text]) => text === "Own")).toBe(false);
+  await act(async () =>
+    document
+      .querySelector<HTMLElement>("[cmdk-root]")!
+      .dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+  );
+  expect(onPick).toHaveBeenCalledWith(null);
+});
+
+it("checks a model saved under a provider's older id", async () => {
+  const onPick = vi.fn();
+  await act(async () =>
+    root.render(
+      <RoleModelPicker
+        trigger={<button type="button">Choose</button>}
+        label="Choose"
+        options={[
+          { id: "first", label: "First", provider: "azure", providerName: "Azure", billing: "" },
+          { id: "saved", label: "Saved", provider: "azure", providerName: "Azure", billing: "" },
+        ]}
+        providers={[]}
+        current={{ provider: "azure-openai-responses", modelId: "saved" }}
+        onPick={onPick}
+        onConnect={() => {}}
+      />,
+    ),
+  );
+  await click("Choose");
+  expect(rowState()).toEqual([["Saved", "true", "true"]]);
+  await act(async () =>
+    document
+      .querySelector<HTMLElement>("[cmdk-root]")!
+      .dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+  );
+  expect(onPick).not.toHaveBeenCalled();
 });

@@ -36,5 +36,6 @@ describe("collaboration transcript markers", () => {
     expect(html).toContain('role="status"');
     expect(html).toContain('data-working="true"');
     expect(html).toContain("gbot-mascot-avatar-body-working");
+    expect(html).toContain('<span class="text-shimmer">Searching the web: injury news</span>');
   });
 });

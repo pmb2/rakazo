@@ -8,7 +8,7 @@ import path from "node:path";
 const PORT = Number(process.env.OPENCODE_MCP_PORT ?? 8799);
 const HOST = process.env.OPENCODE_MCP_HOST ?? "127.0.0.1";
 const TOKEN = process.env.OPENCODE_MCP_TOKEN ?? "";
-const DEFAULT_CWD = process.env.OPENCODE_MCP_CWD ?? "C:\\Users\\TBA\\Projects\\rakazo";
+const DEFAULT_CWD = process.env.OPENCODE_MCP_CWD ?? "C:\\Users\\TBA\\Projects\\gbot";
 const TIMEOUT_MS = Number(process.env.OPENCODE_MCP_TIMEOUT_MS ?? 10 * 60 * 1000);
 const OPENCODE_BIN =
   process.env.OPENCODE_BIN ??
@@ -101,7 +101,7 @@ async function callTool(name, args) {
             "",
             "You may fully deploy this repair.",
             "Run the build gate: docker build -f infra/compose/Dockerfile -t gbot-app:local .",
-            "If the build is green, deploy from C:\\Users\\TBA\\rakazo with:",
+            "If the build is green, deploy from C:\\Users\\TBA\\gbot with:",
             "  docker compose --env-file .env -f docker-compose.images.yml up -d --no-deps --force-recreate api web worker supervisor",
             "Then verify http://127.0.0.1:3100/health and http://127.0.0.1:5173/ return 200.",
             "If any step fails, revert your changes, do not deploy, and report the failure.",

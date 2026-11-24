@@ -1,12 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ModelSuggestion } from "@g-bot/contracts";
+import { useListSearch } from "@g-bot/chat-ui/hooks";
 import type { ChatModelChoice, ModelMark } from "@g-bot/core";
-import {
-  groupModelChoices,
-  modelChoiceSearchText,
-  modelMark,
-  modelOptionKey,
-} from "@g-bot/core";
+import { groupModelChoices, modelChoiceSearchText, modelMark } from "@g-bot/core";
 import {
   Command,
   CommandEmpty,
@@ -26,7 +21,6 @@ import type { ReactNode } from "react";
 import { useId, useMemo, useState } from "react";
 import { ModelMarkIcon } from "../../../components/models/ModelMarkIcon";
 import { TextOnlyMark } from "../../../components/models/TextOnlyMark";
-import { useListSearch } from "../../../lib/use-list-search";
 
 /**
  * A bot's model as one settings row, or as a small button in the message box (`compact`): either

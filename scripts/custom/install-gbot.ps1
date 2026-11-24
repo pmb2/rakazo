@@ -9,7 +9,7 @@
   Re-running is safe: an existing .env is preserved.
 
 .PARAMETER InstallDir
-  Directory that holds .env, the Compose file, and the Docker volumes. Default: $HOME\rakazo.
+  Directory that holds .env, the Compose file, and the Docker volumes. Default: $HOME\gbot.
 
 .PARAMETER ImageTag
   Published image tag. Default: edge (tracks upstream main). Pin a release tag for stability.

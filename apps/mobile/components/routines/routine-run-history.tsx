@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
 import type { RoutineRun } from "@g-bot/contracts";
 import { formatRoutineRunAt } from "@g-bot/core";
+import { routineRunLateLabel, runStatusLabel } from "@g-bot/i18n/activity";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator } from "react-native";
 import { dateLocaleForUi, useUiLocale } from "../../lib/i18n/i18n";
-import { activityStatusLabel, routineRunLateLabel } from "../../lib/inbox/activity";
 import { native } from "../../lib/native/native";
 import { routineRunDestination, useRoutineRuns } from "../../lib/routines/routine-runs";
 import { RunErrorSheet, useRunError } from "../cards/run-error-sheet";
@@ -102,7 +102,7 @@ function RunRow({
       detail={failure?.summary ?? routineRunLateLabel(run)}
       value={
         run.status !== "completed"
-          ? activityStatusLabel(run.status)
+          ? runStatusLabel(run.status)
           : run.messageId
             ? undefined
             : t`No reply`

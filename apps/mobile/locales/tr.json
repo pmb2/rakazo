@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "GBot, bir bota gönderilen mesaja fotoğraf ekleyebilmeniz için kamerayı kullanır.",
+    "NSPhotoLibraryUsageDescription": "GBot, bir bota gönderilen mesaja görsel ekleyebilmeniz için fotoğraf arşivinizi kullanır.",
+    "NSPhotoLibraryAddUsageDescription": "GBot, Çıktılar'dan indirdiğiniz fotoğrafları ve videoları fotoğraf arşivinize kaydeder.",
+    "NSLocalNetworkUsageDescription": "GBot, yerel ağınızdaki kendi barındırdığınız GBot sunucusuna bağlanır.",
+    "NSMicrophoneUsageDescription": "GBot, botlarınızla sesli görüşmeler için mikrofonu kullanır.",
+    "NSSpeechRecognitionUsageDescription": "GBot, sesli görüşmeler sırasında konuşmanızı mesajlara dönüştürür.",
+    "NSFaceIDUsageDescription": "GBot'nun Face ID kullanmasına izin verin."
+  }
+}

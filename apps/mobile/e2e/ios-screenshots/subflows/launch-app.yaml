@@ -4,13 +4,13 @@ appId: com.gbot.app
 - launchApp:
     stopApp: true
 - extendedWaitUntil:
-    visible: "Account|Sign up for GBot|Sign in to GBot"
+    visible: "Account|Settings|Sign up for GBot|Sign in to GBot"
     timeout: 40000
 - runFlow:
     when:
-      visible: "Account"
+      visible: "Account|Settings"
     commands:
-      - tapOn: "Account"
+      - tapOn: "Account|Settings"
       - scrollUntilVisible:
           element: "Sign out"
           direction: DOWN

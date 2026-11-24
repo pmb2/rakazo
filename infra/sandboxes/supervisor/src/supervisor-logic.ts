@@ -762,11 +762,15 @@ export function demuxDockerStream(buffer: Buffer): { stdout: string; stderr: str
 
 /**
  * Environment for commands in a computer: the bot's shell tool and the user's terminal share
- * it. Neither exec sets a Docker `User`, so both run as the container's workspace user.
+ * it, including this screen's CDP port. Neither exec sets a Docker `User`, so both run as the
+ * container's workspace user.
  */
-export function computerCommandEnv(layout: { display: string }) {
+export function computerCommandEnv(
+  layout: Pick<ReturnType<typeof screenPorts>, "display" | "debugPort">,
+) {
   return [
     `DISPLAY=${layout.display}`,
+    `GBOT_CDP_PORT=${layout.debugPort}`,
     "HOME=/home/gbot",
     "PATH=/home/gbot/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
     "NPM_CONFIG_PREFIX=/home/gbot/.local",

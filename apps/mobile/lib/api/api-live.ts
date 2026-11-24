@@ -7,7 +7,7 @@ import {
   isServerUnreachable,
   isUnreachableStatus,
 } from "@g-bot/core";
-import { identityLabels } from "../bots/identity-display";
+import { identityLabels } from "@g-bot/i18n/identity-display";
 import {
   beginMobileAvatarFeed,
   mobileLogoAvatarActivity,

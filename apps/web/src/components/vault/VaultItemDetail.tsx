@@ -9,6 +9,7 @@ import {
   otherSitesText,
   vaultKind,
 } from "@g-bot/contracts";
+import { siteHost } from "@g-bot/core";
 import { vaultBotsLine } from "@g-bot/i18n/vault";
 import { Button } from "@g-bot/ui-web";
 import { Check, Copy, Eye, EyeOff } from "lucide-react";
@@ -17,7 +18,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useCopyText } from "../../lib/copy-text";
 import { SettingsPageHeader } from "../settings/SettingsPageHeader";
 import type { VaultAuth } from "./kinds";
-import { siteHost, useVaultKindLabels, VaultTile } from "./kinds";
+import { useVaultKindLabels, VaultTile } from "./kinds";
 import { useVaultBots } from "./VaultItemAccess";
 import { VaultItemActivity, VaultItemUses } from "./VaultItemActivity";
 

@@ -1,8 +1,8 @@
 import type { AppBootstrap, LabFeature, Me } from "@g-bot/contracts";
 import { ATTACHMENT_MAX_BYTES, attachmentMaxBytes, parseLabs } from "@g-bot/contracts";
 import { displayIdentityResult } from "@g-bot/core";
+import { identityLabels } from "@g-bot/i18n/identity-display";
 import { initialBootstrapTarget } from "./bootstrap-target";
-import { identityLabels } from "./bots/identity-display";
 import { markOnce } from "./platform/performance";
 import { rpc, selectedSpaceId } from "./query/rpc";
 

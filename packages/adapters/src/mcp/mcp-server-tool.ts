@@ -3,7 +3,7 @@ import { McpRemoteEndpointSchema, McpTransportSchema } from "@g-bot/contracts";
 import { deriveMcpSlug } from "@g-bot/core";
 import type { McpServer } from "@g-bot/db";
 import { availableInSpace, isUniqueViolation } from "@g-bot/db";
-import { bestEffort, getLogger } from "@g-bot/logging";
+import { getLogger } from "@g-bot/logging";
 import { toStringRecord } from "../memory/memory-provider-factory.js";
 import { persistMessageInTransaction, runLeaseFor } from "../runs/assembly/run-messages.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
@@ -295,10 +295,7 @@ export async function removeMcpServerFromTool(
     removeMcpServerInTransaction(tx, run, server),
   );
   for (const event of seqs) {
-    await bestEffort(
-      "MCP server removal notification",
-      deps.events.notify(event.threadId, event.seq),
-    );
+    await deps.events.notify(event.threadId, event.seq);
   }
   return { ok: true, removed: server.name };
 }

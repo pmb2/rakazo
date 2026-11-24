@@ -1,8 +1,9 @@
 import { ph, t } from "@lingui/core/macro";
-import type { ComputerMode, ComputerStatus as ContractComputerStatus } from "@g-bot/contracts";
+import type { ComputerStatus as ContractComputerStatus } from "@g-bot/contracts";
 import { isLocalhostOrLoopbackIp, isPrivateNetworkHost } from "@g-bot/contracts";
 import type { ScreenPageState } from "@g-bot/core";
 import { isRetryableError, SCREEN_PAGE_STATES } from "@g-bot/core";
+import { computerLabel } from "@g-bot/i18n/computer-usage";
 
 /**
  * Computer lifecycle calls create, start or stop a container (booting, switching between the
@@ -174,10 +175,6 @@ export function controlLabel(computer: ComputerStatus | null, name: string) {
   if (computer?.busyBotName) return t`${ph({ name: computer.busyBotName })} is using it`;
   if (computer?.state === "suspended") return t`Asleep`;
   return computerLabel(computer?.mode, name);
-}
-
-export function computerLabel(mode: ComputerMode | undefined, name: string) {
-  return mode === "dedicated" ? t`${name}’s computer` : t`Team Computer`;
 }
 
 /**

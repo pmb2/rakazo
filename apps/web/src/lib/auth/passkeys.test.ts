@@ -52,7 +52,7 @@ describe("passkeysSupported", () => {
       },
     });
     await expect(passkeysSupported("app.gbot.backus.agency", mac(["app.gbot.backus.agency"]))).resolves.toBe(true);
-    await expect(passkeysSupported("App.GBot.com", mac(["app.gbot.backus.agency"]))).resolves.toBe(true);
+    await expect(passkeysSupported("App.gbot.backus.agency", mac(["app.gbot.backus.agency"]))).resolves.toBe(true);
     await expect(passkeysSupported("app.gbot.backus.agency", mac([]))).resolves.toBe(false);
     await expect(passkeysSupported("app.gbot.backus.agency", mac())).resolves.toBe(false);
     await expect(passkeysSupported("app.gbot.backus.agency", mac(new Error("ipc")))).resolves.toBe(false);

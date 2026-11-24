@@ -2,6 +2,7 @@
   "ios": {
     "NSCameraUsageDescription": "GBot ใช้กล้องเพื่อให้คุณแนบรูปภาพกับข้อความถึงบอทได้",
     "NSPhotoLibraryUsageDescription": "GBot ใช้คลังรูปภาพของคุณเพื่อให้แนบรูปภาพกับข้อความถึงบอทได้",
+    "NSPhotoLibraryAddUsageDescription": "GBot บันทึกรูปภาพและวิดีโอที่คุณดาวน์โหลดจากอาร์ติแฟกต์ลงในคลังรูปภาพของคุณ",
     "NSLocalNetworkUsageDescription": "GBot เชื่อมต่อกับเซิร์ฟเวอร์ GBot ที่ติดตั้งเองบนเครือข่ายภายในของคุณ",
     "NSMicrophoneUsageDescription": "GBot ใช้ไมโครโฟนระหว่างการแชทด้วยเสียงกับบอท",
     "NSSpeechRecognitionUsageDescription": "GBot แปลงเสียงพูดของคุณเป็นข้อความระหว่างการแชทด้วยเสียง",

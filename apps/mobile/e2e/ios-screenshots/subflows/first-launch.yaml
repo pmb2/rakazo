@@ -9,5 +9,5 @@ appId: com.gbot.app
     stopApp: true
 # The first bundle can take a few minutes to build.
 - extendedWaitUntil:
-    visible: "Sign up for GBot|Sign in to GBot|Account|.*How did you hear about us.*"
+    visible: "Sign up for GBot|Sign in to GBot|Account|Settings|.*How did you hear about us.*"
     timeout: 300000

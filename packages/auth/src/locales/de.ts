@@ -23,27 +23,8 @@ export const DE_MESSAGES: Record<string, string> = {
   "Your GBot confirmation code": "Dein Bestätigungscode für GBot",
   "Enter this code in GBot to confirm it's you:":
     "Gib diesen Code in GBot ein, um zu bestätigen, dass du es bist:",
-  "Welcome to GBot": "Willkommen bei GBot",
-  "Welcome to GBot. The people who get the most out of it do three things:":
-    "Willkommen bei GBot. Wer das meiste aus GBot herausholt, macht drei Dinge:",
-  "Get the apps": "Hol dir die Apps",
-  "GBot runs on {platforms}, so your bots can reach you wherever you are.":
-    "GBot läuft auf {platforms}, damit deine Bots dich überall erreichen.",
-  "Join the community": "Werde Teil der Community",
-  "See what others are building, get help fast, and tell us what to build next on {discord}.":
-    "Sieh, was andere bauen, bekomm schnell Hilfe und sag uns auf {discord}, was wir als Nächstes bauen sollen.",
-  "Star us on GitHub": "Gib uns einen Stern auf GitHub",
-  "GBot is open source. {star} helps more people find it.":
-    "GBot ist Open Source. {star} hilft mehr Menschen, es zu finden.",
-  "A star on GitHub": "Ein Stern auf GitHub",
-  "Questions? Just reply. I read every one.": "Fragen? Antworte einfach. Ich lese jede Nachricht.",
   Unsubscribe: "Abmelden",
-  "Invite a friend": "Lade einen Freund ein",
-  "Invite a friend to GBot: they get {weeks} weeks free, and you earn a free month when they start a qualifying subscription with a new card.":
-    "Lade einen Freund zu GBot ein: Er bekommt {weeks} Wochen gratis, und du erhältst einen Gratismonat, wenn er ein qualifizierendes Abo mit einer neuen Karte abschließt.",
   "Open GBot": "Öffne GBot",
-  "and choose Invite friends for your link.":
-    "und wähle „Freunde einladen“, um deinen Link zu erhalten.",
   "We received your GBot plugin": "Wir haben dein GBot-Plugin erhalten",
   "Thanks for submitting a plugin to the GBot marketplace.":
     "Danke, dass du ein Plugin für den GBot-Marktplatz eingereicht hast.",
@@ -87,16 +68,4 @@ export const DE_MESSAGES: Record<string, string> = {
     "{inviter} hat dich eingeladen, {space} auf GBot beizutreten.",
   "Join {space}": "{space} beitreten",
   "This invitation expires in 7 days.": "Diese Einladung läuft in 7 Tagen ab.",
-  "Connect a model to start using GBot": "Verbinde ein Modell, um mit GBot loszulegen",
-  "Your GBot plan has started, but your bots can't reply until a model is connected.":
-    "Dein GBot-Tarif läuft, aber deine Bots können erst antworten, wenn ein Modell verbunden ist.",
-  "Sign in with your {subscriptions} subscription, or paste an API key.":
-    "Melde dich mit deinem Abo von {subscriptions} an oder füge einen API-Schlüssel ein.",
-  "Connect a model": "Modell verbinden",
-  "Bring your old assistant to GBot": "Bring deinen bisherigen Assistenten zu GBot",
-  "Already set up an assistant in {assistants}? GBot can bring over its instructions, memory, skills and routines as a new bot, so you don't start again.":
-    "Hast du schon einen Assistenten in {assistants} eingerichtet? GBot kann seine Anweisungen, sein Gedächtnis, seine Skills und Routinen als neuen Bot übernehmen, damit du nicht von vorn anfängst.",
-  "It works for any other assistant too: send it one prompt and paste its reply.":
-    "Das geht auch mit jedem anderen Assistenten: Schick ihm einen Prompt und füge seine Antwort ein.",
-  "Import an agent": "Agenten importieren",
 };

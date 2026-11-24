@@ -4,7 +4,6 @@ import {
   applyMcpSourcePreset,
   createPluginMarketplace,
   isTransientFetchError,
-  MCP_SOURCE_PRESETS,
   pluginPreviewDto,
   prepareApiInstall,
   prepareGraphqlInstall,
@@ -13,7 +12,13 @@ import {
 } from "@g-bot/adapters";
 import type { Actor } from "@g-bot/contracts";
 import { ConnectionSetupError } from "@g-bot/contracts";
-import { ClientError, comparePlugins, containsSecret, matchesPluginQuery } from "@g-bot/core";
+import {
+  ClientError,
+  comparePlugins,
+  containsSecret,
+  MCP_SOURCE_PRESETS,
+  matchesPluginQuery,
+} from "@g-bot/core";
 import type { Prisma } from "@g-bot/db";
 import { AVAILABILITY_SELECT, availableInSpace, itemSecretIn, spaceAvailability } from "@g-bot/db";
 import { requireAdmin } from "../auth/admins.js";

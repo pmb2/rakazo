@@ -23,26 +23,8 @@ export const NL_MESSAGES: Record<string, string> = {
   "Your GBot confirmation code": "Je bevestigingscode voor GBot",
   "Enter this code in GBot to confirm it's you:":
     "Voer deze code in GBot in om te bevestigen dat jij het bent:",
-  "Welcome to GBot": "Welkom bij GBot",
-  "Welcome to GBot. The people who get the most out of it do three things:":
-    "Welkom bij GBot. Wie er het meest uit haalt, doet drie dingen:",
-  "Get the apps": "Download de apps",
-  "GBot runs on {platforms}, so your bots can reach you wherever you are.":
-    "GBot werkt op {platforms}, zodat je bots je overal kunnen bereiken.",
-  "Join the community": "Word lid van de community",
-  "See what others are building, get help fast, and tell us what to build next on {discord}.":
-    "Zie wat anderen bouwen, krijg snel hulp en vertel ons op {discord} wat we hierna moeten bouwen.",
-  "Star us on GitHub": "Geef ons een ster op GitHub",
-  "GBot is open source. {star} helps more people find it.":
-    "GBot is open source. {star} helpt meer mensen het te vinden.",
-  "A star on GitHub": "Een ster op GitHub",
-  "Questions? Just reply. I read every one.": "Vragen? Antwoord gewoon. Ik lees elk bericht.",
   Unsubscribe: "Afmelden",
-  "Invite a friend": "Nodig een vriend uit",
-  "Invite a friend to GBot: they get {weeks} weeks free, and you earn a free month when they start a qualifying subscription with a new card.":
-    "Nodig een vriend uit voor GBot: die krijgt {weeks} weken gratis, en jij verdient een gratis maand zodra die met een nieuwe kaart een geldig abonnement start.",
   "Open GBot": "Open GBot",
-  "and choose Invite friends for your link.": "en kies Vrienden uitnodigen voor je link.",
   "We received your GBot plugin": "We hebben je GBot-plug-in ontvangen",
   "Thanks for submitting a plugin to the GBot marketplace.":
     "Bedankt voor het insturen van een plug-in voor de GBot-marketplace.",
@@ -85,16 +67,4 @@ export const NL_MESSAGES: Record<string, string> = {
     "{inviter} heeft je uitgenodigd om lid te worden van {space} op GBot.",
   "Join {space}": "Word lid van {space}",
   "This invitation expires in 7 days.": "Deze uitnodiging verloopt over 7 dagen.",
-  "Connect a model to start using GBot": "Verbind een model om GBot te gaan gebruiken",
-  "Your GBot plan has started, but your bots can't reply until a model is connected.":
-    "Je GBot-abonnement is gestart, maar je bots kunnen pas antwoorden als er een model is verbonden.",
-  "Sign in with your {subscriptions} subscription, or paste an API key.":
-    "Log in met je abonnement op {subscriptions} of plak een API-sleutel.",
-  "Connect a model": "Model verbinden",
-  "Bring your old assistant to GBot": "Neem je oude assistent mee naar GBot",
-  "Already set up an assistant in {assistants}? GBot can bring over its instructions, memory, skills and routines as a new bot, so you don't start again.":
-    "Heb je al een assistent ingesteld in {assistants}? GBot kan de instructies, het geheugen, de skills en de routines overnemen als een nieuwe bot, zodat je niet opnieuw begint.",
-  "It works for any other assistant too: send it one prompt and paste its reply.":
-    "Het werkt ook met elke andere assistent: stuur één prompt en plak het antwoord.",
-  "Import an agent": "Een agent importeren",
 };

@@ -1,4 +1,4 @@
-// Re-applies the G-Bot rebrand onto a checkout of upstream Rakazo.
+// Re-applies the G-Bot rebrand onto a checkout of upstream GBot.
 // Usage: node scripts/custom/rebrand-gbot.mjs [repoRoot]
 import { readdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -45,21 +45,21 @@ function isTextFile(name) {
 function rewrite(text) {
   let s = text;
   // The database schema and runtime role keep their names.
-  s = s.replaceAll("rakazo_private", "__RKZ_PRIVATE__");
-  s = s.replaceAll("rakazo_app", "__RKZ_APP__");
-  s = s.replaceAll("@rakazo/", "@g-bot/");
-  s = s.replaceAll("RAKAZO", "GBOT");
-  s = s.replaceAll("Rakazo.icon", "G-Bot.icon");
-  s = s.replaceAll("Rakazo", "GBot");
-  s = s.replace(/rakazo\.com(?![a-z0-9-])/gi, "gbot.backus.agency");
-  s = s.replaceAll("rakazo", "gbot");
+  s = s.replaceAll("rakazo_private", "rakazo_private");
+  s = s.replaceAll("rakazo_app", "rakazo_app");
+  s = s.replaceAll("@g-bot/", "@g-bot/");
+  s = s.replaceAll("GBOT", "GBOT");
+  s = s.replaceAll("G-Bot.icon", "G-Bot.icon");
+  s = s.replaceAll("GBot", "GBot");
+  s = s.replace(/gbot\.com(?![a-z0-9-])/gi, "gbot.backus.agency");
+  s = s.replaceAll("gbot", "gbot");
   // Cryptographic derivation strings must keep their original value or existing
   // encrypted data (space keys, content) can no longer be read.
-  s = s.replaceAll("gbot/content-master-key/v1", "rakazo/content-master-key/v1");
-  s = s.replaceAll("gbot/space-key/v1", "rakazo/space-key/v1");
-  s = s.replaceAll("gbot/content/v1", "rakazo/content/v1");
-  s = s.replaceAll('Buffer.from("gbot")', 'Buffer.from("rakazo")');  s = s.replaceAll("__RKZ_PRIVATE__", "rakazo_private");
-  s = s.replaceAll("__RKZ_APP__", "rakazo_app");
+  s = s.replaceAll("rakazo/content-master-key/v1", "rakazo/content-master-key/v1");
+  s = s.replaceAll("rakazo/space-key/v1", "rakazo/space-key/v1");
+  s = s.replaceAll("rakazo/content/v1", "rakazo/content/v1");
+  s = s.replaceAll('Buffer.from("rakazo")', 'Buffer.from("rakazo")');  s = s.replaceAll("rakazo_private", "rakazo_private");
+  s = s.replaceAll("rakazo_app", "rakazo_app");
   return s;
 }
 
@@ -81,15 +81,15 @@ async function renamePaths(dir) {
     if (skip.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) await renamePaths(full);
-    let next = entry.name.replaceAll("Rakazo.icon", "G-Bot.icon");
-    if (next === entry.name) next = entry.name.replaceAll("Rakazo", "GBot");
-    next = next.replaceAll("rakazo", "gbot");
+    let next = entry.name.replaceAll("G-Bot.icon", "G-Bot.icon");
+    if (next === entry.name) next = entry.name.replaceAll("GBot", "GBot");
+    next = next.replaceAll("gbot", "gbot");
     if (next !== entry.name) await rename(full, path.join(dir, next));
   }
 }
 
 if (!root || !(await readdir(root)).includes("apps")) {
-  throw new Error(`refusing to rebrand ${root}: not a Rakazo checkout`);
+  throw new Error(`refusing to rebrand ${root}: not a GBot checkout`);
 }
 await walk(root);
 await renamePaths(root);

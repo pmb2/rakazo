@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "GBot verwendet die Kamera, damit du Fotos an eine Nachricht an einen Bot anhängen kannst.",
+    "NSPhotoLibraryUsageDescription": "GBot verwendet deine Fotomediathek, damit du Bilder an eine Nachricht an einen Bot anhängen kannst.",
+    "NSPhotoLibraryAddUsageDescription": "GBot speichert Fotos und Videos, die du aus Artefakten herunterlädst, in deiner Fotomediathek.",
+    "NSLocalNetworkUsageDescription": "GBot verbindet sich mit einem selbst gehosteten GBot-Server in deinem lokalen Netzwerk.",
+    "NSMicrophoneUsageDescription": "GBot verwendet das Mikrofon für Sprachanrufe mit deinen Bots.",
+    "NSSpeechRecognitionUsageDescription": "GBot wandelt deine Sprache während Sprachanrufen in Nachrichten um.",
+    "NSFaceIDUsageDescription": "Erlaube GBot den Zugriff auf deine Face ID-Daten."
+  }
+}

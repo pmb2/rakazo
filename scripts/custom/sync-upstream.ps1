@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
   [string]$Branch = 'main',
-  [string]$UpstreamUrl = 'https://github.com/elie222/rakazo.git'
+  [string]$UpstreamUrl = 'https://github.com/elie222/gbot.git'
 )
 
 $ErrorActionPreference = 'Stop'

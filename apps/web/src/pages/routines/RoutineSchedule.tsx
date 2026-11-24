@@ -8,9 +8,10 @@ import {
   localizedClock,
   russianIntervalUnit,
 } from "@g-bot/core";
+import { cronUnitLabel } from "@g-bot/i18n/cron";
 import { Button, Input, OptionSelect } from "@g-bot/ui-web";
 import { Clock, X } from "lucide-react";
-import { cronFreqLabel, cronUnitLabel } from "../../lib/routines/cron";
+import { cronFreqLabel } from "../../lib/routines/cron";
 
 const UNITS: CronUnit[] = ["minutes", "hours", "days"];
 const TIMES = [

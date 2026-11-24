@@ -1,7 +1,7 @@
 import type { PrismaClient } from "@g-bot/db";
 import { requireMembership } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
-import { actorFromMembership } from "../app.js";
+import { actorFromMembership } from "./request-session.js";
 
 const actor = {
   userId: "user-1",
