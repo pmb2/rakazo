@@ -179,6 +179,64 @@ A full merge of upstream into `main` is **not** a shortcut: `main` is a
 rebranded tree and today's upstream is 217 commits ahead of the merge base, so
 the merge produces roughly 280 conflicted files.
 
+## Release pipeline and safeguards
+
+`upstream-sync.ps1` (a copy is kept at `scripts/custom/upstream-sync.ps1`)
+now does the following each run:
+
+1. Fetch `upstream/main`; skip when the marker already matches (unless `-Force`).
+2. Create a clean worktree and run the rebrand.
+3. **Rebrand guard** (`scripts/custom/check-brand.mjs`): abort the run if any
+   `RAKAZO_` or `@rakazo/` identifiers remain. This is the check that would have
+   caught the neutered rebrand.
+4. Apply the custom patch per file; write
+   `scripts/custom/patches/deferred.json` with the files that did not fit.
+5. Verify the pre-deploy dump with `pg_restore -l` before proceeding.
+6. Build **versioned** images: `gbot-app:<upstream-sha12>` and
+   `rakazo-supervisor:<upstream-sha12>` (supervisor is built in the same run).
+7. Deploy with those tags, apply migrations, then run functional checks:
+   `/health` = 200, public URL = 200, and signup returns `REGISTRATION_CLOSED`.
+8. On any failure, **roll back** to the tags in `last-good.json` and post alerts.
+
+Status (`upstream-sync-status.json`) is one of `current`, `deployed`,
+`degraded` (deployed but some custom files deferred), `failed`, `holding`, or
+`planned` (dry run). `upstream-sync.ps1 -DryRun` validates fetch/rebrand/guard/
+patch without building or deploying.
+
+Image retention keeps the five newest `<sha>` tags for each image. On a
+successful deploy the script pins `GBOT_IMAGE_TAG` and `SUPERVISOR_IMAGE` in
+`C:\Users\TBA\rakazo\.env` to the released sha, so a manual `docker compose up`
+uses the same release.
+
+### Monitoring
+
+`gbot-health-check.ps1` checks API health, the public site, and that registration
+is closed. Signups are verified by reading `SIGNUPS_ENABLED` from the running api
+container (an HTTP signup probe is avoided because the auth rate limiter returns
+429). It writes `gbot-health.log` / `gbot-health-status.json` and posts to the
+webhook on failure. The scheduled task **G-Bot Health Check** runs it every five
+minutes.
+
+`gbot-verify-backup.ps1` is a restore drill: it restores the newest dump into a
+throwaway `postgres:16` container, counts rows, and removes the container. The
+scheduled task **G-Bot Restore Drill** runs it weekly (Sunday 05:30) and writes
+`gbot-restore-drill.log`. The latest run restored 1 user successfully.
+
+### Knobs (user environment variables)
+
+- `GBOT_PUBLIC_URL` (default `https://gbot.backus.agency`)
+- `GBOT_OWNER_EMAIL` (mirrored into `deployment_settings.signupAllowlist`)
+- `GBOT_SYNC_WEBHOOK_URL` (optional; alerts for the updater, health check and drill)
+- `GBOT_BACKUP_OFFSITE` (optional; when set, new dumps are copied there with robocopy)
+
+### Secrets and backups
+
+`C:\Users\TBA\rakazo\.env`, the `gbot-ops` token files, and
+`C:\Users\TBA\gbot-backups` have inheritance disabled and are restricted to the
+current user, SYSTEM and Administrators. Offsite copies work when
+`GBOT_BACKUP_OFFSITE` is set; encryption at rest still needs a key source and is
+not configured.
+
 ## Operating commands
 
 ```powershell
