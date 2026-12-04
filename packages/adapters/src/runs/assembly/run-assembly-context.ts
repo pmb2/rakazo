@@ -1,4 +1,4 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
+﻿import type { AgentRunRequest } from "@rakazo/adapter-kit";
 import {
   expandSkillReferencesInPrompt,
   formatSkillRunPrompt,
@@ -500,7 +500,15 @@ export async function buildTurnPrompt(
         context,
       )
     : replayHistory;
-  const runtimeHistory = [...historicalContext, ...historyWithImages, ...recalledContext];
+    // Cloud providers get no prior conversation unless the owner explicitly allows it.
+  // Local endpoints are trusted with the thread by default.
+  const resolvedBaseUrl = "baseUrl" in resolved ? resolved.baseUrl : undefined;
+  const shareConversationContext =
+    ctx.bot.shareConversationContext ?? isLocalModelEndpoint(resolvedBaseUrl);
+  const sharedHistoricalContext = shareConversationContext ? historicalContext : [];
+  const runtimeHistory = shareConversationContext
+    ? [...historicalContext, ...historyWithImages, ...recalledContext]
+    : [...historyWithImages];
   const groupDirectory =
     conversationThread.groupId || ownerComputerRoutine
       ? undefined
@@ -515,7 +523,7 @@ export async function buildTurnPrompt(
     agentSkillsLine,
     taskPrompt,
     prompt,
-    hasHistoricalContext: historicalContext.length + recalledContext.length > 0,
+    hasHistoricalContext: sharedHistoricalContext.length + (shareConversationContext ? recalledContext.length : 0) > 0,
     runtimeHistory,
     resumeHistoryMessageIds: resumeHistory?.representedMessageIds,
     resumeAnswerReplyContexts: resumeHistory?.answerReplyContexts,
@@ -537,4 +545,14 @@ export function previousMessageAt(
     if (!latest || message.createdAt > latest) latest = message.createdAt;
   }
   return latest;
+}
+
+function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
+  if (!baseUrl) return false;
+  try {
+    const host = new URL(baseUrl).hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "::1" || host.endsWith(".local");
+  } catch {
+    return false;
+  }
 }

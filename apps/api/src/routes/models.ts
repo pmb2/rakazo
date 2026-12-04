@@ -1,3 +1,4 @@
+import { buildModelSuggestions, SUGGESTION_WINDOW_DAYS } from "../models/model-suggestions.js";
 import { ORPCError } from "@orpc/server";
 import {
   isSignInRetryRequest,
@@ -174,6 +175,29 @@ export function modelsRoutes(ctx: RouterContext) {
     };
   return {
     models: {
+      suggested: authed.models.suggested.handler(async ({ context }) =>
+        buildModelSuggestions(
+          deps.prisma,
+          context.actor.userId,
+          await chatCatalog(context.actor),
+        ).then((suggestions) => ({
+          checkedAt: new Date().toISOString(),
+          windowDays: SUGGESTION_WINDOW_DAYS,
+          suggestions,
+        })),
+      ),
+      credentials: authed.models.credentials.handler(async ({ context }) => {
+        try {
+          return await listModelCredentials(
+            { prisma: deps.prisma, secretStore: deps.secrets },
+            context.actor,
+            { showMainModel: true },
+          );
+        } catch (error) {
+          throw secretStoreOutage(error);
+        }
+      }),
+
       organizationConnections: organizationModelConnectionRoutes(ctx),
       list: authed.models.list.handler(async ({ context }) =>
         withServingConnections(context.actor, await chatCatalog(context.actor)),

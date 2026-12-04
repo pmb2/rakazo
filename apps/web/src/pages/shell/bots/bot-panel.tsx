@@ -1,4 +1,16 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+
+
+function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
+  if (!baseUrl) return false;
+  try {
+    const host = new URL(baseUrl).hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "::1" || host.endsWith(".local");
+  } catch {
+    return false;
+  }
+}
+
 import type {
   Bot,
   BotAvatarSet,
@@ -100,6 +112,7 @@ export function BotSettings({
     color?: string;
     avatarSet?: BotAvatarSet;
     notifyOnFinish?: boolean;
+      shareConversationContext?: boolean | null;
     computerMode?: ComputerMode;
     autoSpeak?: boolean;
     fleetManagement?: boolean;
@@ -195,6 +208,9 @@ export function BotSettings({
   const [claimingEmail, setClaimingEmail] = useState(false);
   const [voiceId, setVoiceId] = useState(bot.voiceId ?? "");
   const [modelKey, setModelKey] = useState(botModelKey(bot));
+  const [shareContext, setShareContext] = useState<boolean | null>(
+    bot.shareConversationContext ?? null,
+  );
   const [thinkingLevel, setThinkingLevel] = useState(bot.thinkingLevel ?? "");
   const [disabledBuiltinTools, setDisabledBuiltinTools] = useState<string[]>(
     bot.disabledBuiltinTools ?? [],
@@ -301,6 +317,8 @@ export function BotSettings({
     me,
     modelKey,
   });
+  const selectedCredential = credentials.find((c) => c.provider === selectedModel?.provider);
+  const sharesConversation = shareContext ?? isLocalModelEndpoint(selectedCredential?.baseUrl);
 
   async function executeSave(
     patchOverrides?: {
@@ -309,6 +327,7 @@ export function BotSettings({
       color?: string;
       avatarSet?: BotAvatarSet;
       notifyOnFinish?: boolean;
+      shareConversationContext?: boolean | null;
       fleetManagement?: boolean;
       crossSpaceCommunication?: boolean;
       dailyCheckIns?: boolean;
@@ -331,6 +350,10 @@ export function BotSettings({
       }
       if (patchOverrides?.fleetManagement !== undefined) {
         await onSave({ fleetManagement: patchOverrides.fleetManagement });
+        return;
+      }
+      if (patchOverrides?.shareConversationContext !== undefined) {
+        await onSave({ shareConversationContext: patchOverrides.shareConversationContext });
         return;
       }
       if (patchOverrides?.replyMode !== undefined) {
@@ -700,6 +723,15 @@ export function BotSettings({
                 onThinkingLevelChange={(level) =>
                   setThinkingLevel(savedThinkingLevel(level as ThinkingLevel) ?? "")
                 }
+              />
+              <SwitchRow
+                id={`${ids}-share-context`}
+                label={<Trans>Share conversation context</Trans>}
+                checked={sharesConversation}
+                onChange={(checked) => {
+                  setShareContext(checked);
+                  void enqueueSave({ shareConversationContext: checked });
+                }}
               />
               <SwitchRow
                 id={`${ids}-notify-finish`}

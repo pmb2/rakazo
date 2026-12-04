@@ -1,4 +1,4 @@
-generator client {
+﻿generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
@@ -1316,7 +1316,9 @@ model Bot {
   color             String
   avatarSet         String            @default("organic")
   avatarSetPinned   Boolean           @default(false)
-  notifyOnFinish    Boolean           @default(true)
+  notifyOnFinish    Boolean
+  /// null = auto: share the conversation only with local models.
+  shareConversationContext Boolean?           @default(true)
   pinned            Boolean           @default(false)
   position          Int               @default(0)
   sectionId         String?
@@ -2119,7 +2121,7 @@ model AgentSkill {
   description String
   content     String
   files       Json?
-  /// user | builtin | plugin — only user skills are writable via API/tools.
+  /// user | builtin | plugin â€” only user skills are writable via API/tools.
   source      String   @default("user")
   installId   String?
   install     CapabilityInstall? @relation(fields: [installId], references: [id], onDelete: Cascade)

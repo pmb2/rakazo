@@ -1,4 +1,4 @@
-import { expo } from "@better-auth/expo";
+﻿import { expo } from "@better-auth/expo";
 import { passkey } from "@better-auth/passkey";
 import type {
   PartnerProgram,
@@ -322,6 +322,11 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
     account: {
       accountLinking: { enabled: true, disableImplicitLinking: true, trustedProviders: [] },
       encryptOAuthTokens: true,
+    },
+    // Stay signed in across restarts; the session refreshes once a day.
+    session: {
+      expiresIn: 60 * 60 * 24 * 30,
+      updateAge: 60 * 60 * 24,
     },
     // Store only a hash of identifiers that carry an emailed token. Other
     // identifiers hold no secret and stay readable.
@@ -1158,7 +1163,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export interface TrustedOriginsInput {
-  /** Trusted along with their localhost↔127.0.0.1 twins. */
+  /** Trusted along with their localhostâ†”127.0.0.1 twins. */
   origins: string[];
   /** Trusted exactly as given. */
   extraOrigins?: string[];

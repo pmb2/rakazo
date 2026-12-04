@@ -26,6 +26,7 @@ import {
   modelChoiceListSchema,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   OrganizationModelConnectInputSchema,
+  ModelSuggestionsSchema,
 } from "./model-connections.js";
 import { ModelHeadersSchema } from "./model-headers.js";
 import {
@@ -66,6 +67,7 @@ export const modelsRpc = {
       select: oc
         .input(z.object({ id: Id.nullable(), expectedId: Id.optional() }))
         .output(z.object({ ok: z.literal(true) })),
+      suggested: oc.output(ModelSuggestionsSchema),
       list: oc.input(z.object({})).output(z.array(OrganizationModelConnectionSchema)),
       create: oc
         .input(OrganizationModelConnectInputSchema)
