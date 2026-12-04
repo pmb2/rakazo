@@ -99,3 +99,20 @@ G-Bot’s chat model picker.
   (`Hermes_Gateway_chief-of-staff`, `Hermes_Gateway_revenue-lead`,
   `Hermes_Model_Sync`); archives exported under
   `C:\Users\TBA\gbot-ops\hermes-retirement-20261204`.
+
+## G-Bot BridgedImageMark (chat model selector)
+- Files:
+  - `apps/web/src/components/models/BridgedImageMark.tsx`
+  - `apps/web/src/lib/models/vision-bridge.ts`
+  - `apps/web/src/pages/shell/chat/chat-model-picker.tsx`
+- Behavior: when `choice.images === false` and a local bridge model can be
+  resolved (Inkling preferred), show a violet Image icon with tooltip
+  `Bridged by local model: <name>` instead of crossed-out TextOnlyMark.
+- Runtime image interpretation still needs a server-side bridge (OmniRoute
+  vision bridge / future G-Bot attachment preprocessor). UI mark indicates the
+  intended live bridge.
+
+## OmniRoute build: Tailscale absolute path
+- `src/lib/tailscaleTunnel.ts` must join `C:\Program Files\Tailscale\*.exe` at
+  runtime. A string literal absolute path can make Turbopack panic during
+  `next build` while resolving module paths.
