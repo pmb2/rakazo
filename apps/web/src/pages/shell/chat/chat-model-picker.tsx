@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useListSearch } from "@rakazo/chat-ui/hooks";
+import type { ModelSuggestion } from "@rakazo/contracts";
 import type { ChatModelChoice, ModelMark } from "@rakazo/core";
 import {
   collapseOlderModels,
@@ -25,12 +26,22 @@ import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId, useMemo, useState } from "react";
 import { ModelMarkIcon } from "../../../components/models/ModelMarkIcon";
+import { BridgedImageMark } from "../../../components/models/BridgedImageMark";
+import {
+  isVisionBridgedChoice,
+  resolveVisionBridgeModel,
+} from "../../../lib/models/vision-bridge";
 import { TextOnlyMark } from "../../../components/models/TextOnlyMark";
 
 /**
  * A bot's model as one settings row, or as a small button in the message box (`compact`): either
  * names the model in use and opens the list.
  */
+
+function modelOptionKey(provider: string, modelId: string): string {
+  return `${provider}/${modelId}`;
+}
+
 export function ChatModelPicker({
   id,
   choices,
@@ -48,6 +59,7 @@ export function ChatModelPicker({
   onOpenChange,
   hint,
   keyShortcuts,
+  suggestions,
 }: {
   id?: string;
   choices: readonly ChatModelChoice[];
@@ -84,12 +96,34 @@ export function ChatModelPicker({
   });
   // Older versions of each model wait behind Show more, one provider at a time.
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
-  const sections = useMemo(
-    () => collapseOlderModels(groupModelChoices(visible, ""), value, expanded),
-    [visible, value, expanded],
+
+  const suggestedChoiceKeys = useMemo(
+    () => new Set((suggestions ?? []).map((entry) => modelOptionKey(entry.provider, entry.modelId))),
+    [suggestions],
   );
+  const suggestedChoices = useMemo(() => {
+    if (!suggestions?.length) return [];
+    const byKey = new Map(choices.map((choice) => [choice.key, choice] as const));
+    const out: ChatModelChoice[] = [];
+    for (const entry of suggestions) {
+      const choice = byKey.get(modelOptionKey(entry.provider, entry.modelId));
+      if (choice) out.push(choice);
+    }
+    return out;
+  }, [choices, suggestions]);
+
+  const sections = useMemo(() => {
+    const rest = query
+      ? visible
+      : visible.filter((choice) => !suggestedChoiceKeys.has(choice.key));
+    const grouped = collapseOlderModels(groupModelChoices(rest, ""), value, expanded);
+    if (query || suggestedChoices.length === 0) return grouped;
+    return [{ key: "suggested", heading: t`Suggested`, data: suggestedChoices }, ...grouped];
+  }, [query, visible, value, expanded, suggestedChoiceKeys, suggestedChoices, t]);
   const selected = choices.find((choice) => choice.key === value);
+  const bridgeModel = useMemo(() => resolveVisionBridgeModel(choices), [choices]);
   const textOnly = selected?.images === false;
+  const bridged = isVisionBridgedChoice(selected, bridgeModel);
   const model = selectedLabel ?? selected?.label ?? t`Choose a model`;
 
   // A list closed by its owner (a keyboard shortcut) starts unfiltered next time too.
@@ -106,14 +140,18 @@ export function ChatModelPicker({
       id={id}
       disabled={disabled}
       aria-label={detail ? t`Model: ${model}, ${detail}` : t`Model: ${model}`}
-      aria-describedby={textOnly ? imagesHintId : undefined}
+      aria-describedby={textOnly && !bridged ? imagesHintId : undefined}
       aria-keyshortcuts={keyShortcuts}
       className="flex h-8 min-w-0 max-w-64 items-center gap-1.5 rounded-full px-2.5 text-body-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
     >
       <ModelMarkIcon mark={mark} className="size-3.5 shrink-0 text-foreground" />
       <span className="min-w-0 truncate text-foreground">{model}</span>
       {detail ? <span className="shrink-0">{detail}</span> : null}
-      {textOnly ? <TextOnlyMark /> : null}
+      {bridged && bridgeModel ? (
+        <BridgedImageMark bridgeModel={bridgeModel} />
+      ) : textOnly ? (
+        <TextOnlyMark />
+      ) : null}
       <ChevronDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
     </PopoverTrigger>
   );
@@ -135,7 +173,7 @@ export function ChatModelPicker({
         <PopoverTrigger
           id={id}
           disabled={disabled}
-          aria-describedby={textOnly ? imagesHintId : undefined}
+          aria-describedby={textOnly && !bridged ? imagesHintId : undefined}
           className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-body text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="shrink-0 whitespace-nowrap">
@@ -143,7 +181,11 @@ export function ChatModelPicker({
           </span>
           <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
             <span className="min-w-0 truncate">{model}</span>
-            {textOnly ? <TextOnlyMark /> : null}
+            {bridged && bridgeModel ? (
+              <BridgedImageMark bridgeModel={bridgeModel} />
+            ) : textOnly ? (
+              <TextOnlyMark />
+            ) : null}
             <ChevronRightIcon className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
           </span>
         </PopoverTrigger>
@@ -210,9 +252,13 @@ export function ChatModelPicker({
                         {choice.title ?? choice.label}
                       </span>
                       {choice.images === false ? (
-                        <span className="shrink-0 text-muted-foreground">
-                          <TextOnlyMark />
-                        </span>
+                        bridgeModel ? (
+                          <BridgedImageMark bridgeModel={bridgeModel} />
+                        ) : (
+                          <span className="text-muted-foreground">
+                            <TextOnlyMark />
+                          </span>
+                        )
                       ) : null}
                     </CommandItem>
                   ))}

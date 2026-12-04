@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   Actor,
   Bot,
   BotAvatarSet,
@@ -84,6 +84,7 @@ function mapBot(
     color: string;
     avatarSet?: string;
     notifyOnFinish: boolean;
+    shareConversationContext?: boolean | null;
     pinned: boolean;
     sectionId: string | null;
     archivedAt: Date | null;
@@ -128,6 +129,7 @@ function mapBot(
     color: bot.color,
     avatarSet: resolveBotAvatarSet(bot.avatarSet),
     notifyOnFinish: bot.notifyOnFinish,
+    shareConversationContext: bot.shareConversationContext ?? null,
     pinned: bot.pinned,
     sectionId: bot.sectionId,
     archivedAt: bot.archivedAt?.toISOString() ?? null,
@@ -225,6 +227,7 @@ export function createRepos(
         color: bot.color,
         avatarSet: resolveBotAvatarSet(bot.avatarSet),
         notifyOnFinish: bot.notifyOnFinish,
+    shareConversationContext: bot.shareConversationContext ?? null,
         pinned: bot.pinned,
         sectionId: bot.sectionId,
         unread: unreadFor(bot.thread),
@@ -574,6 +577,7 @@ export function createRepos(
               description: input.description,
               instructions: input.instructions,
               notifyOnFinish: input.notifyOnFinish,
+              shareConversationContext: input.shareConversationContext,
               dailyCheckIns: input.dailyCheckIns,
               fleetManagement: input.fleetManagement,
               replyMode: input.replyMode,

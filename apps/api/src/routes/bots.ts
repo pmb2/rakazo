@@ -1,4 +1,4 @@
-import { ORPCError } from "@orpc/server";
+﻿import { ORPCError } from "@orpc/server";
 import {
   accountVaultSpaces,
   archiveBot,
@@ -494,6 +494,9 @@ export function botsRoutes(ctx: RouterContext) {
             description: input.description,
             instructions: input.instructions,
             notifyOnFinish: input.notifyOnFinish,
+            ...(input.shareConversationContext !== undefined
+              ? { shareConversationContext: input.shareConversationContext }
+              : {}),
             color: input.color,
             avatarSet: input.avatarSet,
             avatarSetPinned,

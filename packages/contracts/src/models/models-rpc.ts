@@ -1,4 +1,4 @@
-import { oc } from "@orpc/contract";
+﻿import { oc } from "@orpc/contract";
 import * as z from "zod";
 import {
   AnalyticsAppVersion,
@@ -25,8 +25,7 @@ import {
   ModelSettingsSaveSchema,
   modelChoiceListSchema,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-  OrganizationModelConnectInputSchema,
-} from "./model-connections.js";
+  OrganizationModelConnectInputSchema,`r`n  ModelSuggestionsSchema,} from "./model-connections.js";
 import { ModelHeadersSchema } from "./model-headers.js";
 import {
   ModelRoleChoiceSchema,
@@ -61,7 +60,8 @@ export const modelsRpc = {
         }),
       ),
       select: oc.input(z.object({ id: Id.nullable() })).output(z.object({ ok: z.literal(true) })),
-      list: oc.input(z.object({})).output(z.array(OrganizationModelConnectionSchema)),
+      suggested: oc.output(ModelSuggestionsSchema),
+    list: oc.input(z.object({})).output(z.array(OrganizationModelConnectionSchema)),
       create: oc
         .input(OrganizationModelConnectInputSchema)
         .output(OrganizationModelConnectionSchema),

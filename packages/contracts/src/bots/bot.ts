@@ -1,4 +1,4 @@
-import * as z from "zod";
+﻿import * as z from "zod";
 import { ComputerModeSchema } from "../computers/computer.js";
 import { Id, ReplyModeSchema, ThinkingLevelSchema } from "../ids.js";
 import { TEAM_CHAT_RULES_MAX_LENGTH } from "../threads/external-conversations.js";
@@ -44,6 +44,8 @@ export const BotSchema = z.object({
   color: z.string(),
   avatarSet: BotAvatarSetSchema.optional(),
   notifyOnFinish: z.boolean(),
+  /** null = auto: share the conversation only with local models. */
+  shareConversationContext: z.boolean().nullable(),
   pinned: z.boolean(),
   sectionId: Id.nullable(),
   archivedAt: z.string().nullable(),
@@ -163,6 +165,7 @@ export const UpdateBotInput = z
     /** Ignored; installed mobile apps may still send it. */
     selfUpdateInstructions: z.boolean().optional(),
     notifyOnFinish: z.boolean().optional(),
+    shareConversationContext: z.boolean().nullable().optional(),
     color: BotAvatarValueSchema.optional(),
     avatarSet: BotAvatarSetSchema.optional(),
     pinned: z.boolean().optional(),
