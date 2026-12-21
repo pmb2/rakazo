@@ -200,23 +200,35 @@ function openAiCompatibleProvider(
   // their own reasoning blocks.
   const answerOnly = (model: Model<Api>, stream: AssistantMessageEventStream) =>
     model.api === "openai-completions" ? splitLeadingThinkBlock(stream) : stream;
+  const normalizeModel = <M extends Model<Api>>(model: M): M => {
+    const aliases: Record<string, string> = {
+      "gemini-3-flash": "gemini-3-flash-preview",
+      "gemini-3-flash-latest": "gemini-3-flash-preview",
+    };
+    const id = aliases[model.id] ?? model.id;
+    return id === model.id ? model : ({ ...model, id } as M);
+  };
   const safeApi: ProviderStreams = {
-    stream: (model, context, options) =>
-      answerOnly(
-        model,
-        api(model.api).stream(model, context, {
+    stream: (model, context, options) => {
+      const normalized = normalizeModel(model);
+      return answerOnly(
+        normalized,
+        api(normalized.api).stream(normalized, context, {
           ...options,
           fetch: createOpenAiCompatibleFetch(options?.fetch, undefined, streamPolicy),
         }),
-      ),
-    streamSimple: (model, context, options) =>
-      answerOnly(
-        model,
-        api(model.api).streamSimple(model, context, {
+      );
+    },
+    streamSimple: (model, context, options) => {
+      const normalized = normalizeModel(model);
+      return answerOnly(
+        normalized,
+        api(normalized.api).streamSimple(normalized, context, {
           ...options,
           fetch: createOpenAiCompatibleFetch(options?.fetch, undefined, streamPolicy),
         }),
-      ),
+      );
+    },
   };
   return createProvider({
     id: OPENAI_COMPATIBLE_PROVIDER_ID,
