@@ -145,8 +145,13 @@ if (Test-Path $liveData) {
 }
 if (Test-Path $build) { Rename-Item -LiteralPath $build -NewName '.build.previous' }
 
+$nodeExe = 'C:\Program Files\nodejs\node.exe'
 Push-Location $repo
-try { $buildCode = Invoke-Logged { npm run build } } finally { Pop-Location }
+try {
+  $buildCode = Invoke-Logged { & $nodeExe scripts/check/check-native-deps.mjs }
+  if ($buildCode -eq 0) { $buildCode = Invoke-Logged { & $nodeExe scripts/build/build-next-isolated.mjs } }
+  if ($buildCode -eq 0) { $buildCode = Invoke-Logged { & $nodeExe scripts/build/colocate-standalone.mjs } }
+} finally { Pop-Location }
 $built = $buildCode -eq 0 -and (Test-Path (Join-Path $build 'next\standalone\server.js'))
 
 if (-not $built) {
