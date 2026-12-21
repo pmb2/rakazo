@@ -1,6 +1,6 @@
 ﻿# TBA Customizations — OmniRoute & G-Bot
 
-Last updated: 2026-12-04
+Last updated: 2026-12-21
 
 This file is the standing inventory of local customizations that must survive
 upstream upgrades. Daily rebase/deploy work should re-apply every item here
@@ -46,6 +46,13 @@ nothing unverified is shipped.
 ### Auth session longevity
 - better-auth `session.expiresIn` 30d / `updateAge` 1d so self-hosted sessions
   survive multi-day sync/deploy cycles.
+
+### Vault values write-only
+- `vault.reveal` returns `FORBIDDEN` (`Vault values cannot be revealed.`).
+- `revealBotSecret` import removed from `apps/api/src/routes/bots.ts`; reveal
+  handler no longer reads or logs secret values. `requireIdentityConfirmation`
+  remains for webhook secret reveal.
+- **Why:** credentials are bot-use secrets; UI/API must not expose plaintext back.
 
 ### Pending / requested
 - **Vision bridge:** when the selected chat model lacks image capability, use a
@@ -116,3 +123,8 @@ G-Bot’s chat model picker.
 - `src/lib/tailscaleTunnel.ts` must join `C:\Program Files\Tailscale\*.exe` at
   runtime. A string literal absolute path can make Turbopack panic during
   `next build` while resolving module paths.
+
+### MCP OAuth mobile return scheme (2026-12-19)
+- Mobile-started MCP sign-ins return to `rakazo://mcp-oauth` (the stock Rakazo app only registers that scheme); desktop keeps `gbot://mcp-oauth`. Patch files: `packages/contracts/src/integrations/mcp-oauth-return.ts` (+ its test), `apps/mobile/app.json` (`scheme: ["gbot", "rakazo"]`), and two mobile test literals.
+- Why: rebranding rewrote the mobile callback to `gbot://`, so the stock app never received the code and the callback page never called `mcp.oauth.complete` (zero completions in 72h logs, Dec 19).
+- Upgrade rule: if upstream changes `MOBILE_MCP_OAUTH_CALLBACK_URL` or `appReturns`, keep mobile on `rakazo://mcp-oauth` and desktop on `gbot://mcp-oauth`.

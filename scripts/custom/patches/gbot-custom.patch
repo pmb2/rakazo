@@ -1,6 +1,260 @@
+diff --git a/apps/api/src/cli/admin/account-invite.ts b/apps/api/src/cli/admin/account-invite.ts
+new file mode 100644
+index 0000000000..153e5c01f2
+--- /dev/null
++++ b/apps/api/src/cli/admin/account-invite.ts
+@@ -0,0 +1,200 @@
++import { createHash, randomBytes, randomUUID } from "node:crypto";
++import { configuredEmailProvider, emailProviderConfigFromEnv } from "@g-bot/adapters";
++import { passwordResetEmail } from "@g-bot/auth";
++import { isMessagingEmail } from "@g-bot/core";
++import { lockOwner, recordSecurityEvent } from "@g-bot/db";
++import { getLogger } from "@g-bot/logging";
++import { adminEmail } from "./account-target.js";
++import type { AdminCommand, AdminContext, AdminResult } from "./admin-command.js";
++import { AdminCommandError } from "./admin-command.js";
++
++const DEFAULT_SPACE_MEMBERSHIP_ID = (memberId: string) => `default-space-member:${memberId}`;
++
++export const accountInviteCommand: AdminCommand = {
++  path: ["account", "invite"],
++  usage: "<email> [name...]",
++  flags: [],
++  parse: ([rawEmail, ...nameParts], _flags) => {
++    const email = adminEmail(rawEmail);
++    if (!email) return null;
++    const name = nameParts.join(" ").trim() || defaultName(email);
++    return (context) => inviteAccount(context, email, name);
++  },
++};
++
++function defaultName(email: string) {
++  const local = email.split("@")[0] || "User";
++  return (
++    local
++      .split(/[._-]+/)
++      .filter(Boolean)
++      .map((part) => part.slice(0, 1).toUpperCase() + part.slice(1))
++      .join(" ") || "User"
++  );
++}
++
++function newToken() {
++  return randomBytes(32).toString("base64url");
++}
++
++function newId() {
++  return randomUUID().replace(/-/g, "");
++}
++
++function hashResetToken(token: string) {
++  const digest = createHash("sha256").update(`reset-password:${token}`).digest();
++  return digest.toString("base64url");
++}
++
++async function inviteAccount(
++  context: AdminContext,
++  email: string,
++  name: string,
++): Promise<AdminResult> {
++  if (isMessagingEmail(email)) {
++    throw new AdminCommandError("Cannot invite a messaging-only email address");
++  }
++  const provider = configuredEmailProvider(emailProviderConfigFromEnv(process.env));
++  if (!provider) {
++    throw new AdminCommandError(
++      "Email is not configured (set EMAIL_PROVIDER/SMTP_URL and EMAIL_FROM)",
++    );
++  }
++
++  const appUrl = (context.apiUrl || context.env.apiUrl || "http://localhost:3000").replace(
++    /\/$/,
++    "",
++  );
++
++  const result = await context.prisma.$transaction(
++    async (tx) => {
++      const existing = await tx.user.findFirst({
++        where: { email: { equals: email, mode: "insensitive" } },
++        select: { id: true, email: true, name: true },
++      });
++
++      const user =
++        existing ??
++        (await tx.user.create({
++          data: {
++            id: newId(),
++            name,
++            email: email.toLowerCase(),
++            emailVerified: false,
++            avatarStyle: "initials",
++            botAvatarSet: "diverse",
++            botEmailDailyLimit: 0,
++            botEmailRepliesEnabled: false,
++            botEmailAllowedRecipients: [],
++            labs: [],
++            modelConnectStarts: 0,
++            notificationSounds: true,
++            hiddenBuiltinSkills: [],
++            dismissedChangelogIds: [],
++            accountTeardownStarted: false,
++            openLinksWithoutPrompt: false,
++          },
++          select: { id: true, email: true, name: true },
++        }));
++
++      const org = await tx.organization.findFirst({
++        orderBy: { createdAt: "asc" },
++        select: { id: true, name: true },
++      });
++      if (!org) throw new AdminCommandError("No organization exists to invite the user into");
++
++      await lockOwner(tx, user.id, "invite");
++      const member = await tx.member.upsert({
++        where: { organizationId_userId: { organizationId: org.id, userId: user.id } },
++        update: {},
++        create: {
++          id: newId(),
++          organizationId: org.id,
++          userId: user.id,
++          role: "member",
++          createdAt: new Date(),
++        },
++        select: { id: true, role: true },
++      });
++
++      const space = await tx.space.findFirst({
++        where: { organizationId: org.id, isDefault: true },
++        select: { id: true, name: true },
++      });
++      if (space) {
++        await tx.spaceMember.upsert({
++          where: { spaceId_userId: { spaceId: space.id, userId: user.id } },
++          update: {},
++          create: {
++            id: DEFAULT_SPACE_MEMBERSHIP_ID(member.id),
++            spaceId: space.id,
++            organizationId: org.id,
++            userId: user.id,
++            role: member.role,
++          },
++          select: { id: true },
++        });
++      }
++
++      await tx.verification.deleteMany({ where: { value: user.id } });
++
++      const token = newToken();
++      const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
++      await tx.verification.create({
++        data: {
++          id: newId(),
++          identifier: hashResetToken(token),
++          value: user.id,
++          expiresAt,
++          createdAt: new Date(),
++          updatedAt: new Date(),
++        },
++      });
++
++      return { user, org, space, token, created: !existing };
++    },
++    { timeout: 15_000 },
++  );
++
++  const resetUrl = `${appUrl}/reset-password?token=${encodeURIComponent(result.token)}`;
++  const emailMessage = await passwordResetEmail(
++    {
++      id: result.user.id,
++      email: result.user.email,
++      name: result.user.name || name,
++    },
++    resetUrl,
++  );
++  await provider.send({
++    to: result.user.email,
++    subject: "Set your G-Bot password",
++    text: emailMessage.text
++      .replace("Reset your GBot password", "Set your GBot password")
++      .replace("Reset your GBot password:", "You have been invited to G-Bot. Set your password:"),
++    html: emailMessage.html,
++  });
++
++  await recordSecurityEvent({
++    type: "auth.password.changed",
++    userId: result.user.id,
++    metadata: { by: "operator", via: "admin-cli-invite" },
++  }).catch((error) => {
++    getLogger().warn("invite security event failed", { error: String(error) });
++  });
++
++  const out = {
++    invited: result.user.email,
++    userId: result.user.id,
++    organizationId: result.org.id,
++    organizationName: result.org.name,
++    spaceId: result.space?.id ?? null,
++    spaceName: result.space?.name ?? null,
++    created: result.created,
++    resetUrlSent: true,
++    expiresInHours: 24,
++  };
++  return {
++    text: `Invited ${out.invited} (${out.userId}) to ${out.organizationName}${out.spaceName ? ` / ${out.spaceName}` : ""}. Set-password link emailed (24h).`,
++    json: out,
++  };
++}
+diff --git a/apps/api/src/cli/admin/commands.test.ts b/apps/api/src/cli/admin/commands.test.ts
+index 89cdac3e74..6f327b5664 100644
+--- a/apps/api/src/cli/admin/commands.test.ts
++++ b/apps/api/src/cli/admin/commands.test.ts
+@@ -37,6 +37,15 @@ describe("parseAdminArgs", () => {
+     ).toMatchObject({ json: true });
+   });
+ 
++  it("reads account invite with email and optional name", () => {
++    expect(parseAdminArgs(["account", "invite", "person@example.test"])).toMatchObject({
++      json: false,
++    });
++    expect(
++      parseAdminArgs(["account", "invite", "person@example.test", "Hailey", "Belanger", "--json"]),
++    ).toMatchObject({ json: true });
++  });
++
+   it("previews a refund without naming the invoice", () => {
+     expect(parseAdminArgs(["billing", "refund", "person@example.test"])).toMatchObject({
+       json: false,
+@@ -77,6 +86,7 @@ describe("parseAdminArgs", () => {
+ 
+   it("lists every command in the usage text", () => {
+     expect(ADMIN_USAGE).toContain("bot webhook-key <bot-id> [--rotate]");
++    expect(ADMIN_USAGE).toContain("account invite <email> [name...]");
+     expect(ADMIN_USAGE).toContain("account password-reset <email|userId> [--stdin | --generate]");
+   });
+ });
+diff --git a/apps/api/src/cli/admin/commands.ts b/apps/api/src/cli/admin/commands.ts
+index 0915af8905..f81ab6067c 100644
+--- a/apps/api/src/cli/admin/commands.ts
++++ b/apps/api/src/cli/admin/commands.ts
+@@ -2,6 +2,7 @@ import { parseArgs } from "node:util";
+ import { accessGrantCommand } from "./access-grant.js";
+ import { messagingAccessCommand, serverAdminCommand } from "./account-access.js";
+ import { accountDeleteCommand } from "./account-delete.js";
++import { accountInviteCommand } from "./account-invite.js";
+ import { accountPasswordResetCommand } from "./account-password-reset.js";
+ import type { AdminCommand, AdminContext, AdminResult } from "./admin-command.js";
+ import { billingAnalyticsBackfillCommand } from "./billing-analytics-backfill.js";
+@@ -28,6 +29,7 @@ import { webhooksCheckCommand, webhooksUnpublishCommand } from "./webhooks-comma
+ export const ADMIN_COMMANDS: readonly AdminCommand[] = [
+   accessGrantCommand,
+   accountDeleteCommand,
++  accountInviteCommand,
+   accountPasswordResetCommand,
+   billingAnalyticsBackfillCommand,
+   billingCancelCommand,
 diff --git a/apps/api/src/models/model-suggestions.test.ts b/apps/api/src/models/model-suggestions.test.ts
 new file mode 100644
-index 000000000..3b413f0dd
+index 0000000000..3b413f0ddc
 --- /dev/null
 +++ b/apps/api/src/models/model-suggestions.test.ts
 @@ -0,0 +1,102 @@
@@ -108,10 +362,10 @@ index 000000000..3b413f0dd
 +});
 diff --git a/apps/api/src/models/model-suggestions.ts b/apps/api/src/models/model-suggestions.ts
 new file mode 100644
-index 000000000..fc1afa45f
+index 0000000000..9dcb3a12b6
 --- /dev/null
 +++ b/apps/api/src/models/model-suggestions.ts
-@@ -0,0 +1,83 @@
+@@ -0,0 +1,86 @@
 +import type { ModelCatalogEntry, ModelSuggestion } from "@g-bot/contracts";
 +import type { ModelSuggestionUsage } from "@g-bot/core";
 +import { rankModelSuggestions } from "@g-bot/core";
@@ -187,27 +441,30 @@ index 000000000..fc1afa45f
 +      label: entry.label,
 +      providerName: entry.providerName,
 +      recommended: entry.recommended,
++      live: entry.live === true,
++      // Live entries not seen in recent usage are treated as newly discovered.
++      isNew: entry.live === true && !usage.has(`${entry.provider}\0${entry.id}`),
 +    }));
 +
 +  return rankModelSuggestions(candidates, [...usage.values()], {
 +    now,
 +    windowDays: SUGGESTION_WINDOW_DAYS,
-+    limit: 3,
++    limit: 12,
 +  });
 +}
 diff --git a/apps/api/src/routes/bots.ts b/apps/api/src/routes/bots.ts
-index 4a8b6a6c9..245e603ec 100644
+index 53cf527c54..ff6a861dd7 100644
 --- a/apps/api/src/routes/bots.ts
 +++ b/apps/api/src/routes/bots.ts
-@@ -15,7 +15,6 @@ import {
-   normalizeSecretDestination,
-   pageUrlOrigin,
+@@ -19,7 +19,6 @@ import {
    relabelVaultItem,
+   releaseCalendarAutoJoin,
+   resumeQuotaWait,
 -  revealBotSecret,
    SpaceVaultNotInUseError,
    stopCancelledGroupRuns,
    storeBotSecret,
-@@ -468,6 +467,9 @@ export function botsRoutes(ctx: RouterContext) {
+@@ -495,6 +494,9 @@ export function botsRoutes(ctx: RouterContext) {
              description: input.description,
              instructions: input.instructions,
              notifyOnFinish: input.notifyOnFinish,
@@ -215,11 +472,11 @@ index 4a8b6a6c9..245e603ec 100644
 +              ? { shareConversationContext: input.shareConversationContext }
 +              : {}),
              color: input.color,
-             avatarSet: input.avatarSet,
-             avatarSetPinned,
-@@ -801,29 +803,9 @@ export function botsRoutes(ctx: RouterContext) {
+             avatarSet,
+             avatarSetPinned: owner && avatarSet !== resolveBotAvatarSet(owner.botAvatarSet),
+@@ -921,29 +923,9 @@ export function botsRoutes(ctx: RouterContext) {
        put: authed.vault.put.handler(({ context, input }) =>
-         saveVaultCredential(deps, vaultScope(context.actor, input.scope), input),
+         saveVaultCredential(deps, vaultScope(context.actor, input.scope, input.everySpace), input),
        ),
 -      reveal: authed.vault.reveal.handler(async ({ context, input }) => {
 -        await requireIdentityConfirmation(deps.auth, context);
@@ -251,21 +508,18 @@ index 4a8b6a6c9..245e603ec 100644
        import: authed.vault.import.handler(({ context, input }) =>
          importVaultLogins(deps, context.actor, input),
 diff --git a/apps/api/src/routes/models.ts b/apps/api/src/routes/models.ts
-index c8debdd05..1f3db7473 100644
+index b52bd2251d..4943028b86 100644
 --- a/apps/api/src/routes/models.ts
 +++ b/apps/api/src/routes/models.ts
-@@ -70,6 +70,7 @@ import {
-   saveConnectionModelSettings,
-   throwIfAborted,
- } from "../models/model-credentials.js";
+@@ -1,3 +1,4 @@
 +import { buildModelSuggestions, SUGGESTION_WINDOW_DAYS } from "../models/model-suggestions.js";
- import type { RouterContext } from "./context.js";
- 
- /** A secret store outage is answered as one the member waits out; any other failure is unchanged. */
-@@ -155,6 +156,17 @@ export function modelsRoutes(ctx: RouterContext) {
-       list: authed.models.list.handler(async ({ context }) =>
-         withServingConnections(context.actor, await chatCatalog(context.actor)),
-       ),
+ import { ORPCError } from "@orpc/server";
+ import {
+   isSignInRetryRequest,
+@@ -186,6 +187,17 @@ export function modelsRoutes(ctx: RouterContext) {
+     };
+   return {
+     models: {
 +      suggested: authed.models.suggested.handler(async ({ context }) =>
 +        buildModelSuggestions(
 +          deps.prisma,
@@ -277,29 +531,989 @@ index c8debdd05..1f3db7473 100644
 +          suggestions,
 +        })),
 +      ),
-       credentials: authed.models.credentials.handler(async ({ context }) => {
-         const [rows, main] = await Promise.all([
-           deps.prisma.userModelCredential.findMany({
+       organizationConnections: organizationModelConnectionRoutes(ctx),
+       list: authed.models.list.handler(async ({ context }) =>
+         withServingConnections(
+diff --git a/apps/mobile/app.json b/apps/mobile/app.json
+index 5c36490f4d..d264c38f6a 100644
+--- a/apps/mobile/app.json
++++ b/apps/mobile/app.json
+@@ -3,7 +3,7 @@
+     "name": "GBot",
+     "slug": "gbot",
+     "owner": "inbox-zero",
+-    "scheme": "gbot",
++    "scheme": ["gbot", "rakazo"],
+     "version": "1.0.33",
+     "orientation": "default",
+     "userInterfaceStyle": "automatic",
+diff --git a/apps/mobile/app/(settings)/account.tsx b/apps/mobile/app/(settings)/account.tsx
+index 4c785c2dac..6832508e1e 100644
+--- a/apps/mobile/app/(settings)/account.tsx
++++ b/apps/mobile/app/(settings)/account.tsx
+@@ -39,6 +39,7 @@ import { OrganizationRowMenu } from "../../components/inbox/organization-menu";
+ import { ServerRowMenu } from "../../components/inbox/server-menu";
+ import { NativeActionButton } from "../../components/native/native-action-button";
+ import { NativeSymbol } from "../../components/native/native-symbol";
++import { AppUpdateSection, UpdateRing } from "../../components/settings/app-update-section";
+ import {
+   ApprovalModeRow,
+   ApprovalRulesRow,
+@@ -440,8 +441,9 @@ export default function Account() {
+           </>
+         ) : null}
+         <SettingsGroup>
+-          <RowMenu
+-            key="profile"
++          <UpdateRing>
++            <RowMenu
++              key="profile"
+             actions={[
+               { id: ACCOUNT_SETTINGS_ACTION, title: t`Account settings`, image: "gearshape" },
+               addAccountAction(t`Add account…`),
+@@ -466,7 +468,8 @@ export default function Account() {
+               }
+               title={account.label}
+             />
+-          </RowMenu>
++            </RowMenu>
++          </UpdateRing>
+           {others.map((other) => (
+             <SettingsRow
+               key={`${other.apiBase}\n${other.userId}`}
+@@ -730,6 +733,7 @@ export default function Account() {
+           ) : null}
+         </View>
+ 
++        <AppUpdateSection />
+         <View style={styles.about}>
+           <AppMark />
+           {versionInfo.nativeLabel || updateLabel ? (
+diff --git a/apps/mobile/app/bot-model.tsx b/apps/mobile/app/bot-model.tsx
+index b90083633f..fc665724b9 100644
+--- a/apps/mobile/app/bot-model.tsx
++++ b/apps/mobile/app/bot-model.tsx
+@@ -14,8 +14,16 @@ export default function BotModelScreen() {
+   const { botId, value = "" } = useLocalSearchParams<{ botId: string; value?: string }>();
+   // A model missing from the connections is named from the selected Space's default.
+   const me = useScreenQuery(rpcQuery("me"));
+-  const catalog = useScreenQuery(rpcQuery("models/list"));
+-  const credentials = useScreenQuery(rpcQuery("models/credentials"));
++  const catalog = useScreenQuery({
++    ...rpcQuery("models/list"),
++    refetchInterval: 20_000,
++    staleTime: 10_000,
++  });
++  const credentials = useScreenQuery({
++    ...rpcQuery("models/credentials"),
++    refetchInterval: 30_000,
++    staleTime: 10_000,
++  });
+   // Read each render, so model names follow a change of language.
+   const state =
+     me.data && catalog.data && credentials.data
+diff --git a/apps/mobile/components/cards/chat-surface-card.tsx b/apps/mobile/components/cards/chat-surface-card.tsx
+new file mode 100644
+index 0000000000..b223261702
+--- /dev/null
++++ b/apps/mobile/components/cards/chat-surface-card.tsx
+@@ -0,0 +1,37 @@
++import type { ChatSurface } from "@g-bot/contracts";
++import { chatSurfaceLayout } from "@g-bot/contracts";
++import { Text, useWindowDimensions, View } from "react-native";
++import { useMobileTokens } from "../../lib/native/native";
++
++export function ChatSurfaceCard({ surface }: { surface: ChatSurface }) {
++  const tokens = useMobileTokens();
++  const { fontScale } = useWindowDimensions();
++  const { items, horizontal } = chatSurfaceLayout(surface);
++  return (
++    <View
++      style={{
++        alignSelf: "stretch",
++        flexDirection: horizontal ? "row" : "column",
++        flexWrap: "wrap",
++        gap: 8,
++      }}
++    >
++      {items.map((item) => (
++        <View
++          key={item.id}
++          style={{
++            ...(horizontal ? { flexGrow: 1, flexShrink: 1, flexBasis: 200 * fontScale } : {}),
++            maxWidth: "100%",
++            backgroundColor: tokens.muted,
++            padding: 12,
++            borderRadius: 16,
++          }}
++        >
++          <Text selectable style={{ color: tokens.foreground, fontSize: 16 }}>
++            {item.text}
++          </Text>
++        </View>
++      ))}
++    </View>
++  );
++}
+diff --git a/apps/mobile/components/inbox/inbox-footer.tsx b/apps/mobile/components/inbox/inbox-footer.tsx
+index 6b027eb827..2c59c46575 100644
+--- a/apps/mobile/components/inbox/inbox-footer.tsx
++++ b/apps/mobile/components/inbox/inbox-footer.tsx
+@@ -1,5 +1,5 @@
+-import { useLingui } from "@lingui/react/macro";
+ import { connectedAppMarks } from "@g-bot/core";
++import { useLingui } from "@lingui/react/macro";
+ import { useQuery } from "@tanstack/react-query";
+ import { usePathname, useRouter } from "expo-router";
+ import { useEffect, useRef } from "react";
+diff --git a/apps/mobile/components/settings/app-update-section.tsx b/apps/mobile/components/settings/app-update-section.tsx
+new file mode 100644
+index 0000000000..0464ac81d5
+--- /dev/null
++++ b/apps/mobile/components/settings/app-update-section.tsx
+@@ -0,0 +1,217 @@
++import { useTimeout } from "@g-bot/chat-ui/hooks";
++import { isNewerVersion } from "@g-bot/core/app-update";
++import { useLingui } from "@lingui/react/macro";
++import * as SecureStore from "expo-secure-store";
++import type { ReactNode } from "react";
++import { useEffect, useState } from "react";
++import { Linking } from "react-native";
++import Animated, {
++  useAnimatedStyle,
++  useSharedValue,
++  withRepeat,
++  withSequence,
++  withTiming,
++} from "react-native-reanimated";
++import { applyRequiredUpdate } from "../../lib/api/client-update";
++import { mobileTokens } from "../../lib/appearance/appearance";
++import { getAppVersionInfo } from "../../lib/platform/app-version";
++import { NativeActionButton } from "../native/native-action-button";
++import { NativeSwitch } from "../native/native-switch";
++import { SettingsGroup, SettingsRow } from "./settings-group";
++
++const RELEASES_URL = "https://api.github.com/repos/elie222/rakazo/releases/latest";
++const RELEASE_PAGE = "https://github.com/elie222/rakazo/releases/latest";
++const AUTO_UPDATE_KEY = "gbot.auto-update";
++const SEEN_MS = 5_000;
++
++type Phase = "checking" | "current" | "available" | "updating" | "updated" | "error";
++
++let shared: { phase: Phase; current: string; latest: string | null } = {
++  phase: "checking",
++  current: "",
++  latest: null,
++};
++let autoUpdate = false;
++const listeners = new Set<() => void>();
++
++function publish(next: typeof shared): void {
++  shared = next;
++  for (const listener of listeners) listener();
++}
++
++function rememberAutoUpdate(on: boolean): void {
++  autoUpdate = on;
++  void SecureStore.setItemAsync(AUTO_UPDATE_KEY, on ? "1" : "0").catch(() => undefined);
++}
++
++/** Apply the newest release when the toggle is on, then show the ring as finished. */
++function applyIfAutomatic(latest: string | null, current: string): void {
++  const available = Boolean(latest && isNewerVersion(latest, current));
++  if (available && autoUpdate) {
++    publish({ current, latest, phase: "updating" });
++    void applyRequiredUpdate()
++      .then(() => publish({ current, latest, phase: "updated" }))
++      .catch(() => publish({ current, latest, phase: "error" }));
++    return;
++  }
++  publish({ current, latest, phase: available ? "available" : "current" });
++}
++
++/** One check per launch, shared by the settings section and the account ring. */
++export function useMobileUpdate(): typeof shared {
++  const [state, setState] = useState(shared);
++  useEffect(() => {
++    listeners.add(setState);
++    if (shared.phase === "checking") {
++      const current = getAppVersionInfo().nativeLabel?.replace(/\s*\(.*\)$/, "") ?? "";
++      void SecureStore.getItemAsync(AUTO_UPDATE_KEY)
++        .then((stored) => {
++          autoUpdate = stored === "1";
++        })
++        .catch(() => undefined)
++        .then(() => fetch(RELEASES_URL, { headers: { Accept: "application/vnd.github+json" } }))
++        .then(async (response) => {
++          if (!response.ok) throw new Error("release lookup failed");
++          const release = (await response.json()) as { tag_name?: string };
++          return release.tag_name?.replace(/^v/, "") ?? null;
++        })
++        .then((latest) => applyIfAutomatic(latest, current))
++        .catch(() => publish({ ...shared, current, phase: "error" }));
++    }
++    return () => {
++      listeners.delete(setState);
++    };
++  }, []);
++  return state;
++}
++
++/** Current version against the newest GitHub release, with a switch to update on launch. */
++export function AppUpdateSection() {
++  const { t } = useLingui();
++  const { current, latest, phase } = useMobileUpdate();
++  const [auto, setAuto] = useState(autoUpdate);
++  useEffect(() => {
++    void SecureStore.getItemAsync(AUTO_UPDATE_KEY)
++      .then((stored) => setAuto(stored === "1"))
++      .catch(() => undefined);
++  }, []);
++
++  const status =
++    phase === "checking"
++      ? t`Checking…`
++      : phase === "available"
++        ? t`Update available`
++        : phase === "updating"
++          ? t`Updating…`
++          : phase === "error"
++            ? t`Could not check`
++            : t`Up to date`;
++
++  return (
++    <SettingsGroup title={t`Updates`}>
++      <SettingsRow title={t`Current version`} value={current || t`Unknown`} />
++      <SettingsRow
++        title={t`Latest release`}
++        value={latest ?? (phase === "checking" ? t`Checking…` : t`Unknown`)}
++      />
++      <SettingsRow title={t`Status`} value={status} />
++      <SettingsRow
++        title={t`Auto-update`}
++        detail={t`Check on startup and update when a newer release is out.`}
++        trailing={
++          <NativeSwitch
++            value={auto}
++            onValueChange={(on) => {
++              setAuto(on);
++              rememberAutoUpdate(on);
++            }}
++            accessibilityLabel={t`Auto-update`}
++          />
++        }
++      />
++      {phase === "available" ? (
++        <SettingsRow
++          title={t`Update now`}
++          trailing={
++            <NativeActionButton
++              label={t`Update`}
++              size="compact"
++              onPress={() => {
++                publish({ ...shared, phase: "updating" });
++                void applyRequiredUpdate()
++                  .then(() => publish({ ...shared, phase: "updated" }))
++                  .catch(() => {
++                    publish({ ...shared, phase: "available" });
++                    void Linking.openURL(RELEASE_PAGE);
++                  });
++              }}
++            />
++          }
++        />
++      ) : null}
++    </SettingsGroup>
++  );
++}
++
++function ringColor(phase: Exclude<Phase, "error">): string {
++  const tokens = mobileTokens();
++  if (phase === "checking") return tokens.unread;
++  if (phase === "available") return tokens.destructive;
++  if (phase === "updating") return tokens.warning;
++  return tokens.success;
++}
++
++/**
++ * A ring around the account avatar for one update check.
++ * Blue blinks while checking, green stays when current, red flashes when behind, and orange
++ * flashes while updating. Done blinks green once, stays solid green, then the ring goes away.
++ */
++export function UpdateRing({ children }: { children: ReactNode }) {
++  const { t } = useLingui();
++  const { phase } = useMobileUpdate();
++  const [settled, setSettled] = useState(false);
++  const [hidden, setHidden] = useState(false);
++  const showing = phase === "updated" || phase === "current";
++  const pulse =
++    phase === "checking" ||
++    phase === "available" ||
++    phase === "updating" ||
++    (phase === "updated" && !settled);
++  const opacity = useSharedValue(1);
++  useEffect(() => {
++    opacity.value = pulse
++      ? withRepeat(
++          withSequence(withTiming(0.35, { duration: 450 }), withTiming(1, { duration: 450 })),
++          -1,
++        )
++      : 1;
++  }, [opacity, pulse]);
++  const animated = useAnimatedStyle(() => ({ opacity: opacity.value }));
++  useTimeout(() => setSettled(true), showing ? 700 : null, phase);
++  useTimeout(() => setHidden(true), settled ? SEEN_MS : null, settled);
++  if (hidden || phase === "error") return children;
++  const label =
++    phase === "checking"
++      ? t`Checking for updates`
++      : phase === "available"
++        ? t`Update available`
++        : phase === "updating"
++          ? t`Updating`
++          : t`Up to date`;
++  return (
++    <Animated.View
++      accessibilityLabel={label}
++      accessibilityRole="text"
++      style={[
++        animated,
++        {
++          borderColor: ringColor(settled && phase === "updated" ? "current" : phase),
++          borderRadius: 999,
++          borderWidth: 2,
++        },
++      ]}
++    >
++      {children}
++    </Animated.View>
++  );
++}
+diff --git a/apps/mobile/components/thread/message-bubble.tsx b/apps/mobile/components/thread/message-bubble.tsx
+index 19ef7a8420..a6db5bb688 100644
+--- a/apps/mobile/components/thread/message-bubble.tsx
++++ b/apps/mobile/components/thread/message-bubble.tsx
+@@ -16,6 +16,7 @@ import { memo, useMemo, useState } from "react";
+ import type { PressableProps, TextProps } from "react-native";
+ import { Alert, Pressable, Text, View } from "react-native";
+ import type { MobileBot, MobileMessage, MobileSnapshot } from "../../lib/api/mobile-types";
++import { ChatSurfaceCard } from "../cards/chat-surface-card";
+ import { blockText } from "../../lib/api/mobile-types";
+ import { errorText } from "../../lib/api/user-error";
+ import { mobileTokens } from "../../lib/appearance/appearance";
+@@ -137,6 +138,7 @@ function isOwnCardBlock(block: MessageBlock): boolean {
+     isSpecialMessageBlock(block) ||
+     block.kind === "page" ||
+     block.kind === "products" ||
++    block.kind === "a2ui" ||
+     block.kind === "app" ||
+     block.kind === "feedback_receipt" ||
+     block.kind === "tool_question"
+@@ -159,6 +161,7 @@ function MessageBubbleBody(props: ComponentProps<typeof MessageBubbleContent>) {
+   const firstContent = pieces.findIndex(pieceShowsSender);
+   const content = pieces.map((blocks, index) => {
+     const first = blocks[0]!;
++    if (first.kind === "a2ui") return <ChatSurfaceCard key={index} surface={first.surface} />;
+     if (first.kind === "page")
+       return <PageCard key={`page-${index}`} block={first} messageId={message.id} />;
+     if (first.kind === "feedback_receipt")
+diff --git a/apps/mobile/lib/integrations/integrations-screen.test.tsx b/apps/mobile/lib/integrations/integrations-screen.test.tsx
+index 44e87b5858..e908558389 100644
+--- a/apps/mobile/lib/integrations/integrations-screen.test.tsx
++++ b/apps/mobile/lib/integrations/integrations-screen.test.tsx
+@@ -1292,7 +1292,7 @@ it("registers an OAuth MCP server and starts the existing browser callback flow"
+   );
+   expect(state.authSession).toHaveBeenCalledWith(
+     "https://identity.example.test/authorize",
+-    "gbot://mcp-oauth",
++    "rakazo://mcp-oauth",
+   );
+ 
+   const row = () => container.querySelector('[data-testid="registered-mcp-server"]');
+@@ -1362,7 +1362,7 @@ it("saves a sign-in preset at its default address and signs in through the in-ap
+   );
+   expect(state.authSession).toHaveBeenCalledWith(
+     "https://gateway.example.test/authorize",
+-    "gbot://mcp-oauth",
++    "rakazo://mcp-oauth",
+   );
+ });
+ 
+@@ -1445,7 +1445,7 @@ it("starts the browser sign-in for a new OAuth server when the following refresh
+   expect(container.textContent).toContain("Could not load integrations");
+   expect(state.authSession).toHaveBeenCalledWith(
+     "https://identity.example.test/authorize-after-failed-refresh",
+-    "gbot://mcp-oauth",
++    "rakazo://mcp-oauth",
+   );
+ });
+ 
+@@ -1801,7 +1801,7 @@ it("auto-searches the public catalog when nothing matches locally, and signs in
+   );
+   expect(state.authSession).toHaveBeenCalledWith(
+     "https://identity.example.test/authorize",
+-    "gbot://mcp-oauth",
++    "rakazo://mcp-oauth",
+   );
+   expect(state.rpc).not.toHaveBeenCalledWith(
+     "mcp/oauth/complete",
+diff --git a/apps/mobile/lib/query/screen-query.ts b/apps/mobile/lib/query/screen-query.ts
+index 5969d65eb0..9929a2c8bb 100644
+--- a/apps/mobile/lib/query/screen-query.ts
++++ b/apps/mobile/lib/query/screen-query.ts
+@@ -17,6 +17,8 @@ export function useScreenQuery<T>(
+     queryFn: QueryFunction<T>;
+     gcTime?: number;
+     meta?: Record<string, unknown>;
++    staleTime?: number;
++    refetchInterval?: number | false;
+   },
+   { enabled = true, onFocus = true, onForeground = true } = {},
+ ) {
+diff --git a/apps/mobile/lib/settings/settings-sheet.test.ts b/apps/mobile/lib/settings/settings-sheet.test.ts
+index 946172c31e..7ef99a6e5a 100644
+--- a/apps/mobile/lib/settings/settings-sheet.test.ts
++++ b/apps/mobile/lib/settings/settings-sheet.test.ts
+@@ -82,7 +82,7 @@ describe("settings links", () => {
+     },
+   );
+   it("still clears old shares when an MCP sign-in link starts the app", () => {
+-    redirectSystemPath({ path: "gbot://mcp-oauth?code=c&state=mobile-1", initial: true });
++    redirectSystemPath({ path: "rakazo://mcp-oauth?code=c&state=mobile-1", initial: true });
+ 
+     expect(receiveIncomingShare).toHaveBeenCalledWith(false, true);
+   });
+diff --git a/apps/web/src/components/models/BridgedImageMark.tsx b/apps/web/src/components/models/BridgedImageMark.tsx
+new file mode 100644
+index 0000000000..7ab93f67d8
+--- /dev/null
++++ b/apps/web/src/components/models/BridgedImageMark.tsx
+@@ -0,0 +1,23 @@
++import { useLingui } from "@lingui/react/macro";
++import { Image } from "lucide-react";
++
++/**
++ * Live vision-bridge indicator for a model that cannot natively read images.
++ *
++ * Shown instead of TextOnlyMark / ImageOff when a local (or configured) vision
++ * model will interpret attachments on behalf of the selected chat model.
++ * Purple/blue (not crossed-out) so the selector reads as "bridged and working".
++ */
++export function BridgedImageMark({ bridgeModel }: { bridgeModel: string }) {
++  const { t } = useLingui();
++  const label = t`Bridged by local model: ${bridgeModel}`;
++  return (
++    <span
++      className="flex items-center text-violet-500 dark:text-violet-400"
++      title={label}
++      aria-label={label}
++    >
++      <Image size={14} strokeWidth={1.8} />
++    </span>
++  );
++}
+diff --git a/apps/web/src/components/models/TextOnlyMark.tsx b/apps/web/src/components/models/TextOnlyMark.tsx
+index e4767bc2b6..2d98b5231a 100644
+--- a/apps/web/src/components/models/TextOnlyMark.tsx
++++ b/apps/web/src/components/models/TextOnlyMark.tsx
+@@ -1,7 +1,7 @@
+ import { useLingui } from "@lingui/react/macro";
+ import { ImageOff } from "lucide-react";
+ 
+-/** Subtle warning for a model that cannot read images. Screen readers get the words via `aria-describedby`. */
++/** Subtle warning for a model that cannot read images and is NOT vision-bridged. When a local vision bridge is live, use BridgedImageMark instead. Screen readers get the words via `aria-describedby`. */
+ export function TextOnlyMark() {
+   const { t } = useLingui();
+   return (
+diff --git a/apps/web/src/components/updates/AppUpdateSection.tsx b/apps/web/src/components/updates/AppUpdateSection.tsx
+new file mode 100644
+index 0000000000..dbe2479bd8
+--- /dev/null
++++ b/apps/web/src/components/updates/AppUpdateSection.tsx
+@@ -0,0 +1,75 @@
++import { Button, Label, Switch } from "@g-bot/ui-web";
++import { Trans, useLingui } from "@lingui/react/macro";
++import { useState } from "react";
++import type { AppUpdateView } from "../../lib/updates/app-update";
++import {
++  autoUpdateEnabled,
++  setAutoUpdateEnabled,
++  startUpdate,
++  useAppUpdate,
++} from "../../lib/updates/app-update";
++import { SettingsGroup, SettingsRow } from "../settings/SettingsRows";
++
++/** The current version, the newest release, and whether this app is behind it. */
++export function AppUpdateSection() {
++  const { t } = useLingui();
++  const view = useAppUpdate();
++  const [auto, setAuto] = useState(autoUpdateEnabled);
++
++  return (
++    <SettingsGroup title={<Trans>Updates</Trans>} data-testid="app-updates">
++      <SettingsRow
++        label={<Trans>Current version</Trans>}
++        control={<span>{view.currentVersion || t`Unknown`}</span>}
++      />
++      <SettingsRow
++        label={<Trans>Latest release</Trans>}
++        control={
++          <span>
++            {view.latestVersion ?? (view.phase === "checking" ? t`Checking…` : t`Unknown`)}
++          </span>
++        }
++      />
++      <SettingsRow label={<Trans>Status</Trans>} control={<span>{statusLabel(view.phase)}</span>} />
++      <SettingsRow
++        label={<Trans>Auto-update</Trans>}
++        control={
++          <Switch
++            checked={auto}
++            aria-label={t`Auto-update`}
++            onCheckedChange={(on) => {
++              setAuto(on);
++              setAutoUpdateEnabled(on);
++            }}
++          />
++        }
++      >
++        <Label className="text-muted-foreground">
++          <Trans>Check on startup and update when a newer release is out.</Trans>
++        </Label>
++      </SettingsRow>
++      {view.phase === "available" || view.phase === "updating" ? (
++        <SettingsRow
++          label={<Trans>Update now</Trans>}
++          control={
++            <Button size="sm" disabled={view.phase === "updating"} onClick={startUpdate}>
++              {view.phase === "updating" ? (
++                <Trans>Updating…</Trans>
++              ) : (
++                <Trans>Update and restart</Trans>
++              )}
++            </Button>
++          }
++        />
++      ) : null}
++    </SettingsGroup>
++  );
++}
++
++function statusLabel(phase: AppUpdateView["phase"]) {
++  if (phase === "checking") return <Trans>Checking…</Trans>;
++  if (phase === "available") return <Trans>Update available</Trans>;
++  if (phase === "updating") return <Trans>Updating…</Trans>;
++  if (phase === "error") return <Trans>Could not check</Trans>;
++  return <Trans>Up to date</Trans>;
++}
+diff --git a/apps/web/src/components/updates/UpdateRing.tsx b/apps/web/src/components/updates/UpdateRing.tsx
+new file mode 100644
+index 0000000000..02b5df5ce9
+--- /dev/null
++++ b/apps/web/src/components/updates/UpdateRing.tsx
+@@ -0,0 +1,48 @@
++import { useTimeout } from "@g-bot/chat-ui/hooks";
++import { useLingui } from "@lingui/react/macro";
++import type { ReactNode } from "react";
++import { useState } from "react";
++import type { AppUpdateView } from "../../lib/updates/app-update";
++import { useAppUpdate } from "../../lib/updates/app-update";
++
++const RING: Record<Exclude<AppUpdateView["phase"], "error">, string> = {
++  checking: "ring-unread animate-pulse",
++  available: "ring-destructive animate-pulse",
++  updating: "ring-warning animate-pulse",
++  updated: "ring-success",
++  current: "ring-success",
++};
++
++const SEEN_MS = 5_000;
++
++/**
++ * A ring around the account avatar for one update check.
++ * Blue blinks while checking, green stays when current, red flashes when behind, and orange
++ * flashes while updating. Done blinks green once, stays solid green, then the ring goes away.
++ */
++export function UpdateRing({ children }: { children: ReactNode }) {
++  const { t } = useLingui();
++  const view = useAppUpdate();
++  const [settled, setSettled] = useState(false);
++  const [hidden, setHidden] = useState(false);
++  const showing = view.phase === "updated" || view.phase === "current";
++
++  useTimeout(() => setSettled(true), showing ? 700 : null, view.phase);
++  useTimeout(() => setHidden(true), settled ? SEEN_MS : null, settled);
++
++  if (hidden || view.phase === "error") return children;
++  const label =
++    view.phase === "checking"
++      ? t`Checking for updates`
++      : view.phase === "available"
++        ? t`Update available`
++        : view.phase === "updating"
++          ? t`Updating`
++          : t`Up to date`;
++  const ring = settled && view.phase === "updated" ? RING.current : RING[view.phase];
++  return (
++    <span className={`inline-grid rounded-full ring-2 ${ring}`} role="status" aria-label={label}>
++      {children}
++    </span>
++  );
++}
+diff --git a/apps/web/src/lib/models/vision-bridge.ts b/apps/web/src/lib/models/vision-bridge.ts
+new file mode 100644
+index 0000000000..0aee28ec6c
+--- /dev/null
++++ b/apps/web/src/lib/models/vision-bridge.ts
+@@ -0,0 +1,50 @@
++/**
++ * G-Bot vision bridge (UI helpers).
++ *
++ * Runtime image interpretation for text-only chat models is bridged through a
++ * small local vision model (default: Inkling). The chat model selector shows
++ * BridgedImageMark (purple/blue) with a tooltip naming that model when bridging
++ * would apply, instead of the crossed-out TextOnlyMark.
++ *
++ * Resolution order for the bridge model label:
++ * 1. Explicit override (space/org setting or env, when wired)
++ * 2. First available local choice whose id/label matches /inkling/i
++ * 3. First available local choice with images === true
++ * 4. null → caller keeps TextOnlyMark
++ */
++import type { ChatModelChoice } from "@g-bot/core";
++
++const DEFAULT_BRIDGE_HINT = "inkling";
++
++export function resolveVisionBridgeModel(
++  choices: readonly ChatModelChoice[],
++  explicit?: string | null,
++): string | null {
++  const override = explicit?.trim();
++  if (override) return override;
++
++  const locals = choices.filter((c) => {
++    const key = `${c.key} ${c.label ?? ""}`.toLowerCase();
++    return key.includes("local") || key.includes("ollama") || key.includes("inkling") || key.startsWith("openai/");
++  });
++
++  const byName =
++    locals.find((c) => /inkling/i.test(`${c.key} ${c.label ?? ""}`) && c.images !== false) ??
++    choices.find((c) => /inkling/i.test(`${c.key} ${c.label ?? ""}`) && c.images !== false);
++  if (byName) return byName.label || byName.key;
++
++  const visionLocal =
++    locals.find((c) => c.images === true) ?? choices.find((c) => c.images === true && /local|ollama/i.test(c.key));
++  if (visionLocal) return visionLocal.label || visionLocal.key;
++
++  // Keep a stable operator-facing default label even before catalog sync finds it.
++  if (choices.some((c) => c.images === false)) return DEFAULT_BRIDGE_HINT;
++  return null;
++}
++
++export function isVisionBridgedChoice(
++  choice: ChatModelChoice | undefined,
++  bridgeModel: string | null,
++): boolean {
++  return Boolean(bridgeModel) && choice?.images === false;
++}
+diff --git a/apps/web/src/lib/updates/app-update.ts b/apps/web/src/lib/updates/app-update.ts
+new file mode 100644
+index 0000000000..4e9084e387
+--- /dev/null
++++ b/apps/web/src/lib/updates/app-update.ts
+@@ -0,0 +1,143 @@
++import type { UpdatePhase } from "@g-bot/core/app-update";
++import { isNewerVersion } from "@g-bot/core/app-update";
++import { pollUntil } from "@g-bot/core/retry";
++import { useSyncExternalStore } from "react";
++import { CLIENT_BUILD } from "../platform/client-build";
++import { desktopBridge } from "../platform/desktop";
++
++export const RELEASES_URL = "https://api.github.com/repos/elie222/rakazo/releases/latest";
++const AUTO_UPDATE_KEY = "gbot.auto-update";
++
++/** This app's version: the installed desktop build, else the version baked into the web build. */
++export function currentAppVersion(): string {
++  return import.meta.env.GBOT_VERSION || CLIENT_BUILD || "";
++}
++
++export function autoUpdateEnabled(): boolean {
++  try {
++    return localStorage.getItem(AUTO_UPDATE_KEY) === "1";
++  } catch {
++    return false;
++  }
++}
++
++export function setAutoUpdateEnabled(on: boolean): void {
++  try {
++    localStorage.setItem(AUTO_UPDATE_KEY, on ? "1" : "0");
++  } catch {
++    // A browser that blocks storage still shows the choice for this session.
++  }
++}
++
++interface Release {
++  tag_name?: string;
++}
++
++/** The newest published release, or null when GitHub cannot be reached. */
++export async function latestReleaseVersion(): Promise<string | null> {
++  const response = await fetch(RELEASES_URL, {
++    headers: { Accept: "application/vnd.github+json" },
++  });
++  if (!response.ok) return null;
++  const release = (await response.json()) as Release;
++  return release.tag_name?.replace(/^v/, "") ?? null;
++}
++
++export interface AppUpdateView {
++  phase: UpdatePhase;
++  currentVersion: string;
++  latestVersion: string | null;
++  /** True when this app can download and restart into the release itself. */
++  canApply: boolean;
++}
++
++const READY_WAIT_MS = 120_000;
++
++/** Downloads the release and restarts into it on desktop; reloads the page on the web. */
++export async function applyUpdate(): Promise<void> {
++  const update = desktopBridge()?.update;
++  if (update) {
++    // The desktop updater starts its own download as soon as it finds a release.
++    const started = await update.state();
++    if (started.phase !== "ready" && started.phase !== "downloading") await update.download();
++    await pollUntil(
++      async () => {
++        const state = await update.state();
++        if (state.phase === "ready") return state;
++        if (state.phase === "downloading" || state.phase === "available") return null;
++        throw new Error(state.message ?? "update failed");
++      },
++      { intervalMs: 1_000, timeoutMs: READY_WAIT_MS, waitingFor: "the downloaded update" },
++    );
++    await update.install();
++    return;
++  }
++  const response = await fetch(new URL("/build-id", location.origin), { cache: "no-store" });
++  const build = response.ok ? (await response.text()).trim() : "";
++  if (!/^\d{14}$/.test(build) || !CLIENT_BUILD || build <= CLIENT_BUILD) throw new Error("No newer web build deployed");
++  location.reload();
++}
++
++let view: AppUpdateView = viewFor(currentAppVersion(), null, "checking");
++const listeners = new Set<() => void>();
++
++function publish(next: AppUpdateView): void {
++  view = next;
++  for (const listener of listeners) listener();
++}
++
++/** Checks once per launch. Both the settings section and the avatar ring read this. */
++export function checkForUpdate(): void {
++  if (view.phase !== "checking") return;
++  latestReleaseVersion()
++    .then(async (latest) => {
++      const next = viewFor(currentAppVersion(), latest, "current");
++      if (next.phase === "available" && autoUpdateEnabled()) {
++        publish({ ...next, phase: "updating" });
++        await applyUpdate();
++        publish({ ...next, phase: "updated" });
++        return;
++      }
++      // Current stays green. Behind stays red until the person updates.
++      publish(next);
++    })
++    .catch(() => publish({ ...view, phase: "error" }));
++}
++
++export function useAppUpdate(): AppUpdateView {
++  return useSyncExternalStore(
++    (listener) => {
++      listeners.add(listener);
++      checkForUpdate();
++      return () => listeners.delete(listener);
++    },
++    () => view,
++  );
++}
++
++/** Starts the update from the settings button and reports its progress to the ring. */
++export function startUpdate(): void {
++  publish({ ...view, phase: "updating" });
++  void applyUpdate()
++    .then(() => publish({ ...view, phase: "updated" }))
++    .catch(() => publish({ ...view, phase: "error" }));
++}
++
++export function viewFor(
++  currentVersion: string,
++  latestVersion: string | null,
++  phase: UpdatePhase,
++): AppUpdateView {
++  const available = latestVersion !== null && isNewerVersion(latestVersion, currentVersion);
++  return {
++    phase:
++      phase === "checking" || phase === "updating" || phase === "updated" || phase === "error"
++        ? phase
++        : available
++          ? "available"
++          : "current",
++    currentVersion,
++    latestVersion,
++    canApply: available && phase !== "updating",
++  };
++}
+diff --git a/apps/web/src/pages/model-settings/role-model-picker.tsx b/apps/web/src/pages/model-settings/role-model-picker.tsx
+index 62e214bb55..a575e79682 100644
+--- a/apps/web/src/pages/model-settings/role-model-picker.tsx
++++ b/apps/web/src/pages/model-settings/role-model-picker.tsx
+@@ -108,11 +108,22 @@ export function RoleModelPicker({
+     const grouped = new Map<string, RoleModelOption[]>();
+     for (const row of visible) {
+       if (!row.option) continue;
+-      const option = row.option;
++      const option = row.option as RoleModelOption & { status?: string; isNew?: boolean; live?: boolean };
++      if (option.placeholder) continue;
+       const name = option.providerName ?? option.provider;
+       grouped.set(name, [...(grouped.get(name) ?? []), option]);
+     }
+-    return [...grouped].map(([name, entries]) => [name, newestModelsFirst(entries)] as const);
++    const rank = (o: any) => {
++      const status = o.status;
++      const exhausted = status === "exhausted";
++      const recommended = o.recommended === true;
++      const isNew = o.isNew === true || o.live === true;
++      return exhausted ? 3 : recommended ? 0 : isNew ? 1 : 2;
++    };
++    return [...grouped].map(([name, entries]) => [
++      name,
++      [...newestModelsFirst(entries)].sort((a: any, b: any) => rank(a) - rank(b) || Number(Boolean(b.recommended)) - Number(Boolean(a.recommended))),
++    ] as const);
+   }, [visible]);
+   const needle = query.trim();
+   const matchingProviders = visible.flatMap((row) => (row.provider ? [row.provider] : []));
+@@ -235,20 +246,28 @@ export function RoleModelPicker({
+             ) : null}
+             {groups.map(([name, entries]) => (
+               <CommandGroup key={name} heading={name}>
+-                {entries.map((option) => (
++                {entries.map((option: any) => {
++                  const exhausted = option.status === "exhausted";
++                  const isNew = option.isNew === true || option.live === true;
++                  const badge = exhausted ? t`Exhausted` : option.recommended ? t`Recommended` : isNew ? t`New` : null;
++                  return (
+                   <CommandItem
+                     key={optionValue(option)}
+                     value={optionValue(option)}
+                     data-checked={optionValue(option) === currentValue}
++                    disabled={exhausted}
+                     onSelect={() => {
++                      if (exhausted) return;
+                       // The model in use is already saved; picking it again changes nothing.
+                       if (optionValue(option) !== currentValue) onPick(option);
+                       close();
+                     }}
+                   >
+-                    <span className="min-w-0 wrap-anywhere">{option.label}</span>
++                    <span className={`min-w-0 wrap-anywhere ${exhausted ? "text-muted-foreground line-through opacity-60" : ""}`}>{option.label}</span>
++                    {badge ? <span className={`ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${exhausted ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary"}`}>{badge}</span> : null}
+                   </CommandItem>
+-                ))}
++                  );
++                })}
+               </CommandGroup>
+             ))}
+             {matchingProviders.length && groups.length ? <CommandSeparator /> : null}
+diff --git a/apps/web/src/pages/settings/SettingsOverlay.tsx b/apps/web/src/pages/settings/SettingsOverlay.tsx
+index 8599c71511..2b27630694 100644
+--- a/apps/web/src/pages/settings/SettingsOverlay.tsx
++++ b/apps/web/src/pages/settings/SettingsOverlay.tsx
+@@ -25,7 +25,7 @@ import {
+ } from "../../components/computers/ComputerDeviceSettings";
+ import { computersAreUnavailable } from "../../components/computers/ComputersUnavailableHint";
+ import { PhonePairingSettings } from "../../components/computers/PhonePairingSettings";
+-import { DesktopUpdateSection } from "../../components/DesktopUpdates";
++import { AppUpdateSection } from "../../components/updates/AppUpdateSection";
+ import { ApprovalRulesSettings } from "../../components/settings/ApprovalRulesSettings";
+ import { SETTINGS_CONTENT_WIDTH } from "../../components/settings/SettingsRows";
+ import { VaultSettings } from "../../components/vault/VaultSettings";
+@@ -164,7 +164,7 @@ export function SettingsOverlay({
+     devices.isError ||
+     thisComputer !== null ||
+     plainHttp;
+-  const showUpdates = Boolean(desktopBridge()?.update);
++  const showUpdates = true;
+   const { navItems, hasPhoneAccess } = useSettingsNavItems({
+     messaging: messagingEnabled,
+     wallet: Boolean(paymentWalletProvider),
+@@ -588,7 +588,7 @@ export function SettingsOverlay({
+                   {section === "billing" && billingEnabled ? (
+                     <BillingSettingsPanel client={shellRpc} />
+                   ) : null}
+-                  {section === "updates" && showUpdates ? <DesktopUpdateSection /> : null}
++                  {section === "updates" && showUpdates ? <AppUpdateSection /> : null}
+                   {section === "models" ? (
+                     <ModelSettingsOverlay
+                       embedded
 diff --git a/apps/web/src/pages/shell/bots/bot-panel.tsx b/apps/web/src/pages/shell/bots/bot-panel.tsx
-index e17fcaaf0..4b2012dd5 100644
+index ab9a733c2c..5449f1bcbb 100644
 --- a/apps/web/src/pages/shell/bots/bot-panel.tsx
 +++ b/apps/web/src/pages/shell/bots/bot-panel.tsx
-@@ -187,6 +187,9 @@ export function BotSettings({
-     bot.modelProvider && bot.modelId ? modelOptionKey(bot.modelProvider, bot.modelId) : "",
-   );
-   const [thinkingLevel, setThinkingLevel] = useState(bot.thinkingLevel ?? "");
+@@ -55,6 +55,16 @@ import { InstructionSettings } from "./instruction-settings";
+ import { MeetingSpeechSettings } from "./meeting-speech-settings";
+ import { MemorySuggestionsSection } from "./memory-suggestions-section";
+ 
++function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
++  if (!baseUrl) return false;
++  try {
++    const host = new URL(baseUrl).hostname;
++    return host === "localhost" || host === "127.0.0.1" || host === "::1" || host.endsWith(".local");
++  } catch {
++    return false;
++  }
++}
++
+ const ScratchpadSection = lazyComponent(() =>
+   import("../../space/ScratchpadSection").then((module) => module.ScratchpadSection),
+ );
+@@ -113,6 +123,7 @@ export function BotSettings({
+     color?: string;
+     avatarSet?: BotAvatarSet;
+     notifyOnFinish?: boolean;
++    shareConversationContext?: boolean | null;
+     computerMode?: ComputerMode;
+     autoSpeak?: boolean;
+     fleetManagement?: boolean;
+@@ -212,6 +223,9 @@ export function BotSettings({
+   const [claimingEmail, setClaimingEmail] = useState(false);
+   const [voiceId, setVoiceId] = useState(bot.voiceId ?? "");
+   const [modelKey, setModelKey] = useState(botModelKey(bot));
 +  const [shareContext, setShareContext] = useState<boolean | null>(
 +    bot.shareConversationContext ?? null,
 +  );
+   const [thinkingLevel, setThinkingLevel] = useState(bot.thinkingLevel ?? "");
    const [disabledBuiltinTools, setDisabledBuiltinTools] = useState<string[]>(
      bot.disabledBuiltinTools ?? [],
-   );
-@@ -208,6 +211,13 @@ export function BotSettings({
+@@ -232,8 +246,23 @@ export function BotSettings({
+   const queries = useSpaceQueries();
+   const refresh = { refetchOnMount: "always" } as const;
    const voices = useQuery({ ...queries.voice.voices.queryOptions({ input: {} }), ...refresh }).data;
-   const credentialsQuery = useQuery({ ...queries.models.credentials.queryOptions(), ...refresh });
-   const catalogQuery = useQuery({ ...queries.models.list.queryOptions(), ...refresh });
-+  // Refreshed on a timer while settings are open: the three rows re-rank when a
-+  // provider starts failing or recovers, without the member reopening the picker.
+-  const credentialsQuery = useQuery({ ...queries.models.credentials.queryOptions(), ...refresh });
+-  const catalogQuery = useQuery({ ...queries.models.list.queryOptions(), ...refresh });
++  const credentialsQuery = useQuery({
++    ...queries.models.credentials.queryOptions(),
++    ...refresh,
++    refetchInterval: 30_000,
++  });
++  const catalogQuery = useQuery({
++    ...queries.models.list.queryOptions(),
++    ...refresh,
++    refetchInterval: 20_000,
++  });
++  // Refreshed on a timer while settings are open: the Suggested rows re-rank
++  // when a provider starts failing or recovers, without reopening the picker.
 +  const suggestionsQuery = useQuery({
 +    ...queries.models.suggested.queryOptions(),
 +    ...refresh,
@@ -308,24 +1522,24 @@ index e17fcaaf0..4b2012dd5 100644
    const meQuery = useQuery({ ...queries.me.queryOptions(), ...refresh });
    const credentials = credentialsQuery.data ?? NO_CREDENTIALS;
    const catalog = catalogQuery.data ?? NO_CATALOG;
-@@ -281,6 +291,7 @@ export function BotSettings({
-     selectedModel,
-     selectedModelKey,
-     choices: modelChoices,
-+    nothingConnected,
-     thinkingLevels: thinkingOptions,
-     defaultThinkingLevel,
-   } = botModelState({
-@@ -290,6 +301,8 @@ export function BotSettings({
+@@ -262,6 +291,7 @@ export function BotSettings({
+         color?: string;
+         avatarSet?: BotAvatarSet;
+         notifyOnFinish?: boolean;
++        shareConversationContext?: boolean | null;
+         fleetManagement?: boolean;
+         crossSpaceCommunication?: boolean;
+         dailyCheckIns?: boolean;
+@@ -319,6 +349,8 @@ export function BotSettings({
+     me,
      modelKey,
-     spaceDefaultLabel: t`Space default`,
    });
 +  const selectedCredential = credentials.find((c) => c.provider === selectedModel?.provider);
 +  const sharesConversation = shareContext ?? isLocalModelEndpoint(selectedCredential?.baseUrl);
- 
-   async function executeSave(
-     patchOverrides?: {
-@@ -298,6 +311,7 @@ export function BotSettings({
+   const lockedModel = useMemberLimits().model;
+   const lockedModelLabel = lockedModel
+     ? (catalog
+@@ -335,6 +367,7 @@ export function BotSettings({
        color?: string;
        avatarSet?: BotAvatarSet;
        notifyOnFinish?: boolean;
@@ -333,7 +1547,18 @@ index e17fcaaf0..4b2012dd5 100644
        fleetManagement?: boolean;
        crossSpaceCommunication?: boolean;
        dailyCheckIns?: boolean;
-@@ -346,6 +360,7 @@ export function BotSettings({
+@@ -360,6 +393,10 @@ export function BotSettings({
+         await onSave({ fleetManagement: patchOverrides.fleetManagement });
+         return;
+       }
++      if (patchOverrides?.shareConversationContext !== undefined) {
++        await onSave({ shareConversationContext: patchOverrides.shareConversationContext });
++        return;
++      }
+       if (patchOverrides?.replyMode !== undefined) {
+         await onSave({ replyMode: patchOverrides.replyMode });
+         return;
+@@ -393,6 +430,7 @@ export function BotSettings({
            ? { avatarSet: nextAvatarSet }
            : {}),
          notifyOnFinish: nextNotify,
@@ -341,49 +1566,26 @@ index e17fcaaf0..4b2012dd5 100644
          computerMode,
          autoSpeak,
          voiceId: voiceId || null,
-@@ -670,19 +685,46 @@ export function BotSettings({
-           {/* Stays mounted so an instructions or description draft survives folding it away. */}
-           <div id={`${ids}-settings`} hidden={!settingsOpen} className="space-y-6 pt-2">
-             <SettingsCard>
--              <ModelRow
--                ids={ids}
--                containerRef={modelRef}
--                choices={modelChoices}
--                value={selectedModelKey}
--                onModelChange={(key) => {
--                  setModelKey(key);
-+              <SwitchRow
-+                id={`${ids}-space-model`}
-+                label={<Trans>Use the Space's model</Trans>}
-+                checked={modelKey === ""}
-+                disabled={nothingConnected}
-+                onChange={(useSpace) => {
-                   setThinkingLevel("");
-+                  if (useSpace) {
-+                    setModelKey("");
-+                    return;
-+                  }
-+                  const first = modelChoices.find((choice) => choice.key !== "");
-+                  setModelKey(first?.key ?? "");
-+                }}
-+              />
-+              {modelKey === "" ? null : (
-+                <ModelRow
-+                  ids={ids}
-+                  containerRef={modelRef}
-+                  choices={modelChoices}
-+                  suggestions={suggestionsQuery.data?.suggestions}
-+                  value={selectedModelKey}
-+                  onModelChange={(key) => {
-+                    setModelKey(key);
-+                    setThinkingLevel("");
-+                  }}
-+                  thinkingOptions={thinkingOptions}
-+                  thinkingLevel={thinkingLevel}
-+                  defaultThinkingLevel={defaultThinkingLevel}
-+                  onThinkingLevelChange={setThinkingLevel}
-+                />
-+              )}
+@@ -519,6 +557,7 @@ export function BotSettings({
+     color?: string;
+     avatarSet?: BotAvatarSet;
+     notifyOnFinish?: boolean;
++    shareConversationContext?: boolean | null;
+     fleetManagement?: boolean;
+     crossSpaceCommunication?: boolean;
+     dailyCheckIns?: boolean;
+@@ -745,6 +784,7 @@ export function BotSettings({
+                 choices={modelChoices}
+                 connectProviders={connectableCliProviders}
+                 onConnectProvider={onConnectProvider}
++                suggestions={suggestionsQuery.data?.suggestions}
+                 value={shownKey}
+                 onModelChange={(key) => {
+                   const picked = pickedModelKey(key);
+@@ -759,6 +799,15 @@ export function BotSettings({
+                 }
+                 disabled={saving || !canEdit}
+               />
 +              <SwitchRow
 +                id={`${ids}-share-context`}
 +                label={<Trans>Share conversation context</Trans>}
@@ -391,77 +1593,53 @@ index e17fcaaf0..4b2012dd5 100644
 +                onChange={(checked) => {
 +                  setShareContext(checked);
 +                  void enqueueSave({ shareConversationContext: checked });
-                 }}
--                thinkingOptions={thinkingOptions}
--                thinkingLevel={thinkingLevel}
--                defaultThinkingLevel={defaultThinkingLevel}
--                onThinkingLevelChange={setThinkingLevel}
-               />
++                }}
++              />
                <SwitchRow
                  id={`${ids}-notify-finish`}
-@@ -856,3 +898,25 @@ function InlineProfileField({
-     </button>
-   );
- }
-+
-+/** Loopback, container-local, or RFC 1918 endpoints stay on this machine. */
-+function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
-+  if (!baseUrl) return false;
-+  let host: string;
-+  try {
-+    host = new URL(baseUrl).hostname.toLowerCase();
-+  } catch {
-+    return false;
-+  }
-+  return (
-+    host === "localhost" ||
-+    host === "0.0.0.0" ||
-+    host === "::1" ||
-+    host === "host.docker.internal" ||
-+    host.endsWith(".local") ||
-+    host.startsWith("127.") ||
-+    host.startsWith("10.") ||
-+    host.startsWith("192.168.") ||
-+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
-+  );
-+}
+                 label={<Trans>Notifications</Trans>}
 diff --git a/apps/web/src/pages/shell/bots/bot-settings-sections.tsx b/apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-index 66640ce9d..8f0775d2b 100644
+index a48e03b02f..339bb8bea9 100644
 --- a/apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 +++ b/apps/web/src/pages/shell/bots/bot-settings-sections.tsx
-@@ -1,5 +1,5 @@
+@@ -1,5 +1,10 @@
  import { Trans, useLingui } from "@lingui/react/macro";
--import type { ComputerMode, ThinkingLevel } from "@g-bot/contracts";
-+import type { ComputerMode, ModelSuggestion, ThinkingLevel } from "@g-bot/contracts";
+-import type { ComputerMode, ConversationMode, ThinkingLevel } from "@g-bot/contracts";
++import type {
++  ComputerMode,
++  ConversationMode,
++  ModelSuggestion,
++  ThinkingLevel,
++} from "@g-bot/contracts";
  import {
    BOT_COMPUTER_MODES,
    BOT_DESCRIPTION_MAX_LENGTH,
-@@ -98,6 +98,7 @@ export function ModelRow({
-   ids,
-   containerRef,
+@@ -111,6 +116,7 @@ export function ModelRow({
    choices,
+   connectProviders,
+   onConnectProvider,
 +  suggestions,
    value,
    onModelChange,
    thinkingOptions,
-@@ -108,6 +109,7 @@ export function ModelRow({
-   ids: string;
-   containerRef: RefObject<HTMLDivElement | null>;
+@@ -125,6 +131,7 @@ export function ModelRow({
    choices: readonly ChatModelChoice[];
+   connectProviders?: readonly ConnectableCliProvider[];
+   onConnectProvider?: (provider: string) => void;
 +  suggestions?: readonly ModelSuggestion[];
    value: string;
    onModelChange: (key: string) => void;
    thinkingOptions: ThinkingLevel[];
-@@ -122,6 +124,7 @@ export function ModelRow({
-         <ChatModelPicker
-           id={`${ids}-model`}
+@@ -141,6 +148,7 @@ export function ModelRow({
            choices={choices}
+           connectProviders={connectProviders}
+           onConnectProvider={onConnectProvider}
 +          suggestions={suggestions}
            value={value}
            onChange={onModelChange}
-         />
+           disabled={locked !== undefined || disabled}
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
-index 0e3d24d30..a6b39d72b 100644
+index 1ecb77f397..843c5bfe16 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 @@ -1,5 +1,6 @@
@@ -470,8 +1648,8 @@ index 0e3d24d30..a6b39d72b 100644
 +import type { ModelSuggestion } from "@g-bot/contracts";
  import type { ChatModelChoice } from "@g-bot/core";
  import type { PopoverContent } from "@g-bot/ui-web/components/ui/popover";
- import type { ComponentProps, ReactNode } from "react";
-@@ -70,9 +71,17 @@ describe("ChatModelPicker", () => {
+ import type { ComponentProps } from "react";
+@@ -66,9 +67,17 @@ describe("ChatModelPicker", () => {
      vi.unstubAllGlobals();
    });
  
@@ -491,7 +1669,7 @@ index 0e3d24d30..a6b39d72b 100644
      );
    const options = () => [...document.querySelectorAll('[role="option"]')];
    const search = (text: string) =>
-@@ -195,6 +204,44 @@ describe("ChatModelPicker", () => {
+@@ -211,6 +220,44 @@ describe("ChatModelPicker", () => {
      expect(document.body.textContent).toContain("No matching models");
    });
  
@@ -499,7 +1677,7 @@ index 0e3d24d30..a6b39d72b 100644
 +    const suggested: ModelSuggestion[] = [
 +      {
 +        provider: "openrouter",
-+        modelId: "vendor/model-7",
++        modelId: "vendor/model-7g",
 +        label: "Model 7",
 +        reason: "recent",
 +        recentRuns: 12,
@@ -508,7 +1686,7 @@ index 0e3d24d30..a6b39d72b 100644
 +      },
 +      {
 +        provider: "openrouter",
-+        modelId: "vendor/model-2",
++        modelId: "vendor/model-2b",
 +        label: "Model 2",
 +        reason: "available",
 +        recentRuns: 0,
@@ -516,7 +1694,7 @@ index 0e3d24d30..a6b39d72b 100644
 +        lastUsedAt: null,
 +      },
 +    ];
-+    render(choices(11), "openrouter::vendor/model-2", suggested);
++    render(choices(11), "openrouter::vendor/model-2b", suggested);
 +    act(() => container.querySelector<HTMLButtonElement>("button#model")!.click());
 +
 +    // Every choice is still listed once: the shortcut row replaces the copies.
@@ -537,135 +1715,1186 @@ index 0e3d24d30..a6b39d72b 100644
      render(choices(11), "");
      act(() => container.querySelector<HTMLButtonElement>("button#model")!.click());
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.tsx
-index 72653faec..6132fc71e 100644
+index 4383539ca3..dac7b4810f 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.tsx
-@@ -1,6 +1,12 @@
+@@ -1,5 +1,6 @@
  import { Trans, useLingui } from "@lingui/react/macro";
+ import { useListSearch } from "@g-bot/chat-ui/hooks";
 +import type { ModelSuggestion } from "@g-bot/contracts";
- import type { ChatModelChoice, ModelMark } from "@g-bot/core";
--import { groupModelChoices, modelChoiceSearchText, modelMark } from "@g-bot/core";
-+import {
-+  groupModelChoices,
-+  modelChoiceSearchText,
-+  modelMark,
+ import type { ChatModelChoice, ConnectableCliProvider, ModelMark } from "@g-bot/core";
+ import {
+   collapseOlderModels,
+@@ -8,6 +9,7 @@ import {
+   groupModelChoices,
+   modelChoiceSearchText,
+   modelMark,
 +  modelOptionKey,
-+} from "@g-bot/core";
+ } from "@g-bot/core";
  import {
    Command,
-   CommandEmpty,
-@@ -29,6 +35,7 @@ import { useListSearch } from "../../../lib/use-list-search";
- export function ChatModelPicker({
-   id,
-   choices,
+@@ -26,8 +28,20 @@ import {
+ import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from "lucide-react";
+ import type { ReactNode } from "react";
+ import { useId, useMemo, useState } from "react";
++import { BridgedImageMark } from "../../../components/models/BridgedImageMark";
+ import { ModelMarkIcon } from "../../../components/models/ModelMarkIcon";
+ import { TextOnlyMark } from "../../../components/models/TextOnlyMark";
++import {
++  isVisionBridgedChoice,
++  resolveVisionBridgeModel,
++} from "../../../lib/models/vision-bridge";
++
++/** A model row's provider/model identity, ignoring which connection serves it. */
++function choiceModelKey(choice: ChatModelChoice): string {
++  return choice.provider && choice.modelId
++    ? modelOptionKey(choice.provider, choice.modelId)
++    : choice.key;
++}
+ 
+ /**
+  * A bot's model as one settings row, or as a small button in the message box (`compact`): either
+@@ -52,6 +66,7 @@ export function ChatModelPicker({
+   onOpenChange,
+   hint,
+   keyShortcuts,
 +  suggestions,
-   value,
-   onChange,
-   compact = false,
-@@ -46,6 +53,8 @@ export function ChatModelPicker({
  }: {
    id?: string;
    choices: readonly ChatModelChoice[];
-+  /** Recently used, currently available models shown first. */
+@@ -81,6 +96,8 @@ export function ChatModelPicker({
+   hint?: ReactNode;
+   /** The compact button's shortcuts, in `aria-keyshortcuts` form. */
+   keyShortcuts?: string;
++  /** Live usage ranking. Shown as a Suggested section and removed from the rest of the list. */
 +  suggestions?: readonly ModelSuggestion[];
-   value: string;
-   onChange: (key: string) => void;
-   compact?: boolean;
-@@ -77,7 +86,32 @@ export function ChatModelPicker({
-   const { query, setQuery, showSearch, visible } = useListSearch(choices, {
-     text: modelChoiceSearchText,
+ }) {
+   const { t } = useLingui();
+   const imagesHintId = useId();
+@@ -99,24 +116,57 @@ export function ChatModelPicker({
    });
--  const sections = useMemo(() => groupModelChoices(visible, ""), [visible]);
-+  const suggestedChoiceKeys = useMemo(
-+    () =>
-+      new Set((suggestions ?? []).map((entry) => modelOptionKey(entry.provider, entry.modelId))),
+   // Older versions of each model wait behind Show more, one provider at a time.
+   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+-  const sections = useMemo(
+-    () =>
+-      collapseOlderModels(
+-        groupModelChoices(
+-          visible.flatMap((row) => (row.connect ? [] : [row.choice])),
+-          "",
+-        ),
+-        value,
+-        expanded,
+-      ),
+-    [visible, value, expanded],
++  const suggestedModelKeys = useMemo(
++    () => new Set((suggestions ?? []).map((entry) => modelOptionKey(entry.provider, entry.modelId))),
 +    [suggestions],
 +  );
++  const suggestionByKey = useMemo(
++    () => new Map((suggestions ?? []).map((entry) => [modelOptionKey(entry.provider, entry.modelId), entry])),
++    [suggestions],
+   );
 +  const suggestedChoices = useMemo(() => {
 +    if (!suggestions?.length) return [];
-+    const byKey = new Map(choices.map((choice) => [choice.key, choice]));
-+    const seen = new Set<string>();
-+    const rows: ChatModelChoice[] = [];
-+    for (const entry of suggestions) {
-+      const choice = byKey.get(modelOptionKey(entry.provider, entry.modelId));
-+      if (!choice || seen.has(choice.key)) continue;
-+      seen.add(choice.key);
++    // A bot settings pick pins the connection, so one suggested model can have
++    // several rows; the composer's single-connection rows match directly.
++    const byModel = new Map<string, ChatModelChoice[]>();
++    for (const choice of choices) {
++      const key = choiceModelKey(choice);
++      const rows = byModel.get(key) ?? [];
 +      rows.push(choice);
++      byModel.set(key, rows);
 +    }
-+    return rows;
++    const seen = new Set<string>();
++    const out: ChatModelChoice[] = [];
++    for (const entry of suggestions) {
++      for (const choice of byModel.get(modelOptionKey(entry.provider, entry.modelId)) ?? []) {
++        if (seen.has(choice.key)) continue;
++        seen.add(choice.key);
++        out.push(choice);
++      }
++    }
++    return out;
 +  }, [choices, suggestions]);
++
 +  const sections = useMemo(() => {
-+    // Suggestions are a shortcut, not a duplicate section: while not searching,
-+    // their rows leave the provider groups. A search still finds every copy.
-+    const rest = query ? visible : visible.filter((choice) => !suggestedChoiceKeys.has(choice.key));
-+    const grouped = groupModelChoices(rest, "");
++    const rows = visible.flatMap((row) => (row.connect ? [] : [row.choice]));
++    const rest = query
++      ? rows
++      : rows.filter((choice) => !suggestedModelKeys.has(choiceModelKey(choice)));
++    const grouped = collapseOlderModels(groupModelChoices(rest, ""), value, expanded);
 +    if (query || suggestedChoices.length === 0) return grouped;
-+    return [{ key: "suggested", heading: t`Suggested`, data: suggestedChoices }, ...grouped];
-+  }, [query, visible, suggestedChoiceKeys, suggestedChoices, t]);
-   const selected = choices.find((choice) => choice.key === value) ?? choices[0];
++    return [
++      { key: "suggested", heading: t`Suggested`, data: suggestedChoices, collapsed: false },
++      ...grouped,
++    ];
++  }, [query, visible, value, expanded, suggestedModelKeys, suggestedChoices, t]);
+   const visibleConnectProviders = useMemo(
+     () => visible.flatMap((row) => (row.connect ? [row.choice] : [])),
+     [visible],
+   );
+   const selected = choices.find((choice) => choice.key === value);
++  const bridgeModel = useMemo(() => resolveVisionBridgeModel(choices), [choices]);
    const textOnly = selected?.images === false;
-   const model = selectedLabel ?? selected?.label ?? "";
++  const bridged = isVisionBridgedChoice(selected, bridgeModel);
+   const model = selectedLabel ?? selected?.label ?? t`Choose a model`;
+ 
+   // A list closed by its owner (a keyboard shortcut) starts unfiltered next time too.
+@@ -133,14 +183,18 @@ export function ChatModelPicker({
+       id={id}
+       disabled={disabled}
+       aria-label={detail ? t`Model: ${model}, ${detail}` : t`Model: ${model}`}
+-      aria-describedby={textOnly ? imagesHintId : undefined}
++      aria-describedby={textOnly && !bridged ? imagesHintId : undefined}
+       aria-keyshortcuts={keyShortcuts}
+       className="flex h-8 min-w-0 max-w-64 items-center gap-1.5 rounded-full px-2.5 text-body-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
+     >
+       <ModelMarkIcon mark={mark} className="size-3.5 shrink-0 text-foreground" />
+       <span className="min-w-0 truncate text-foreground">{model}</span>
+       {detail ? <span className="shrink-0 whitespace-nowrap">{detail}</span> : null}
+-      {textOnly ? <TextOnlyMark /> : null}
++      {bridged && bridgeModel ? (
++        <BridgedImageMark bridgeModel={bridgeModel} />
++      ) : textOnly ? (
++        <TextOnlyMark />
++      ) : null}
+       <ChevronDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
+     </PopoverTrigger>
+   );
+@@ -162,7 +216,7 @@ export function ChatModelPicker({
+         <PopoverTrigger
+           id={id}
+           disabled={disabled}
+-          aria-describedby={textOnly ? imagesHintId : undefined}
++          aria-describedby={textOnly && !bridged ? imagesHintId : undefined}
+           className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-body text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+         >
+           <span className="shrink-0 whitespace-nowrap">
+@@ -170,7 +224,11 @@ export function ChatModelPicker({
+           </span>
+           <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
+             <span className="min-w-0 wrap-anywhere">{model}</span>
+-            {textOnly ? <TextOnlyMark /> : null}
++            {bridged && bridgeModel ? (
++              <BridgedImageMark bridgeModel={bridgeModel} />
++            ) : textOnly ? (
++              <TextOnlyMark />
++            ) : null}
+             <ChevronRightIcon className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+           </span>
+         </PopoverTrigger>
+@@ -221,7 +279,17 @@ export function ChatModelPicker({
+                     ) : undefined
+                   }
+                 >
+-                  {section.data.map((choice) => (
++                  {section.data.map((choice) => {
++                    const suggestion = suggestionByKey.get(choiceModelKey(choice));
++                    const badge =
++                      suggestion?.status === "exhausted"
++                        ? t`Exhausted`
++                        : suggestion?.reason === "new-aligned" || suggestion?.recommended
++                          ? t`Recommended`
++                          : suggestion?.isNew
++                            ? t`New`
++                            : null;
++                    return (
+                     <CommandItem
+                       key={choice.key}
+                       aria-label={choice.label}
+@@ -236,13 +304,27 @@ export function ChatModelPicker({
+                       <span className="min-w-0 flex-1 wrap-anywhere">
+                         {choice.title ?? choice.label}
+                       </span>
+-                      {choice.images === false ? (
+-                        <span className="shrink-0 text-muted-foreground">
+-                          <TextOnlyMark />
++                      {badge ? (
++                        <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
++                          suggestion?.status === "exhausted"
++                            ? "bg-destructive/10 text-destructive"
++                            : "bg-primary/10 text-primary"
++                        }`}>
++                          {badge}
+                         </span>
+                       ) : null}
++                      {choice.images === false ? (
++                        bridgeModel ? (
++                          <BridgedImageMark bridgeModel={bridgeModel} />
++                        ) : (
++                          <span className="shrink-0 text-muted-foreground">
++                            <TextOnlyMark />
++                          </span>
++                        )
++                      ) : null}
+                     </CommandItem>
+-                  ))}
++                    );
++                  })}
+                   {section.collapsed ? (
+                     <CommandItem
+                       value={`more:${section.key}`}
+diff --git a/apps/web/src/pages/shell/chat/message-view.tsx b/apps/web/src/pages/shell/chat/message-view.tsx
+index 1a9c672416..fa4b0965e5 100644
+--- a/apps/web/src/pages/shell/chat/message-view.tsx
++++ b/apps/web/src/pages/shell/chat/message-view.tsx
+@@ -9,7 +9,7 @@ import type {
+   MessageReaction,
+   ThreadMessage,
+ } from "@g-bot/contracts";
+-import { consecutiveImageRun } from "@g-bot/contracts";
++import { chatSurfaceLayout, consecutiveImageRun } from "@g-bot/contracts";
+ import type { ChildBotBlock, PeerExchange } from "@g-bot/core";
+ import {
+   blocksWithoutQuoteComments,
+@@ -796,6 +796,25 @@ export const MessageView = memo(function MessageView({
+               </div>
+             );
+           }
++          if (block.kind === "a2ui") {
++            const { horizontal, items } = chatSurfaceLayout(block.surface);
++            return (
++              <div
++                key={i}
++                className={`grid w-full min-w-0 gap-2 ${horizontal ? "grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))]" : "grid-cols-1"}`}
++              >
++                {items.map((item) => (
++                  <p
++                    dir="auto"
++                    key={item.id}
++                    className="min-w-0 whitespace-pre-wrap rounded-2xl bg-muted px-4 py-3 text-body-lg text-foreground [overflow-wrap:anywhere]"
++                  >
++                    {item.text}
++                  </p>
++                ))}
++              </div>
++            );
++          }
+           if (block.kind === "card") {
+             return (
+               <div key={i} className="flex justify-start">
+diff --git a/apps/web/src/pages/shell/sidebar/sidebar-footer.tsx b/apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
+index 3789481c6a..831a2c9d6c 100644
+--- a/apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
++++ b/apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
+@@ -46,6 +46,7 @@ import {
+ import { useLayoutEffect, useRef, useState } from "react";
+ import { useSidebarUpdate } from "../../../components/DesktopUpdates";
+ import { IconTooltip } from "../../../components/IconTooltip";
++import { UpdateRing } from "../../../components/updates/UpdateRing";
+ import type { Organization } from "../../../lib/spaces/organizations";
+ 
+ type Props = {
+@@ -169,24 +170,26 @@ export function SidebarFooter({
+       className={`flex shrink-0 items-center bg-transparent ${mini ? "flex-col gap-2 px-1 py-2" : "gap-3 px-2.5 py-3"}`}
+     >
+       <Popover open={open} onOpenChange={onOpenChange}>
+-        <PopoverTrigger
+-          data-testid="user-menu-trigger"
+-          aria-label={t`Account menu for ${name}`}
+-          className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-secondary bg-clip-padding text-body font-semibold text-secondary-foreground outline-none hover:ring-2 hover:ring-foreground/15 focus-visible:ring-2 focus-visible:ring-ring"
+-        >
+-          {image && failedImage !== image ? (
+-            <img
+-              src={image}
+-              alt=""
+-              className="size-full object-cover"
+-              onError={() => setFailedImage(image)}
+-            />
+-          ) : initials ? (
+-            initials
+-          ) : (
+-            <UserRound size={18} aria-hidden="true" />
+-          )}
+-        </PopoverTrigger>
++        <UpdateRing>
++          <PopoverTrigger
++            data-testid="user-menu-trigger"
++            aria-label={t`Account menu for ${name}`}
++            className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-secondary bg-clip-padding text-body font-semibold text-secondary-foreground outline-none hover:ring-2 hover:ring-foreground/15 focus-visible:ring-2 focus-visible:ring-ring"
++          >
++            {image && failedImage !== image ? (
++              <img
++                src={image}
++                alt=""
++                className="size-full object-cover"
++                onError={() => setFailedImage(image)}
++              />
++            ) : initials ? (
++              initials
++            ) : (
++              <UserRound size={18} aria-hidden="true" />
++            )}
++          </PopoverTrigger>
++        </UpdateRing>
+         {open ? (
+           <PopoverContent
+             side="top"
+diff --git a/apps/web/src/vite-env.d.ts b/apps/web/src/vite-env.d.ts
+index dee781f0fb..e4c7220227 100644
+--- a/apps/web/src/vite-env.d.ts
++++ b/apps/web/src/vite-env.d.ts
+@@ -4,6 +4,8 @@ interface ImportMetaEnv {
+   readonly VITE_DEFAULT_UI_LOCALE?: string;
+   /** Build id (`YYYYMMDDHHMMSS`) of a production build; empty on the dev server. */
+   readonly GBOT_BUILD?: string;
++  /** Release version this build ships, the same number the desktop app reports. */
++  readonly GBOT_VERSION?: string;
+ }
+ 
+ interface ImportMeta {
+diff --git a/apps/web/vite.config.ts b/apps/web/vite.config.ts
+index 05c0bcbf79..8e48344b6d 100644
+--- a/apps/web/vite.config.ts
++++ b/apps/web/vite.config.ts
+@@ -1,3 +1,4 @@
++import { readFileSync } from "node:fs";
+ import path from "node:path";
+ import { lingui } from "@lingui/vite-plugin";
+ import { buildIdAt } from "@g-bot/contracts/client-build";
+@@ -59,7 +60,16 @@ export default defineConfig(({ command, mode }) => {
+         },
+       },
+     },
+-    define: { "import.meta.env.GBOT_BUILD": JSON.stringify(buildId) },
++    define: {
++      "import.meta.env.GBOT_BUILD": JSON.stringify(buildId),
++      "import.meta.env.GBOT_VERSION": JSON.stringify(
++        (
++          JSON.parse(
++            readFileSync(path.resolve(import.meta.dirname, "../desktop/package.json"), "utf8"),
++          ) as { version?: string }
++        ).version ?? "",
++      ),
++    },
+     plugins: [
+       // Rolldown pastes tldts's suffix trie into every charCodeAt call.
+       dedupeTldtsTrie(),
+diff --git a/docs/chat-surfaces.md b/docs/chat-surfaces.md
+new file mode 100644
+index 0000000000..5a6fd2b085
+--- /dev/null
++++ b/docs/chat-surfaces.md
+@@ -0,0 +1,7 @@
++# Inline chat surfaces
++
++Bots can call `show_chat_surface` to compare alternatives side by side or present an ordered set of steps. A short factual answer should stay ordinary text. For example, ask a bot to compare two travel options in a chat surface.
++
++The tool uses a small [A2UI](https://github.com/a2ui-project/a2ui) 1.0 catalog, `urn:gbot:chat:1`. Send one `createSurface` with a `root` Row or Column referencing one to eight literal Text components. The child order controls reading order. A reference to a missing or duplicate component rejects the whole surface before it reaches the conversation. This catalog is display-only; it does not support forms, actions, remote components or streamed updates.
++
++Web and desktop lay out rows within the chat column and stack them when space runs out. Mobile rows wrap within their parent, allowing for the system font scale. Colors follow the active app theme.
+diff --git a/infra/compose/docker-compose.yml b/infra/compose/docker-compose.yml
+index fa1409f456..916886a99f 100644
+--- a/infra/compose/docker-compose.yml
++++ b/infra/compose/docker-compose.yml
+@@ -497,7 +497,10 @@ services:
+       SENTRY_RELEASE: ${SENTRY_RELEASE:-}
+     volumes:
+       - /var/run/docker.sock:/var/run/docker.sock
+-      - ../../data:/data
++      # Same volume the API and worker use (docker-compose.images.yml). The bind mount
++      # to ../../data left the supervisor unable to see bot homes, so every computer
++      # start failed with "computer home ... does not exist".
++      - appdata:/data
+     depends_on:
+       computer:
+         condition: service_completed_successfully
+@@ -786,3 +789,7 @@ volumes:
+   postgres:
+   pgdata:
+   webassets:
++  # Bot homes and artifacts, owned by the images-based stack (rakazo_appdata).
++  appdata:
++    external: true
++    name: rakazo_appdata
+diff --git a/infra/sandboxes/computer/Dockerfile b/infra/sandboxes/computer/Dockerfile
+index ac40ed17e8..a633102452 100644
+--- a/infra/sandboxes/computer/Dockerfile
++++ b/infra/sandboxes/computer/Dockerfile
+@@ -233,6 +233,9 @@ LABEL gbot.control.aimedScroll="1"
+ COPY --from=capture-builder /build/libgbot-xcapture.so /usr/local/lib/libgbot-xcapture.so
+ COPY --chmod=755 gbot-browser /usr/local/bin/gbot-browser
+ COPY --chmod=755 gbot-browser-egress /usr/local/bin/gbot-browser-egress
++# The upstream edge image names this launcher rakazo-browser, and desktop files
++# saved in existing homes call it by that name.
++COPY --chmod=755 gbot-browser /usr/local/bin/rakazo-browser
+ COPY --chmod=755 gbot-focus-or-launch /usr/local/bin/gbot-focus-or-launch
+ COPY --chmod=755 gbot-page-browser /usr/local/bin/gbot-page-browser
+ COPY --chmod=644 page_secrets.py /usr/local/lib/gbot/page_secrets.py
+@@ -240,6 +243,9 @@ COPY --chmod=644 gbot-browser.desktop /usr/share/applications/gbot-browser.deskt
+ # Every type start.sh would register for gbot-browser, so a boot whose home does not
+ # override them skips the slow xdg-mime and xdg-settings calls.
+ COPY --chmod=644 mimeapps.list /etc/xdg/mimeapps.list
++# Homes saved by the upstream edge image record rakazo-browser.desktop as the
++# default handler. Ship the same entry under that name so those homes still boot.
++COPY --chmod=644 gbot-browser.desktop /usr/share/applications/rakazo-browser.desktop
+ # GBot keeps credentials itself; the browser's save prompts would cover pages.
+ # Pop-ups open: one a page opens after making a report would be blocked unseen.
+ COPY --chmod=644 browser-policy.json /etc/chromium/policies/managed/gbot-browser.json
+diff --git a/infra/sandboxes/computer/start.sh b/infra/sandboxes/computer/start.sh
+index 5cc7d0b159..0bc7777e7b 100755
+--- a/infra/sandboxes/computer/start.sh
++++ b/infra/sandboxes/computer/start.sh
+@@ -89,10 +89,28 @@ EOF
+ chmod +x /tmp/fluxbox-home/.fluxbox/startup
+ HOME=/tmp/fluxbox-home /tmp/fluxbox-home/.fluxbox/startup >/tmp/gbot/fluxbox.log 2>&1 &
+ 
++# Homes saved by the upstream edge image name the handler rakazo-browser.desktop.
++# Either name launches the same browser, so accept both.
++browser_handler_ok() {
++  case "$1" in
++    gbot-browser.desktop | rakazo-browser.desktop) return 0 ;;
++    *) return 1 ;;
++  esac
++}
++
+ register_browser_handler() {
+   local mime="$1"
+-  if ! xdg-mime default gbot-browser.desktop "$mime" >/dev/null 2>&1 \
+-    || [[ "$(xdg-mime query default "$mime" 2>/dev/null || true)" != "gbot-browser.desktop" ]]; then
++  local current
++  current="$(xdg-mime query default "$mime" 2>/dev/null || true)"
++  if browser_handler_ok "$current"; then
++    return 0
++  fi
++  if ! xdg-mime default gbot-browser.desktop "$mime" >/dev/null 2>&1; then
++    echo "failed to register gbot-browser for $mime" >&2
++    exit 1
++  fi
++  current="$(xdg-mime query default "$mime" 2>/dev/null || true)"
++  if ! browser_handler_ok "$current"; then
+     echo "failed to register gbot-browser for $mime" >&2
+     exit 1
+   fi
+@@ -123,7 +141,7 @@ browser_handlers_set() {
+       n = split("x-scheme-handler/http x-scheme-handler/https text/html x-scheme-handler/about x-scheme-handler/unknown", types, " ")
+       for (i = 1; i <= n; i++) {
+         value = first[types[i]]
+-        if (value != "gbot-browser.desktop" && value != "gbot-browser.desktop;") exit 1
++        if (value != "gbot-browser.desktop" && value != "gbot-browser.desktop;" && value != "rakazo-browser.desktop" && value != "rakazo-browser.desktop;") exit 1
+       }
+     }
+   ' "${files[@]}"
+@@ -132,11 +150,15 @@ if ! browser_handlers_set; then
+   register_browser_handler x-scheme-handler/http
+   register_browser_handler x-scheme-handler/https
+   register_browser_handler text/html
+-  if ! xdg-settings set default-web-browser gbot-browser.desktop >/dev/null 2>&1 \
+-    || [[ "$(xdg-settings get default-web-browser 2>/dev/null || true)" != "gbot-browser.desktop" ]]; then
++  if ! xdg-settings set default-web-browser gbot-browser.desktop >/dev/null 2>&1; then
+     echo "failed to set default web browser to gbot-browser" >&2
+     exit 1
+   fi
++  set="$(xdg-settings get default-web-browser 2>/dev/null || true)"
++  case "$set" in
++    gbot-browser.desktop | rakazo-browser.desktop) ;;
++    *) echo "failed to set default web browser to gbot-browser" >&2; exit 1 ;;
++  esac
+ fi
+ 
+ x11vnc -display :1 -forever -shared -viewonly -repeat -nopw -listen 127.0.0.1 -rfbport 5900 -xkb -ncache 0 >/tmp/gbot/x11vnc.log 2>&1 &
 diff --git a/infra/sandboxes/supervisor/src/computer-spec.test.ts b/infra/sandboxes/supervisor/src/computer-spec.test.ts
-index 4b64cdf04..76a103abe 100644
+index a273738e93..d085ca91bd 100644
 --- a/infra/sandboxes/supervisor/src/computer-spec.test.ts
 +++ b/infra/sandboxes/supervisor/src/computer-spec.test.ts
-@@ -502,6 +502,10 @@ describe("graphical computer spec", () => {
-       CheckDuplicate: true,
-       EnableIPv6: true,
-       Labels: { "gbot.computerOwner": "owner", "gbot.botId": "bot_1" },
-+      IPAM: {
-+        Driver: "default",
-+        Config: [{ Subnet: expect.stringMatching(/^10\.222\.\d+\.0\/24$/) }],
-+      },
-     });
-     expect(open).not.toHaveProperty("Options");
- 
-@@ -518,7 +522,7 @@ describe("graphical computer spec", () => {
-   it("enables IPv6 with automatic subnets and can leave it out for daemons without it", () => {
-     // No IPAM config: the daemon allocates its own IPv6 ULA /64 (Docker 27+),
-     // unique per network, which keeps the payload daemon-agnostic.
--    expect(computerNetworkCreateOptions("bot_1", "owner", "open")).not.toHaveProperty("IPAM");
-+    expect(computerNetworkCreateOptions("bot_1", "owner", "open")).toHaveProperty("IPAM");
- 
-     // The IPv4-only payload for daemons that refuse the dual-stack network
-     // (Docker 26, Docker-in-Docker without ip6_tables, IPv6 off in the kernel).
-diff --git a/infra/sandboxes/supervisor/src/computer-spec.ts b/infra/sandboxes/supervisor/src/computer-spec.ts
-index e8b84f78e..b8d00ff75 100644
---- a/infra/sandboxes/supervisor/src/computer-spec.ts
-+++ b/infra/sandboxes/supervisor/src/computer-spec.ts
-@@ -547,6 +547,15 @@ export function isIpv6NetworkUnavailable(error: unknown): boolean {
-  * ip6_tables, IPv6 off in the kernel) get the same network without IPv6 from
-  * the caller's fallback, so a computer start never fails on this.
+@@ -685,7 +685,10 @@ describe("graphical computer spec", () => {
+     expect(browser).toMatch(/chromium-screen-\$DISPLAY_NUM/);
+     expect(browser).toMatch(/USER_DATA_DIR_SET/);
+     expect(browser).toMatch(/GBOT_BROWSER_PROFILE/);
+-    expect(desktop).toMatch(/Exec=\/usr\/local\/bin\/gbot-browser %U/);
++    // rakazo-browser is the launcher name the upstream edge image uses, so homes
++    // saved by it keep resolving. The local image ships the same script under both names.
++    expect(desktop).toMatch(/Exec=\/usr\/local\/bin\/rakazo-browser %U/);
++    expect(dockerfile).toMatch(/\/usr\/local\/bin\/rakazo-browser/);
+     expect(dockerfile).toMatch(/gbot-page-browser/);
+     expect(browser).toMatch(/remote-debugging-port/);
+     expect(desktop).toMatch(/x-scheme-handler\/http/);
+diff --git a/packages/adapters/src/models/endpoints/openai-compatible-url.ts b/packages/adapters/src/models/endpoints/openai-compatible-url.ts
+index 9cc8cfc51a..09af88d3d4 100644
+--- a/packages/adapters/src/models/endpoints/openai-compatible-url.ts
++++ b/packages/adapters/src/models/endpoints/openai-compatible-url.ts
+@@ -94,7 +94,8 @@ export function isPrivateOpenAiCompatibleHostname(hostname: string): boolean {
+  * on their own computer is reached through the host address the deployment names.
   */
-+/** A dedicated private /24 outside Docker's default pools, stable per bot. */
-+function sandboxSubnetFor(botId: string): string {
-+  const base = process.env.SANDBOX_NETWORK_SUBNET_BASE ?? "10.222";
-+  let hash = 0;
-+  for (let i = 0; i < botId.length; i += 1) {
-+    hash = (hash * 31 + botId.charCodeAt(i)) >>> 0;
-+  }
-+  return `${base}.${hash % 256}.0/24`;
+ export function loopbackOnHost(url: URL): URL {
+-  const host = process.env.GBOT_LOOPBACK_HOST?.trim();
++  const configured = process.env.GBOT_LOOPBACK_HOST?.trim();
++  const host = configured || (process.platform === "linux" ? "host.docker.internal" : "");
+   if (!host || !isLoopbackHost(normalizeHost(url.hostname))) return url;
+   const target = new URL(url);
+   target.hostname = host;
+@@ -170,7 +171,7 @@ export function assertAllowedOpenAiCompatibleRequestUrl(
+   const allowPublic = opts?.allowPublic ?? openAiCompatAllowPublicHosts();
+   if (isPrivateOpenAiCompatibleHostname(hostname)) {
+     if (opts?.allowPrivate !== true) throw new ConnectionSetupError(PRIVATE_MODEL_ENDPOINT_MESSAGE);
+-    return url;
++    return loopbackOnHost(url);
+   }
+   const builtInPublicHost =
+     url.protocol === "https:" && url.port === "" && builtInPublicModelHosts().has(url.hostname);
+diff --git a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts
+index ff857e5303..779fd9f5d0 100644
+--- a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts
++++ b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts
+@@ -17,9 +17,16 @@ import { createWebProvider, resolveWebProviderKind } from "../../../web/web-prov
+ import { webFetchFromTool, webSearchFromTool } from "../../../web/web-tools.js";
+ import { FakeWebProvider } from "../fake/fake-web.js";
+ import {
++  duckDuckGoHtmlSearchBackend,
+   extractReadableText,
+   KeylessHttpWebProvider,
++  parseDuckDuckGoInstantAnswer,
+   parseDuckDuckGoResults,
++  parseMediaWikiResults,
++  parseSearxngResults,
++  parseWibyResults,
++  resolveSearxngUrl,
++  wikipediaSearchBackend,
+ } from "./keyless-http-web.js";
+ 
+ const ctx: AdapterContext = {
+@@ -437,6 +444,187 @@ describe("keyless HTTP web provider", () => {
+     }).join("");
+     expect(await parseDuckDuckGoResults(html, 3)).toHaveLength(3);
+   });
++
++  it("parses MediaWiki search results into article links", () => {
++    const body = JSON.stringify({
++      query: {
++        search: [
++          {
++            title: "OpenAI",
++            snippet: 'An <span class="searchmatch">OpenAI</span> &amp; research lab',
++          },
++          { title: "Open AI (disambiguation)", snippet: "Other uses" },
++        ],
++      },
++    });
++    expect(parseMediaWikiResults(body, 5)).toEqual([
++      {
++        title: "OpenAI",
++        url: "https://en.wikipedia.org/wiki/OpenAI",
++        snippet: "An OpenAI & research lab",
++      },
++      {
++        title: "Open AI (disambiguation)",
++        url: "https://en.wikipedia.org/wiki/Open_AI_(disambiguation)",
++        snippet: "Other uses",
++      },
++    ]);
++  });
++
++  it("parses Wiby results and drops non-http links", () => {
++    const body = JSON.stringify([
++      { URL: "https://example.test/a", Title: "A &amp; B", Snippet: "  Snippet  " },
++      { URL: "javascript:alert(1)", Title: "Bad", Snippet: "" },
++    ]);
++    expect(parseWibyResults(body, 5)).toEqual([
++      { title: "A & B", url: "https://example.test/a", snippet: "Snippet" },
++    ]);
++  });
++
++  it("parses SearXNG JSON results", () => {
++    const body = JSON.stringify({
++      query: "openai",
++      results: [
++        { url: "https://example.test/a", title: "Alpha", content: " First snippet " },
++        { url: "ftp://example.test/b", title: "Bad protocol", content: "" },
++        { url: "https://example.test/c", title: "  ", content: "no title" },
++      ],
++    });
++    expect(parseSearxngResults(body, 5)).toEqual([
++      { title: "Alpha", url: "https://example.test/a", snippet: "First snippet" },
++    ]);
++  });
++
++  it("parses instant-answer topics, including nested ones", () => {
++    const body = JSON.stringify({
++      Abstract: "OpenAI is an AI lab",
++      AbstractURL: "https://en.wikipedia.org/wiki/OpenAI",
++      RelatedTopics: [
++        { Text: "ChatGPT - A chatbot", FirstURL: "https://example.test/chatgpt" },
++        { Topics: [{ Text: "DALL-E - An image model", FirstURL: "https://example.test/dalle" }] },
++        { Text: "no url" },
++      ],
++    });
++    expect(parseDuckDuckGoInstantAnswer(body, 5)).toEqual([
++      {
++        title: "OpenAI is an AI lab",
++        url: "https://en.wikipedia.org/wiki/OpenAI",
++        snippet: "OpenAI is an AI lab",
++      },
++      { title: "ChatGPT", url: "https://example.test/chatgpt", snippet: "A chatbot" },
++      { title: "DALL-E", url: "https://example.test/dalle", snippet: "An image model" },
++    ]);
++  });
++
++  it("reads a SearXNG base URL only when it is http(s)", () => {
++    expect(resolveSearxngUrl({ WEB_SEARXNG_URL: "https://search.example.test/" })).toBe(
++      "https://search.example.test/",
++    );
++    expect(resolveSearxngUrl({ WEB_SEARXNG_URL: "  https://search.example.test  " })).toBe(
++      "https://search.example.test/",
++    );
++    expect(resolveSearxngUrl({})).toBeUndefined();
++    expect(resolveSearxngUrl({ WEB_SEARXNG_URL: "file:///etc/passwd" })).toBeUndefined();
++    expect(resolveSearxngUrl({ WEB_SEARXNG_URL: "not a url" })).toBeUndefined();
++  });
++});
++
++describe("keyless search failover", () => {
++  const challenge = `<html><head><title>DuckDuckGo</title></head>
++    <body><form id="img-form" action="//duckduckgo.com/anomaly.js?sv=html"></form></body></html>`;
++  const wikiBody = JSON.stringify({
++    query: { search: [{ title: "OpenAI", snippet: "An AI lab" }] },
++  });
++
++  it("moves to the next backend when one serves a bot challenge", async () => {
++    const seen: string[] = [];
++    const provider = new KeylessHttpWebProvider({
++      fetch: async (input) => {
++        const href = String(input);
++        seen.push(href);
++        if (href.startsWith("https://html.duckduckgo.com/")) {
++          return new Response(challenge, { status: 202, headers: { "content-type": "text/html" } });
++        }
++        return new Response(wikiBody, { headers: { "content-type": "application/json" } });
++      },
++      resolveHostname: publicResolver,
++      searchBackends: [duckDuckGoHtmlSearchBackend, wikipediaSearchBackend],
++    });
++
++    await expect(provider.search({ query: "openai", maxResults: 3 }, ctx)).resolves.toEqual([
++      {
++        title: "OpenAI",
++        url: "https://en.wikipedia.org/wiki/OpenAI",
++        snippet: "An AI lab",
++      },
++    ]);
++    expect(seen).toHaveLength(2);
++  });
++
++  it("names the challenge when every backend is blocked", async () => {
++    const provider = new KeylessHttpWebProvider({
++      fetch: async () => new Response(challenge, { status: 202 }),
++      resolveHostname: publicResolver,
++      searchBackends: [duckDuckGoHtmlSearchBackend],
++    });
++
++    await expect(provider.search({ query: "openai" }, ctx)).rejects.toThrow(
++      "No web search source returned results (duckduckgo-html: blocked by a bot challenge)",
++    );
++  });
++
++  it("does not fall through when the caller cancels", async () => {
++    const controller = new AbortController();
++    const provider = new KeylessHttpWebProvider({
++      fetch: async () => {
++        controller.abort(new Error("cancelled"));
++        throw new Error("cancelled");
++      },
++      resolveHostname: publicResolver,
++      searchBackends: [duckDuckGoHtmlSearchBackend, wikipediaSearchBackend],
++    });
++
++    await expect(
++      provider.search({ query: "openai", signal: controller.signal }, ctx),
++    ).rejects.toThrow("cancelled");
++  });
++
++  it("asks the configured SearXNG instance before any other source", async () => {
++    const seen: string[] = [];
++    const provider = new KeylessHttpWebProvider({
++      fetch: async (input) => {
++        seen.push(String(input));
++        return new Response(
++          JSON.stringify({
++            results: [{ url: "https://example.test/hit", title: "Hit", content: "Body" }],
++          }),
++          { headers: { "content-type": "application/json" } },
++        );
++      },
++      resolveHostname: publicResolver,
++      searxngUrl: "https://search.example.test",
++    });
++
++    await expect(provider.search({ query: "openai", maxResults: 3 }, ctx)).resolves.toEqual([
++      { title: "Hit", url: "https://example.test/hit", snippet: "Body" },
++    ]);
++    expect(seen).toEqual([
++      "https://search.example.test/search?q=openai&format=json&categories=general",
++    ]);
++  });
++
++  it("does not extend an explicit backend list with SearXNG", async () => {
++    const provider = new KeylessHttpWebProvider({
++      fetch: async () => new Response(challenge, { status: 202 }),
++      resolveHostname: publicResolver,
++      searchBackends: [duckDuckGoHtmlSearchBackend],
++      searxngUrl: "https://search.example.test",
++    });
++
++    await expect(provider.search({ query: "x" }, ctx)).rejects.toThrow(
++      "duckduckgo-html: blocked by a bot challenge",
++    );
++  });
+ });
+ 
+ describe("keyless HTTP image fetch", () => {
+diff --git a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.ts b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.ts
+index f2024d463d..1cb467fc55 100644
+--- a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.ts
++++ b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.ts
+@@ -35,13 +35,20 @@ const SEARCH_UNAVAILABLE = "The web search service is unavailable. Try again lat
+ export type KeylessHtmlSearchBackend = {
+   id: string;
+   endpoint: string;
+-  parse(html: string, maxResults: number): Promise<WebSearchHit[]>;
++  parse(body: string, maxResults: number): WebSearchHit[] | Promise<WebSearchHit[]>;
++  /** Build the request URL for a query; defaults to adding `?q=`. */
++  buildUrl?(query: string): string;
+ };
+ 
+ export type KeylessHttpWebOptions = {
+   fetch?: typeof globalThis.fetch;
+   resolveHostname?: ResolveHostname;
++  /** A single backend, used alone. */
+   searchBackend?: KeylessHtmlSearchBackend;
++  /** Backends tried in order until one returns results. */
++  searchBackends?: KeylessHtmlSearchBackend[];
++  /** Self-hosted SearXNG base URL; defaults to `WEB_SEARXNG_URL`. */
++  searxngUrl?: string;
+   searchTimeoutMs?: number;
+   fetchTimeoutMs?: number;
+   maxBufferBytes?: number;
+@@ -59,12 +66,144 @@ export const duckDuckGoHtmlSearchBackend: KeylessHtmlSearchBackend = {
+ function isPdf(body: Uint8Array): boolean {
+   return new TextDecoder().decode(body.subarray(0, 5)) === "%PDF-";
+ }
++/**
++ * MediaWiki full-text search. Answers without a key and permits programmatic use with an
++ * identifying user agent, but only covers that wiki's articles.
++ */
++export function mediaWikiSearchBackend(options: {
++  id: string;
++  api: string;
++  wiki: string;
++}): KeylessHtmlSearchBackend {
++  const linkBase = options.wiki.endsWith("/") ? options.wiki : `${options.wiki}/`;
++  return {
++    id: options.id,
++    endpoint: options.api,
++    buildUrl(query) {
++      const url = new URL(options.api);
++      url.searchParams.set("action", "query");
++      url.searchParams.set("list", "search");
++      url.searchParams.set("format", "json");
++      url.searchParams.set("formatversion", "2");
++      url.searchParams.set("srprop", "snippet");
++      url.searchParams.set("srlimit", "10");
++      url.searchParams.set("srsearch", query);
++      return url.href;
++    },
++    parse: (body, maxResults) =>
++      parseMediaWikiResults(body, maxResults, `${linkBase}wiki/`),
++  };
 +}
- export function computerNetworkCreateOptions(
-   botId: string,
-   owner: string,
-@@ -559,6 +568,7 @@ export function computerNetworkCreateOptions(
-     CheckDuplicate: true,
-     ...(ipv6 && egress === "open" ? { EnableIPv6: true } : {}),
-     Labels: { "gbot.computerOwner": owner, "gbot.botId": botId },
-+    IPAM: { Driver: "default", Config: [{ Subnet: sandboxSubnetFor(botId) }] },
-     ...(egress === "restricted"
-       ? { Options: { "com.docker.network.bridge.name": computerBridgeNameFor(botId) } }
-       : {}),
++
++/** Wikipedia (English) as a keyless, licensed source. */
++export const wikipediaSearchBackend = mediaWikiSearchBackend({
++  id: "wikipedia-search",
++  api: "https://en.wikipedia.org/w/api.php",
++  wiki: "https://en.wikipedia.org",
++});
++
++/** Wiby’s public JSON search for small independent sites. */
++export const wibySearchBackend: KeylessHtmlSearchBackend = {
++  id: "wiby",
++  endpoint: "https://wiby.me/json/",
++  buildUrl(query) {
++    const url = new URL("https://wiby.me/json/");
++    url.searchParams.set("q", query);
++    return url.href;
++  },
++  parse: parseWibyResults,
++};
++
++/** DuckDuckGo Instant Answer topics: an encyclopedia-style fallback, not a full SERP. */
++export const duckDuckGoInstantAnswerBackend: KeylessHtmlSearchBackend = {
++  id: "duckduckgo-instant-answer",
++  endpoint: "https://api.duckduckgo.com/",
++  buildUrl(query) {
++    const url = new URL("https://api.duckduckgo.com/");
++    url.searchParams.set("q", query);
++    url.searchParams.set("format", "json");
++    url.searchParams.set("no_html", "1");
++    url.searchParams.set("skip_disambig", "1");
++    return url.href;
++  },
++  parse: parseDuckDuckGoInstantAnswer,
++};
++
++/**
++ * A self-hosted SearXNG instance, which returns JSON at `/search` and needs no key.
++ * Operators opt in by setting `WEB_SEARXNG_URL`; nothing is sent there otherwise.
++ */
++export function searxngSearchBackend(baseUrl: string): KeylessHtmlSearchBackend {
++  const root = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
++  const endpoint = new URL("search", root).href;
++  return {
++    id: "searxng",
++    endpoint,
++    buildUrl(query) {
++      const url = new URL(endpoint);
++      url.searchParams.set("q", query);
++      url.searchParams.set("format", "json");
++      url.searchParams.set("categories", "general");
++      return url.href;
++    },
++    parse: parseSearxngResults,
++  };
++}
++
++/**
++ * The configured SearXNG base URL, or undefined when none is set or it is not http(s).
++ * `WEB_SEARXNG_URL` is the only setting: an instance is a deployment choice, not a
++ * default this package can pick for the operator.
++ */
++export function resolveSearxngUrl(source: NodeJS.ProcessEnv = process.env): string | undefined {
++  const raw = source.WEB_SEARXNG_URL?.trim();
++  if (!raw) return undefined;
++  try {
++    const url = new URL(raw);
++    if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
++    return url.href;
++  } catch {
++    return undefined;
++  }
++}
++
++/**
++ * Default order: the widest general index first, then licensed and small-web sources that
++ * keep search working when the first one serves a bot challenge.
++ */
++export const defaultKeylessSearchBackends: KeylessHtmlSearchBackend[] = [
++  duckDuckGoHtmlSearchBackend,
++  wikipediaSearchBackend,
++  wibySearchBackend,
++  duckDuckGoInstantAnswerBackend,
++];
++
++/**
++ * Markers of a bot-challenge page served with a 2xx status. A challenge looks exactly like
++ * "no results" unless the body is checked, so callers must not report it as an empty search.
++ */
++const CHALLENGE_MARKERS: readonly RegExp[] = [
++  /duckduckgo\.com\/anomaly\.js/i,
++  /id=["']?img-form["']?/i,
++  /cf-chl-|_cf_chl_opt|challenge-platform/i,
++  /<title>\s*just a moment\.\.\./i,
++  /verifying your browser/i,
++  /unusual traffic/i,
++  /enable javascript and cookies to continue/i,
++];
++
++/** Whether a body looks like a bot challenge rather than a result page. */
++export function isSearchChallenge(body: string): boolean {
++  const sample = body.slice(0, 200_000);
++  return CHALLENGE_MARKERS.some((marker) => marker.test(sample));
++
++}
+ 
+ /** No API key, no sandbox, no JS execution. */
+ export class KeylessHttpWebProvider implements WebProvider {
+   private readonly fetchImpl?: typeof globalThis.fetch;
+   private readonly resolveHostname?: ResolveHostname;
+-  private readonly searchBackend: KeylessHtmlSearchBackend;
++  private readonly searchBackends: KeylessHtmlSearchBackend[];
+   private readonly searchTimeoutMs: number;
+   private readonly fetchTimeoutMs: number;
+   private readonly maxBufferBytes: number;
+@@ -73,7 +212,19 @@ export class KeylessHttpWebProvider implements WebProvider {
+   constructor(options: KeylessHttpWebOptions = {}) {
+     this.fetchImpl = options.fetch;
+     this.resolveHostname = options.resolveHostname;
+-    this.searchBackend = options.searchBackend ?? duckDuckGoHtmlSearchBackend;
++    const configured = options.searchBackend
++      ? [options.searchBackend]
++      : options.searchBackends;
++    if (configured) {
++      // An explicit list is the caller's complete choice; nothing is added to it.
++      this.searchBackends = configured;
++    } else {
++      const searxng = options.searxngUrl ?? resolveSearxngUrl();
++      // A configured instance is the operator's own index, so it is asked first.
++      this.searchBackends = searxng
++        ? [searxngSearchBackend(searxng), ...defaultKeylessSearchBackends]
++        : defaultKeylessSearchBackends;
++    }
+     this.searchTimeoutMs = options.searchTimeoutMs ?? 15_000;
+     this.fetchTimeoutMs = options.fetchTimeoutMs ?? 15_000;
+     this.maxBufferBytes = options.maxBufferBytes ?? 5 * 1024 * 1024;
+@@ -100,18 +251,59 @@ export class KeylessHttpWebProvider implements WebProvider {
+     const query = request.query.trim();
+     if (!query) throw new Error("query is required");
+     const maxResults = clampMaxResults(request.maxResults);
+-    const searchUrl = new URL(this.searchBackend.endpoint);
+-    searchUrl.searchParams.set("q", query);
+-    const { body, status } = await fetchSafeWebText(searchUrl.href, {
+-      fetch: this.fetchImpl,
+-      resolveHostname: this.resolveHostname,
+-      timeoutMs: this.searchTimeoutMs,
+-      maxBytes: 1024 * 1024,
+-      userAgent: this.userAgent,
+-      signal: request.signal ?? context.signal,
+-    });
+-    if (status !== 200) throw new WebProviderBusyError(SEARCH_UNAVAILABLE);
+-    return this.searchBackend.parse(body, maxResults);
++    const signal = request.signal ?? context.signal;
++    const failures: string[] = [];
++
++    for (const backend of this.searchBackends) {
++      const requestUrl = backend.buildUrl
++        ? backend.buildUrl(query)
++        : withQuery(backend.endpoint, query);
++      try {
++        const { body, status } = await fetchSafeWebText(requestUrl, {
++          fetch: this.fetchImpl,
++          resolveHostname: this.resolveHostname,
++          timeoutMs: this.searchTimeoutMs,
++          maxBytes: 1024 * 1024,
++          userAgent: this.userAgent,
++          signal,
++        });
++        if (status !== 200) {
++          if (isSearchChallenge(body)) {
++            failures.push(`${backend.id}: blocked by a bot challenge`);
++          } else {
++            failures.push(`${backend.id}: HTTP ${status}`);
++          }
++          continue;
++        }
++        let hits: WebSearchHit[] = [];
++        let parseError: unknown;
++        try {
++          hits = await backend.parse(body, maxResults);
++        } catch (error) {
++          parseError = error;
++        }
++        if (hits.length > 0) return hits;
++        // A challenge page has no results to parse, so it is checked before a parse
++        // failure is reported: "blocked" is the actionable cause, not the parser.
++        if (isSearchChallenge(body)) {
++          failures.push(`${backend.id}: blocked by a bot challenge`);
++        } else if (parseError) {
++          failures.push(
++            `${backend.id}: ${parseError instanceof Error ? parseError.message : String(parseError)}`,
++          );
++        } else {
++          failures.push(`${backend.id}: no results`);
++        }
++      } catch (error) {
++        // Cancellation is the caller's own signal; never fall through to another backend.
++        if (signal.aborted) throw error;
++        failures.push(
++          `${backend.id}: ${error instanceof Error ? error.message : String(error)}`,
++        );
++      }
++    }
++
++    throw new Error(`No web search source returned results (${failures.join("; ")})`);
+   }
+ 
+   async fetch(request: WebFetchRequest, context: AdapterContext): Promise<WebFetchResult> {
+@@ -185,6 +377,179 @@ export async function parseDuckDuckGoResults(
+   return results;
+ }
+ 
++/** MediaWiki search JSON (`action=query&list=search`) into hits. */
++export function parseMediaWikiResults(
++  body: string,
++  maxResults: number,
++  linkBase = "https://en.wikipedia.org/wiki/",
++): WebSearchHit[] {
++  let payload: unknown;
++  try {
++    payload = JSON.parse(body);
++  } catch {
++    return [];
++  }
++  const search = (payload as { query?: { search?: unknown } } | null)?.query?.search;
++  if (!Array.isArray(search)) return [];
++  const hits: WebSearchHit[] = [];
++  for (const entry of search) {
++    if (!entry || typeof entry !== "object") continue;
++    const page = entry as { title?: unknown; snippet?: unknown };
++    const title = normalizeWhitespace(String(page.title ?? ""));
++    if (!title) continue;
++    let url: string;
++    try {
++      url = new URL(encodeURIComponent(title.replace(/ /g, "_")), linkBase).href;
++    } catch {
++      continue;
++    }
++    const snippet = normalizeWhitespace(decodeHtmlEntities(stripTags(String(page.snippet ?? ""))));
++    hits.push({ title, url, snippet });
++    if (hits.length >= maxResults) break;
++  }
++  return hits;
++}
++
++/** Wiby JSON (`[{URL, Title, Snippet}]`) into hits. */
++export function parseWibyResults(body: string, maxResults: number): WebSearchHit[] {
++  let payload: unknown;
++  try {
++    payload = JSON.parse(body);
++  } catch {
++    return [];
++  }
++  if (!Array.isArray(payload)) return [];
++  const hits: WebSearchHit[] = [];
++  for (const entry of payload) {
++    if (!entry || typeof entry !== "object") continue;
++    const row = entry as { URL?: unknown; Title?: unknown; Snippet?: unknown };
++    const title = normalizeWhitespace(decodeHtmlEntities(String(row.Title ?? "")));
++    let url: string;
++    try {
++      const parsed = new URL(String(row.URL ?? ""));
++      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") continue;
++      url = parsed.href;
++    } catch {
++      continue;
++    }
++    if (!title) continue;
++    const snippet = normalizeWhitespace(decodeHtmlEntities(String(row.Snippet ?? "")));
++    hits.push({ title, url, snippet });
++    if (hits.length >= maxResults) break;
++  }
++  return hits;
++}
++
++/** SearXNG `/search?format=json` (`{results:[{url,title,content}]}`) into hits. */
++export function parseSearxngResults(body: string, maxResults: number): WebSearchHit[] {
++  let payload: unknown;
++  try {
++    payload = JSON.parse(body);
++  } catch {
++    return [];
++  }
++  const results = (payload as { results?: unknown } | null)?.results;
++  if (!Array.isArray(results)) return [];
++  const hits: WebSearchHit[] = [];
++  for (const entry of results) {
++    if (!entry || typeof entry !== "object") continue;
++    const row = entry as { url?: unknown; title?: unknown; content?: unknown; pretty_url?: unknown };
++    const title = normalizeWhitespace(String(row.title ?? ""));
++    let url: string;
++    try {
++      const parsed = new URL(String(row.url ?? row.pretty_url ?? ""));
++      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") continue;
++      url = parsed.href;
++    } catch {
++      continue;
++    }
++    if (!title) continue;
++    hits.push({ title, url, snippet: normalizeWhitespace(String(row.content ?? "")) });
++    if (hits.length >= maxResults) break;
++  }
++  return hits;
++}
++
++/**
++ * DuckDuckGo Instant Answer JSON into hits. Related topics are nested one level deep and
++ * only some carry a URL, so the walk is deliberately shallow.
++ */
++export function parseDuckDuckGoInstantAnswer(body: string, maxResults: number): WebSearchHit[] {
++  let payload: unknown;
++  try {
++    payload = JSON.parse(body);
++  } catch {
++    return [];
++  }
++  if (!payload || typeof payload !== "object") return [];
++  const root = payload as {
++    Abstract?: unknown;
++    AbstractURL?: unknown;
++    RelatedTopics?: unknown;
++  };
++  const hits: WebSearchHit[] = [];
++  const add = (text: unknown, rawUrl: unknown) => {
++    const url = String(rawUrl ?? "");
++    if (!/^https?:\/\//i.test(url)) return;
++    const label = normalizeWhitespace(String(text ?? ""));
++    if (!label) return;
++    const [title, ...rest] = label.split(" - ");
++    hits.push({
++      title: normalizeWhitespace(title ?? ""),
++      url,
++      snippet: normalizeWhitespace(rest.join(" - ")) || label,
++    });
++  };
++
++  add(root.Abstract, root.AbstractURL);
++  if (Array.isArray(root.RelatedTopics)) {
++    for (const topic of root.RelatedTopics) {
++      if (hits.length >= maxResults) break;
++      if (!topic || typeof topic !== "object") continue;
++      const entry = topic as { Text?: unknown; FirstURL?: unknown; Topics?: unknown };
++      if (Array.isArray(entry.Topics)) {
++        for (const nested of entry.Topics) {
++          if (hits.length >= maxResults) break;
++          if (!nested || typeof nested !== "object") continue;
++          const inner = nested as { Text?: unknown; FirstURL?: unknown };
++          add(inner.Text, inner.FirstURL);
++        }
++        continue;
++      }
++      add(entry.Text, entry.FirstURL);
++    }
++  }
++  return hits.slice(0, maxResults);
++}
++
++/** Add `q` to an endpoint that has no query of its own. */
++function withQuery(endpoint: string, query: string): string {
++  const url = new URL(endpoint);
++  url.searchParams.set("q", query);
++  return url.href;
++}
++
++/** Decode the handful of entities these feeds use; numeric forms included. */
++function decodeHtmlEntities(text: string): string {
++  return text
++    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => safeCodePoint(parseInt(hex, 16)))
++    .replace(/&#(\d+);/g, (_, dec: string) => safeCodePoint(Number(dec)))
++    .replace(/&nbsp;/gi, " ")
++    .replace(/&quot;/gi, '"')
++    .replace(/&apos;/gi, "'")
++    .replace(/&lt;/gi, "<")
++    .replace(/&gt;/gi, ">")
++    .replace(/&amp;/gi, "&");
++}
++
++function safeCodePoint(code: number): string {
++  try {
++    return String.fromCodePoint(code);
++  } catch {
++    return "";
++  }
++}
++
+ function unwrapDuckDuckGoUrl(rawUrl: string): string {
+   try {
+     const parsed = new URL(rawUrl, DEFAULT_SEARCH_ENDPOINT);
 diff --git a/packages/adapters/src/runs/assembly/run-assembly-context.ts b/packages/adapters/src/runs/assembly/run-assembly-context.ts
-index 9ffeceb54..827f1a3ea 100644
+index ad31035660..b1ace097fd 100644
 --- a/packages/adapters/src/runs/assembly/run-assembly-context.ts
 +++ b/packages/adapters/src/runs/assembly/run-assembly-context.ts
-@@ -425,7 +425,15 @@ export async function buildTurnPrompt(
+@@ -627,7 +627,15 @@ export async function buildTurnPrompt(
          context,
        )
-     : history;
--  const runtimeHistory = [...historicalContext, ...historyWithImages];
+     : replayHistory;
+-  const runtimeHistory = [...historicalContext, ...historyWithImages, ...recalledContext];
 +  // Cloud providers get no prior conversation unless the owner explicitly allows it.
 +  // Local endpoints are trusted with the thread by default.
 +  const resolvedBaseUrl = "baseUrl" in resolved ? resolved.baseUrl : undefined;
@@ -673,51 +2902,424 @@ index 9ffeceb54..827f1a3ea 100644
 +    ctx.bot.shareConversationContext ?? isLocalModelEndpoint(resolvedBaseUrl);
 +  const sharedHistoricalContext = shareConversationContext ? historicalContext : [];
 +  const runtimeHistory = shareConversationContext
-+    ? [...historicalContext, ...historyWithImages]
-+    : [];
-   const groupDirectory = conversationThread.groupId
-     ? undefined
-     : await loadBotGroupDirectory(deps.prisma, run);
-@@ -438,7 +446,7 @@ export async function buildTurnPrompt(
-     agentSkillsLine,
-     taskPrompt,
++    ? [...historicalContext, ...historyWithImages, ...recalledContext]
++    : [...historyWithImages];
+   const groupDirectory =
+     conversationThread.groupId || ownerComputerRoutine
+       ? undefined
+@@ -644,7 +652,9 @@ export async function buildTurnPrompt(
+     basePrompt,
      prompt,
--    historicalContext,
-+    historicalContext: sharedHistoricalContext,
+     // A provider returning its first hit must not invalidate the system prefix.
+-    hasHistoricalContext: historicalContext.length > 0 || parts.turnContext.semanticMemoryEnabled,
++    hasHistoricalContext:
++      sharedHistoricalContext.length + (shareConversationContext ? recalledContext.length : 0) > 0 ||
++      parts.turnContext.semanticMemoryEnabled,
      runtimeHistory,
-     botDirectory,
-     turnCheckpoint,
-@@ -459,3 +467,25 @@ export function previousMessageAt(
+     resumeHistoryMessageIds: resumeHistory?.representedMessageIds,
+     resumeAnswerReplyContexts: resumeHistory?.answerReplyContexts,
+@@ -665,3 +675,13 @@ export function previousMessageAt(
    }
    return latest;
  }
 +
-+/** Loopback, container-local, or RFC 1918 endpoints stay on this machine. */
 +function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
 +  if (!baseUrl) return false;
-+  let host: string;
 +  try {
-+    host = new URL(baseUrl).hostname.toLowerCase();
++    const host = new URL(baseUrl).hostname;
++    return host === "localhost" || host === "127.0.0.1" || host === "::1" || host.endsWith(".local");
 +  } catch {
 +    return false;
 +  }
-+  return (
-+    host === "localhost" ||
-+    host === "0.0.0.0" ||
-+    host === "::1" ||
-+    host === "host.docker.internal" ||
-+    host.endsWith(".local") ||
-+    host.startsWith("127.") ||
-+    host.startsWith("10.") ||
-+    host.startsWith("192.168.") ||
-+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
-+  );
 +}
+diff --git a/packages/adapters/src/runs/tools/run-tool-selection.ts b/packages/adapters/src/runs/tools/run-tool-selection.ts
+index 7bbbec49c3..d36da4d593 100644
+--- a/packages/adapters/src/runs/tools/run-tool-selection.ts
++++ b/packages/adapters/src/runs/tools/run-tool-selection.ts
+@@ -179,6 +179,7 @@ const CREATED_RUN_TOOL_NAMES = new Set(["ask_user", "update_bot"]);
+ 
+ /** Messaging and media tools a background run is not offered (see selectBuiltinToolsForRun). */
+ const BACKGROUND_DROPPED_TOOL_NAMES: ReadonlySet<string> = new Set([
++  "show_chat_surface",
+   "message_user",
+   "message_bot",
+   "handoff_to_bot",
+@@ -193,6 +194,7 @@ const PERSON_TRIGGERS: ReadonlySet<string> = new Set(PERSON_RUN_TRIGGERS);
+ 
+ /** Delegation stays one level deep; account settings and direct replies remain the parent's. */
+ export const SUBAGENT_HIDDEN_TOOLS: ReadonlySet<string> = new Set([
++  "show_chat_surface",
+   "run_subagent",
+   "stop_subagent",
+   "spawn_bot",
+diff --git a/packages/adapters/src/runs/tools/run-tools-pages.ts b/packages/adapters/src/runs/tools/run-tools-pages.ts
+index a7e84fef46..c4df2928ae 100644
+--- a/packages/adapters/src/runs/tools/run-tools-pages.ts
++++ b/packages/adapters/src/runs/tools/run-tools-pages.ts
+@@ -1,6 +1,7 @@
+ import type { ConnectorTool } from "@g-bot/adapter-kit";
+ import type { MessageBlock } from "@g-bot/contracts";
+ import {
++  ChatSurface,
+   Id,
+   IsoDate,
+   PAGE_ICON_COLORS,
+@@ -662,6 +663,12 @@ function parseAppIcon(
+ }
+ 
+ export const pageTools: ToolHandlers = {
++  async show_chat_surface({ deps, run }, call) {
++    const parsed = ChatSurface.safeParse(call.args);
++    if (!parsed.success) return call.finish({ error: parsed.error.message });
++    await publishMessage(deps, run, "bot", [{ kind: "a2ui", surface: parsed.data }]);
++    return call.finish({ shown: true });
++  },
+   async save_page(ctx, call) {
+     return call.finish(await savePage(ctx, call));
+   },
+diff --git a/packages/adapters/src/runtime/pi/models/pi-live-catalog.ts b/packages/adapters/src/runtime/pi/models/pi-live-catalog.ts
+index dd6601efe5..05750f4d81 100644
+--- a/packages/adapters/src/runtime/pi/models/pi-live-catalog.ts
++++ b/packages/adapters/src/runtime/pi/models/pi-live-catalog.ts
+@@ -18,6 +18,10 @@ import {
+   listPiCatalog,
+   probeCatalogProviderModels,
+ } from "./pi-models.js";
++import {
++  OPENAI_COMPATIBLE_PROVIDER_ID,
++  probeOpenAiCompatibleModels,
++} from "./pi-openai-compatible-provider.js";
+ 
+ /** Credential governing each provider/model slot, shared with the run selection path. */
+ export type CatalogSpaceAuth = {
+@@ -55,12 +59,12 @@ export function overlayLiveCatalog(
+ }
+ 
+ export function trustedProviderModels(provider: string, ids: readonly string[]): boolean {
++  const live = new Set(ids.filter((id) => typeof id === "string" && id.trim().length > 0));
++  if (live.size === 0) return false;
++  // OpenAI-compatible endpoints are user-configured; trust the ids they expose.
++  if (provider === OPENAI_COMPATIBLE_PROVIDER_ID) return true;
+   const bundled = listPiCatalog().filter((entry) => entry.provider === provider);
+-  const live = new Set(ids);
+-  return (
+-    live.size > 0 &&
+-    bundled.filter((entry) => live.has(entry.id)).length >= Math.ceil(bundled.length / 4)
+-  );
++  return bundled.filter((entry) => live.has(entry.id)).length >= Math.ceil(bundled.length / 4);
+ }
+ 
+ const siblingModels = piBuiltinModels();
+@@ -72,26 +76,45 @@ export function liveCatalogEntry(
+ ): PiCatalogEntry | undefined {
+   provider = canonicalPiProviderId(provider);
+   const entry = listPiCatalog().find((entry) => entry.provider === provider);
++  if (!entry) return undefined;
+   const sibling = liveModelSibling(siblingModels, provider, id);
+-  if (!entry || !sibling) return undefined;
+-  const model = withModelCapabilities(sibling, {
+-    acceptsImages: settings.images,
+-    reasoning: settings.reasoning,
+-  });
++  if (sibling) {
++    const model = withModelCapabilities(sibling, {
++      acceptsImages: settings.images,
++      reasoning: settings.reasoning,
++    });
++    return {
++      ...entry,
++      id,
++      recommended: isRecommendedCatalogModel(provider, id),
++      label: catalogModelLabel(id),
++      live: true,
++      placeholder: false,
++      reasoning: model.reasoning,
++      // Only a model set to think gets levels, borrowed from its closest listed sibling.
++      thinkingLevels: settings.reasoning
++        ? (getSupportedThinkingLevels(model) as ThinkingLevel[])
++        : ["off"],
++      images: model.input.includes("image"),
++      contextWindow: model.contextWindow,
++      maxTokens: model.maxTokens,
++    };
++  }
++
++  // OpenAI-compatible/custom endpoints expose arbitrary model ids with no bundled sibling.
++  if (provider !== OPENAI_COMPATIBLE_PROVIDER_ID) return undefined;
+   return {
+     ...entry,
+     id,
+-    recommended: isRecommendedCatalogModel(provider, id),
++    recommended: false,
+     label: catalogModelLabel(id),
+     live: true,
+-    reasoning: model.reasoning,
+-    // Only a model set to think gets levels, borrowed from its closest listed sibling.
+-    thinkingLevels: settings.reasoning
+-      ? (getSupportedThinkingLevels(model) as ThinkingLevel[])
+-      : ["off"],
+-    images: model.input.includes("image"),
+-    contextWindow: model.contextWindow,
+-    maxTokens: model.maxTokens,
++    placeholder: false,
++    reasoning: settings.reasoning,
++    thinkingLevels: settings.reasoning ? (["off", "low", "medium", "high"] as ThinkingLevel[]) : ["off"],
++    ...(settings.images !== undefined ? { images: settings.images } : {}),
++    ...(settings.contextWindow ? { contextWindow: settings.contextWindow } : {}),
++    ...(settings.maxTokens ? { maxTokens: settings.maxTokens } : {}),
+   };
+ }
+ 
+@@ -110,7 +133,8 @@ export function applyProviderLiveCatalog(
+       override === undefined
+         ? auth.secretIdByProvider?.[provider]
+         : auth.secretIdByModel?.[provider]?.[id];
+-    const ids = kind === "api_key" && secret ? live.get(secret) : undefined;
++    const ids =
++      (kind === "api_key" || kind === "openai_compatible") && secret ? live.get(secret) : undefined;
+     if (!ids || !secret) return undefined;
+     const key = `${provider}:${secret}`;
+     if (!trusted.has(key))
+@@ -119,7 +143,8 @@ export function applyProviderLiveCatalog(
+   };
+   const additions: PiCatalogEntry[] = [];
+   for (const provider of new Set(base.map((entry) => entry.provider))) {
+-    if (!catalogProviderProbeBaseUrl(provider)) continue;
++    const probeable = Boolean(catalogProviderProbeBaseUrl(provider)) || provider === OPENAI_COMPATIBLE_PROVIDER_ID;
++    if (!probeable) continue;
+     const ids = new Set([
+       ...(live.get(auth.secretIdByProvider?.[provider] ?? "") ?? []),
+       ...Object.values(auth.secretIdByModel?.[provider] ?? {}).flatMap(
+@@ -155,6 +180,17 @@ export type ProviderCatalogCredential = {
+   secretId: string;
+   version: string;
+   apiKey: () => Promise<string | undefined>;
++  /** OpenAI-compatible endpoints probe a user-configured base URL instead of a fixed provider URL. */
++  openAiCompatible?: () => Promise<
++    | {
++        baseUrl: string;
++        apiKey?: string;
++        headers?: Record<string, string>;
++        apiProtocol?: "openai-completions" | "openai-responses" | "anthropic-messages";
++        enabledModelIds?: string[];
++      }
++    | undefined
++  >;
+ };
+ 
+ /** API-key policy over the same cache lifecycle as Codex. No raw key enters cache identity. */
+@@ -179,10 +215,14 @@ export class ProviderCatalogCache {
+   ) {
+     this.enabledOverride = options.enabled;
+     this.probe = options.probe ?? probeCatalogProviderModels;
++    const envTtl = Number(process.env.GBOT_PROVIDER_CATALOG_TTL_MS);
++    const envFailureTtl = Number(process.env.GBOT_PROVIDER_CATALOG_FAILURE_TTL_MS);
+     this.cache = new LiveCatalogCache({
+       now: options.now,
+-      ttlMs: options.ttlMs ?? 6 * 60 * 60_000,
+-      failureTtlMs: options.failureTtlMs ?? 10 * 60_000,
++      ttlMs: options.ttlMs ?? (Number.isFinite(envTtl) && envTtl >= 0 ? envTtl : 5 * 60_000),
++      failureTtlMs:
++        options.failureTtlMs ??
++        (Number.isFinite(envFailureTtl) && envFailureTtl >= 0 ? envFailureTtl : 60_000),
+       waitMs: options.waitMs ?? 1_500,
+       deadlineMs: options.deadlineMs ?? 5_000,
+       staleMaxAgeMs: 24 * 60 * 60_000,
+@@ -193,11 +233,33 @@ export class ProviderCatalogCache {
+     this.cache.invalidate(`${provider}:`);
+   }
+   read(credential: ProviderCatalogCredential, waitMs?: number): Promise<string[] | undefined> {
+-    if (!this.enabled || !catalogProviderProbeBaseUrl(credential.provider))
+-      return Promise.resolve(undefined);
++    const fixedBaseUrl = catalogProviderProbeBaseUrl(credential.provider);
++    const isCompatible = credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID;
++    if (!this.enabled || (!fixedBaseUrl && !isCompatible)) return Promise.resolve(undefined);
+     return this.cache.read(
+       `${credential.provider}:${credential.secretId}:${credential.version}`,
+       async (signal) => {
++        if (isCompatible) {
++          const cfg = await credential.openAiCompatible?.();
++          if (!cfg?.baseUrl || signal.aborted) return { attempted: true, models: undefined };
++          const ids = await probeOpenAiCompatibleModels(
++            {
++              baseUrl: cfg.baseUrl,
++              ...(cfg.apiKey ? { apiKey: cfg.apiKey } : {}),
++              ...(cfg.headers ? { headers: cfg.headers } : {}),
++              ...(cfg.apiProtocol ? { apiProtocol: cfg.apiProtocol } : {}),
++            },
++            undefined,
++            signal,
++            { allowPrivate: true, catalogProbe: true },
++          ).catch(() => []);
++          const merged = [...new Set([...(ids ?? []), ...(cfg.enabledModelIds ?? [])].map((id) => id.trim()).filter(Boolean))];
++          return {
++            attempted: true,
++            models: trustedProviderModels(credential.provider, merged) ? merged : undefined,
++          };
++        }
++
+         const apiKey = await credential.apiKey();
+         if (!apiKey || signal.aborted) return { attempted: true, models: undefined };
+         const ids = await this.probe({ provider: credential.provider, apiKey }, undefined, signal);
+@@ -221,16 +283,23 @@ export async function providerLiveCatalogsForSpace(
+   if (!cache.enabled) return new Map();
+   const slots = new Map<string, string>();
+   for (const provider of Object.keys(auth.byProvider)) {
+-    if (auth.byProvider[provider] === "api_key" && catalogProviderProbeBaseUrl(provider)) {
++    const kind = auth.byProvider[provider];
++    const probeable =
++      (kind === "api_key" && Boolean(catalogProviderProbeBaseUrl(provider))) ||
++      (kind === "openai_compatible" && provider === OPENAI_COMPATIBLE_PROVIDER_ID);
++    if (probeable) {
+       const id = auth.secretIdByProvider?.[provider];
+       if (id) slots.set(id, provider);
+     }
+   }
+   for (const [provider, models] of Object.entries(auth.byModel)) {
+-    if (!catalogProviderProbeBaseUrl(provider)) continue;
++    const fixed = Boolean(catalogProviderProbeBaseUrl(provider));
++    const compatible = provider === OPENAI_COMPATIBLE_PROVIDER_ID;
++    if (!fixed && !compatible) continue;
+     for (const [model, kind] of Object.entries(models ?? {})) {
+       const id = auth.secretIdByModel?.[provider]?.[model];
+-      if (kind === "api_key" && id) slots.set(id, provider);
++      const probeable = (kind === "api_key" && fixed) || (kind === "openai_compatible" && compatible);
++      if (probeable && id) slots.set(id, provider);
+     }
+   }
+   const out = new Map<string, string[]>();
+@@ -250,9 +319,17 @@ export async function providerLiveCatalogsForSpace(
+   return out;
+ }
+ 
+-export const providerCatalogCache = new ProviderCatalogCache();
++export const providerCatalogCache = new ProviderCatalogCache({
++  ttlMs: 15 * 60_000,
++  failureTtlMs: 2 * 60_000,
++});
++
++function openAiCompatibleModelIds(secret: { kind?: string; enabledModelIds?: string[] } | undefined): string[] {
++  if (!secret || secret.kind !== "openai_compatible") return [];
++  return [...new Set((secret.enabledModelIds ?? []).map((id) => id.trim()).filter(Boolean))];
++}
+ 
+-/** Cache identity is the secret id plus a ciphertext hash; the key is decrypted only to probe. */
++/** Cache identity is the secret id plus a ciphertext hash; secrets are decrypted only to probe. */
+ function readSecretCatalog(
+   cache: ProviderCatalogCache,
+   secrets: Pick<SecretStore, "load">,
+@@ -269,6 +346,19 @@ function readSecretCatalog(
+       );
+       return secret.kind === "api_key" ? secret.key : undefined;
+     },
++    openAiCompatible: async () => {
++      const secret = parseModelSecret(
++        await readModelCredential(secrets, row.ciphertext, row.id, "probe"),
++      );
++      if (secret.kind !== "openai_compatible") return undefined;
++      return {
++        baseUrl: secret.baseUrl,
++        ...(secret.apiKey ? { apiKey: secret.apiKey } : {}),
++        ...(secret.headers ? { headers: secret.headers } : {}),
++        ...(secret.apiProtocol ? { apiProtocol: secret.apiProtocol } : {}),
++        enabledModelIds: openAiCompatibleModelIds(secret),
++      };
++    },
+   });
+ }
+ 
+diff --git a/packages/adapters/src/runtime/pi/models/pi-openai-compatible-provider.ts b/packages/adapters/src/runtime/pi/models/pi-openai-compatible-provider.ts
+index 82da6a3c52..3ebf456827 100644
+--- a/packages/adapters/src/runtime/pi/models/pi-openai-compatible-provider.ts
++++ b/packages/adapters/src/runtime/pi/models/pi-openai-compatible-provider.ts
+@@ -200,23 +200,35 @@ function openAiCompatibleProvider(
+   // their own reasoning blocks.
+   const answerOnly = (model: Model<Api>, stream: AssistantMessageEventStream) =>
+     model.api === "openai-completions" ? splitLeadingThinkBlock(stream) : stream;
++  const normalizeModel = <M extends Model<Api>>(model: M): M => {
++    const aliases: Record<string, string> = {
++      "gemini-3-flash": "gemini-3-flash-preview",
++      "gemini-3-flash-latest": "gemini-3-flash-preview",
++    };
++    const id = aliases[model.id] ?? model.id;
++    return id === model.id ? model : ({ ...model, id } as M);
++  };
+   const safeApi: ProviderStreams = {
+-    stream: (model, context, options) =>
+-      answerOnly(
+-        model,
+-        api(model.api).stream(model, context, {
++    stream: (model, context, options) => {
++      const normalized = normalizeModel(model);
++      return answerOnly(
++        normalized,
++        api(normalized.api).stream(normalized, context, {
+           ...options,
+           fetch: createOpenAiCompatibleFetch(options?.fetch, undefined, streamPolicy),
+         }),
+-      ),
+-    streamSimple: (model, context, options) =>
+-      answerOnly(
+-        model,
+-        api(model.api).streamSimple(model, context, {
++      );
++    },
++    streamSimple: (model, context, options) => {
++      const normalized = normalizeModel(model);
++      return answerOnly(
++        normalized,
++        api(normalized.api).streamSimple(normalized, context, {
+           ...options,
+           fetch: createOpenAiCompatibleFetch(options?.fetch, undefined, streamPolicy),
+         }),
+-      ),
++      );
++    },
+   };
+   return createProvider({
+     id: OPENAI_COMPATIBLE_PROVIDER_ID,
+diff --git a/packages/adapters/src/tools/builtin-conversation.tool-definition.ts b/packages/adapters/src/tools/builtin-conversation.tool-definition.ts
+index 5a033e1968..bf76f5abcf 100644
+--- a/packages/adapters/src/tools/builtin-conversation.tool-definition.ts
++++ b/packages/adapters/src/tools/builtin-conversation.tool-definition.ts
+@@ -2,6 +2,7 @@ import type { ConnectorTool } from "@g-bot/adapter-kit";
+ import {
+   BotSecretName,
+   botSecretDestinationSchema,
++  ChatSurface,
+   GenerateSecretInput,
+   LOGIN_FIELD_LIMIT,
+   MEMORY_INDEX_PATH,
+@@ -273,6 +274,12 @@ export const conversationTools: ConnectorTool[] = [
+       "Show product or hotel cards. Only show listings you found. Copy exact links (href), prices and photos (images, best first) from the source. Use [] for missing photos and omit unknown prices. For hotels set isHotel: true, price to the nightly rate and variant to known dates and guests. Set inStock: false for sold-out items. For an item already ordered, add the order's page as orderHref. The cards show only these details, so say why you picked each one in your reply.",
+     inputSchema: z.toJSONSchema(ProductsInputSchema, { io: "input" }),
+   },
++  {
++    name: "show_chat_surface",
++    description:
++      "Show a compact A2UI comparison or set of steps directly in this conversation. Use a Row for alternatives or a Column for steps when grouping helps the reader. For a simple answer reply normally. Send a root layout with children referencing literal Text components. Do not repeat the surface in prose.",
++    inputSchema: z.toJSONSchema(ChatSurface, { io: "input" }),
++  },
+   {
+     name: "save_page",
+     description:
+diff --git a/packages/adapters/src/tools/builtin-tool-bridge.ts b/packages/adapters/src/tools/builtin-tool-bridge.ts
+index 15d24d2cb9..5d6fe41dfa 100644
+--- a/packages/adapters/src/tools/builtin-tool-bridge.ts
++++ b/packages/adapters/src/tools/builtin-tool-bridge.ts
+@@ -60,6 +60,7 @@ export const CORE_BUILTIN_TOOL_NAMES: ReadonlySet<string> = new Set([
+   "update_bot",
+   "update_preferences",
+   "remember",
++  "show_chat_surface",
+   "save_memory",
+   "recall_memory",
+   "schedule_create",
 diff --git a/packages/auth/src/index.ts b/packages/auth/src/index.ts
-index 8f20bae17..775a9e0b1 100644
+index 411606aae2..681c9e4b7c 100644
 --- a/packages/auth/src/index.ts
 +++ b/packages/auth/src/index.ts
-@@ -273,6 +273,11 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
+@@ -316,6 +316,11 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
        accountLinking: { enabled: true, disableImplicitLinking: true, trustedProviders: [] },
        encryptOAuthTokens: true,
      },
@@ -729,32 +3331,99 @@ index 8f20bae17..775a9e0b1 100644
      // Store only a hash of identifiers that carry an emailed token. Other
      // identifiers hold no secret and stay readable.
      verification: {
+@@ -373,6 +378,13 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
+       maxPasswordLength: MAX_PASSWORD_LENGTH,
+       revokeSessionsOnPasswordReset: true,
+       onPasswordReset: async ({ user }) => {
++        // A delivered reset token proves mailbox control; mark verified so invited users can sign in.
++        if (!user.emailVerified) {
++          await prisma.user.updateMany({
++            where: { id: user.id, emailVerified: false },
++            data: { emailVerified: true },
++          });
++        }
+         await revokePageApps(prisma, user.id);
+         await recordSecurityEvent({
+           type: "auth.password.changed",
 diff --git a/packages/contracts/src/bots/bot.ts b/packages/contracts/src/bots/bot.ts
-index c8162c012..da98ac52a 100644
+index 3bdf558230..b183f0bdec 100644
 --- a/packages/contracts/src/bots/bot.ts
 +++ b/packages/contracts/src/bots/bot.ts
-@@ -41,6 +41,8 @@ export const BotSchema = z.object({
-   color: z.string(),
-   avatarSet: BotAvatarSetSchema.optional(),
+@@ -105,6 +105,8 @@ export const BotSchema = z.object({
+   avatarSetPinned: z.boolean().optional(),
+   defaultAvatarSet: BotAvatarSetSchema.optional(),
    notifyOnFinish: z.boolean(),
 +  /** null = auto: share the conversation only with local models. */
 +  shareConversationContext: z.boolean().nullable(),
    pinned: z.boolean(),
    sectionId: Id.nullable(),
    archivedAt: z.string().nullable(),
-@@ -155,6 +157,7 @@ export const UpdateBotInput = z
+diff --git a/packages/contracts/src/bots/update-bot.ts b/packages/contracts/src/bots/update-bot.ts
+index de73229d34..02018cb902 100644
+--- a/packages/contracts/src/bots/update-bot.ts
++++ b/packages/contracts/src/bots/update-bot.ts
+@@ -25,6 +25,7 @@ export const UpdateBotInput = z
      /** Ignored; installed mobile apps may still send it. */
      selfUpdateInstructions: z.boolean().optional(),
      notifyOnFinish: z.boolean().optional(),
 +    shareConversationContext: z.boolean().nullable().optional(),
      color: BotAvatarValueSchema.optional(),
-     avatarSet: BotAvatarSetSchema.optional(),
-     pinned: z.boolean().optional(),
+     /** The exact stored value the avatar editor opened, including older encodings. */
+     expectedColor: z.string().max(BOT_AVATAR_VALUE_MAX_LENGTH).optional(),
+diff --git a/packages/contracts/src/index.ts b/packages/contracts/src/index.ts
+index df55bb1736..ce7c84bea9 100644
+--- a/packages/contracts/src/index.ts
++++ b/packages/contracts/src/index.ts
+@@ -120,6 +120,7 @@ export * from "./text/link-label.js";
+ export * from "./text/markdown-text.js";
+ export * from "./text/prompt-data.js";
+ export * from "./text/trim-chars.js";
++export { ChatSurface, chatSurfaceLayout } from "./threads/a2ui.js";
+ export * from "./threads/attachments.js";
+ export * from "./threads/chart-limits.js";
+ export * from "./threads/code-mode.js";
+diff --git a/packages/contracts/src/integrations/mcp-oauth-return.test.ts b/packages/contracts/src/integrations/mcp-oauth-return.test.ts
+index 797216577b..525c2807d1 100644
+--- a/packages/contracts/src/integrations/mcp-oauth-return.test.ts
++++ b/packages/contracts/src/integrations/mcp-oauth-return.test.ts
+@@ -26,7 +26,7 @@ describe("mcpOAuthAppReturnUrl", () => {
+     const state = `${MOBILE_MCP_OAUTH_STATE_PREFIX}session-1`;
+     const url = new URL(mcpOAuthAppReturnUrl(new URLSearchParams({ code: "code-1", state }))!);
+ 
+-    expect(`${url.protocol}//${url.host}`).toBe("gbot://mcp-oauth");
++    expect(`${url.protocol}//${url.host}`).toBe("rakazo://mcp-oauth");
+     expect(url.searchParams.get("code")).toBe("code-1");
+     expect(url.searchParams.get("state")).toBe(state);
+   });
+diff --git a/packages/contracts/src/integrations/mcp-oauth-return.ts b/packages/contracts/src/integrations/mcp-oauth-return.ts
+index e4c10ecf37..301f8d074e 100644
+--- a/packages/contracts/src/integrations/mcp-oauth-return.ts
++++ b/packages/contracts/src/integrations/mcp-oauth-return.ts
+@@ -8,15 +8,17 @@ type McpOAuthClientKind = z.infer<typeof McpOAuthClientKindSchema>;
+  * window does, so a server that registers only loopback redirects can still be signed in to. */
+ export const McpCapturesLoopbackSchema = z.boolean().optional();
+ 
+-export const MOBILE_MCP_OAUTH_CALLBACK_URL = "gbot://mcp-oauth";
++/** The stock Rakazo mobile app only registers rakazo://, so keep mobile sign-ins on that scheme. */
++export const MOBILE_MCP_OAUTH_CALLBACK_URL = "rakazo://mcp-oauth";
+ export const MOBILE_MCP_OAUTH_STATE_PREFIX = "mobile-";
+ export const DESKTOP_MCP_OAUTH_STATE_PREFIX = "desktop-";
++const DESKTOP_MCP_OAUTH_CALLBACK_URL = "gbot://mcp-oauth";
+ const EXACT_MCP_OAUTH_CALLBACK_URL = "gbot-exact://mcp-oauth";
+ const EXACT_MCP_OAUTH_STATE_PREFIX = "exact-";
+ 
+ const appReturns = {
+   mobile: { prefix: MOBILE_MCP_OAUTH_STATE_PREFIX, url: MOBILE_MCP_OAUTH_CALLBACK_URL },
+-  desktop: { prefix: DESKTOP_MCP_OAUTH_STATE_PREFIX, url: MOBILE_MCP_OAUTH_CALLBACK_URL },
++  desktop: { prefix: DESKTOP_MCP_OAUTH_STATE_PREFIX, url: DESKTOP_MCP_OAUTH_CALLBACK_URL },
+   exact: { prefix: EXACT_MCP_OAUTH_STATE_PREFIX, url: EXACT_MCP_OAUTH_CALLBACK_URL },
+ };
+ 
 diff --git a/packages/contracts/src/models/model-connections.ts b/packages/contracts/src/models/model-connections.ts
-index 7896cf45f..b370f8b6d 100644
+index 091c633ccf..91518448cd 100644
 --- a/packages/contracts/src/models/model-connections.ts
 +++ b/packages/contracts/src/models/model-connections.ts
-@@ -458,3 +458,26 @@ export const ModelCatalogEntrySchema = z.object({
+@@ -539,3 +539,31 @@ export const ModelCatalogEntrySchema = z.object({
    live: z.literal(true).optional(),
  });
  export type ModelCatalogEntry = z.infer<typeof ModelCatalogEntrySchema>;
@@ -768,10 +3437,15 @@ index 7896cf45f..b370f8b6d 100644
 +  modelId: z.string(),
 +  label: z.string(),
 +  providerName: z.string().optional(),
-+  reason: z.enum(["recent", "available"]),
++  reason: z.enum(["recent", "available", "new-aligned"]),
 +  recentRuns: z.number().int().min(0),
 +  successRatePct: z.number().min(0).max(100),
 +  lastUsedAt: z.string().nullable(),
++  status: z.enum(["available", "exhausted", "new", "unknown"]).optional(),
++  isNew: z.boolean().optional(),
++  recommended: z.boolean().optional(),
++  recommendedFrom: z.string().nullable().optional(),
++  recommendedReason: z.string().nullable().optional(),
 +});
 +export type ModelSuggestion = z.infer<typeof ModelSuggestionSchema>;
 +
@@ -782,40 +3456,161 @@ index 7896cf45f..b370f8b6d 100644
 +});
 +export type ModelSuggestions = z.infer<typeof ModelSuggestionsSchema>;
 diff --git a/packages/contracts/src/models/models-rpc.ts b/packages/contracts/src/models/models-rpc.ts
-index 9af451de3..f52c38182 100644
+index 55960fce91..4b936609e4 100644
 --- a/packages/contracts/src/models/models-rpc.ts
 +++ b/packages/contracts/src/models/models-rpc.ts
-@@ -12,6 +12,7 @@ import {
-   ModelCredentialSchema,
-   ModelOAuthBeginSchema,
-   ModelSettingsSaveSchema,
-+  ModelSuggestionsSchema,
+@@ -22,6 +22,7 @@ import {
    modelChoiceListSchema,
    OPENAI_COMPATIBLE_PROVIDER_ID,
+   OrganizationModelConnectInputSchema,
++  ModelSuggestionsSchema,
  } from "./model-connections.js";
-@@ -54,6 +55,7 @@ export const modelsRpc = {
+ import { ModelHeadersSchema } from "./model-headers.js";
+ import {
+@@ -119,6 +120,7 @@ export const modelsRpc = {
+           }),
        )
-       .output(ModelRoleViewSchema),
-     list: oc.output(z.array(ModelCatalogEntrySchema)),
+       .output(MediaModelsViewSchema),
 +    suggested: oc.output(ModelSuggestionsSchema),
+     list: oc.output(z.array(ModelCatalogEntrySchema)),
      credentials: oc.output(z.array(ModelCredentialSchema)),
      backups: oc.output(z.array(ModelRoleChoiceSchema)),
-     setBackups: oc
+@@ -337,3 +339,4 @@ export const modelsRpc = {
+       .output(z.object({ ready: z.boolean(), utterances: z.array(z.string()) })),
+   },
+ };
++
+diff --git a/packages/contracts/src/threads/a2ui.ts b/packages/contracts/src/threads/a2ui.ts
+new file mode 100644
+index 0000000000..cee9915aac
+--- /dev/null
++++ b/packages/contracts/src/threads/a2ui.ts
+@@ -0,0 +1,52 @@
++import { z } from "zod";
++
++const itemId = z.string().regex(/^[A-Za-z][A-Za-z0-9_]{0,39}$/);
++const text = z.strictObject({
++  id: itemId,
++  component: z.literal("Text"),
++  text: z.string().trim().min(1).max(1200),
++});
++const layout = z.strictObject({
++  id: z.literal("root"),
++  component: z.enum(["Row", "Column"]),
++  children: z.array(itemId).min(1).max(8),
++});
++
++/** A single-message A2UI 1.0 surface. Only literal text and one layout are supported. */
++export const ChatSurface = z
++  .strictObject({
++    version: z.literal("1.0"),
++    createSurface: z.strictObject({
++      surfaceId: itemId,
++      catalogId: z.literal("urn:gbot:chat:1"),
++      components: z
++        .array(z.discriminatedUnion("component", [layout, text]))
++        .min(2)
++        .max(9),
++    }),
++  })
++  .refine(({ createSurface: { components } }) => {
++    const root = components.find((c) => c.component !== "Text");
++    const ids = new Set(components.map((c) => c.id));
++    return (
++      root !== undefined &&
++      ids.size === components.length &&
++      root.children.length === ids.size - 1 &&
++      new Set(root.children).size === root.children.length &&
++      root.children.every((id) => id !== "root" && ids.has(id))
++    );
++  }, "The root must reference every text component exactly once.");
++
++export type ChatSurface = z.infer<typeof ChatSurface>;
++
++export function chatSurfaceLayout(surface: ChatSurface) {
++  const components = surface.createSurface.components;
++  const root = components.find((c) => c.component !== "Text")!;
++  const texts = new Map(
++    components.flatMap((c) => (c.component === "Text" ? [[c.id, c.text] as const] : [])),
++  );
++  return {
++    horizontal: root.component === "Row",
++    items: root.children.map((id) => ({ id, text: texts.get(id)! })),
++  };
++}
+diff --git a/packages/contracts/src/threads/message-blocks.ts b/packages/contracts/src/threads/message-blocks.ts
+index 0a10dc3960..ca93133064 100644
+--- a/packages/contracts/src/threads/message-blocks.ts
++++ b/packages/contracts/src/threads/message-blocks.ts
+@@ -10,6 +10,7 @@ import { Id, ThinkingLevelSchema } from "../ids.js";
+ import { AgentImportSetupItemSchema } from "../integrations/agent-import-setup.js";
+ import { McpTransportSchema } from "../integrations/mcp.js";
+ import { McpAppCspSchema } from "../integrations/mcp-app.js";
++import { ChatSurface } from "./a2ui.js";
+ import { OutgoingDraft } from "../integrations/outgoing-draft.js";
+ import { ToolQuestionSchema } from "../integrations/tool-question.js";
+ import { PhoneCallEndReason, PhoneCallStatus } from "../phone-calls/phone-calls.js";
+@@ -148,6 +149,7 @@ const RoutineUpdateApproval = z.object({
+ export type RoutineUpdateApproval = z.infer<typeof RoutineUpdateApproval>;
+ 
+ export const MessageBlock = z.discriminatedUnion("kind", [
++  z.object({ kind: z.literal("a2ui"), surface: ChatSurface }),
+   z.object({
+     kind: z.literal("text"),
+     text: z.string(),
+diff --git a/packages/core/package.json b/packages/core/package.json
+index 7aa327b070..21dc76b954 100644
+--- a/packages/core/package.json
++++ b/packages/core/package.json
+@@ -295,6 +295,11 @@
+       "development": "./src/messages/email-markdown.ts",
+       "default": "./src/messages/email-markdown.ts"
+     },
++    "./app-update": {
++      "types": "./src/platform/app-update.ts",
++      "development": "./src/platform/app-update.ts",
++      "default": "./src/platform/app-update.ts"
++    },
+     "./screen-reconnect": {
+       "types": "./src/computers/screen-reconnect.ts",
+       "development": "./src/computers/screen-reconnect.ts",
 diff --git a/packages/core/src/index.ts b/packages/core/src/index.ts
-index 0916cfa94..6432cf931 100644
+index a7d2d73b5c..d45bc85d95 100644
 --- a/packages/core/src/index.ts
 +++ b/packages/core/src/index.ts
-@@ -103,6 +103,7 @@ export * from "./models/model-probe.js";
- export * from "./models/model-providers.js";
- export * from "./models/model-role-settings.js";
- export * from "./models/model-settings-form.js";
+@@ -142,6 +142,7 @@ export * from "./messaging/messaging-commands.js";
+ export * from "./messaging/messaging-link-guard.js";
+ export * from "./messaging/messaging-providers.js";
+ export * from "./messaging/messaging-requests.js";
 +export * from "./models/model-suggestions.js";
- export * from "./models/provider-settings-form.js";
- export * from "./pages/review.js";
- export * from "./peers/peer-exchanges.js";
+ export * from "./models/model-connection-error.js";
+ export * from "./models/model-connection-form.js";
+ export * from "./models/model-marks.js";
+diff --git a/packages/core/src/messages/message-quote.ts b/packages/core/src/messages/message-quote.ts
+index 118bd0b728..bb774300aa 100644
+--- a/packages/core/src/messages/message-quote.ts
++++ b/packages/core/src/messages/message-quote.ts
+@@ -1,5 +1,6 @@
+ import type { MessageBlock, ReplyPreview } from "@g-bot/contracts";
+ import {
++  chatSurfaceLayout,
+   droppedTableHtmlText,
+   linkLabel,
+   truncateReplyQuote,
+@@ -208,6 +209,10 @@ function replyBlockText(block: MessageBlock): string {
+       return block.items.map((item) => item.title).join(", ");
+     case "app":
+       return block.server;
++    case "a2ui":
++      return chatSurfaceLayout(block.surface)
++        .items.map((item) => item.text)
++        .join("\n");
+     case "point_source":
+       return `${block.app}: ${block.label}`;
+     case "tool_question":
 diff --git a/packages/core/src/models/model-suggestions.test.ts b/packages/core/src/models/model-suggestions.test.ts
 new file mode 100644
-index 000000000..749d049af
+index 0000000000..749d049afa
 --- /dev/null
 +++ b/packages/core/src/models/model-suggestions.test.ts
 @@ -0,0 +1,92 @@
@@ -913,20 +3708,18 @@ index 000000000..749d049af
 +});
 diff --git a/packages/core/src/models/model-suggestions.ts b/packages/core/src/models/model-suggestions.ts
 new file mode 100644
-index 000000000..bd1f378d9
+index 0000000000..732e589253
 --- /dev/null
 +++ b/packages/core/src/models/model-suggestions.ts
-@@ -0,0 +1,157 @@
+@@ -0,0 +1,194 @@
 +/**
 + * Ranking for the model picker's "Suggested" section.
 + *
-+ * Only models the space can already run are ranked. Recent use (and recent
-+ * success) lifts a model; a model whose last attempts all failed is treated as
-+ * exhausted and dropped, so the section re-ranks by itself as providers fail
-+ * and recover. Pure and deterministic, so it is unit-tested directly.
++ * Models the space can already run are ranked by availability, recent
++ * successful use, and freshness. Exhausted models are kept but demoted.
++ * New models aligned with the most-used family are recommended.
 + */
-+
-+export type ModelSuggestionReason = "recent" | "available";
++export type ModelSuggestionReason = "recent" | "available" | "new-aligned";
 +
 +export type ModelSuggestionCandidate = {
 +  provider: string;
@@ -934,6 +3727,8 @@ index 000000000..bd1f378d9
 +  label: string;
 +  providerName?: string;
 +  recommended?: boolean;
++  live?: boolean;
++  isNew?: boolean;
 +};
 +
 +export type ModelSuggestionUsage = {
@@ -963,6 +3758,11 @@ index 000000000..bd1f378d9
 +  recentRuns: number;
 +  successRatePct: number;
 +  lastUsedAt: string | null;
++  status?: "available" | "exhausted" | "new" | "unknown";
++  isNew?: boolean;
++  recommended?: boolean;
++  recommendedFrom?: string | null;
++  recommendedReason?: string | null;
 +};
 +
 +const DAY_MS = 86_400_000;
@@ -979,18 +3779,25 @@ index 000000000..bd1f378d9
 +  return Number.isFinite(parsed) ? parsed : null;
 +}
 +
-+/**
-+ * Top models for the picker. Half the score is availability (every candidate
-+ * here is already runnable), half is real recent use; ties go to catalog
-+ * recommendations and then stable label order.
-+ */
++function familyKey(value: string): string {
++  return value
++    .trim()
++    .toLowerCase()
++    .replace(/^(?:[^/]+\/)+/, "")
++    .replace(/[:@].*$/, "")
++    .replace(/[-_]?v?\d[\da-z._-]*$/i, "")
++    .replace(/[-_](?:preview|latest|beta|mini|small|medium|large|lite|pro|flash|thinking|instruct|chat)$/i, "")
++    .replace(/[^a-z0-9]+/g, "-")
++    .replace(/^-+|-+$/g, "");
++}
++
 +export function rankModelSuggestions(
 +  candidates: readonly ModelSuggestionCandidate[],
 +  usage: readonly ModelSuggestionUsage[],
 +  options: RankModelSuggestionsOptions = {},
 +): ModelSuggestion[] {
 +  const now = options.now ?? Date.now();
-+  const limit = Math.max(1, options.limit ?? 3);
++  const limit = Math.max(1, options.limit ?? 10);
 +  const windowDays = options.windowDays ?? DEFAULT_WINDOW_DAYS;
 +  const failureWindowMs = (options.failureWindowMinutes ?? DEFAULT_FAILURE_WINDOW_MINUTES) * 60_000;
 +  const excluded = new Set(
@@ -1022,6 +3829,18 @@ index 000000000..bd1f378d9
 +  }
 +
 +  const maxRuns = Math.max(1, ...[...usageByKey.values()].map((entry) => entry.runs));
++  let topRecent: { family: string; label: string; score: number } | null = null;
++  for (const [id, use] of usageByKey) {
++    const lastUsed = time(use.lastUsedAt);
++    if (lastUsed === null) continue;
++    const ageDays = Math.max(0, (now - lastUsed) / DAY_MS);
++    if (ageDays > windowDays) continue;
++    const successRate = (use.successes + use.failures) > 0 ? use.successes / (use.successes + use.failures) : 0;
++    const score = (1 - ageDays / windowDays) * 100 + Math.log1p(use.runs) * 10 + successRate * 20;
++    const family = familyKey(id.split("\0")[1] ?? "");
++    if (!family) continue;
++    if (!topRecent || score > topRecent.score) topRecent = { family, label: id.split("\0")[1] ?? "", score };
++  }
 +
 +  const seen = new Set<string>();
 +  const scored: ModelSuggestion[] = [];
@@ -1038,55 +3857,120 @@ index 000000000..bd1f378d9
 +    const recent = ageDays <= windowDays;
 +    const lastFailed = time(use?.lastFailedAt);
 +
-+    // Exhausted: repeated recent failures with nothing working since.
 +    const exhausted =
 +      Boolean(use) &&
 +      use!.failures >= MIN_FAILURES_TO_EXHAUST &&
 +      lastFailed !== null &&
 +      now - lastFailed <= failureWindowMs &&
 +      use!.failures > use!.successes;
-+    if (exhausted) continue;
 +
 +    const attempts = use ? use.successes + use.failures : 0;
 +    const successRate = attempts > 0 ? use!.successes / attempts : 0;
++    const isNew = candidate.isNew === true || (candidate.live === true && !use);
++    const family = familyKey(candidate.modelId);
++    const alignedNew = isNew && !exhausted && !!topRecent && !!family && family === topRecent.family;
 +    const usageScore = recent
 +      ? 100 *
 +        (0.55 * (1 - ageDays / windowDays) +
 +          0.3 * (Math.log1p(use!.runs) / Math.log1p(Math.max(1, maxRuns))) +
 +          0.15 * successRate)
 +      : 0;
++    const base = 50 + 0.5 * usageScore + (isNew ? 8 : 0) + (candidate.recommended ? 4 : 0);
++    const score = exhausted ? -100 + base * 0.01 : (alignedNew ? Math.max(base, 72) + 20 : base);
 +
 +    scored.push({
 +      ...candidate,
-+      reason: recent ? "recent" : "available",
-+      score: Math.round((50 + 0.5 * usageScore) * 10) / 10,
++      reason: alignedNew ? "new-aligned" : recent ? "recent" : "available",
++      score: Math.round(score * 10) / 10,
 +      recentRuns: use?.runs ?? 0,
 +      successRatePct: Math.round(successRate * 1000) / 10,
 +      lastUsedAt: recent ? (use?.lastUsedAt ?? null) : null,
++      status: exhausted ? "exhausted" : isNew ? "new" : recent ? "available" : "unknown",
++      isNew,
++      recommended: alignedNew || candidate.recommended === true,
++      recommendedFrom: alignedNew ? topRecent?.label ?? null : null,
++      recommendedReason: alignedNew
++        ? `New model aligned with ${topRecent?.label ?? "your recent model"}`
++        : null,
 +    });
 +  }
 +
 +  scored.sort(
 +    (left, right) =>
-+      right.score - left.score ||
++      Number(left.status === "exhausted") - Number(right.status === "exhausted") ||
 +      Number(Boolean(right.recommended)) - Number(Boolean(left.recommended)) ||
++      Number(Boolean(right.isNew)) - Number(Boolean(left.isNew)) ||
++      right.score - left.score ||
 +      left.label.localeCompare(right.label),
 +  );
 +  return scored.slice(0, limit);
 +}
++
+diff --git a/packages/core/src/peers/peer-exchanges.ts b/packages/core/src/peers/peer-exchanges.ts
+index a4d12929b1..72ccb871d0 100644
+--- a/packages/core/src/peers/peer-exchanges.ts
++++ b/packages/core/src/peers/peer-exchanges.ts
+@@ -24,6 +24,7 @@ export function isPeerReplyBlock(block: { kind: unknown }) {
+     block.kind === "file" ||
+     block.kind === "image" ||
+     block.kind === "chart" ||
++    block.kind === "a2ui" ||
+     block.kind === "products" ||
+     block.kind === "page"
+   );
+diff --git a/packages/core/src/platform/app-update.ts b/packages/core/src/platform/app-update.ts
+new file mode 100644
+index 0000000000..5937f9a25b
+--- /dev/null
++++ b/packages/core/src/platform/app-update.ts
+@@ -0,0 +1,34 @@
++/** Which release is ahead, from dotted version numbers. Unreadable versions are never ahead. */
++export function isNewerVersion(latest: string, current: string): boolean {
++  const parse = (value: string) => (/^\d+(\.\d+)*$/.test(value) ? value.split(".").map(Number) : null);
++  const a = parse(latest);
++  const b = parse(current);
++  if (!a || !b) return false;
++  for (let i = 0; i < Math.max(a.length, b.length); i++) {
++    const diff = (a[i] ?? 0) - (b[i] ?? 0);
++    if (diff) return diff > 0;
++  }
++  return false;
++}
++
++export type UpdatePhase = "checking" | "current" | "available" | "updating" | "updated" | "error";
++
++export interface UpdateStatus {
++  phase: UpdatePhase;
++  currentVersion: string;
++  latestVersion: string | null;
++}
++
++/** What the settings section says, from the two versions it shows. */
++export function updateStatus(
++  currentVersion: string,
++  latestVersion: string | null,
++  phase: UpdatePhase,
++): UpdateStatus {
++  const available = latestVersion !== null && isNewerVersion(latestVersion, currentVersion);
++  return {
++    phase: phase === "checking" || phase === "updating" || phase === "error" ? phase : available ? "available" : "current",
++    currentVersion,
++    latestVersion,
++  };
++}
 diff --git a/packages/db/prisma/migrations/20261119120000_bot_share_conversation_context/migration.sql b/packages/db/prisma/migrations/20261119120000_bot_share_conversation_context/migration.sql
 new file mode 100644
-index 000000000..a3bbb2e39
+index 0000000000..a3bbb2e39d
 --- /dev/null
 +++ b/packages/db/prisma/migrations/20261119120000_bot_share_conversation_context/migration.sql
 @@ -0,0 +1 @@
 +ALTER TABLE "bots" ADD COLUMN "shareConversationContext" BOOLEAN;
 diff --git a/packages/db/prisma/schema.prisma b/packages/db/prisma/schema.prisma
-index d5133458f..2adcc7336 100644
+index d1904956c2..d16fb5b691 100644
 --- a/packages/db/prisma/schema.prisma
 +++ b/packages/db/prisma/schema.prisma
-@@ -1025,6 +1025,8 @@ model Bot {
-   /// True once the owner picks this bot a set other than their default; the default no longer moves it.
+@@ -1415,6 +1415,8 @@ model Bot {
+   avatarSet         String            @default("organic")
    avatarSetPinned   Boolean           @default(false)
    notifyOnFinish    Boolean           @default(true)
 +  /// null = auto: share the conversation only with local models; true/false pins the choice.
@@ -1095,10 +3979,10 @@ index d5133458f..2adcc7336 100644
    position          Int               @default(0)
    sectionId         String?
 diff --git a/packages/db/src/bots/bot-repository.ts b/packages/db/src/bots/bot-repository.ts
-index 8ad4ba430..0ddba7f7d 100644
+index 46b11effd0..a697afba17 100644
 --- a/packages/db/src/bots/bot-repository.ts
 +++ b/packages/db/src/bots/bot-repository.ts
-@@ -83,6 +83,7 @@ function mapBot(
+@@ -110,6 +110,7 @@ function mapBot(
      color: string;
      avatarSet?: string;
      notifyOnFinish: boolean;
@@ -1106,7 +3990,7 @@ index 8ad4ba430..0ddba7f7d 100644
      pinned: boolean;
      sectionId: string | null;
      archivedAt: Date | null;
-@@ -127,6 +128,7 @@ function mapBot(
+@@ -157,6 +158,7 @@ function mapBot(
      color: bot.color,
      avatarSet: resolveBotAvatarSet(bot.avatarSet),
      notifyOnFinish: bot.notifyOnFinish,
@@ -1114,3 +3998,27 @@ index 8ad4ba430..0ddba7f7d 100644
      pinned: bot.pinned,
      sectionId: bot.sectionId,
      archivedAt: bot.archivedAt?.toISOString() ?? null,
+@@ -318,6 +320,7 @@ export function createRepos(
+           color: true,
+           avatarSet: true,
+           notifyOnFinish: true,
++          shareConversationContext: true,
+           pinned: true,
+           sectionId: true,
+           updatedAt: true,
+@@ -348,6 +351,7 @@ export function createRepos(
+         color: bot.color,
+         avatarSet: resolveBotAvatarSet(bot.avatarSet),
+         notifyOnFinish: bot.notifyOnFinish,
++    shareConversationContext: bot.shareConversationContext ?? null,
+         pinned: bot.pinned,
+         sectionId: bot.sectionId,
+         unread: unreadFor(bot.thread),
+@@ -797,6 +801,7 @@ export function createRepos(
+               description: input.description,
+               instructions: input.instructions,
+               notifyOnFinish: input.notifyOnFinish,
++              shareConversationContext: input.shareConversationContext,
+               dailyCheckIns: input.dailyCheckIns,
+               fleetManagement: input.fleetManagement,
+               replyMode: input.replyMode,
