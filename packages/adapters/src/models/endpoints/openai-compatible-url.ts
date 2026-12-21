@@ -94,7 +94,8 @@ export function isPrivateOpenAiCompatibleHostname(hostname: string): boolean {
  * on their own computer is reached through the host address the deployment names.
  */
 export function loopbackOnHost(url: URL): URL {
-  const host = process.env.GBOT_LOOPBACK_HOST?.trim();
+  const configured = process.env.GBOT_LOOPBACK_HOST?.trim();
+  const host = configured || (process.platform === "linux" ? "host.docker.internal" : "");
   if (!host || !isLoopbackHost(normalizeHost(url.hostname))) return url;
   const target = new URL(url);
   target.hostname = host;
@@ -170,7 +171,7 @@ export function assertAllowedOpenAiCompatibleRequestUrl(
   const allowPublic = opts?.allowPublic ?? openAiCompatAllowPublicHosts();
   if (isPrivateOpenAiCompatibleHostname(hostname)) {
     if (opts?.allowPrivate !== true) throw new ConnectionSetupError(PRIVATE_MODEL_ENDPOINT_MESSAGE);
-    return url;
+    return loopbackOnHost(url);
   }
   const builtInPublicHost =
     url.protocol === "https:" && url.port === "" && builtInPublicModelHosts().has(url.hostname);
