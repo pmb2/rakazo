@@ -26,6 +26,7 @@ import {
 import { computersAreUnavailable } from "../../components/computers/ComputersUnavailableHint";
 import { PhonePairingSettings } from "../../components/computers/PhonePairingSettings";
 import { DesktopUpdateSection } from "../../components/DesktopUpdates";
+import { AppUpdateSection } from "../../components/updates/AppUpdateSection";
 import { ApprovalRulesSettings } from "../../components/settings/ApprovalRulesSettings";
 import { SETTINGS_CONTENT_WIDTH } from "../../components/settings/SettingsRows";
 import { VaultSettings } from "../../components/vault/VaultSettings";
@@ -164,7 +165,7 @@ export function SettingsOverlay({
     devices.isError ||
     thisComputer !== null ||
     plainHttp;
-  const showUpdates = Boolean(desktopBridge()?.update);
+  const showUpdates = true;
   const { navItems, hasPhoneAccess } = useSettingsNavItems({
     messaging: messagingEnabled,
     wallet: Boolean(paymentWalletProvider),
@@ -588,7 +589,7 @@ export function SettingsOverlay({
                   {section === "billing" && billingEnabled ? (
                     <BillingSettingsPanel client={shellRpc} />
                   ) : null}
-                  {section === "updates" && showUpdates ? <DesktopUpdateSection /> : null}
+                  {section === "updates" && showUpdates ? <AppUpdateSection /> : null}
                   {section === "models" ? (
                     <ModelSettingsOverlay
                       embedded

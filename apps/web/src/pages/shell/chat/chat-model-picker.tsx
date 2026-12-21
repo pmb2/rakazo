@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useListSearch } from "@g-bot/chat-ui/hooks";
+import type { ModelSuggestion } from "@g-bot/contracts";
 import type { ChatModelChoice, ConnectableCliProvider, ModelMark } from "@g-bot/core";
 import {
   collapseOlderModels,
@@ -8,6 +9,7 @@ import {
   groupModelChoices,
   modelChoiceSearchText,
   modelMark,
+  modelOptionKey,
 } from "@g-bot/core";
 import {
   Command,
@@ -26,8 +28,20 @@ import {
 import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId, useMemo, useState } from "react";
+import { BridgedImageMark } from "../../../components/models/BridgedImageMark";
 import { ModelMarkIcon } from "../../../components/models/ModelMarkIcon";
 import { TextOnlyMark } from "../../../components/models/TextOnlyMark";
+import {
+  isVisionBridgedChoice,
+  resolveVisionBridgeModel,
+} from "../../../lib/models/vision-bridge";
+
+/** A model row's provider/model identity, ignoring which connection serves it. */
+function choiceModelKey(choice: ChatModelChoice): string {
+  return choice.provider && choice.modelId
+    ? modelOptionKey(choice.provider, choice.modelId)
+    : choice.key;
+}
 
 /**
  * A bot's model as one settings row, or as a small button in the message box (`compact`): either
@@ -52,6 +66,7 @@ export function ChatModelPicker({
   onOpenChange,
   hint,
   keyShortcuts,
+  suggestions,
 }: {
   id?: string;
   choices: readonly ChatModelChoice[];
@@ -81,6 +96,8 @@ export function ChatModelPicker({
   hint?: ReactNode;
   /** The compact button's shortcuts, in `aria-keyshortcuts` form. */
   keyShortcuts?: string;
+  /** Live usage ranking. Shown as a Suggested section and removed from the rest of the list. */
+  suggestions?: readonly ModelSuggestion[];
 }) {
   const { t } = useLingui();
   const imagesHintId = useId();
@@ -99,24 +116,53 @@ export function ChatModelPicker({
   });
   // Older versions of each model wait behind Show more, one provider at a time.
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
-  const sections = useMemo(
-    () =>
-      collapseOlderModels(
-        groupModelChoices(
-          visible.flatMap((row) => (row.connect ? [] : [row.choice])),
-          "",
-        ),
-        value,
-        expanded,
-      ),
-    [visible, value, expanded],
+  const suggestedModelKeys = useMemo(
+    () => new Set((suggestions ?? []).map((entry) => modelOptionKey(entry.provider, entry.modelId))),
+    [suggestions],
   );
+  const suggestedChoices = useMemo(() => {
+    if (!suggestions?.length) return [];
+    // A bot settings pick pins the connection, so one suggested model can have
+    // several rows; the composer's single-connection rows match directly.
+    const byModel = new Map<string, ChatModelChoice[]>();
+    for (const choice of choices) {
+      const key = choiceModelKey(choice);
+      const rows = byModel.get(key) ?? [];
+      rows.push(choice);
+      byModel.set(key, rows);
+    }
+    const seen = new Set<string>();
+    const out: ChatModelChoice[] = [];
+    for (const entry of suggestions) {
+      for (const choice of byModel.get(modelOptionKey(entry.provider, entry.modelId)) ?? []) {
+        if (seen.has(choice.key)) continue;
+        seen.add(choice.key);
+        out.push(choice);
+      }
+    }
+    return out;
+  }, [choices, suggestions]);
+
+  const sections = useMemo(() => {
+    const rows = visible.flatMap((row) => (row.connect ? [] : [row.choice]));
+    const rest = query
+      ? rows
+      : rows.filter((choice) => !suggestedModelKeys.has(choiceModelKey(choice)));
+    const grouped = collapseOlderModels(groupModelChoices(rest, ""), value, expanded);
+    if (query || suggestedChoices.length === 0) return grouped;
+    return [
+      { key: "suggested", heading: t`Suggested`, data: suggestedChoices, collapsed: false },
+      ...grouped,
+    ];
+  }, [query, visible, value, expanded, suggestedModelKeys, suggestedChoices, t]);
   const visibleConnectProviders = useMemo(
     () => visible.flatMap((row) => (row.connect ? [row.choice] : [])),
     [visible],
   );
   const selected = choices.find((choice) => choice.key === value);
+  const bridgeModel = useMemo(() => resolveVisionBridgeModel(choices), [choices]);
   const textOnly = selected?.images === false;
+  const bridged = isVisionBridgedChoice(selected, bridgeModel);
   const model = selectedLabel ?? selected?.label ?? t`Choose a model`;
 
   // A list closed by its owner (a keyboard shortcut) starts unfiltered next time too.
@@ -133,14 +179,18 @@ export function ChatModelPicker({
       id={id}
       disabled={disabled}
       aria-label={detail ? t`Model: ${model}, ${detail}` : t`Model: ${model}`}
-      aria-describedby={textOnly ? imagesHintId : undefined}
+      aria-describedby={textOnly && !bridged ? imagesHintId : undefined}
       aria-keyshortcuts={keyShortcuts}
       className="flex h-8 min-w-0 max-w-64 items-center gap-1.5 rounded-full px-2.5 text-body-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
     >
       <ModelMarkIcon mark={mark} className="size-3.5 shrink-0 text-foreground" />
       <span className="min-w-0 truncate text-foreground">{model}</span>
       {detail ? <span className="shrink-0 whitespace-nowrap">{detail}</span> : null}
-      {textOnly ? <TextOnlyMark /> : null}
+      {bridged && bridgeModel ? (
+        <BridgedImageMark bridgeModel={bridgeModel} />
+      ) : textOnly ? (
+        <TextOnlyMark />
+      ) : null}
       <ChevronDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
     </PopoverTrigger>
   );
@@ -162,7 +212,7 @@ export function ChatModelPicker({
         <PopoverTrigger
           id={id}
           disabled={disabled}
-          aria-describedby={textOnly ? imagesHintId : undefined}
+          aria-describedby={textOnly && !bridged ? imagesHintId : undefined}
           className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-body text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="shrink-0 whitespace-nowrap">
@@ -170,7 +220,11 @@ export function ChatModelPicker({
           </span>
           <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
             <span className="min-w-0 wrap-anywhere">{model}</span>
-            {textOnly ? <TextOnlyMark /> : null}
+            {bridged && bridgeModel ? (
+              <BridgedImageMark bridgeModel={bridgeModel} />
+            ) : textOnly ? (
+              <TextOnlyMark />
+            ) : null}
             <ChevronRightIcon className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
           </span>
         </PopoverTrigger>
@@ -237,9 +291,13 @@ export function ChatModelPicker({
                         {choice.title ?? choice.label}
                       </span>
                       {choice.images === false ? (
-                        <span className="shrink-0 text-muted-foreground">
-                          <TextOnlyMark />
-                        </span>
+                        bridgeModel ? (
+                          <BridgedImageMark bridgeModel={bridgeModel} />
+                        ) : (
+                          <span className="shrink-0 text-muted-foreground">
+                            <TextOnlyMark />
+                          </span>
+                        )
                       ) : null}
                     </CommandItem>
                   ))}

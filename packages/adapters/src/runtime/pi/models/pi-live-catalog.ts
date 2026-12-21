@@ -179,10 +179,14 @@ export class ProviderCatalogCache {
   ) {
     this.enabledOverride = options.enabled;
     this.probe = options.probe ?? probeCatalogProviderModels;
+    const envTtl = Number(process.env.GBOT_PROVIDER_CATALOG_TTL_MS);
+    const envFailureTtl = Number(process.env.GBOT_PROVIDER_CATALOG_FAILURE_TTL_MS);
     this.cache = new LiveCatalogCache({
       now: options.now,
-      ttlMs: options.ttlMs ?? 6 * 60 * 60_000,
-      failureTtlMs: options.failureTtlMs ?? 10 * 60_000,
+      ttlMs: options.ttlMs ?? (Number.isFinite(envTtl) && envTtl >= 0 ? envTtl : 5 * 60_000),
+      failureTtlMs:
+        options.failureTtlMs ??
+        (Number.isFinite(envFailureTtl) && envFailureTtl >= 0 ? envFailureTtl : 60_000),
       waitMs: options.waitMs ?? 1_500,
       deadlineMs: options.deadlineMs ?? 5_000,
       staleMaxAgeMs: 24 * 60 * 60_000,

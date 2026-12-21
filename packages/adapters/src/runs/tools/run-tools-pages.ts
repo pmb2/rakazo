@@ -1,6 +1,7 @@
 import type { ConnectorTool } from "@g-bot/adapter-kit";
 import type { MessageBlock } from "@g-bot/contracts";
 import {
+  ChatSurface,
   Id,
   IsoDate,
   PAGE_ICON_COLORS,
@@ -662,6 +663,12 @@ function parseAppIcon(
 }
 
 export const pageTools: ToolHandlers = {
+  async show_chat_surface({ deps, run }, call) {
+    const parsed = ChatSurface.safeParse(call.args);
+    if (!parsed.success) return call.finish({ error: parsed.error.message });
+    await publishMessage(deps, run, "bot", [{ kind: "a2ui", surface: parsed.data }]);
+    return call.finish({ shown: true });
+  },
   async save_page(ctx, call) {
     return call.finish(await savePage(ctx, call));
   },

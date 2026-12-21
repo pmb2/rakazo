@@ -46,6 +46,7 @@ import {
 import { useLayoutEffect, useRef, useState } from "react";
 import { useSidebarUpdate } from "../../../components/DesktopUpdates";
 import { IconTooltip } from "../../../components/IconTooltip";
+import { UpdateRing } from "../../../components/updates/UpdateRing";
 import type { Organization } from "../../../lib/spaces/organizations";
 
 type Props = {
@@ -169,24 +170,26 @@ export function SidebarFooter({
       className={`flex shrink-0 items-center bg-transparent ${mini ? "flex-col gap-2 px-1 py-2" : "gap-3 px-2.5 py-3"}`}
     >
       <Popover open={open} onOpenChange={onOpenChange}>
-        <PopoverTrigger
-          data-testid="user-menu-trigger"
-          aria-label={t`Account menu for ${name}`}
-          className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-secondary bg-clip-padding text-body font-semibold text-secondary-foreground outline-none hover:ring-2 hover:ring-foreground/15 focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {image && failedImage !== image ? (
-            <img
-              src={image}
-              alt=""
-              className="size-full object-cover"
-              onError={() => setFailedImage(image)}
-            />
-          ) : initials ? (
-            initials
-          ) : (
-            <UserRound size={18} aria-hidden="true" />
-          )}
-        </PopoverTrigger>
+        <UpdateRing>
+          <PopoverTrigger
+            data-testid="user-menu-trigger"
+            aria-label={t`Account menu for ${name}`}
+            className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-secondary bg-clip-padding text-body font-semibold text-secondary-foreground outline-none hover:ring-2 hover:ring-foreground/15 focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {image && failedImage !== image ? (
+              <img
+                src={image}
+                alt=""
+                className="size-full object-cover"
+                onError={() => setFailedImage(image)}
+              />
+            ) : initials ? (
+              initials
+            ) : (
+              <UserRound size={18} aria-hidden="true" />
+            )}
+          </PopoverTrigger>
+        </UpdateRing>
         {open ? (
           <PopoverContent
             side="top"

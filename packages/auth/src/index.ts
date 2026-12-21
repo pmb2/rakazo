@@ -316,6 +316,11 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
       accountLinking: { enabled: true, disableImplicitLinking: true, trustedProviders: [] },
       encryptOAuthTokens: true,
     },
+    // Stay signed in across restarts; the session refreshes once a day.
+    session: {
+      expiresIn: 60 * 60 * 24 * 30,
+      updateAge: 60 * 60 * 24,
+    },
     // Store only a hash of identifiers that carry an emailed token. Other
     // identifiers hold no secret and stay readable.
     verification: {

@@ -105,6 +105,8 @@ export const BotSchema = z.object({
   avatarSetPinned: z.boolean().optional(),
   defaultAvatarSet: BotAvatarSetSchema.optional(),
   notifyOnFinish: z.boolean(),
+  /** null = auto: share the conversation only with local models. */
+  shareConversationContext: z.boolean().nullable(),
   pinned: z.boolean(),
   sectionId: Id.nullable(),
   archivedAt: z.string().nullable(),
