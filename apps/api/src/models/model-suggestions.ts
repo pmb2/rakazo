@@ -73,6 +73,9 @@ export async function buildModelSuggestions(
       label: entry.label,
       providerName: entry.providerName,
       recommended: entry.recommended,
+      live: entry.live === true,
+      // Live entries not seen in recent usage are treated as newly discovered.
+      isNew: entry.live === true && !usage.has(`${entry.provider}\0${entry.id}`),
     }));
 
   return rankModelSuggestions(candidates, [...usage.values()], {

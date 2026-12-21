@@ -120,6 +120,10 @@ export function ChatModelPicker({
     () => new Set((suggestions ?? []).map((entry) => modelOptionKey(entry.provider, entry.modelId))),
     [suggestions],
   );
+  const suggestionByKey = useMemo(
+    () => new Map((suggestions ?? []).map((entry) => [modelOptionKey(entry.provider, entry.modelId), entry])),
+    [suggestions],
+  );
   const suggestedChoices = useMemo(() => {
     if (!suggestions?.length) return [];
     // A bot settings pick pins the connection, so one suggested model can have
@@ -275,7 +279,17 @@ export function ChatModelPicker({
                     ) : undefined
                   }
                 >
-                  {section.data.map((choice) => (
+                  {section.data.map((choice) => {
+                    const suggestion = suggestionByKey.get(choiceModelKey(choice));
+                    const badge =
+                      suggestion?.status === "exhausted"
+                        ? t`Exhausted`
+                        : suggestion?.reason === "new-aligned" || suggestion?.recommended
+                          ? t`Recommended`
+                          : suggestion?.isNew
+                            ? t`New`
+                            : null;
+                    return (
                     <CommandItem
                       key={choice.key}
                       aria-label={choice.label}
@@ -290,6 +304,15 @@ export function ChatModelPicker({
                       <span className="min-w-0 flex-1 wrap-anywhere">
                         {choice.title ?? choice.label}
                       </span>
+                      {badge ? (
+                        <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
+                          suggestion?.status === "exhausted"
+                            ? "bg-destructive/10 text-destructive"
+                            : "bg-primary/10 text-primary"
+                        }`}>
+                          {badge}
+                        </span>
+                      ) : null}
                       {choice.images === false ? (
                         bridgeModel ? (
                           <BridgedImageMark bridgeModel={bridgeModel} />
@@ -300,7 +323,8 @@ export function ChatModelPicker({
                         )
                       ) : null}
                     </CommandItem>
-                  ))}
+                    );
+                  })}
                   {section.collapsed ? (
                     <CommandItem
                       value={`more:${section.key}`}

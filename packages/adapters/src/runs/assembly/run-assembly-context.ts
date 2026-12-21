@@ -627,7 +627,7 @@ export async function buildTurnPrompt(
         context,
       )
     : replayHistory;
-    // Cloud providers get no prior conversation unless the owner explicitly allows it.
+  // Cloud providers get no prior conversation unless the owner explicitly allows it.
   // Local endpoints are trusted with the thread by default.
   const resolvedBaseUrl = "baseUrl" in resolved ? resolved.baseUrl : undefined;
   const shareConversationContext =

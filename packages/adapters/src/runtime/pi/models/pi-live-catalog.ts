@@ -18,6 +18,10 @@ import {
   listPiCatalog,
   probeCatalogProviderModels,
 } from "./pi-models.js";
+import {
+  OPENAI_COMPATIBLE_PROVIDER_ID,
+  probeOpenAiCompatibleModels,
+} from "./pi-openai-compatible-provider.js";
 
 /** Credential governing each provider/model slot, shared with the run selection path. */
 export type CatalogSpaceAuth = {
@@ -55,12 +59,12 @@ export function overlayLiveCatalog(
 }
 
 export function trustedProviderModels(provider: string, ids: readonly string[]): boolean {
+  const live = new Set(ids.filter((id) => typeof id === "string" && id.trim().length > 0));
+  if (live.size === 0) return false;
+  // OpenAI-compatible endpoints are user-configured; trust the ids they expose.
+  if (provider === OPENAI_COMPATIBLE_PROVIDER_ID) return true;
   const bundled = listPiCatalog().filter((entry) => entry.provider === provider);
-  const live = new Set(ids);
-  return (
-    live.size > 0 &&
-    bundled.filter((entry) => live.has(entry.id)).length >= Math.ceil(bundled.length / 4)
-  );
+  return bundled.filter((entry) => live.has(entry.id)).length >= Math.ceil(bundled.length / 4);
 }
 
 const siblingModels = piBuiltinModels();
@@ -72,26 +76,45 @@ export function liveCatalogEntry(
 ): PiCatalogEntry | undefined {
   provider = canonicalPiProviderId(provider);
   const entry = listPiCatalog().find((entry) => entry.provider === provider);
+  if (!entry) return undefined;
   const sibling = liveModelSibling(siblingModels, provider, id);
-  if (!entry || !sibling) return undefined;
-  const model = withModelCapabilities(sibling, {
-    acceptsImages: settings.images,
-    reasoning: settings.reasoning,
-  });
+  if (sibling) {
+    const model = withModelCapabilities(sibling, {
+      acceptsImages: settings.images,
+      reasoning: settings.reasoning,
+    });
+    return {
+      ...entry,
+      id,
+      recommended: isRecommendedCatalogModel(provider, id),
+      label: catalogModelLabel(id),
+      live: true,
+      placeholder: false,
+      reasoning: model.reasoning,
+      // Only a model set to think gets levels, borrowed from its closest listed sibling.
+      thinkingLevels: settings.reasoning
+        ? (getSupportedThinkingLevels(model) as ThinkingLevel[])
+        : ["off"],
+      images: model.input.includes("image"),
+      contextWindow: model.contextWindow,
+      maxTokens: model.maxTokens,
+    };
+  }
+
+  // OpenAI-compatible/custom endpoints expose arbitrary model ids with no bundled sibling.
+  if (provider !== OPENAI_COMPATIBLE_PROVIDER_ID) return undefined;
   return {
     ...entry,
     id,
-    recommended: isRecommendedCatalogModel(provider, id),
+    recommended: false,
     label: catalogModelLabel(id),
     live: true,
-    reasoning: model.reasoning,
-    // Only a model set to think gets levels, borrowed from its closest listed sibling.
-    thinkingLevels: settings.reasoning
-      ? (getSupportedThinkingLevels(model) as ThinkingLevel[])
-      : ["off"],
-    images: model.input.includes("image"),
-    contextWindow: model.contextWindow,
-    maxTokens: model.maxTokens,
+    placeholder: false,
+    reasoning: settings.reasoning,
+    thinkingLevels: settings.reasoning ? (["off", "low", "medium", "high"] as ThinkingLevel[]) : ["off"],
+    ...(settings.images !== undefined ? { images: settings.images } : {}),
+    ...(settings.contextWindow ? { contextWindow: settings.contextWindow } : {}),
+    ...(settings.maxTokens ? { maxTokens: settings.maxTokens } : {}),
   };
 }
 
@@ -110,7 +133,8 @@ export function applyProviderLiveCatalog(
       override === undefined
         ? auth.secretIdByProvider?.[provider]
         : auth.secretIdByModel?.[provider]?.[id];
-    const ids = kind === "api_key" && secret ? live.get(secret) : undefined;
+    const ids =
+      (kind === "api_key" || kind === "openai_compatible") && secret ? live.get(secret) : undefined;
     if (!ids || !secret) return undefined;
     const key = `${provider}:${secret}`;
     if (!trusted.has(key))
@@ -119,7 +143,8 @@ export function applyProviderLiveCatalog(
   };
   const additions: PiCatalogEntry[] = [];
   for (const provider of new Set(base.map((entry) => entry.provider))) {
-    if (!catalogProviderProbeBaseUrl(provider)) continue;
+    const probeable = Boolean(catalogProviderProbeBaseUrl(provider)) || provider === OPENAI_COMPATIBLE_PROVIDER_ID;
+    if (!probeable) continue;
     const ids = new Set([
       ...(live.get(auth.secretIdByProvider?.[provider] ?? "") ?? []),
       ...Object.values(auth.secretIdByModel?.[provider] ?? {}).flatMap(
@@ -155,6 +180,17 @@ export type ProviderCatalogCredential = {
   secretId: string;
   version: string;
   apiKey: () => Promise<string | undefined>;
+  /** OpenAI-compatible endpoints probe a user-configured base URL instead of a fixed provider URL. */
+  openAiCompatible?: () => Promise<
+    | {
+        baseUrl: string;
+        apiKey?: string;
+        headers?: Record<string, string>;
+        apiProtocol?: "openai-completions" | "openai-responses" | "anthropic-messages";
+        enabledModelIds?: string[];
+      }
+    | undefined
+  >;
 };
 
 /** API-key policy over the same cache lifecycle as Codex. No raw key enters cache identity. */
@@ -197,11 +233,33 @@ export class ProviderCatalogCache {
     this.cache.invalidate(`${provider}:`);
   }
   read(credential: ProviderCatalogCredential, waitMs?: number): Promise<string[] | undefined> {
-    if (!this.enabled || !catalogProviderProbeBaseUrl(credential.provider))
-      return Promise.resolve(undefined);
+    const fixedBaseUrl = catalogProviderProbeBaseUrl(credential.provider);
+    const isCompatible = credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID;
+    if (!this.enabled || (!fixedBaseUrl && !isCompatible)) return Promise.resolve(undefined);
     return this.cache.read(
       `${credential.provider}:${credential.secretId}:${credential.version}`,
       async (signal) => {
+        if (isCompatible) {
+          const cfg = await credential.openAiCompatible?.();
+          if (!cfg?.baseUrl || signal.aborted) return { attempted: true, models: undefined };
+          const ids = await probeOpenAiCompatibleModels(
+            {
+              baseUrl: cfg.baseUrl,
+              ...(cfg.apiKey ? { apiKey: cfg.apiKey } : {}),
+              ...(cfg.headers ? { headers: cfg.headers } : {}),
+              ...(cfg.apiProtocol ? { apiProtocol: cfg.apiProtocol } : {}),
+            },
+            undefined,
+            signal,
+            { allowPrivate: true, catalogProbe: true },
+          ).catch(() => []);
+          const merged = [...new Set([...(ids ?? []), ...(cfg.enabledModelIds ?? [])].map((id) => id.trim()).filter(Boolean))];
+          return {
+            attempted: true,
+            models: trustedProviderModels(credential.provider, merged) ? merged : undefined,
+          };
+        }
+
         const apiKey = await credential.apiKey();
         if (!apiKey || signal.aborted) return { attempted: true, models: undefined };
         const ids = await this.probe({ provider: credential.provider, apiKey }, undefined, signal);
@@ -225,16 +283,23 @@ export async function providerLiveCatalogsForSpace(
   if (!cache.enabled) return new Map();
   const slots = new Map<string, string>();
   for (const provider of Object.keys(auth.byProvider)) {
-    if (auth.byProvider[provider] === "api_key" && catalogProviderProbeBaseUrl(provider)) {
+    const kind = auth.byProvider[provider];
+    const probeable =
+      (kind === "api_key" && Boolean(catalogProviderProbeBaseUrl(provider))) ||
+      (kind === "openai_compatible" && provider === OPENAI_COMPATIBLE_PROVIDER_ID);
+    if (probeable) {
       const id = auth.secretIdByProvider?.[provider];
       if (id) slots.set(id, provider);
     }
   }
   for (const [provider, models] of Object.entries(auth.byModel)) {
-    if (!catalogProviderProbeBaseUrl(provider)) continue;
+    const fixed = Boolean(catalogProviderProbeBaseUrl(provider));
+    const compatible = provider === OPENAI_COMPATIBLE_PROVIDER_ID;
+    if (!fixed && !compatible) continue;
     for (const [model, kind] of Object.entries(models ?? {})) {
       const id = auth.secretIdByModel?.[provider]?.[model];
-      if (kind === "api_key" && id) slots.set(id, provider);
+      const probeable = (kind === "api_key" && fixed) || (kind === "openai_compatible" && compatible);
+      if (probeable && id) slots.set(id, provider);
     }
   }
   const out = new Map<string, string[]>();
@@ -254,9 +319,17 @@ export async function providerLiveCatalogsForSpace(
   return out;
 }
 
-export const providerCatalogCache = new ProviderCatalogCache();
+export const providerCatalogCache = new ProviderCatalogCache({
+  ttlMs: 15 * 60_000,
+  failureTtlMs: 2 * 60_000,
+});
 
-/** Cache identity is the secret id plus a ciphertext hash; the key is decrypted only to probe. */
+function openAiCompatibleModelIds(secret: { kind?: string; enabledModelIds?: string[] } | undefined): string[] {
+  if (!secret || secret.kind !== "openai_compatible") return [];
+  return [...new Set((secret.enabledModelIds ?? []).map((id) => id.trim()).filter(Boolean))];
+}
+
+/** Cache identity is the secret id plus a ciphertext hash; secrets are decrypted only to probe. */
 function readSecretCatalog(
   cache: ProviderCatalogCache,
   secrets: Pick<SecretStore, "load">,
@@ -272,6 +345,19 @@ function readSecretCatalog(
         await readModelCredential(secrets, row.ciphertext, row.id, "probe"),
       );
       return secret.kind === "api_key" ? secret.key : undefined;
+    },
+    openAiCompatible: async () => {
+      const secret = parseModelSecret(
+        await readModelCredential(secrets, row.ciphertext, row.id, "probe"),
+      );
+      if (secret.kind !== "openai_compatible") return undefined;
+      return {
+        baseUrl: secret.baseUrl,
+        ...(secret.apiKey ? { apiKey: secret.apiKey } : {}),
+        ...(secret.headers ? { headers: secret.headers } : {}),
+        ...(secret.apiProtocol ? { apiProtocol: secret.apiProtocol } : {}),
+        enabledModelIds: openAiCompatibleModelIds(secret),
+      };
     },
   });
 }

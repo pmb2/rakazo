@@ -549,10 +549,15 @@ export const ModelSuggestionSchema = z.object({
   modelId: z.string(),
   label: z.string(),
   providerName: z.string().optional(),
-  reason: z.enum(["recent", "available"]),
+  reason: z.enum(["recent", "available", "new-aligned"]),
   recentRuns: z.number().int().min(0),
   successRatePct: z.number().min(0).max(100),
   lastUsedAt: z.string().nullable(),
+  status: z.enum(["available", "exhausted", "new", "unknown"]).optional(),
+  isNew: z.boolean().optional(),
+  recommended: z.boolean().optional(),
+  recommendedFrom: z.string().nullable().optional(),
+  recommendedReason: z.string().nullable().optional(),
 });
 export type ModelSuggestion = z.infer<typeof ModelSuggestionSchema>;
 
