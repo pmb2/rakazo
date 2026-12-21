@@ -23,7 +23,7 @@ describe("ui-appearance", () => {
 
   it("forwards the appearance preference to desktop when running inside the desktop shell", () => {
     const set = vi.fn(async () => undefined);
-    vi.stubGlobal("window", { rakazoDesktop: { appearance: { set } } });
+    vi.stubGlobal("window", { gbotDesktop: { appearance: { set } } });
     applyUiAppearance("dark", "light");
     expect(set).toHaveBeenCalledWith("dark");
   });

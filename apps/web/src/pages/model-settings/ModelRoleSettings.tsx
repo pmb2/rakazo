@@ -7,7 +7,7 @@ import type {
   ModelRoleSettings as ModelRoleSettingsValue,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   canMoveModelRoleRow,
   connectedBackupOptions,
@@ -17,7 +17,7 @@ import {
   modelRoleChoiceKey,
   modelSupportsRole,
   roleModelLabel,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   catalogEntryFor,
   connectionForModelChoice,
@@ -32,9 +32,9 @@ import {
   organizationChoiceKey,
   organizationModelRoleState,
   sameModelRoleChoice,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
+import { thinkingLevelLabel } from "@g-bot/i18n/thinking-level";
 import {
   Button,
   DropdownMenu,
@@ -46,7 +46,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { GripVertical, MoreHorizontal, Plus } from "lucide-react";
 import type { ReactNode } from "react";

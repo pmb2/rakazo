@@ -3,9 +3,9 @@ import {
   PAGE_WEB_APP_SPACE_PARAM,
   pageWebAppIconUrl,
   pageWebAppManifestUrl,
-} from "@rakazo/contracts";
-import { followStream, readWhenSpaceAvailable, signalSpaceAvailabilityChange } from "@rakazo/core";
-import { Button, SectionHeading } from "@rakazo/ui-web";
+} from "@g-bot/contracts";
+import { followStream, readWhenSpaceAvailable, signalSpaceAvailabilityChange } from "@g-bot/core";
+import { Button, SectionHeading } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
@@ -193,7 +193,7 @@ function PageApp({
 }
 
 /**
- * Points the document at this page's own manifest and icons in place of Rakazo's, so the browser
+ * Points the document at this page's own manifest and icons in place of GBot's, so the browser
  * installs the page rather than the whole app, and puts them back when the page closes.
  */
 function usePageAppHead(

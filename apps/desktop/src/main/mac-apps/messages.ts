@@ -1,4 +1,4 @@
-import { MacMessagesChat, MacMessagesOperation, MacMessagesResults } from "@rakazo/contracts";
+import { MacMessagesChat, MacMessagesOperation, MacMessagesResults } from "@g-bot/contracts";
 import { t } from "../i18n.js";
 import { reportDesktopError } from "../system/monitoring.js";
 import type { MacAppContext, MacAppHandler } from "./mac-apps.js";

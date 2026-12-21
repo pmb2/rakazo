@@ -1,5 +1,5 @@
-import type { DesktopSetup } from "@rakazo/contracts";
-import { NATIVE_DEVICE_HEADER } from "@rakazo/contracts";
+import type { DesktopSetup } from "@g-bot/contracts";
+import { NATIVE_DEVICE_HEADER } from "@g-bot/contracts";
 import type { Session } from "electron";
 import type { LocalSignup } from "../this-computer/local-signup.js";
 import { applyLocalSignup } from "../this-computer/local-signup.js";

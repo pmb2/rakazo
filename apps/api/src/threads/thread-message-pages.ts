@@ -1,5 +1,5 @@
-import type { MessageAuthor, ThreadMessage, ThreadMessagePage } from "@rakazo/contracts";
-import { MessageBlock as MessageBlockSchema, peerReceiptMarksUnread } from "@rakazo/contracts";
+import type { MessageAuthor, ThreadMessage, ThreadMessagePage } from "@g-bot/contracts";
+import { MessageBlock as MessageBlockSchema, peerReceiptMarksUnread } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   callIdFromClientNonce,
@@ -9,9 +9,9 @@ import {
   isPeerReplyBlock,
   peerReceiptHasFiles,
   visibleTranscriptBlock,
-} from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import { messageReplyPreview } from "@g-bot/core/message-quote";
+import type { PrismaClient } from "@g-bot/db";
 import {
   currentDbContext,
   loadMessageAuthors,
@@ -19,7 +19,7 @@ import {
   storedMessageBlocks,
   storedReplyQuotes,
   withoutPeerRunMessages,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 import { exportBatches } from "../http/export-budget.js";
 

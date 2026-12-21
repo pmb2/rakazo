@@ -1,8 +1,8 @@
-import { InfisicalSecretStore } from "@rakazo/adapters";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { DatabaseOutage } from "@rakazo/db";
-import { logSinkHealth } from "@rakazo/logging";
+import { InfisicalSecretStore } from "@g-bot/adapters";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
+import { DatabaseOutage } from "@g-bot/db";
+import { logSinkHealth } from "@g-bot/logging";
 import { describe, expect, it, vi } from "vitest";
 import { infisicalFake } from "../../../../packages/adapters/src/secrets/secret-store-fake.js";
 import {

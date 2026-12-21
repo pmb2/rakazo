@@ -3,10 +3,10 @@ import type {
   MessagingCapabilities,
   MessagingPlatformDescriptor,
   MessagingSurface,
-} from "@rakazo/adapter-kit";
-import { BOT_MESSAGE_MAX_HOPS, deadlineSignal, redactSecrets } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { BOT_MESSAGE_MAX_HOPS, deadlineSignal, redactSecrets } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { RunContext } from "../../runs/assembly/run-context.js";
 import type { ToolCall, ToolHandlers } from "../../runs/tools/run-tool-gate.js";
 import { MessagingSendError } from "../chat-sdk-surface.js";

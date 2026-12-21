@@ -6,8 +6,8 @@ import type {
   PortableFile,
   StreamedPortableFile,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { bestEffort } from "@g-bot/logging";
 import type { LocalAgentHomeStore } from "../storage/home.js";
 import { openContained } from "../storage/home-archive.js";
 import { WORKSPACE_SAVE_LIMITS } from "../storage/workspace-save-policy.js";

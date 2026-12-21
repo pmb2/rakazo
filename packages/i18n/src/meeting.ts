@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
-import type { Bot, MeetingPlatform, MeetingStatus } from "@rakazo/contracts";
-import type { MeetingCalendarAction } from "@rakazo/core";
-import { meetingPlatformNames } from "@rakazo/core";
+import type { Bot, MeetingPlatform, MeetingStatus } from "@g-bot/contracts";
+import type { MeetingCalendarAction } from "@g-bot/core";
+import { meetingPlatformNames } from "@g-bot/core";
 import {
   meetingCalendarActionMessages,
   meetingCalendarStatusMessage,
@@ -9,8 +9,8 @@ import {
 } from "./meeting-status.js";
 import { errorText } from "./user-error.js";
 
-export type { MeetingCalendarAction } from "@rakazo/core";
-export { meetingCalendarActions, transcriptTime } from "@rakazo/core";
+export type { MeetingCalendarAction } from "@g-bot/core";
+export { meetingCalendarActions, transcriptTime } from "@g-bot/core";
 
 export function meetingLinkNotice() {
   return i18n._({
@@ -19,7 +19,7 @@ export function meetingLinkNotice() {
 }
 
 export function meetingSetup(reason: "provider" | "space" | "calendar" | undefined) {
-  const guide = "https://rakazo.com/docs/self-host-meetings/";
+  const guide = "https://gbot.backus.agency/docs/self-host-meetings/";
   if (reason === "calendar") {
     return {
       title: i18n._({ id: "Auto-join calendar meetings" }),

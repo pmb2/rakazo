@@ -1,5 +1,5 @@
-import { extractForcedSkillName, routineSkillSnapshot } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { extractForcedSkillName, routineSkillSnapshot } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { ROUTINE_WATCH_NOTE_START } from "../../routines/routine-watch.prompt.js";
 import { listAgentSkillRecords } from "../../tools/skill-tools.js";
 

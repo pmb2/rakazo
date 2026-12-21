@@ -7,10 +7,10 @@ import type {
   ModelCatalogEntry,
   ReplyMode,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@rakazo/contracts";
-import { botModelKey, botModelState, composerDraftKey } from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@g-bot/contracts";
+import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@g-bot/contracts";
+import { botModelKey, botModelState, composerDraftKey } from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import {
   Button,
   DropdownMenu,
@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
   Input,
   SectionHeading,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronLeft, ChevronRight, MoreHorizontal, Plus, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";

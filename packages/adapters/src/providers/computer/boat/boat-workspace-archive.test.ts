@@ -15,8 +15,8 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
-import type { WorkspaceExportLimits } from "@rakazo/adapter-kit";
-import { SandboxUnresponsiveError } from "@rakazo/adapter-kit";
+import type { WorkspaceExportLimits } from "@g-bot/adapter-kit";
+import { SandboxUnresponsiveError } from "@g-bot/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   checkpointComputerWorkspace,
@@ -60,9 +60,9 @@ afterEach(async () => {
 });
 
 async function workspace() {
-  const dir = await mkdtemp(path.join(tmpdir(), "rakazo-boat-archive-"));
+  const dir = await mkdtemp(path.join(tmpdir(), "gbot-boat-archive-"));
   temporary.push(dir);
-  const home = path.join(dir, "rakazo-home");
+  const home = path.join(dir, "gbot-home");
   await mkdir(home);
   const put = async (name: string, content: string, mode = 0o644) => {
     const target = path.join(home, name);
@@ -282,7 +282,7 @@ describe.skipIf(!gnuTools)("Boat workspace archive script", () => {
     ]);
     // The script leaves only the archive, which the adapter removes after downloading it.
     expect(execFileSync("ls", ["-A", dir], { encoding: "utf8" }).split("\n").sort()).toEqual(
-      ["", "rakazo-home", "workspace.tar.gz"].sort(),
+      ["", "gbot-home", "workspace.tar.gz"].sort(),
     );
   });
 
@@ -370,7 +370,7 @@ describe.skipIf(!gnuTools)("Boat workspace archive script", () => {
     await rm(archive);
     expect(archiveScript(home, archive, { limits: { ...within, maxFiles: 1 } }).status).toBe(4);
     expect(archiveScript(home, archive, { limits: { ...within, maxBytes: 19 } }).status).toBe(5);
-    expect(execFileSync("ls", ["-A", dir], { encoding: "utf8" }).trim()).toBe("rakazo-home");
+    expect(execFileSync("ls", ["-A", dir], { encoding: "utf8" }).trim()).toBe("gbot-home");
   });
 
   it.skipIf(root)("fails on a file it cannot read instead of leaving it out", async () => {
@@ -460,7 +460,7 @@ describe.skipIf(process.platform === "win32")("Boat restore", () => {
       failInstall = false;
       await apply();
       expect(await readFile(saved, "utf8")).toBe("restored");
-      expect((await readdir(dir)).filter((name) => name.startsWith(".rakazo-"))).toEqual([]);
+      expect((await readdir(dir)).filter((name) => name.startsWith(".gbot-"))).toEqual([]);
     } finally {
       upload.mockRestore();
     }

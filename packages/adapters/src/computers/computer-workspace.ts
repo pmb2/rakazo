@@ -11,7 +11,7 @@ import type {
   StreamedPortableFile,
   WorkspaceDirectoryRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   SandboxRateLimitError,
   SandboxSnapshotPendingError,
@@ -19,13 +19,13 @@ import {
   SandboxUnresponsiveError,
   WorkspaceSaveFailedError,
   WorkspaceTooLargeError,
-} from "@rakazo/adapter-kit";
-import type { ComputerMode } from "@rakazo/contracts";
-import { browserProfilePathForScreen } from "@rakazo/core/node/desktop-runtime";
-import { parseScreenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { PrismaClient } from "@rakazo/db";
-import { assertLeaseHeld, LeaseHeldError, withLease } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import type { ComputerMode } from "@g-bot/contracts";
+import { browserProfilePathForScreen } from "@g-bot/core/node/desktop-runtime";
+import { parseScreenLeaseId } from "@g-bot/core/node/screen-lease";
+import type { PrismaClient } from "@g-bot/db";
+import { assertLeaseHeld, LeaseHeldError, withLease } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { createStagingDirectory, LocalAgentHomeStore } from "../storage/home.js";
 import { DEFAULT_HOME_ARCHIVE_LIMITS, packHome } from "../storage/home-archive.js";
 import { HomeSaveConflictError, ObjectAgentHomeStore } from "../storage/home-object-store.js";

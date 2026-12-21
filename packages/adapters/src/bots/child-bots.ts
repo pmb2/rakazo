@@ -4,23 +4,23 @@ import type {
   ComputerRef,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { isSandboxProviderOutage, routineJobKey, runJobKey } from "@rakazo/adapter-kit";
-import type { Actor, Bot, ComputerMode } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import { isSandboxProviderOutage, routineJobKey, runJobKey } from "@g-bot/adapter-kit";
+import type { Actor, Bot, ComputerMode } from "@g-bot/contracts";
 import {
   BOT_DESCRIPTION_MAX_LENGTH,
   BOT_INSTRUCTIONS_MAX_LENGTH,
   GROUP_MEMBER_MIN,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   ClientError,
   RELEASED_CONTROL,
   retry,
   stoppedComputer,
-} from "@rakazo/core";
-import { toolEffectIdempotencyKey } from "@rakazo/core/node/approval-effect-key";
-import type { Computer, Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import { toolEffectIdempotencyKey } from "@g-bot/core/node/approval-effect-key";
+import type { Computer, Prisma, PrismaClient } from "@g-bot/db";
 import {
   assertCanChangeBot,
   assertCanChangeLockedBot,
@@ -41,8 +41,8 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   teamComputerUserId,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import {
   checkpointAndStopComputer,
   isTeamBotFolderName,

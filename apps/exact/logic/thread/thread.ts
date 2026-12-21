@@ -1,16 +1,16 @@
-import type { MessageReaction, RpcOutput } from "@rakazo/contracts";
+import type { MessageReaction, RpcOutput } from "@g-bot/contracts";
 import {
   MAX_REPLY_QUOTES,
   MessageBlock,
   REPLY_QUOTE_COMMENT_MAX_LENGTH,
   truncateReplyQuote,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   importSetupStateInput,
   isImportSetupComplete,
   isImportSetupDone,
-} from "@rakazo/core/import-setup";
-import type { LiveThreadMessage, ThreadSnapshotEvent } from "@rakazo/core/live-thread";
+} from "@g-bot/core/import-setup";
+import type { LiveThreadMessage, ThreadSnapshotEvent } from "@g-bot/core/live-thread";
 import {
   appendNewerThreadPage,
   applyThreadSendReceipt,
@@ -23,15 +23,15 @@ import {
   recordThreadImageSkips,
   reduceThreadSnapshot,
   rememberTerminalRun,
-} from "@rakazo/core/live-thread";
-import { pageReply } from "@rakazo/core/page-links";
+} from "@g-bot/core/live-thread";
+import { pageReply } from "@g-bot/core/page-links";
 import {
   isPendingTakeoverComputer,
   isSecretAskBlock,
   MESSAGE_REACTIONS,
-} from "@rakazo/core/thread-cards";
-import { isRetiredImportSetup } from "@rakazo/core/tool-activity";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core/thread-cards";
+import { isRetiredImportSetup } from "@g-bot/core/tool-activity";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Overlay, Result, Sources, Store } from "../../app.contract.d.ts";
 import type { LiveEnd } from "../api/client.ts";
 import { ApiError, KEPT, Refusal, reply, rethrowBake, rpc, rpcStream } from "../api/client.ts";
@@ -352,7 +352,7 @@ export const threadSources: Pick<
         (entry) => entry.id === messageId,
       );
       if (!message) throw new Refusal("That passage can’t be quoted.");
-      const { deriveMessageQuote } = await import("@rakazo/core/message-quote");
+      const { deriveMessageQuote } = await import("@g-bot/core/message-quote");
       const blocks = message.blocks as MessageBlock[];
       const format = message.role === "user" ? "plain-text" : "markdown";
       const original = deriveMessageQuote(blocks, hint, format);

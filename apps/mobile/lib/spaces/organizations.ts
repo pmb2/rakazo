@@ -1,15 +1,15 @@
 import type { MenuAction } from "@expo/ui/community/menu";
 import { t } from "@lingui/core/macro";
-import type { OrganizationList } from "@rakazo/contracts";
+import type { OrganizationList } from "@g-bot/contracts";
 import {
   activeOrganizationForSpace,
   errorStatus,
   organizationLandingSpaceId,
   organizationOfSpace,
   refreshQueriesAfterSignal,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { tokens } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
+import { tokens } from "@g-bot/ui-tokens";
 import type { QueryFilters } from "@tanstack/react-query";
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";

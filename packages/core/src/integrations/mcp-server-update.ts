@@ -1,5 +1,5 @@
-import type { McpServer, McpServerAccountInput, McpServerConfigInput } from "@rakazo/contracts";
-import { McpToolNamesSchema } from "@rakazo/contracts";
+import type { McpServer, McpServerAccountInput, McpServerConfigInput } from "@g-bot/contracts";
+import { McpToolNamesSchema } from "@g-bot/contracts";
 import { appToolLabel } from "../messages/events.js";
 import type { AppPermissionTool } from "../runs/approval/approval-rule-settings.js";
 

@@ -6,7 +6,7 @@ import type {
   RoutineEventWhere,
   RoutineWatch,
   RoutineWatchInput,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   McpRoutineEventSchema,
   RESTOCK_VARIANT_MAX,
@@ -15,16 +15,16 @@ import {
   ROUTINE_WATCH_DEFAULT_MINUTES,
   RoutineWatchSchema,
   routineEventTriggers,
-} from "@rakazo/contracts";
-import type { RoutineDraft } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { RoutineDraft } from "@g-bot/core";
 import {
   draftFromRoutine,
   emptyRoutineDraft,
   routineEventTriggered,
   routineNeedsOneShotArm,
   wallClock,
-} from "@rakazo/core";
-import { buildRoutineEventFilters } from "@rakazo/core/routine-presets";
+} from "@g-bot/core";
+import { buildRoutineEventFilters } from "@g-bot/core/routine-presets";
 import { modelOptionKey } from "../models/model-catalog";
 
 /** Core's `ROUTINE_DEFAULT_NAME` and `ROUTINE_DEFAULT_PROMPT`, translated. */

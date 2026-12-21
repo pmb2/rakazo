@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CollectionField, CollectionRecord } from "@rakazo/contracts";
-import { collectionRecordTitle, formatFieldValue } from "@rakazo/core";
+import type { CollectionField, CollectionRecord } from "@g-bot/contracts";
+import { collectionRecordTitle, formatFieldValue } from "@g-bot/core";
 import {
   Empty,
   EmptyDescription,
@@ -8,11 +8,11 @@ import {
   EmptyMedia,
   EmptyTitle,
   useColumnDrag,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { SquareKanban } from "lucide-react";
 import { useId } from "react";
 
-const RECORD_DRAG_TYPE = "application/x-rakazo-collection-record";
+const RECORD_DRAG_TYPE = "application/x-gbot-collection-record";
 const UNASSIGNED_COLUMN = "__none__";
 
 export function CollectionBoardView({

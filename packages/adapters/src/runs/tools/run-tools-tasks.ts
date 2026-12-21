@@ -1,5 +1,5 @@
-import { redactSecrets, textEditsGiven } from "@rakazo/core";
-import { isPrivateBot, routineVisibleWhere } from "@rakazo/db";
+import { redactSecrets, textEditsGiven } from "@g-bot/core";
+import { isPrivateBot, routineVisibleWhere } from "@g-bot/db";
 import type { FleetCardSummary } from "../../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../../approvals/approval-ask.js";
 import { DEV_SANDBOX_TOOL } from "../../computers/dev-sandboxes/dev-sandbox.tool-definition.js";
@@ -331,7 +331,7 @@ export const taskTools: ToolHandlers = {
       },
       ctx.computer.available ? (found) => installSkillOnComputer(ctx, call, found) : undefined,
     );
-    if (skill.source !== "builtin" || skill.name !== "Rakazo") return skill;
+    if (skill.source !== "builtin" || skill.name !== "GBot") return skill;
     const kind = ctx.computer.kind;
     return {
       ...skill,

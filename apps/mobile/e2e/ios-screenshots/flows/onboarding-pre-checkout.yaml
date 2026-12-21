@@ -1,14 +1,14 @@
-appId: com.rakazo.app
+appId: com.gbot.app
 name: Onboarding pre-checkout
 ---
 - runFlow: ../subflows/launch-app.yaml
 - runFlow:
     when:
-      visible: "Sign in to Rakazo"
+      visible: "Sign in to GBot"
     commands:
       - tapOn: "Sign up"
 - extendedWaitUntil:
-    visible: "Sign up for Rakazo"
+    visible: "Sign up for GBot"
     timeout: 15000
 - waitForAnimationToEnd:
     timeout: 3000
@@ -17,14 +17,14 @@ name: Onboarding pre-checkout
 # Sign in as the freshly created un-onboarded account (bypasses email OTP verification).
 - tapOn: "Sign in"
 - extendedWaitUntil:
-    visible: "Sign in to Rakazo"
+    visible: "Sign in to GBot"
     timeout: 15000
 - tapOn: "Email"
-- inputText: ${RAKAZO_ONBOARDING_EMAIL}
-- tapOn: "Sign in to Rakazo"
+- inputText: ${GBOT_ONBOARDING_EMAIL}
+- tapOn: "Sign in to GBot"
 - tapOn: "Password"
-- inputText: ${RAKAZO_ONBOARDING_PASSWORD}
-- tapOn: "Sign in to Rakazo"
+- inputText: ${GBOT_ONBOARDING_PASSWORD}
+- tapOn: "Sign in to GBot"
 - tapOn: "Sign in"
 - tapOn:
     text: "Not Now"
@@ -63,7 +63,7 @@ name: Onboarding pre-checkout
 
 # One-question-per-screen survey
 - extendedWaitUntil:
-    visible: "How will you use Rakazo\\?"
+    visible: "How will you use GBot\\?"
     timeout: 10000
 - waitForAnimationToEnd:
     timeout: 2000
@@ -87,7 +87,7 @@ name: Onboarding pre-checkout
 - tapOn: "Continue"
 
 - extendedWaitUntil:
-    visible: "What do you most want Rakazo to help with\\?"
+    visible: "What do you most want GBot to help with\\?"
     timeout: 10000
 - waitForAnimationToEnd:
     timeout: 2000

@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -38,10 +38,10 @@ vi.mock("./recording-device", () => ({
 }));
 vi.mock("../platform/app-foreground", () => ({ useAppForeground: () => true }));
 vi.mock("../calls/call-session", () => ({ useCallActive: () => false }));
-vi.mock("@rakazo/contracts", () => ({ canLeaveMeeting: () => false }));
-vi.mock("@rakazo/core", () => ({ showCalendarStatusRetry: () => mocks.calendarRetry }));
+vi.mock("@g-bot/contracts", () => ({ canLeaveMeeting: () => false }));
+vi.mock("@g-bot/core", () => ({ showCalendarStatusRetry: () => mocks.calendarRetry }));
 vi.mock("../platform/open-url", () => ({ openExternalUrl: vi.fn() }));
-vi.mock("@rakazo/i18n/meeting", () => ({
+vi.mock("@g-bot/i18n/meeting", () => ({
   meetingSetup: () => ({
     title: "Join by link",
     description: "Setup needed",

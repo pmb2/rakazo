@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import type { Bot, ComputerStatus, Me, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import { THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@rakazo/contracts";
-import { deferred, flush as flushTimer } from "@rakazo/core/test-async";
+import type { Bot, ComputerStatus, Me, ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
+import { THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@g-bot/contracts";
+import { deferred, flush as flushTimer } from "@g-bot/core/test-async";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -980,7 +980,7 @@ describe("in the Point and Ask window", () => {
       sent: vi.fn(async () => undefined),
       close: vi.fn(async () => undefined),
     };
-    (window as { rakazoDesktop?: unknown }).rakazoDesktop = { pointAsk: bridge };
+    (window as { gbotDesktop?: unknown }).gbotDesktop = { pointAsk: bridge };
     act(() => root.unmount());
     root = createQueryRoot(document.createElement("div"));
     act(() => root.render(<Harness />));
@@ -989,7 +989,7 @@ describe("in the Point and Ask window", () => {
   }
 
   afterEach(() => {
-    delete (window as { rakazoDesktop?: unknown }).rakazoDesktop;
+    delete (window as { gbotDesktop?: unknown }).gbotDesktop;
   });
 
   it("sends each pick as its own source, the crop as an attachment of the same send", async () => {

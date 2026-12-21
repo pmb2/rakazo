@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { AdapterContext, ProductAnalytics, SecretStore } from "@rakazo/adapter-kit";
+import type { AdapterContext, ProductAnalytics, SecretStore } from "@g-bot/adapter-kit";
 import type {
   AnalyticsEvent,
   RoutineEmailSenders,
@@ -8,7 +8,7 @@ import type {
   RoutineEventTrigger,
   RoutineEventWhere,
   RoutineWatch,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   filtersForActiveTriggers,
   ROUTINE_EVENT_CONTAINS_MAX,
@@ -24,16 +24,16 @@ import {
   RoutineWatchSchema,
   routineEventTriggers,
   routineWatchNarrowable,
-} from "@rakazo/contracts";
-import type { RoutineEvent } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { RoutineEvent } from "@g-bot/core";
 import {
   messagingProviderName,
   messagingProviderNamed,
   quotedEventPhrases,
   routinesStartedBy,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { JsonColumnMismatchError, readJsonColumn, reportJsonColumnOnce } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { JsonColumnMismatchError, readJsonColumn, reportJsonColumnOnce } from "@g-bot/db";
 import { persistPreparedSecret } from "../secrets/secret-persistence.js";
 
 type RoutineCreated = Extract<AnalyticsEvent, { name: "routine_created" }>;

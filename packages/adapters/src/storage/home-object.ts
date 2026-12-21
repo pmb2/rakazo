@@ -4,10 +4,10 @@ import type {
   PortableFile,
   StreamedPortableFile,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import type { DataKey } from "@rakazo/db";
-import { ContentDecryptionError, openArtifact, sealArtifact } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import type { DataKey } from "@g-bot/db";
+import { ContentDecryptionError, openArtifact, sealArtifact } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { newRevision } from "./home.js";
 import type { HomeArchiveLimits } from "./home-archive.js";
 import {

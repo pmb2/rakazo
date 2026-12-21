@@ -1,4 +1,4 @@
-import { locationSecrets, redactSecrets, toolResultTaintsRun } from "@rakazo/core";
+import { locationSecrets, redactSecrets, toolResultTaintsRun } from "@g-bot/core";
 import { expect, it } from "vitest";
 
 it("hides shortened coordinates without hiding digits inside other numbers", () => {

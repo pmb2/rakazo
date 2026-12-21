@@ -6,8 +6,8 @@ import type {
   ComputerMode,
   ComputerSize,
   RpcOutput,
-} from "@rakazo/contracts";
-import { AWAKE_HOURS, COMPUTER_SIZE_SPECS, computerSizeUsageRate } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { AWAKE_HOURS, COMPUTER_SIZE_SPECS, computerSizeUsageRate } from "@g-bot/contracts";
 
 export function tierComputerDescription(offer: NonNullable<BillingStatus["byokTiers"]>[number]) {
   const { vcpus, memoryGb } = COMPUTER_SIZE_SPECS[offer.computerSize];

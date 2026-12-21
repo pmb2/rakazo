@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import type { LabFeature } from "@rakazo/contracts";
+import { useListSearch } from "@g-bot/chat-ui/hooks";
+import type { LabFeature } from "@g-bot/contracts";
 import { useEffect, useRef, useState } from "react";
 import { desktopBridge } from "../../lib/platform/desktop";
 import type { SettingsSection } from "../shell/shell-overlay-url";

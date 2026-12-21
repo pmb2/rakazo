@@ -13,7 +13,7 @@ import type {
   SandboxProvider,
   TransactionalEmailProvider,
   WebProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import type {
   ComposioProvider,
   ConnectorRegistry,
@@ -23,7 +23,7 @@ import type {
   RemoteConnectorDependencies,
   RunRuntimeEnv,
   UserDeviceGateway,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   CodexCatalogCache,
   closeServerFoundation,
@@ -65,13 +65,13 @@ import {
   UserDevices,
   verifyModelServesAgents,
   withHostComputerScreen,
-} from "@rakazo/adapters";
-import { createAuth, emailCopyAvailable, isBlockedAuthPath } from "@rakazo/auth";
-import type { ModelCredential } from "@rakazo/contracts";
-import { SERVER_BUILD_HEADER } from "@rakazo/contracts";
-import { settleWithTimeout } from "@rakazo/core";
-import { encryptionKeyWarning } from "@rakazo/core/node/secrets-guard";
-import type { Pool, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { createAuth, emailCopyAvailable, isBlockedAuthPath } from "@g-bot/auth";
+import type { ModelCredential } from "@g-bot/contracts";
+import { SERVER_BUILD_HEADER } from "@g-bot/contracts";
+import { settleWithTimeout } from "@g-bot/core";
+import { encryptionKeyWarning } from "@g-bot/core/node/secrets-guard";
+import type { Pool, PrismaClient } from "@g-bot/db";
 import {
   configureProviderTransactionPool,
   createBoardEvents,
@@ -80,17 +80,17 @@ import {
   databaseOutage,
   parsePositiveInteger,
   runAsSystem,
-} from "@rakazo/db";
-import type { Logger } from "@rakazo/logging";
+} from "@g-bot/db";
+import type { Logger } from "@g-bot/logging";
 import {
   bestEffort,
   createServiceLogger,
   getLogger,
   installLogger,
   SERVICE_NAMES,
-} from "@rakazo/logging";
-import { logRouteMiss, requestLogging } from "@rakazo/logging/hono";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@g-bot/logging";
+import { logRouteMiss, requestLogging } from "@g-bot/logging/hono";
+import { MarkdownMemoryStore } from "@g-bot/memory";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { finishStalledOrganizationDeletions } from "./account/account-deletion.js";
@@ -267,7 +267,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     : createDb(env.databaseUrl, {
         poolMax: poolMax + seatListener,
         idleTimeoutMillis: parsePositiveInteger(process.env.DB_POOL_IDLE_MS, 0),
-        applicationName: "rakazo-api",
+        applicationName: "gbot-api",
         keyProvider: contentKeyProviderFromEnv(),
         encryptContent: env.contentEncryption,
         onQuerySuccess: () => databaseOutage.querySucceeded(),
@@ -302,7 +302,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
   if (!inMemoryJobs && !created.pool) {
     ownedJobPool = createPool(env.databaseUrl, {
       poolMax: parsePositiveInteger(process.env.DB_POOL_MAX, 4) + seatListener,
-      applicationName: "rakazo-api-jobs",
+      applicationName: "gbot-api-jobs",
     });
   }
   const jobPool = inMemoryJobs ? undefined : (created.pool ?? ownedJobPool);
@@ -842,7 +842,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
       browserEgressEnabled,
       publishSpaceChange: events.publishSpaceChange,
       pairingSecret: createHmac("sha256", env.encryptionKey)
-        .update("rakazo:user-device-pair:v1")
+        .update("gbot:user-device-pair:v1")
         .digest("hex"),
       session: async (request) => {
         const found = await readSession(request);

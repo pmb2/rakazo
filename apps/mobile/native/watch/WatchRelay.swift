@@ -14,16 +14,16 @@ import WatchConnectivity
 @MainActor
 final class WatchRelay: NSObject, WCSessionDelegate {
   static let shared = WatchRelay()
-  private static let surfaceHeader = "x-rakazo-client-surface"
-  private static let unfiledCallsKey = "rakazo.watch_unfiled_calls"
-  private static let logger = Logger(subsystem: "com.rakazo.app", category: "WatchRelay")
+  private static let surfaceHeader = "x-gbot-client-surface"
+  private static let unfiledCallsKey = "gbot.watch_unfiled_calls"
+  private static let logger = Logger(subsystem: "com.gbot.app", category: "WatchRelay")
   private var scope: UUID?
   private var identityRevision = UUID()
   private var rosterRevision = UUID()
   private var sessionReady = true
   private var signedOut = false
   private var selectedSpace: String?
-  private var scopedSession: RakazoSession?
+  private var scopedSession: GBotSession?
   private var chats: [WatchChat] = []
   /// The picture avatars of the listed bots, for the face's sharper copies.
   private struct FaceSource {
@@ -74,7 +74,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
     // The relay lives for the process. Enqueue session changes in order without making
     // the React Native thread wait on the main queue.
     _ = NotificationCenter.default.addObserver(
-      forName: Notification.Name("RakazoWatchChatChanged"), object: nil, queue: nil
+      forName: Notification.Name("GBotWatchChatChanged"), object: nil, queue: nil
     ) { [weak self] notification in
       guard let kind = notification.object as? String, let change = Change(rawValue: kind)
       else { return }
@@ -122,7 +122,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   /// readable only while unlocked become readable after the first unlock. A new sign-in saves
   /// fresh items, so this runs again on every session change.
   private func keepSessionReadableWhileLocked() {
-    let keys = ["rakazo.session_token", "rakazo.api_base", "rakazo.space_id", "rakazo.server_headers"]
+    let keys = ["gbot.session_token", "gbot.api_base", "gbot.space_id", "gbot.server_headers"]
     for key in keys {
       for service in ["app:no-auth", "app"] {
         let query: [String: Any] = [
@@ -149,7 +149,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   }
 
   /// A fingerprint, so the watch can tell that the sign-in, server or Space changed.
-  private func callIdentity(_ session: RakazoSession, spaceId: String?) -> String {
+  private func callIdentity(_ session: GBotSession, spaceId: String?) -> String {
     let headers = session.headers.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
     let parts = [session.apiBase, session.token, spaceId ?? ""] + headers
     return SHA256.hash(data: Data(parts.joined(separator: "\n").utf8))
@@ -266,15 +266,15 @@ final class WatchRelay: NSObject, WCSessionDelegate {
 
   /// The same account on the same server. The Space the iPhone shows does not matter, since each
   /// chat names its own.
-  private func sameSession(_ first: RakazoSession, _ second: RakazoSession) -> Bool {
+  private func sameSession(_ first: GBotSession, _ second: GBotSession) -> Bool {
     first.apiBase == second.apiBase && first.token == second.token && first.headers == second.headers
   }
 
-  private func currentSession() throws -> RakazoSession {
+  private func currentSession() throws -> GBotSession {
     guard sessionReady else { throw WatchFailure.signIn }
-    let session: RakazoSession
+    let session: GBotSession
     do {
-      session = try RakazoSession.load()
+      session = try GBotSession.load()
     } catch MessageBotError.signedOut where !UIApplication.shared.isProtectedDataAvailable {
       // Before the first unlock after a restart, the Keychain stays closed.
       throw WatchFailure.unlockPhone
@@ -286,12 +286,12 @@ final class WatchRelay: NSObject, WCSessionDelegate {
     } else {
       spaceId = session.selectedSpaceId
     }
-    return RakazoSession(
+    return GBotSession(
       apiBase: session.apiBase, token: session.token, selectedSpaceId: spaceId,
       headers: session.headers.merging([Self.surfaceHeader: "watch"]) { _, surface in surface })
   }
 
-  private func verify(_ session: RakazoSession, revision: UUID) throws {
+  private func verify(_ session: GBotSession, revision: UUID) throws {
     guard revision == identityRevision, try sameSession(session, currentSession()) else {
       throw WatchFailure.reload
     }
@@ -519,7 +519,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   }
 
   /// Older watches omit the Space. Always route through the current account's roster.
-  private func roster(_ session: RakazoSession) async throws -> WatchSpace {
+  private func roster(_ session: GBotSession) async throws -> WatchSpace {
     if let selected = session.selectedSpaceId {
       do {
         return try await session.rpc("spaces/list", [:], spaceId: selected, timeout: 8)
@@ -540,7 +540,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   }
 
   /// Asks the server for what the watch opens live calls with; nil when the server takes none.
-  private func callAccess(_ session: RakazoSession) async throws -> WatchCallAccess? {
+  private func callAccess(_ session: GBotSession) async throws -> WatchCallAccess? {
     let spaceId = try await roster(session).current.id
     let (status, data) = try await session.post(
       "/api/voice/live/watch", [:], spaceId: spaceId, timeout: 8)
@@ -561,7 +561,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   ]
 
   private func readThread(
-    _ target: [String: String], session: RakazoSession, spaceId: String
+    _ target: [String: String], session: GBotSession, spaceId: String
   ) async throws -> WatchThread {
     do {
       return try await session.rpc("threads/get", target, spaceId: spaceId, timeout: 8)
@@ -594,7 +594,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   }
 
   /// Turns speech into text with the voice provider the account set up, as the app's dictation does.
-  private func transcribe(_ audio: Data, session: RakazoSession, spaceId: String) async throws -> String {
+  private func transcribe(_ audio: Data, session: GBotSession, spaceId: String) async throws -> String {
     var body: [String: Any] = ["audioBase64": audio.base64EncodedString(), "mimeType": "audio/m4a"]
     // Without a language the provider guesses one, and a short clip can come back in another.
     if let language = Locale.current.language.languageCode?.identifier { body["language"] = language }
@@ -647,7 +647,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   /// to the watch carries. A bot without one, as from an older server, shows as its color and first
   /// letter. The list waits for them a second at most; the rest come with a later one.
   private func loadDrawnAvatars(
-    of bots: [(bot: WatchSpace.Chat, spaceId: String)], session: RakazoSession
+    of bots: [(bot: WatchSpace.Chat, spaceId: String)], session: GBotSession
   ) async {
     try? await withThrowingTaskGroup(of: (id: String, source: Int, data: Data?)?.self) { group in
       var left = 0
@@ -748,7 +748,7 @@ final class WatchRelay: NSObject, WCSessionDelegate {
   }
 
   private func write(
-    _ procedure: String, _ input: [String: Any], session: RakazoSession, spaceId: String,
+    _ procedure: String, _ input: [String: Any], session: GBotSession, spaceId: String,
     failure: WatchFailure
   ) async throws {
     do {

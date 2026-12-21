@@ -1,7 +1,7 @@
-import type { RosterDropTarget } from "@rakazo/core/bot-sections";
-import { groupBotsForSidebar, reorderBotTo, resolveRosterDrop } from "@rakazo/core/bot-sections";
-import type { SnoozePreset } from "@rakazo/core/chat-snooze";
-import { chatSnoozed, SNOOZE_PRESETS, snoozePresetTime } from "@rakazo/core/chat-snooze";
+import type { RosterDropTarget } from "@g-bot/core/bot-sections";
+import { groupBotsForSidebar, reorderBotTo, resolveRosterDrop } from "@g-bot/core/bot-sections";
+import type { SnoozePreset } from "@g-bot/core/chat-snooze";
+import { chatSnoozed, SNOOZE_PRESETS, snoozePresetTime } from "@g-bot/core/chat-snooze";
 import type { Overlay, Result, Sources } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rethrowBake, rpc, serverBase } from "../api/client.ts";
 import { threadTarget, updateOpenGroup } from "../thread/thread-store.ts";

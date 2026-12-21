@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.rakazo/rakazo",
-  "title": "Rakazo",
-  "description": "Send tasks to your Rakazo bots, read their replies, and answer follow-up questions.",
+  "name": "com.gbot/gbot",
+  "title": "GBot",
+  "description": "Send tasks to your GBot bots, read their replies, and answer follow-up questions.",
   "repository": {
-    "url": "https://github.com/elie222/rakazo",
+    "url": "https://github.com/elie222/gbot",
     "source": "github"
   },
-  "websiteUrl": "https://rakazo.com/docs/mcp-server/",
+  "websiteUrl": "https://gbot.backus.agency/docs/mcp-server/",
   "version": "1.0.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://app.rakazo.com/api/mcp"
+      "url": "https://app.gbot.backus.agency/api/mcp"
     }
   ]
 }

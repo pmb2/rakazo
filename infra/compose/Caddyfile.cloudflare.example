@@ -28,7 +28,7 @@
 			request>headers>Proxy-Authorization delete
 			request>headers>Cookie delete
 			request>headers>Referer delete
-			request>headers>X-Rakazo-Egress-Host delete
+			request>headers>X-GBot-Egress-Host delete
 			resp_headers>Set-Cookie delete
 			# Native sign-in redirects carry the session cookie in the app callback URL.
 			resp_headers>Location delete
@@ -63,16 +63,16 @@
 	}
 }
 
-http://{$RAKAZO_HOST:app.example.com} {
+http://{$GBOT_HOST:app.example.com} {
 	import cloudflare_only
-	redir https://{$RAKAZO_HOST:app.example.com}{uri} 308
+	redir https://{$GBOT_HOST:app.example.com}{uri} 308
 }
 
 :80 {
 	abort
 }
 
-{$RAKAZO_HOST:app.example.com} {
+{$GBOT_HOST:app.example.com} {
 	import cloudflare_only
 	import access_log
 	encode zstd gzip

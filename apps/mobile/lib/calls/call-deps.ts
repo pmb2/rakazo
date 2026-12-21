@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import type { VoiceTiming } from "@rakazo/contracts";
+import type { VoiceTiming } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   abortableDelay,
@@ -11,8 +11,8 @@ import {
   retryDelayMs,
   speechFromBlocks,
   voiceTiming,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { Alert, Platform } from "react-native";
 import type { ApiRequestContext } from "../api/api";
 import { captureApiRequestContext, rpc } from "../api/api";
@@ -45,7 +45,7 @@ import { startMobileLiveVoiceSession } from "./live-voice-client";
 async function loadNativeLiveAudio(): Promise<NativeLiveAudioModule | null> {
   if (typeof WebSocket === "undefined") return null;
   const { requireOptionalNativeModule } = await import("expo-modules-core");
-  return requireOptionalNativeModule<NativeLiveAudioModule>("RakazoLiveAudio");
+  return requireOptionalNativeModule<NativeLiveAudioModule>("GBotLiveAudio");
 }
 
 /** A call that cannot reach the microphone or the server this many turns in a row hangs up. */

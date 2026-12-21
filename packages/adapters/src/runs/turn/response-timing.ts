@@ -1,4 +1,4 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
 
 export function responseTiming(startedAt: Date | null, now = Date.now) {
   const fields: Record<string, number> = {};

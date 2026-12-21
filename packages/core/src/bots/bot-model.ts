@@ -1,5 +1,5 @@
-import type { ModelCatalogEntry, ModelCredential, ThinkingLevel } from "@rakazo/contracts";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
+import type { ModelCatalogEntry, ModelCredential, ThinkingLevel } from "@g-bot/contracts";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@g-bot/contracts";
 import { modelMark } from "../models/model-marks.js";
 import type { ChatModelChoice, ConnectedModelChoice } from "../models/model-providers.js";
 import {

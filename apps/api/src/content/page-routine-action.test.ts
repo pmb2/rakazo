@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient, Routine } from "@rakazo/db";
-import { IsolationError } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient, Routine } from "@g-bot/db";
+import { IsolationError } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterContext } from "../routes/context.js";
 import { pageRoutineRevision, pageRoutineTarget } from "./page-routine-action.js";

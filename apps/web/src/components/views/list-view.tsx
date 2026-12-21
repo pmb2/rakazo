@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CollectionField, CollectionRecord } from "@rakazo/contracts";
-import { collectionRecordTitle, formatFieldValue } from "@rakazo/core";
-import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from "@rakazo/ui-web";
+import type { CollectionField, CollectionRecord } from "@g-bot/contracts";
+import { collectionRecordTitle, formatFieldValue } from "@g-bot/core";
+import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from "@g-bot/ui-web";
 import { List } from "lucide-react";
 import type { ReactNode } from "react";
 

@@ -1,13 +1,13 @@
-import type { ComputerSize, ComputerSizeSetting } from "@rakazo/contracts";
-import { computerSizeUsageRate } from "@rakazo/contracts/billing";
+import type { ComputerSize, ComputerSizeSetting } from "@g-bot/contracts";
+import { computerSizeUsageRate } from "@g-bot/contracts/billing";
 import {
   ComputerSizeSchema,
   computerSizeOptions,
   pickComputerSize,
   SAME_AS_ACCOUNT_SIZE,
-} from "@rakazo/contracts/computer";
-import type { UserDeviceRequest } from "@rakazo/core/user-device-client";
-import { listUserDevicesWith, removeUserDeviceWith } from "@rakazo/core/user-device-client";
+} from "@g-bot/contracts/computer";
+import type { UserDeviceRequest } from "@g-bot/core/user-device-client";
+import { listUserDevicesWith, removeUserDeviceWith } from "@g-bot/core/user-device-client";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { accountRequest, reply, rpc } from "../api/client.ts";
 

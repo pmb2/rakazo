@@ -1,16 +1,16 @@
-appId: com.rakazo.app
+appId: com.gbot.app
 ---
 # Restart without clearing app data, so a dev client's bundler URL stays put.
 - launchApp:
     stopApp: true
 - extendedWaitUntil:
-    visible: "Account|Settings|Sign up for Rakazo|Sign in to Rakazo"
+    visible: "Account|Settings|Sign up for GBot|Sign in to GBot"
     timeout: 40000
 - runFlow:
     when:
       visible: "Account|Settings"
     commands:
-      - openLink: "rakazo:///account"
+      - openLink: "gbot:///account"
       - scrollUntilVisible:
           element: "Sign out"
           direction: DOWN
@@ -18,5 +18,5 @@ appId: com.rakazo.app
           timeout: 30000
       - tapOn: "Sign out"
 - extendedWaitUntil:
-    visible: "Sign up for Rakazo|Sign in to Rakazo"
+    visible: "Sign up for GBot|Sign in to GBot"
     timeout: 20000

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Bot } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { Bot } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import type { ReactNode } from "react";
 import { act, Suspense } from "react";
 import { createRoot } from "react-dom/client";
@@ -14,7 +14,7 @@ import { rpc } from "../../lib/query/rpc";
 import { SpaceRpcProvider } from "../../lib/query/space-rpc";
 import { IncomingCall } from "./IncomingCall";
 
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@g-bot/ui-web", () => ({
   BotAvatar: () => null,
   defaultBotAvatarValue: () => "",
   Button: ({ children, ...props }: { children: ReactNode }) => (

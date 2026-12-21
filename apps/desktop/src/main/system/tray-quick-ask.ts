@@ -1,9 +1,9 @@
 import { release } from "node:os";
 import path from "node:path";
-import type { DesktopRecentBot } from "@rakazo/contracts";
-import { DESKTOP_RECENT_BOTS_LIMIT } from "@rakazo/contracts";
-import { isBotChatRouteId, isReservedAppSegment } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { DesktopRecentBot } from "@g-bot/contracts";
+import { DESKTOP_RECENT_BOTS_LIMIT } from "@g-bot/contracts";
+import { isBotChatRouteId, isReservedAppSegment } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import type { BrowserWindow, MenuItemConstructorOptions, WebContents } from "electron";
 import { app, Menu, nativeImage, Tray } from "electron";
 import { desktop } from "../desktop-state.js";
@@ -186,7 +186,7 @@ export function registerDesktopTrayQuickAsk(
               : []),
           ]
         : []),
-      { label: t("Open Rakazo"), click: () => reveal(false) },
+      { label: t("Open GBot"), click: () => reveal(false) },
       ...(isMac
         ? [
             {
@@ -304,7 +304,7 @@ export function registerDesktopTrayQuickAsk(
           tray?.destroy();
           tray = undefined;
         });
-        tray.setToolTip("Rakazo");
+        tray.setToolTip("GBot");
         if (isMac) updateUnreadTitle();
         refreshMenu();
       })(),

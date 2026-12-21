@@ -1,4 +1,4 @@
-import type { ThreadSnapshot } from "@rakazo/contracts";
+import type { ThreadSnapshot } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   BACKGROUND_HELPER_TRIGGER,
@@ -6,15 +6,15 @@ import {
   groupRunHeadline,
   projectMessages,
   runFailureError,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   botRunStatuses,
   isPrivateBot,
   memberComputerScopeKey,
   Prisma,
   spaceIsShared,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { resolveComputerWork, toComputerStatus } from "../computers/computer-status.js";
 import { THREAD_INITIAL_PAGE_SIZE } from "../routes/shared.js";
 import { loadMessagePage } from "./thread-message-pages.js";

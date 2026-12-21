@@ -2,9 +2,9 @@
 
 import { i18n } from "@lingui/core";
 import { ORPCError } from "@orpc/client";
-import type { BillingStatus } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { toast } from "@rakazo/ui-web";
+import type { BillingStatus } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
+import { toast } from "@g-bot/ui-web";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -32,7 +32,7 @@ vi.mock("../account/AccountMenu", () => ({
     return <div data-testid="account-menu" />;
   },
 }));
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@g-bot/ui-web", () => {
   const Button = ({
     variant: _variant,
     size: _size,

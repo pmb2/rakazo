@@ -1,4 +1,4 @@
-import { notificationAvatarSource } from "@rakazo/core";
+import { notificationAvatarSource } from "@g-bot/core";
 import { expect, it, vi } from "vitest";
 import { notificationIdentity } from "./notification-identity.js";
 
@@ -7,7 +7,7 @@ const MAX_AVATAR_BYTES = 1050;
 
 it.each([
   { style: "organic", avatarSet: "organic", color: "#14b8a6" },
-  { style: "logo", avatarSet: "rakazo", color: "#14b8a6" },
+  { style: "logo", avatarSet: "gbot", color: "#14b8a6" },
   { style: "shape", avatarSet: null, color: "#8B5CF6::shape_3" },
   { style: "dark shape", avatarSet: null, color: "#111827::shape_5" },
 ])(
@@ -39,7 +39,7 @@ it.each([
   { style: "organic", avatarSet: "organic", color: "#FF5EB1", same: false },
   { style: "shape", avatarSet: null, color: "#8B5CF6::shape_3", same: false },
   // Dark eyes read on this body, on any page.
-  { style: "logo", avatarSet: "rakazo", color: "#14b8a6", same: true },
+  { style: "logo", avatarSet: "gbot", color: "#14b8a6", same: true },
 ])("draws the $style eyes for the page behind them", async ({ avatarSet, color, same }) => {
   const bot = { id: "agent-page", name: "Ada", color, avatarSet };
   const push = await notificationIdentity(bot);

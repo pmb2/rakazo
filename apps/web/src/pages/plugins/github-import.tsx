@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import { BUILD_A_PLUGIN_DOCS_URL } from "@rakazo/core";
-import { Button, Field, FieldDescription, FieldLabel, Input } from "@rakazo/ui-web";
+import { BUILD_A_PLUGIN_DOCS_URL } from "@g-bot/core";
+import { Button, Field, FieldDescription, FieldLabel, Input } from "@g-bot/ui-web";
 import type { PluginSelection } from "../../components/integrations/plugin-marketplace";
 import { ViewTitle } from "./parts";
 

@@ -5,8 +5,8 @@ import {
   SandboxRateLimitError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import { parseRetryAfter, readErrorTextWithin, redactSecrets } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { parseRetryAfter, readErrorTextWithin, redactSecrets } from "@g-bot/core";
 
 const MAX_BOAT_ERROR_RESPONSE_BYTES = 16 * 1024;
 const BOAT_ERROR_RESPONSE_TIMEOUT_MS = 2_000;

@@ -7,13 +7,13 @@ import type {
   ThinkingLevelMap,
 } from "@earendil-works/pi-ai";
 import { clampThinkingLevel } from "@earendil-works/pi-ai";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
 import {
   canonicalPiProviderId,
   DEFAULT_MODEL_CONTEXT_WINDOW,
   DEFAULT_THINKING_LEVEL,
   usableModelId,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { DEFAULT_OPENROUTER_MODEL_ID } from "../../models/deployment-model.js";
 import { withDataRetention } from "../../models/endpoints/data-retention.js";
 import { withVertexRouting } from "../../models/endpoints/google-vertex-routing.js";

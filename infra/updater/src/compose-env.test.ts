@@ -52,8 +52,8 @@ const NOT_PASSED: Record<string, string> = {
   DEMO_ACCOUNT_PASSWORD: "publishes a shared login; only throwaway pull request previews set it",
   PM2_HOME: "restart-supervisor detection for PM2 hosts; Compose restarts containers",
   INVOCATION_ID: "restart-supervisor detection for systemd hosts; Compose restarts containers",
-  RAKAZO_ALLOW_DEV_SECRETS: "development-only escape hatch for placeholder secrets",
-  RAKAZO_CLAUDE_CODE_SETUP_TOKEN:
+  GBOT_ALLOW_DEV_SECRETS: "development-only escape hatch for placeholder secrets",
+  GBOT_CLAUDE_CODE_SETUP_TOKEN:
     "the Claude Code CLI runs only from a source checkout; the images do not include it",
   EMAIL_EMULATOR: "ignored when NODE_ENV=production",
   BILLING_EMULATOR: "ignored when NODE_ENV=production",
@@ -68,13 +68,13 @@ const NOT_PASSED: Record<string, string> = {
   CLOUDFLARE_ACCOUNT_ID: "written into Pi's environment from stored gateway settings",
   CLOUDFLARE_GATEWAY_ID: "written into Pi's environment from stored gateway settings",
   COMPOSE_PROJECT_NAME: "read by the updater sidecar, which has its own environment",
-  RAKAZO_COMPOSE_PROJECT_NAME: "read by the updater sidecar, which has its own environment",
-  RAKAZO_COMPUTER_PROXY_CONFIG: "built by the API and passed only to the computer prepare command",
-  RAKAZO_IMAGE_TAG: "read by deployment tooling and the updater sidecar, not app processes",
-  RAKAZO_DEPLOYED_MIGRATIONS: "passed only to the migration CLI by the deploy script and updater",
-  RAKAZO_IMAGE_TAG_PREVIOUS: "read by the updater sidecar, which has its own environment",
-  RAKAZO_DB_PACKAGE_DIR: "passed only to the migration CLI by the desktop app's native stack",
-  RAKAZO_ENV_FILE: "set by the desktop app's native stack so no stray .env is read",
+  GBOT_COMPOSE_PROJECT_NAME: "read by the updater sidecar, which has its own environment",
+  GBOT_COMPUTER_PROXY_CONFIG: "built by the API and passed only to the computer prepare command",
+  GBOT_IMAGE_TAG: "read by deployment tooling and the updater sidecar, not app processes",
+  GBOT_DEPLOYED_MIGRATIONS: "passed only to the migration CLI by the deploy script and updater",
+  GBOT_IMAGE_TAG_PREVIOUS: "read by the updater sidecar, which has its own environment",
+  GBOT_DB_PACKAGE_DIR: "passed only to the migration CLI by the desktop app's native stack",
+  GBOT_ENV_FILE: "set by the desktop app's native stack so no stray .env is read",
   PROTECTED_BROWSER_IMAGE: PROTECTED_BROWSER_HOST,
   PROTECTED_BROWSER_SECCOMP_PROFILE: PROTECTED_BROWSER_HOST,
   LOCAL_VM_CLI: LOCAL_VM,
@@ -112,8 +112,8 @@ const INDIRECT = {
     "SANDBOX_SUPERVISOR_TOKEN",
     "MEETING_SIGNING_KEY",
     // pi-local-provider.ts reads these through a small helper.
-    "RAKAZO_LOCAL_CONTEXT_WINDOW",
-    "RAKAZO_LOCAL_MAX_TOKENS",
+    "GBOT_LOCAL_CONTEXT_WINDOW",
+    "GBOT_LOCAL_MAX_TOKENS",
     // The OTLP exporter reads its standard settings itself.
     "OTEL_EXPORTER_OTLP_HEADERS",
     "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
@@ -291,18 +291,18 @@ describe("api and worker environment allowlists", () => {
         "BETTER_AUTH_SECRET",
         "OIDC_CLIENT_SECRET",
         "SCREEN_PROXY_SECRET",
-        "RAKAZO_UPDATER_TOKEN",
+        "GBOT_UPDATER_TOKEN",
         "STRIPE_SECRET_KEY",
         "POSTGRES_PASSWORD",
       ]) {
         expect(worker).not.toHaveProperty(key);
       }
-      expect(stackEnvironment(files, "api").RAKAZO_UPDATER_TOKEN).toBe(
+      expect(stackEnvironment(files, "api").GBOT_UPDATER_TOKEN).toBe(
         files.includes("docker-compose.images.yml")
           ? // biome-ignore lint/suspicious/noTemplateCurlyInString: this is the literal Compose expression
-            "${RAKAZO_UPDATER_TOKEN:-}"
+            "${GBOT_UPDATER_TOKEN:-}"
           : // biome-ignore lint/suspicious/noTemplateCurlyInString: this is the literal Compose expression
-            "${RAKAZO_UPDATER_URL:+${RAKAZO_UPDATER_TOKEN:-}}",
+            "${GBOT_UPDATER_URL:+${GBOT_UPDATER_TOKEN:-}}",
       );
       // The database password reaches both processes only inside DATABASE_URL.
       expect(stackEnvironment(files, "api")).not.toHaveProperty("POSTGRES_PASSWORD");
@@ -311,7 +311,7 @@ describe("api and worker environment allowlists", () => {
       expect(Object.keys(stackEnvironment(files, "migrate")).sort()).toEqual([
         "DATABASE_MIGRATION_URL",
         "DATABASE_URL",
-        "RAKAZO_DEPLOYED_MIGRATIONS",
+        "GBOT_DEPLOYED_MIGRATIONS",
       ]);
     },
   );

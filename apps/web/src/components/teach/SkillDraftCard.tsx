@@ -1,8 +1,8 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import type { SkillPlaybook } from "@rakazo/contracts";
-import { formatSkillRunPrompt } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { Button, Field, FieldGroup, FieldLabel, Input, Textarea } from "@rakazo/ui-web";
+import type { SkillPlaybook } from "@g-bot/contracts";
+import { formatSkillRunPrompt } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
+import { Button, Field, FieldGroup, FieldLabel, Input, Textarea } from "@g-bot/ui-web";
 import { useEffect, useId, useRef, useState } from "react";
 import { useSpaceRpc } from "../../lib/query/space-rpc";
 import { errorText } from "../../lib/query/user-error";

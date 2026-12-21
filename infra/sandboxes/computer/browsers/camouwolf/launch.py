@@ -1,4 +1,4 @@
-"""Expose Camouwolf as a Chromium executable on Rakazo's existing display."""
+"""Expose Camouwolf as a Chromium executable on GBot's existing display."""
 
 import json
 import os
@@ -25,7 +25,7 @@ def remember_profile(directory):
     # A standalone launch may change the bundled browser's profile without
     # going through screen readiness. Prefer its latest recorded directory.
     directory.mkdir(parents=True, exist_ok=True)
-    marker = directory / ".rakazo-return-profile"
+    marker = directory / ".gbot-return-profile"
     try:
         state = json.loads((directory / "Local State").read_text())
         name = state["profile"]["last_used"]
@@ -58,7 +58,7 @@ options["env"]["LANGUAGE"] = language
 binary = options["executable_path"]
 # Keep the same X11 instance name that the desktop uses to focus Chromium.
 options["env"]["CHROME_DESKTOP"] = "chromium.desktop"
-# Rakazo maximizes the browser on its assigned screen.
+# GBot maximizes the browser on its assigned screen.
 args = [
     arg for arg in options["args"]
     if not arg.startswith(("--window-size=", "--window-position=", "--accept-lang=", "--lang="))

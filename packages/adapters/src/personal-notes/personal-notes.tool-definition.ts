@@ -1,5 +1,5 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { NotesActions } from "@rakazo/contracts";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import { NotesActions } from "@g-bot/contracts";
 import * as z from "zod";
 
 const descriptions: Record<keyof typeof NotesActions, string> = {

@@ -1,9 +1,9 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import type { Bot, ComputerReleaseReason, ComputerStatus, TaughtSkill } from "@rakazo/contracts";
-import { computerPreviewPlaceholder } from "@rakazo/i18n/computer-preview";
-import { computerLabel } from "@rakazo/i18n/computer-usage";
-import { BotAvatar, Button } from "@rakazo/ui-web";
+import type { Bot, ComputerReleaseReason, ComputerStatus, TaughtSkill } from "@g-bot/contracts";
+import { computerPreviewPlaceholder } from "@g-bot/i18n/computer-preview";
+import { computerLabel } from "@g-bot/i18n/computer-usage";
+import { BotAvatar, Button } from "@g-bot/ui-web";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { ComputerRestartButton } from "../../../components/computers/ComputerRestartButton";

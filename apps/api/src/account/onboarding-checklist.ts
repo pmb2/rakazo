@@ -1,9 +1,9 @@
-import type { Actor, OnboardingChecklist, OnboardingChecklistStepId } from "@rakazo/contracts";
+import type { Actor, OnboardingChecklist, OnboardingChecklistStepId } from "@g-bot/contracts";
 import {
   ONBOARDING_CHECKLIST_REWARD_CENTS,
   ONBOARDING_CHECKLIST_STEP_IDS,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   connectionIn,
   grantOnboardingReward,
@@ -11,8 +11,8 @@ import {
   mcpServerIn,
   onboardingRewardSource,
   personalOrOrganizationItemIn,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { RouterDeps } from "../router.js";
 
 const ONBOARDING_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;

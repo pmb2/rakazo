@@ -3,8 +3,8 @@ import type {
   ConnectorCatalogItem,
   ManagedConnectorProvider,
   ToolSearchHit,
-} from "@rakazo/adapter-kit";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { bestEffort } from "@g-bot/logging";
 import { appendPresetsOutsideCatalog } from "../../integrations/connect-app.js";
 import type { ToolSearchSource } from "./tool-search.js";
 

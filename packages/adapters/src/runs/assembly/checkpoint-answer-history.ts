@@ -1,7 +1,7 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { isQuestionAskBlock, resolveAskChoice } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { readMessageBlocks, storedMessageBlocks } from "@rakazo/db";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { isQuestionAskBlock, resolveAskChoice } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { readMessageBlocks, storedMessageBlocks } from "@g-bot/db";
 import { neutralizeSpeakerLabels } from "../../runtime/context/history-speakers.js";
 import { messageToAgentHistoryText } from "./reply-context.js";
 

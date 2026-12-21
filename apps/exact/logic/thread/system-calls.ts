@@ -1,4 +1,4 @@
-import { callIsRinging } from "@rakazo/core/call-client";
+import { callIsRinging } from "@g-bot/core/call-client";
 import * as z from "zod";
 import type { Sources } from "../../app.contract.d.ts";
 import { KEPT, reply, rpc } from "../api/client.ts";

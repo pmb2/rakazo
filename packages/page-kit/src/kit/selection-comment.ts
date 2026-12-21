@@ -1,5 +1,5 @@
-import type { PageSectionAnchor } from "@rakazo/contracts";
-import { selectionPlacement } from "@rakazo/core/page-review";
+import type { PageSectionAnchor } from "@g-bot/contracts";
+import { selectionPlacement } from "@g-bot/core/page-review";
 
 export function installSelectionComment(
   host: HTMLElement,
@@ -71,7 +71,7 @@ export function installSelectionComment(
         anchor = target;
     }
     window.parent.postMessage(
-      { type: "rakazo-page:comment", text, ...(anchor ?? { section: text.slice(0, 200) }) },
+      { type: "gbot-page:comment", text, ...(anchor ?? { section: text.slice(0, 200) }) },
       "*",
     );
     window.getSelection()?.removeAllRanges();

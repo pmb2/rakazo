@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { ComputerMode, ComputerReleaseReason } from "@rakazo/contracts";
-import { isComputerAllowanceUsed } from "@rakazo/contracts";
-import type { ScreenPageState } from "@rakazo/core";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { ComputerMode, ComputerReleaseReason } from "@g-bot/contracts";
+import { isComputerAllowanceUsed } from "@g-bot/contracts";
+import type { ScreenPageState } from "@g-bot/core";
 import {
   COMPUTER_CONTROL_HEARTBEAT_MS,
   COMPUTER_HEARTBEAT_MS,
@@ -12,9 +12,9 @@ import {
   isRetryableError,
   screenProbeUrl,
   waitForScreenPage,
-} from "@rakazo/core";
-import { backupLimitNotice, computerPreviewPlaceholder } from "@rakazo/i18n/computer-preview";
-import { computerLabel } from "@rakazo/i18n/computer-usage";
+} from "@g-bot/core";
+import { backupLimitNotice, computerPreviewPlaceholder } from "@g-bot/i18n/computer-preview";
+import { computerLabel } from "@g-bot/i18n/computer-usage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -896,7 +896,7 @@ function ScreenWebView({
           sourceUrl.current,
           loadedPageUrl.current,
         );
-        if (trusted && interactive && event.nativeEvent.data === '{"rakazoScreen":"input"}') {
+        if (trusted && interactive && event.nativeEvent.data === '{"gbotScreen":"input"}') {
           onInput?.();
           return;
         }

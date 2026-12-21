@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { UserDeviceSummary } from "@rakazo/contracts";
+import type { UserDeviceSummary } from "@g-bot/contracts";
 import { useState } from "react";
 import { Alert, RefreshControl, StyleSheet, Text } from "react-native";
 import { ComputerSizeRow, computerSizeRead } from "../../components/computers/computer-size-row";

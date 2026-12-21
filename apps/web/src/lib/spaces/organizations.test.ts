@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { QueryObserver } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { queryClient, spaceQueries } from "../query/query";
@@ -130,7 +130,7 @@ describe("leaving an organization", () => {
     expect(queryClient.getQueryData(spaceQueries("user-1", "home").me.queryKey())).toEqual({
       spaceId: "home",
     });
-    expect(items.has("rakazo:org-spaces")).toBe(false);
+    expect(items.has("gbot:org-spaces")).toBe(false);
   });
 });
 

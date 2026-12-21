@@ -3,8 +3,8 @@ import {
   integrationSummary,
   inventoryNote,
   inventoryUnavailable,
-} from "@rakazo/i18n/integration-summary";
-import { Spinner } from "@rakazo/ui-web";
+} from "@g-bot/i18n/integration-summary";
+import { Spinner } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Notice } from "../../components/Notice";
 import { SettingsPageHeader } from "../../components/settings/SettingsPageHeader";

@@ -1,8 +1,8 @@
-import type { CloudAccountProvider } from "@rakazo/adapters";
-import { cloudAccountProviders, isRecommendedCatalogModel } from "@rakazo/adapters";
-import type { Actor, CloudAccount, CloudAccountConnect } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { deploymentModelChangesScope } from "@rakazo/db";
+import type { CloudAccountProvider } from "@g-bot/adapters";
+import { cloudAccountProviders, isRecommendedCatalogModel } from "@g-bot/adapters";
+import type { Actor, CloudAccount, CloudAccountConnect } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { deploymentModelChangesScope } from "@g-bot/db";
 import {
   getComputerProviderSettings,
   updateComputerProviderSettings,

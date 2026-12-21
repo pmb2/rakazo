@@ -16,7 +16,7 @@ export function transcribeLive(language: unknown, audio: unknown): Promise<strin
   const helper = path.join(
     app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), "build"),
     "speech",
-    "rakazo-speech",
+    "gbot-speech",
   );
   return new Promise((resolve) => {
     const child = execFile(

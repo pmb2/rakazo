@@ -2,13 +2,13 @@ import { isIP } from "node:net";
 import {
   BOT_MCP_ISSUER_METADATA_PATH,
   BOT_MCP_RESOURCE_METADATA_PATH,
-} from "@rakazo/contracts/mcp-paths";
+} from "@g-bot/contracts/mcp-paths";
 import {
   BROWSER_EGRESS_BROWSER_PATH,
   BROWSER_EGRESS_DESKTOP_PATH,
   USER_DEVICE_CONNECT_PATH,
-} from "@rakazo/contracts/user-devices";
-import { VOICE_LIVE_WS_PATH } from "@rakazo/contracts/voice-live";
+} from "@g-bot/contracts/user-devices";
+import { VOICE_LIVE_WS_PATH } from "@g-bot/contracts/voice-live";
 import type { ProxyOptions } from "vite";
 import { appendForwardedFor } from "./forwarded-for.js";
 

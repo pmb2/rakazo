@@ -2,9 +2,9 @@ import type {
   AdapterContext,
   ConnectorCatalogItem,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
-import type { McpSourcePreset } from "@rakazo/contracts";
-import { spaceToolKey } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { McpSourcePreset } from "@g-bot/contracts";
+import { spaceToolKey } from "@g-bot/contracts";
 import {
   appConnectCard,
   MCP_PRESET_CONNECTOR_ID,
@@ -14,8 +14,8 @@ import {
   mcpPresetClientRequirement,
   normalizeMcpEndpoint,
   presetsOutsideCatalog,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   allowedCapabilityInstallWhere,
   appendEventInTransaction,
@@ -28,8 +28,8 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   ToolNotAllowedError,
   usableMcpServerIn,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { loadOrganizationReconnectCheck } from "./connection-context.js";
 import { DEFAULT_CONNECTOR_ID } from "./connector-registry.js";
 

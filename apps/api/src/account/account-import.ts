@@ -5,21 +5,21 @@ import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createInterface } from "node:readline";
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@g-bot/adapter-kit";
 import {
   carriedBotModelPin,
   carriedRoutineModelPin,
   resolveBotWorkspacePath,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   AccountExportManifest,
   AccountExportRecord,
   AccountImportResult,
   Actor,
-} from "@rakazo/contracts";
-import { resolveBotAvatarSet } from "@rakazo/contracts";
-import { organicAvatarFamily, STOPPED_HELPER_RESULT } from "@rakazo/core";
-import { restoredAvatarColor } from "@rakazo/core/illustrated-avatar";
+} from "@g-bot/contracts";
+import { resolveBotAvatarSet } from "@g-bot/contracts";
+import { organicAvatarFamily, STOPPED_HELPER_RESULT } from "@g-bot/core";
+import { restoredAvatarColor } from "@g-bot/core/illustrated-avatar";
 import {
   createRepos,
   createSpaceForMember,
@@ -29,11 +29,11 @@ import {
   runAsSystem,
   runAsTenant,
   SpaceLimitError,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { pageViewerCode } from "@rakazo/page-kit/compile";
-import { isPageIcon } from "@rakazo/page-kit/icon-names";
-import { checkPageSource, pageAbilities } from "@rakazo/page-kit/validate";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
+import { pageViewerCode } from "@g-bot/page-kit/compile";
+import { isPageIcon } from "@g-bot/page-kit/icon-names";
+import { checkPageSource, pageAbilities } from "@g-bot/page-kit/validate";
 import type { SpaceDeletionDeps } from "../spaces/space-deletion.js";
 import { deleteSpaceWithContent } from "../spaces/space-deletion.js";
 import { isAccountHomePath } from "./account-home-path.js";
@@ -328,7 +328,7 @@ class AccountImporter implements ArchiveSink {
       }
     });
     this.created.push({ ...created, sourceId: space.id });
-    const tempDir = await mkdtemp(path.join(tmpdir(), "rakazo-account-import-"));
+    const tempDir = await mkdtemp(path.join(tmpdir(), "gbot-account-import-"));
     return new SpaceImport(space.id, { ...this.actor, spaceId: created.id }, tempDir);
   }
 

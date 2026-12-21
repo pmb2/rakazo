@@ -1,6 +1,6 @@
-import type { MessagingOutboundStatus } from "@rakazo/adapter-kit";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { isUniqueViolation } from "@rakazo/db";
+import type { MessagingOutboundStatus } from "@g-bot/adapter-kit";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { isUniqueViolation } from "@g-bot/db";
 
 /**
  * Distinct delivery lifecycle states stored separately from outbox queue status:

@@ -2,10 +2,10 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   AnalyticsOnboardingChecklistAction,
   OnboardingChecklistStepId,
-} from "@rakazo/contracts";
-import { summarizeOnboardingChecklist } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { Button, cn } from "@rakazo/ui-web";
+} from "@g-bot/contracts";
+import { summarizeOnboardingChecklist } from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
+import { Button, cn } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Check, ChevronDown, ChevronUp, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -14,8 +14,8 @@ import { useQueryUserId, useSpaceQueries } from "../../lib/query/query";
 import { rpc } from "../../lib/query/rpc";
 import { isOnboardingChecklistIncomplete } from "../../lib/query/space-changes";
 
-const DISMISSED_PREFIX = "rakazo:onboarding-checklist-dismissed:";
-const COLLAPSED_PREFIX = "rakazo:onboarding-checklist-collapsed:";
+const DISMISSED_PREFIX = "gbot:onboarding-checklist-dismissed:";
+const COLLAPSED_PREFIX = "gbot:onboarding-checklist-collapsed:";
 
 function readFlag(key: string): boolean {
   try {

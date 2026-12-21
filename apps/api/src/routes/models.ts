@@ -3,8 +3,8 @@ import {
   isSignInRetryRequest,
   isTransientModelError,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { CatalogReads, PiOAuthPersist } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import type { CatalogReads, PiOAuthPersist } from "@g-bot/adapters";
 import {
   assertModelProviderAllowed,
   assertPersonalCliAvailable,
@@ -28,17 +28,17 @@ import {
   storedOpenAiCompatibleProbeKey,
   subscriptionSignInChoice,
   UNAVAILABLE_MODEL_FOR_AUTH_MESSAGE,
-} from "@rakazo/adapters";
-import type { Actor, ModelCredential, ThinkingLevel } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, ModelCredential, ThinkingLevel } from "@g-bot/contracts";
 import {
   backupChoiceKey,
   ConnectionSetupError,
   canonicalPiProviderId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,
-} from "@rakazo/contracts";
-import { ClientError, clampCatalogThinkingLevel } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ClientError, clampCatalogThinkingLevel } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   accountPreferencesChangesScope,
   appliedModelRole,
@@ -54,9 +54,9 @@ import {
   updateModelRole,
   withTransactionRetry,
   writeModelRole,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
+import { markExpectedFailure } from "@g-bot/logging/hono";
 import {
   assertCompatibleDefaultChange,
   disconnectedModelChoices,

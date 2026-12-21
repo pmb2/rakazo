@@ -1,13 +1,13 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { devSandboxTemplateDeleteJob } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import { devSandboxTemplateDeleteJob } from "@g-bot/adapter-kit";
 import {
   destroyBot,
   forgetPageShareSecrets,
   removeDeletedBotsFromLegacyTeamHome,
   toComputerRef,
-} from "@rakazo/adapters";
-import { requestDeadline } from "@rakazo/core";
-import type { HeldLease, Prisma, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { requestDeadline } from "@g-bot/core";
+import type { HeldLease, Prisma, ThreadEvents } from "@g-bot/db";
 import {
   accountDepartureTransferSpaces,
   assertLeaseHeld,
@@ -33,8 +33,8 @@ import {
   setOrganizationDeletionLease,
   withLease,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { BillingService } from "../billing/billing.js";
 import { DELETABLE_COMPUTER_SELECT, deleteUnusedComputer } from "../computers/computer-deletion.js";
 import { cleanOrganizationConnections } from "../integrations/organization-connection-deletion.js";

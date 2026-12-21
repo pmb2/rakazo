@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@g-bot/core/test-async";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -30,7 +30,7 @@ vi.mock("./Auth", () => ({
     onSubmit: (event: { preventDefault: () => void }) => void;
   }) => <form onSubmit={(event) => onSubmit(event)}>{children}</form>,
 }));
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@g-bot/ui-web", () => {
   const Button = ({
     variant: _variant,
     size: _size,
@@ -125,7 +125,7 @@ it.each([
     call: pinned.purchaseCredits,
   },
 ])("sends the $name plan choice to the space whose prices it shows", async (variant) => {
-  vi.stubGlobal("rakazoDesktop", {});
+  vi.stubGlobal("gbotDesktop", {});
   const page = await renderPaywall({
     funding: null,
     canManage: true,

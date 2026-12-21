@@ -1,7 +1,7 @@
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { assertCanChangeBot, safeIsSpaceOwner, visibleBotWhere } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { assertCanChangeBot, safeIsSpaceOwner, visibleBotWhere } from "@g-bot/db";
 import { managedBotsWhere } from "../../bots/child-bots.js";
 import type { FleetRun } from "../fleet-tools.js";
 import { refuse, text } from "./fleet-fields.js";

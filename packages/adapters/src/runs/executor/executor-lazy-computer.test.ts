@@ -1,14 +1,14 @@
-import type { AgentRunRequest, ComputerRef } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, ComputerRef } from "@g-bot/adapter-kit";
 import {
   SandboxDamagedError,
   SandboxProviderAccountError,
   SandboxRateLimitError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { COMPUTER_DAMAGED_ERROR, COMPUTER_START_FAILED_ERROR } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
+import { COMPUTER_DAMAGED_ERROR, COMPUTER_START_FAILED_ERROR } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NoneSandboxProvider } from "../../providers/computer/none/none-sandbox.js";
 import { VaultKeyUnavailableError } from "../../secrets/bot-secrets.js";

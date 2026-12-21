@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { deferred, flush } from "@rakazo/core/test-async";
-import type * as UiWeb from "@rakazo/ui-web";
-import { toast } from "@rakazo/ui-web";
+import { deferred, flush } from "@g-bot/core/test-async";
+import type * as UiWeb from "@g-bot/ui-web";
+import { toast } from "@g-bot/ui-web";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -63,7 +63,7 @@ vi.mock("../../lib/models/localized-provider-hint", () => ({
   localizedProviderHint: () => "API key",
   providerRowHint: () => null,
 }));
-vi.mock("@rakazo/ui-web", async (importOriginal) => {
+vi.mock("@g-bot/ui-web", async (importOriginal) => {
   const actual = await importOriginal<UiWebModule>();
   const Pass = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {
@@ -841,10 +841,10 @@ it("clears a refused key's message once a new key is typed", async () => {
     await typeInto(keyField(view.container), "sk-fixture-wrong");
     await click(buttons(view.container, "Connect API key")[0]);
     expect(view.container.textContent).toContain("Incorrect API key provided");
-    expect(buttons(view.container, "Try with Rakazo credits")).toHaveLength(1);
+    expect(buttons(view.container, "Try with GBot credits")).toHaveLength(1);
     await typeInto(keyField(view.container), "sk-fixture-right");
     expect(view.container.textContent).not.toContain("Incorrect API key provided");
-    expect(view.container.textContent).not.toContain("Try with Rakazo credits");
+    expect(view.container.textContent).not.toContain("Try with GBot credits");
   } finally {
     await view.unmount();
   }
@@ -2180,14 +2180,14 @@ it("probes, verifies, and connects a personal local CLI provider without asking 
       providerName: "Gemini (Antigravity CLI)",
       id: "antigravity-cli",
       label: "Gemini (Antigravity CLI)",
-      billing: "Uses your local Antigravity CLI sign-in and Google plan. Rakazo does not pay.",
+      billing: "Uses your local Antigravity CLI sign-in and Google plan. GBot does not pay.",
       auth: "cli",
       authHint: "Gemini plan (local CLI)",
       subscription: true,
       placeholder: true,
       images: true,
       cliSetup: {
-        signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
+        signInCommand: 'agy acp --gemini-dir "$HOME/.gbot-antigravity" --login',
       },
     },
   ]);
@@ -2224,7 +2224,7 @@ it("probes, verifies, and connects a personal local CLI provider without asking 
     );
     expect(view.container.textContent).toContain("Antigravity is not signed in.");
     expect(view.container.textContent).toContain(
-      'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
+      'agy acp --gemini-dir "$HOME/.gbot-antigravity" --login',
     );
     expect(view.container.querySelector("#model-api-key")).toBeNull();
 
@@ -2257,14 +2257,14 @@ it("ModelSettingsOverlay opens directly on an initial local CLI provider", async
       providerName: "Gemini (Antigravity CLI)",
       id: "antigravity-cli",
       label: "Gemini (Antigravity CLI)",
-      billing: "Uses your local Antigravity CLI sign-in and Google plan. Rakazo does not pay.",
+      billing: "Uses your local Antigravity CLI sign-in and Google plan. GBot does not pay.",
       auth: "cli",
       authHint: "Gemini plan (local CLI)",
       subscription: true,
       placeholder: true,
       images: true,
       cliSetup: {
-        signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
+        signInCommand: 'agy acp --gemini-dir "$HOME/.gbot-antigravity" --login',
       },
     },
   ]);
@@ -2286,7 +2286,7 @@ it("ModelSettingsOverlay opens directly on an initial local CLI provider", async
     );
     expect(view.container.textContent).toContain("Connect Gemini (Antigravity CLI)");
     expect(view.container.textContent).toContain(
-      'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
+      'agy acp --gemini-dir "$HOME/.gbot-antigravity" --login',
     );
     expect(onClearInitialProvider).toHaveBeenCalledOnce();
   } finally {

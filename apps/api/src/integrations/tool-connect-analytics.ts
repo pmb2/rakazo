@@ -1,5 +1,5 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import { matchFeaturedConnectorId } from "@rakazo/core";
+import type { ProductAnalytics } from "@g-bot/adapter-kit";
+import { matchFeaturedConnectorId } from "@g-bot/core";
 
 /**
  * Reports a connection turning connected. Keyed to the row and its creation, so a poll that

@@ -1,8 +1,8 @@
-import type { Bot } from "@rakazo/contracts";
-import { BUILTIN_TOOL_NAMES, disabledBuiltinToolSet, isBuiltinToolName } from "@rakazo/contracts";
-import { parseBotEmailName, suggestedEmailName } from "@rakazo/contracts/bot-email";
-import { humanizeToolName } from "@rakazo/core/app-catalog";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { Bot } from "@g-bot/contracts";
+import { BUILTIN_TOOL_NAMES, disabledBuiltinToolSet, isBuiltinToolName } from "@g-bot/contracts";
+import { parseBotEmailName, suggestedEmailName } from "@g-bot/contracts/bot-email";
+import { humanizeToolName } from "@g-bot/core/app-catalog";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 import { keepMadeFile } from "../thread/attachments.ts";

@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
 import type {
   ConnectionCatalogItem,
   McpSourcePreset,
   PluginMarketplaceEntry,
-} from "@rakazo/contracts";
-import { SUBMIT_PLUGIN_URL } from "@rakazo/contracts";
-import type { CatalogMcpServer } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { SUBMIT_PLUGIN_URL } from "@g-bot/contracts";
+import type { CatalogMcpServer } from "@g-bot/core";
 import {
   addedMcpEndpoints,
   browseMcpPresets,
@@ -19,8 +19,8 @@ import {
   PUBLIC_MCP_SEARCH_DEBOUNCE_MS,
   presetsOutsideCatalog,
   publicMcpCatalogQuery,
-} from "@rakazo/core";
-import { Button, SectionHeading, Spinner } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { Button, SectionHeading, Spinner } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import type { PluginSelection } from "../../components/integrations/plugin-marketplace";

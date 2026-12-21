@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { createRouterClient } from "@orpc/server";
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import { MessagingDelivery } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { MessagingInboundMessage } from "@g-bot/adapter-kit";
+import { MessagingDelivery } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   createDb,
@@ -13,8 +13,8 @@ import {
   removeSpaceMember,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@g-bot/db";
+import { MarkdownMemoryStore } from "@g-bot/memory";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -61,7 +61,7 @@ describe.skipIf(!enabled)("chat apps on a private bot (API, PostgreSQL)", () => 
   const actor = (userId: string): Actor => ({
     spaceId,
     userId,
-    email: `${userId}@rakazo.test`,
+    email: `${userId}@gbot.test`,
     isDeploymentOwner: false,
   });
   const as = (userId: string) =>
@@ -174,7 +174,7 @@ describe.skipIf(!enabled)("chat apps on a private bot (API, PostgreSQL)", () => 
     ] as const;
     for (const [userId, role] of people) {
       await system.user.create({
-        data: { id: userId, name: userId, email: `${userId}@rakazo.test`, emailVerified: true },
+        data: { id: userId, name: userId, email: `${userId}@gbot.test`, emailVerified: true },
       });
       await system.member.create({
         data: { id: `${userId}-member`, organizationId, userId, role, createdAt },

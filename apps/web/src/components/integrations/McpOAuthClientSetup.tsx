@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useOAuthClientSignIn } from "@rakazo/chat-ui/hooks";
-import type { McpServer, RpcInput } from "@rakazo/contracts";
-import type { McpOAuthIssuerHint } from "@rakazo/core";
-import { MCP_OAUTH_CLIENT_GUIDE_URL, mcpOAuthIssuerHint } from "@rakazo/core";
-import { Button, Field, FieldLabel, FormActions, Input } from "@rakazo/ui-web";
+import { useOAuthClientSignIn } from "@g-bot/chat-ui/hooks";
+import type { McpServer, RpcInput } from "@g-bot/contracts";
+import type { McpOAuthIssuerHint } from "@g-bot/core";
+import { MCP_OAUTH_CLIENT_GUIDE_URL, mcpOAuthIssuerHint } from "@g-bot/core";
+import { Button, Field, FieldLabel, FormActions, Input } from "@g-bot/ui-web";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useId, useState } from "react";
 import { useCopyText } from "../../lib/copy-text";

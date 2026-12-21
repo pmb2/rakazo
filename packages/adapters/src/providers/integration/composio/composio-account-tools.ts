@@ -4,8 +4,8 @@ import type {
   ConnectorCall,
   ConnectorEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { getLogger } from "@g-bot/logging";
 import { catalogToolPrefix } from "../../../approvals/approval-effect.js";
 import {
   connectorAccountGroup,

@@ -1,10 +1,10 @@
-import type { IncomingBotCall, PageAskEvent, PageSourceTick } from "@rakazo/contracts";
+import type { IncomingBotCall, PageAskEvent, PageSourceTick } from "@g-bot/contracts";
 import {
   IncomingBotCallSchema,
   PageAskEventSchema,
   PageSourceTickSchema,
   SpaceChangeKind,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   cancelResponseBody,
   displayIdentityEvent,
@@ -15,8 +15,8 @@ import {
   newClientId,
   readBoundedJsonResponse,
   requestDeadline,
-} from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
+} from "@g-bot/core";
+import { identityLabels } from "@g-bot/i18n/identity-display";
 import {
   beginMobileAvatarFeed,
   mobileLogoAvatarActivity,
@@ -205,7 +205,7 @@ async function subscribeRpcEvents<Event = ThreadEvent>(
       headers: {
         "content-type": "application/json",
         accept: "text/event-stream",
-        origin: "rakazo://",
+        origin: "gbot://",
         ...context.headers,
       },
       body: JSON.stringify({ json: input }),

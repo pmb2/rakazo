@@ -1,6 +1,6 @@
 import { implement, ORPCError } from "@orpc/server";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { CatalogReads } from "@rakazo/adapters";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import type { CatalogReads } from "@g-bot/adapters";
 import {
   adminDeploymentModel,
   applyCodexLiveCatalog,
@@ -46,7 +46,7 @@ import {
   validateConnectedModelChoice,
   validateCreditOfferingChoice,
   withLiveModelSettings,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   ModelCatalogEntry,
@@ -54,15 +54,15 @@ import type {
   ModelRoleChoice,
   ModelRoleView,
   SettingsScope,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   appContract,
   canonicalPiProviderId,
   hasLab,
   modelSupportsRole,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import {
   createGroupRepos,
   createRepos,
@@ -71,8 +71,8 @@ import {
   runAsTenant,
   SpacePausedError,
   spacePaused,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { procedureSecurityEvent } from "../auth/security-audit.js";
 import { createAgentImportServices } from "../bots/agent-import-services.js";
 import { createAgentSkillsService } from "../bots/agent-skills.js";
@@ -349,7 +349,7 @@ export function createRouterContext(deps: RouterDeps) {
           ? {
               ...entry,
               managed: true,
-              billing: runsOnHostedCredits(auth, entry) ? "Uses Rakazo credits" : entry.billing,
+              billing: runsOnHostedCredits(auth, entry) ? "Uses GBot credits" : entry.billing,
             }
           : entry,
       );

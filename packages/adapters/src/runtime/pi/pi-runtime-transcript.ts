@@ -1,5 +1,5 @@
 import type { Message } from "@earendil-works/pi-ai";
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import { withoutSavedToolEvidence } from "../../runs/turn/turn-checkpoint.js";
 import { USE_TOOL } from "../../tools/builtin.tool-definition.js";
@@ -27,7 +27,7 @@ const MAX_TRANSCRIPT_CHARS = 256_000;
 
 type Part = Exclude<Message["content"], string>[number];
 
-type Tagged = Message & { rakazoHistory?: true; rakazoMessageId?: string };
+type Tagged = Message & { gbotHistory?: true; gbotMessageId?: string };
 
 function isRecall(message: Tagged): boolean {
   const content = message.content;
@@ -37,31 +37,31 @@ function isRecall(message: Tagged): boolean {
       : (content.find((part) => part.type === "text")?.text ?? "");
   return (
     message.role === "user" &&
-    Boolean(message.rakazoHistory) &&
-    !message.rakazoMessageId &&
+    Boolean(message.gbotHistory) &&
+    !message.gbotMessageId &&
     text.startsWith(`${RECALLED_MEMORY_LEAD} `)
   );
 }
 
-/** What the provider sees of a message: no Rakazo tags, and no tool details it is never sent. */
+/** What the provider sees of a message: no GBot tags, and no tool details it is never sent. */
 function sentForm(message: Message): Message {
   const {
-    rakazoHistory,
-    rakazoMessageId,
-    rakazoCreatedAt,
-    rakazoRemovedThinking,
-    rakazoShortened,
+    gbotHistory,
+    gbotMessageId,
+    gbotCreatedAt,
+    gbotRemovedThinking,
+    gbotShortened,
     ...rest
   } = message as Tagged & {
-    rakazoCreatedAt?: string;
-    rakazoRemovedThinking?: boolean;
-    rakazoShortened?: boolean;
+    gbotCreatedAt?: string;
+    gbotRemovedThinking?: boolean;
+    gbotShortened?: boolean;
   };
-  void rakazoHistory;
-  void rakazoMessageId;
-  void rakazoCreatedAt;
-  void rakazoRemovedThinking;
-  void rakazoShortened;
+  void gbotHistory;
+  void gbotMessageId;
+  void gbotCreatedAt;
+  void gbotRemovedThinking;
+  void gbotShortened;
   const kept = withoutSavedToolEvidence(rest as Message);
   if (kept.role !== "toolResult") return kept;
   const { details, ...result } = kept as Message & { details?: unknown };
@@ -89,12 +89,12 @@ export function captureTurnTranscript(
   // The instructions lead every request on their own; the turn starts after them.
   let start = tagged.findIndex(
     (message, index) =>
-      index > lastHistory && !message.rakazoHistory && (message.role as string) !== "system",
+      index > lastHistory && !message.gbotHistory && (message.role as string) !== "system",
   );
   if (start < 0 || tagged[start]?.role !== "user") return undefined;
   const promptAt = start;
   const previous = tagged[lastHistory];
-  const afterReply = previous?.role === "assistant" ? previous.rakazoMessageId : undefined;
+  const afterReply = previous?.role === "assistant" ? previous.gbotMessageId : undefined;
   if (start > 0 && isRecall(tagged[start - 1]!)) start -= 1;
   const messages = [...sent.slice(start), reply].map(sentForm);
   // Full turn replay would bypass the compact activity marker and re-send source.

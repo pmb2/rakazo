@@ -1,14 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { APPROVAL_RULES_CHANGED } from "@rakazo/contracts";
-import type { AppPermissionTool, AppToolPermissionChange } from "@rakazo/core";
+import { APPROVAL_RULES_CHANGED } from "@g-bot/contracts";
+import type { AppPermissionTool, AppToolPermissionChange } from "@g-bot/core";
 import {
   appToolLabel,
   appToolPermissionChoices,
   appToolPermissionRequest,
   appToolRules,
   groupAppPermissionTools,
-} from "@rakazo/core";
-import { Disclosure, OptionSelect, SectionHeading } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { Disclosure, OptionSelect, SectionHeading } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Notice } from "../../components/Notice";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

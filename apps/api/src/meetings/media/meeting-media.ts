@@ -1,16 +1,16 @@
 import { randomUUID } from "node:crypto";
-import type { AgentRunRequest, AgentRuntime, AgentRuntimeEvent } from "@rakazo/adapter-kit";
-import { ModelAccountError, VoiceAccountError } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, AgentRuntime, AgentRuntimeEvent } from "@g-bot/adapter-kit";
+import { ModelAccountError, VoiceAccountError } from "@g-bot/adapter-kit";
 import {
   isRetiredModelCredentialError,
   NoVoiceConfigured,
   UnavailableModelForAuthError,
-} from "@rakazo/adapters";
-import { parseModelJson } from "@rakazo/adapters/model-json";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, MISSING_MODEL_RUN_ERROR, truncatePlainText } from "@rakazo/core";
-import { LeaseHeldError, LeaseLostError, recordUsage, runAsTenant, withLease } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import { parseModelJson } from "@g-bot/adapters/model-json";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError, MISSING_MODEL_RUN_ERROR, truncatePlainText } from "@g-bot/core";
+import { LeaseHeldError, LeaseLostError, recordUsage, runAsTenant, withLease } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import * as z from "zod";
 import type { VoiceDeps } from "../../calls/voice.js";
 import {

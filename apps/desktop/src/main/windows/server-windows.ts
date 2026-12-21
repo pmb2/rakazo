@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import type { DesktopSetup } from "@rakazo/contracts";
+import type { DesktopSetup } from "@g-bot/contracts";
 import type { BrowserWindow, Session, WebContents } from "electron";
 import { installSessionPermissions } from "../auth/session-permissions.js";
 import {

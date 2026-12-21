@@ -1,5 +1,5 @@
-import type { Bot, RpcInput, RpcOutput } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { Bot, RpcInput, RpcOutput } from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useRef, useState } from "react";
 import { currentApiBase, selectedSpaceId } from "../api/api";
 import { loadSessionToken } from "../api/session";

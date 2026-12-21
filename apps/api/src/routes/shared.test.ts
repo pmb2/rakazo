@@ -1,8 +1,8 @@
 import { getEventListeners } from "node:events";
 import { queryObjects } from "node:v8";
-import { IDLE_TIMEOUT_MS } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import { IDLE_TIMEOUT_MS } from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HEARTBEAT, HEARTBEAT_MS, mergeStreams, withHeartbeats } from "./shared.js";
 

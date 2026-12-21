@@ -1,5 +1,5 @@
-import type { UsageBreakdownInput, UsageDateRange } from "@rakazo/contracts";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts/model-connections";
+import type { UsageBreakdownInput, UsageDateRange } from "@g-bot/contracts";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@g-bot/contracts/model-connections";
 import {
   customUsageNames,
   usageBotLabel,
@@ -8,8 +8,8 @@ import {
   usageModelCatalog,
   usageModelKey,
   usageModelLabels,
-} from "@rakazo/core/usage-model-labels";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core/usage-model-labels";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Sources } from "../../app.contract.d.ts";
 import { rethrowBake, rpc } from "../api/client.ts";
 

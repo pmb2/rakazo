@@ -2,7 +2,7 @@ import { EventEmitter } from "node:events";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import type { BrowserWindow } from "electron";
 import { describe, expect, it, vi } from "vitest";
 import { appWindowTargets, desktop } from "../desktop-state.js";
@@ -55,7 +55,7 @@ function createFakeTheme(initialOsDark = false): DesktopThemeTarget & {
 }
 
 async function withTempUserData<T>(work: (userData: string) => Promise<T>): Promise<T> {
-  const userData = await mkdtemp(path.join(tmpdir(), "rakazo-appearance-"));
+  const userData = await mkdtemp(path.join(tmpdir(), "gbot-appearance-"));
   try {
     return await work(userData);
   } finally {

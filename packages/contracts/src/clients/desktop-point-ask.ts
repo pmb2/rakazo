@@ -1,8 +1,8 @@
 import * as z from "zod";
 import type { PointSourceInput } from "../threads/point-sources.js";
 
-export const POINT_ASK_EVENT = "rakazo:point-ask";
-export const POINT_ASK_PID = "rakazo_point";
+export const POINT_ASK_EVENT = "gbot:point-ask";
+export const POINT_ASK_PID = "gbot_point";
 
 const XKB: Record<string, string> = {
   Space: "space",
@@ -32,23 +32,23 @@ export function pointAskFrameInset(platform: string): number {
   return platform === "darwin" ? 0 : 40;
 }
 
-export interface RakazoDesktopPointSource {
+export interface GBotDesktopPointSource {
   key: string;
   source: Omit<PointSourceInput, "imageArtifactId">;
   icon?: string;
   crop?: string;
 }
 
-export interface RakazoDesktopPointBot {
+export interface GBotDesktopPointBot {
   id: string;
   name: string;
   color: string;
 }
 
-export interface RakazoDesktopPointAskState {
+export interface GBotDesktopPointAskState {
   session: number;
   phase: "picking" | "composing" | "panel";
-  sources: RakazoDesktopPointSource[];
+  sources: GBotDesktopPointSource[];
   botId: string | null;
   typed?: string;
   startLive?: boolean;
@@ -58,7 +58,7 @@ export interface RakazoDesktopPointAskState {
   liveAlternate?: string;
 }
 
-export interface RakazoDesktopPointAskPrefs {
+export interface GBotDesktopPointAskPrefs {
   liveShortcut?: boolean;
   localSpeech?: boolean;
   shortcut: boolean;
@@ -66,7 +66,7 @@ export interface RakazoDesktopPointAskPrefs {
   tray: boolean;
 }
 
-export interface RakazoDesktopPointAskSettings extends RakazoDesktopPointAskPrefs {
+export interface GBotDesktopPointAskSettings extends GBotDesktopPointAskPrefs {
   setup?: "dismissed" | "intro" | "permissions" | "done";
   permissions?: { accessibility: boolean; screen: boolean };
   liveRemembered?: boolean;
@@ -103,10 +103,10 @@ export const LiveConsentSchema = z.object({
 });
 export type LiveConsent = z.infer<typeof LiveConsentSchema>;
 
-export interface RakazoDesktopPointAsk {
-  state: () => Promise<RakazoDesktopPointAskState | null>;
-  onState: (listener: (state: RakazoDesktopPointAskState) => void) => () => void;
-  setBots: (bots: RakazoDesktopPointBot[], current: string | null, owner: string) => Promise<void>;
+export interface GBotDesktopPointAsk {
+  state: () => Promise<GBotDesktopPointAskState | null>;
+  onState: (listener: (state: GBotDesktopPointAskState) => void) => () => void;
+  setBots: (bots: GBotDesktopPointBot[], current: string | null, owner: string) => Promise<void>;
   transcribe?: (language: string, pcm: Uint8Array) => Promise<string | null>;
   shareWindow?: (
     session: number,

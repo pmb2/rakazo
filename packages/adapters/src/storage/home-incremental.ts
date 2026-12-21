@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import { openArtifact, sealArtifact } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { ObjectStorage } from "@g-bot/adapter-kit";
+import { openArtifact, sealArtifact } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { z } from "zod";
 import { HomeArchiveError, READ_CHUNK } from "./home-archive.js";
 import { compressHome, decodeHome } from "./home-blocks.js";

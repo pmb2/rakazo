@@ -5,15 +5,15 @@ import type {
   ModelRoleSettings,
   ReplaceModelFallback,
   SettingsScope,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   backupChoiceKey,
   canAddModelRoleChoice,
   canonicalPiProviderId,
   modelRoleChoiceKey,
   ThinkingLevelSchema,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { runAsSystemInTransaction } from "../database/row-security.js";

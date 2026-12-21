@@ -2,7 +2,7 @@ import type {
   MeetingCalendarAccountStore,
   MeetingCalendarProvider,
   MeetingProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 
 /** Select transports here; meeting and calendar services receive only their interfaces. */
 export async function configuredMeetingProviders(

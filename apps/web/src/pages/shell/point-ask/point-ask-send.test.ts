@@ -1,4 +1,4 @@
-import type { RakazoDesktopPointAskState } from "@rakazo/contracts";
+import type { GBotDesktopPointAskState } from "@g-bot/contracts";
 import { expect, it, vi } from "vitest";
 import { pointSendInput } from "./point-ask-send";
 
@@ -10,7 +10,7 @@ const picked = (keys: string[]) =>
     phase: "composing",
     botId: "bot",
     sources: keys.map((key) => ({ key, source, crop })),
-  }) satisfies RakazoDesktopPointAskState;
+  }) satisfies GBotDesktopPointAskState;
 
 function sender(fail?: number, replayed = 0) {
   let count = 0;

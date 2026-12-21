@@ -2,15 +2,15 @@ import type {
   ComputerRef,
   CredentialProxyProvider,
   CredentialProxySession,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   CredentialProxyPaused,
   CredentialProxyRefused,
   CredentialProxyWrongKind,
-} from "@rakazo/adapter-kit";
-import { commandVariableName } from "@rakazo/contracts";
-import { requestDeadline, withAbort } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { commandVariableName } from "@g-bot/contracts";
+import { requestDeadline, withAbort } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import type { RunContext } from "../runs/assembly/run-context.js";
 import { addRunSecrets } from "../runs/assembly/run-context.js";
 import { credentialProxySkippedNotice } from "./credential-proxy.prompt.js";
@@ -120,8 +120,8 @@ async function setUp(ctx: RunContext, computer: ComputerRef, session: Credential
   if (code !== 0) throw new Error(`Credential proxy setup exited with ${code ?? "no code"}`);
 }
 
-/** Rakazo's own namespace, which no command variable can use, carries the defaults to the shell. */
-const DEFAULT_CARRIER = "RAKAZO_PROXY_DEFAULT_";
+/** GBot's own namespace, which no command variable can use, carries the defaults to the shell. */
+const DEFAULT_CARRIER = "GBOT_PROXY_DEFAULT_";
 const VARIABLE_NAME = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
 /**
@@ -139,15 +139,15 @@ function defaultsPrelude(
   const owned = [...names, ...(prefix === undefined ? [] : [`${prefix}*`])].join("|");
   const carriers = names.map((name) => `${DEFAULT_CARRIER}${name}`);
   return [
-    "__rakazo_own=",
+    "__gbot_own=",
     // A startup file that drops one leaves the set incomplete, so none go.
-    ...carriers.map((carrier) => `[ -n "\${${carrier}+set}" ] || __rakazo_own=1`),
-    "__rakazo_names=$(compgen -v) || __rakazo_own=1",
-    "while IFS= read -r __rakazo_name; do",
-    `  case $__rakazo_name in ${credentialVariable}) ;; ${owned}) __rakazo_own=1 ;; esac`,
-    'done <<< "$__rakazo_names"',
-    `[ -n "$__rakazo_own" ] || export ${names.map((name) => `${name}="$${DEFAULT_CARRIER}${name}"`).join(" ")}`,
-    `unset ${carriers.join(" ")} __rakazo_own __rakazo_names __rakazo_name`,
+    ...carriers.map((carrier) => `[ -n "\${${carrier}+set}" ] || __gbot_own=1`),
+    "__gbot_names=$(compgen -v) || __gbot_own=1",
+    "while IFS= read -r __gbot_name; do",
+    `  case $__gbot_name in ${credentialVariable}) ;; ${owned}) __gbot_own=1 ;; esac`,
+    'done <<< "$__gbot_names"',
+    `[ -n "$__gbot_own" ] || export ${names.map((name) => `${name}="$${DEFAULT_CARRIER}${name}"`).join(" ")}`,
+    `unset ${carriers.join(" ")} __gbot_own __gbot_names __gbot_name`,
   ].join("\n");
 }
 

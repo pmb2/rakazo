@@ -1,12 +1,12 @@
-appId: com.rakazo.app
+appId: com.gbot.app
 name: Organizations
 ---
 # Last in the catalog: it leaves a second organization in the populated account.
 - runFlow:
     file: ../subflows/sign-in.yaml
     env:
-      RAKAZO_ACTIVE_EMAIL: ${RAKAZO_SCREENSHOT_EMAIL}
-- openLink: "rakazo:///account"
+      GBOT_ACTIVE_EMAIL: ${GBOT_SCREENSHOT_EMAIL}
+- openLink: "gbot:///account"
 - scrollUntilVisible:
     element: "Organization.*"
     direction: DOWN
@@ -50,7 +50,7 @@ name: Organizations
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 05-organization-inbox
-- openLink: "rakazo:///account"
+- openLink: "gbot:///account"
 - extendedWaitUntil:
     visible: "Organization.*"
     timeout: 15000
@@ -76,7 +76,7 @@ name: Organizations
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 07-organization-delete-confirm
-- openLink: "rakazo:///account"
+- openLink: "gbot:///account"
 - extendedWaitUntil:
     visible: "Organization.*"
     timeout: 15000
@@ -95,7 +95,7 @@ name: Organizations
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 09-organization-members
-- openLink: "rakazo:///organization/activity"
+- openLink: "gbot:///organization/activity"
 - extendedWaitUntil:
     visible: "Filters"
     timeout: 15000
@@ -106,14 +106,14 @@ name: Organizations
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 09-organization-activity
-- openLink: "rakazo:///organization/models"
+- openLink: "gbot:///organization/models"
 - extendedWaitUntil:
     visible: "Add model"
     timeout: 15000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 10-organization-models
-- openLink: "rakazo:///organization/integrations"
+- openLink: "gbot:///organization/integrations"
 - extendedWaitUntil:
     visible: "No integrations recorded|.*member.*|.*shared connection.*"
     timeout: 15000

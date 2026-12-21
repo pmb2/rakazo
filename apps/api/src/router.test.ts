@@ -9,12 +9,12 @@ import {
   MessagingInstallRefusedError,
   routineWakeupJob,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import * as adapters from "@rakazo/adapters";
-import { LocalAgentHomeStore, serializeModelSecret } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { accountPreferencesChangesScope } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import * as adapters from "@g-bot/adapters";
+import { LocalAgentHomeStore, serializeModelSecret } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { accountPreferencesChangesScope } from "@g-bot/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "./router.js";
 import { createRouter as createRouterWith } from "./router.js";
@@ -23,7 +23,7 @@ import { appHandler, createRouter, handle } from "./router-test-support.js";
 describe("account preferences", () => {
   function preferencesDeps(avatarStyle: string, timezone: string | null = null) {
     const user = {
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       name: "Test User",
       avatarStyle,
       timezone,
@@ -101,12 +101,12 @@ describe("account preferences", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       isDeploymentOwner: true,
     } satisfies Actor;
     return {
@@ -369,7 +369,7 @@ describe("account preferences", () => {
       new Request("http://127.0.0.1/rpc/preferences/update", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ json: { botAvatarSet: "rakazo" } }),
+        body: JSON.stringify({ json: { botAvatarSet: "gbot" } }),
       }),
       { prefix: "/rpc", context: { actor } },
     );
@@ -377,11 +377,11 @@ describe("account preferences", () => {
     expect(response.status).toBe(200);
     expect(update).toHaveBeenCalledWith({
       where: { id: "user-1" },
-      data: { botAvatarSet: "rakazo" },
+      data: { botAvatarSet: "gbot" },
     });
     expect(botFindMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { userId: "user-1", avatarSetPinned: false, avatarSet: { not: "rakazo" } },
+        where: { userId: "user-1", avatarSetPinned: false, avatarSet: { not: "gbot" } },
       }),
     );
   });
@@ -723,7 +723,7 @@ describe("billing", () => {
       user: {
         findFirst: async () => null,
         findUniqueOrThrow: vi.fn().mockResolvedValue({
-          email: "user@rakazo.test",
+          email: "user@gbot.test",
           name: "Test User",
           avatarStyle: "robot",
           signupSurvey,
@@ -745,12 +745,12 @@ describe("billing", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       isDeploymentOwner,
     } satisfies Actor;
     return createRouterClient(createRouter(deps), { context: { actor } });
@@ -895,7 +895,7 @@ describe("updater owner gate", () => {
       user: {
         findUnique: async () => null,
         findUniqueOrThrow: vi.fn().mockResolvedValue({
-          email: "user@rakazo.test",
+          email: "user@gbot.test",
           name: "Test User",
           avatarStyle: "robot",
           secrets: [],
@@ -914,7 +914,7 @@ describe("updater owner gate", () => {
         sandboxProvider: "fake",
         gitSha: "deadbeef",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
     } as unknown as RouterDeps;
     return { deps, handler: new RPCHandler(createRouter(deps)) };
   }
@@ -924,7 +924,7 @@ describe("updater owner gate", () => {
     const actor = {
       spaceId: "workspace-1",
       userId: "user-2",
-      email: "member@rakazo.test",
+      email: "member@gbot.test",
       isDeploymentOwner: false,
     } satisfies Actor;
 
@@ -946,7 +946,7 @@ describe("updater owner gate", () => {
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "owner@rakazo.test",
+      email: "owner@gbot.test",
       isDeploymentOwner: true,
     } satisfies Actor;
 
@@ -968,7 +968,7 @@ describe("updater owner gate", () => {
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "owner@rakazo.test",
+      email: "owner@gbot.test",
       isDeploymentOwner: true,
     } satisfies Actor;
 
@@ -1035,7 +1035,7 @@ describe("link favicons", () => {
       prisma: {} as PrismaClient,
       favicons: { favicon },
       env: { webOrigin: "http://127.0.0.1:5173", screenProxySecret: "fake-test-secret" },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
     } as unknown as RouterDeps;
     const client = createRouterClient(createRouter(deps), { context: { actor } });
     return { client, favicon };
@@ -1044,7 +1044,7 @@ describe("link favicons", () => {
   const reader = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: false,
   } satisfies Actor;
 
@@ -1091,7 +1091,7 @@ describe("adapter refusals answered by type", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: true,
   } satisfies Actor;
   const call = (deps: RouterDeps, path: string, body: unknown) =>
@@ -1199,7 +1199,7 @@ describe("export.bot", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: true,
   } satisfies Actor;
   const roots: string[] = [];
@@ -1209,7 +1209,7 @@ describe("export.bot", () => {
   });
 
   async function homeWith(files: Record<string, string | Uint8Array>) {
-    const root = await mkdtemp(path.join(tmpdir(), "rakazo-export-"));
+    const root = await mkdtemp(path.join(tmpdir(), "gbot-export-"));
     roots.push(root);
     const home = new LocalAgentHomeStore(root);
     for (const [file, content] of Object.entries(files)) {
@@ -1223,7 +1223,7 @@ describe("export.bot", () => {
   async function exportManifest(
     scope: "team" | "dedicated",
     home: LocalAgentHomeStore,
-    botFields?: { color?: string; avatarSet?: "organic" | "rakazo"; conversationMode?: "private" },
+    botFields?: { color?: string; avatarSet?: "organic" | "gbot"; conversationMode?: "private" },
   ) {
     const prisma = {
       bot: {
@@ -1255,7 +1255,7 @@ describe("export.bot", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "docker",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
     } as unknown as RouterDeps;
     const client = createRouterClient(createRouter(deps), { context: { actor } as never });
     const manifest = await client.export.bot({ botId: "bot-1" });
@@ -1278,9 +1278,9 @@ describe("export.bot", () => {
     async (color) => {
       const manifest = await exportManifest("team", await homeWith({}), {
         color,
-        avatarSet: "rakazo",
+        avatarSet: "gbot",
       });
-      expect(manifest.bot).toMatchObject({ color, avatarSet: "rakazo" });
+      expect(manifest.bot).toMatchObject({ color, avatarSet: "gbot" });
     },
   );
 
@@ -1363,7 +1363,7 @@ describe("export.bot", () => {
 });
 
 describe("memory documents", () => {
-  const actor = { userId: "user-1", spaceId: "space-1", email: "user@rakazo.test" };
+  const actor = { userId: "user-1", spaceId: "space-1", email: "user@gbot.test" };
 
   function memoryClient(
     doc: {
@@ -1490,7 +1490,7 @@ describe("a paused Space", () => {
     const actor = {
       spaceId: "space-paused",
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       isDeploymentOwner: false,
     } satisfies Actor;
     const write = vi.fn();

@@ -8,7 +8,7 @@ import { useFoldRegions } from "./fold-regions";
 
 const INBOX_MIN_WIDTH = 240;
 const CONTENT_MIN_WIDTH = 360;
-const INBOX_WIDTH_KEY = "rakazo.inbox-width";
+const INBOX_WIDTH_KEY = "gbot.inbox-width";
 
 type SplitState = { hidden: boolean; chosenWidth: number | null };
 let state: SplitState = { hidden: false, chosenWidth: null };

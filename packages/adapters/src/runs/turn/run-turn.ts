@@ -1,12 +1,12 @@
-import type { AgentRuntimeEvent } from "@rakazo/adapter-kit";
+import type { AgentRuntimeEvent } from "@g-bot/adapter-kit";
 import {
   createStreamingRedactor,
   isBackgroundRunTrigger,
   redactSecrets,
   redactSecretsAfter,
-} from "@rakazo/core";
-import { RunHistoryWriteError, recordUsage, runLeaseTopic } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { RunHistoryWriteError, recordUsage, runLeaseTopic } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { isStrategicInitiativeRun } from "../../routines/strategic-initiative.js";
 import { withRuntimeCleanup } from "../../runtime/runtime-stream.js";
 import { snapshotReply } from "../assembly/reply-snapshot.js";

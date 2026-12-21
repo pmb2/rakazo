@@ -190,7 +190,7 @@ export async function deployMigrations(input: {
     if (held.length)
       process.stdout.write(`Holding back until the next migration run: ${held.join(", ")}\n`);
     if (held.length || batches.length > 1) {
-      staged = mkdtempSync(path.join(tmpdir(), "rakazo-migrations-"));
+      staged = mkdtempSync(path.join(tmpdir(), "gbot-migrations-"));
       const omitted = new Set([...held, ...batches.flatMap((batch) => batch.names)]);
       cpSync(migrationsDir, staged, {
         recursive: true,
@@ -229,7 +229,7 @@ async function deployBatch(
         env: {
           ...process.env,
           DATABASE_MIGRATION_URL: deployUrl,
-          RAKAZO_MIGRATIONS_PATH: migrationsPath,
+          GBOT_MIGRATIONS_PATH: migrationsPath,
         },
       });
       break;

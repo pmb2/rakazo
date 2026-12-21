@@ -1,6 +1,6 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@g-bot/logging";
 import type { BrowserWindow, WebContents } from "electron";
 import type { IpcCaller } from "../ipc/ipc.js";
 import type { LinuxPlacer } from "./linux-placer.js";
@@ -141,7 +141,7 @@ export function createPointOverlays(deps: {
 
   function create(display: PointDisplay) {
     const { bounds } = display;
-    const title = `Rakazo Point ${++opened}.${display.id}`;
+    const title = `GBot Point ${++opened}.${display.id}`;
     const win = floatingWindow(
       {
         ...bounds,

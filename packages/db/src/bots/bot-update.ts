@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import { displayName } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { Actor } from "@g-bot/contracts";
+import { displayName } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import type { Bot, Prisma, PrismaClient } from "../database/client.js";
 import { currentDbContext, runAsSystemInTransaction } from "../database/row-security.js";
 import { refuseLockedModelChange } from "../spaces/space-policy.js";

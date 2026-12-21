@@ -1,13 +1,13 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { EmailRecipientRejectedError } from "@rakazo/adapter-kit";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { EmailRecipientRejectedError } from "@g-bot/adapter-kit";
 import {
   configuredBotEmailProvider,
   EmailEmulator,
   configuredEmailProvider as providerFor,
-} from "@rakazo/adapters";
-import { emailCopyAvailable } from "@rakazo/auth";
-import { isLocalhostOrLoopbackIp, LIFECYCLE_EMAIL_KINDS } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import { emailCopyAvailable } from "@g-bot/auth";
+import { isLocalhostOrLoopbackIp, LIFECYCLE_EMAIL_KINDS } from "@g-bot/contracts";
+import { getLogger } from "@g-bot/logging";
 import type { AppEnv } from "../env.js";
 
 export function configuredEmailProvider(

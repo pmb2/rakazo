@@ -14,9 +14,9 @@ import type {
   ScreenRequest,
   WorkspaceDirectoryRequest,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { quiesceBrowserProfilesCommand, shellQuote } from "@rakazo/core/node/desktop-runtime";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { quiesceBrowserProfilesCommand, shellQuote } from "@g-bot/core/node/desktop-runtime";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { RemoteDiskAgentHomeStore } from "../../storage/home-remote-disk.js";
 import { cancelComputerRunWork, probeBackgroundWork, providerKeepsHome } from "../computer-idle.js";
 import { manageComputerWorkspaceDirectories } from "../computer-workspace.js";
@@ -74,7 +74,7 @@ const RUN_FROM_ROOT_FOR_WORKSPACE = [
   'exec bash -eu -c "$script" bash "$workspace"',
 ].join("\n");
 
-const PROFILES_PLACEHOLDER = "RAKAZO_REMOTE_DISK_BROWSER_PROFILES";
+const PROFILES_PLACEHOLDER = "GBOT_REMOTE_DISK_BROWSER_PROFILES";
 
 /**
  * Stops lingering non-init processes holding open file descriptors or cwd inside `$workspace`

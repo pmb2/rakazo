@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { DesktopMenuCommand } from "@rakazo/contracts";
+import type { DesktopMenuCommand } from "@g-bot/contracts";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -44,7 +44,7 @@ async function mountLayout(options?: {
 }) {
   act(() => root.unmount());
   localStorage.clear();
-  if (options?.initialStorage) localStorage.setItem("rakazo:space-id", options.initialStorage);
+  if (options?.initialStorage) localStorage.setItem("gbot:space-id", options.initialStorage);
   meData = options?.me;
   onAnswered = undefined;
   useSpaceQueries.mockClear();
@@ -61,7 +61,7 @@ beforeEach(async () => {
   localStorage.clear();
   meData = undefined;
   onAnswered = undefined;
-  window.rakazoDesktop = {
+  window.gbotDesktop = {
     menu: {
       onCommand: (listener: (command: DesktopMenuCommand) => void) => {
         menuListener = listener;
@@ -74,7 +74,7 @@ beforeEach(async () => {
         return offSettings;
       },
     },
-  } as unknown as NonNullable<Window["rakazoDesktop"]>;
+  } as unknown as NonNullable<Window["gbotDesktop"]>;
   container = document.createElement("div");
   root = createRoot(container);
   await act(async () => {
@@ -84,7 +84,7 @@ beforeEach(async () => {
 
 afterEach(() => {
   act(() => root.unmount());
-  delete window.rakazoDesktop;
+  delete window.gbotDesktop;
   localStorage.clear();
   vi.clearAllMocks();
 });
@@ -139,8 +139,8 @@ it.each([
       initialStorage,
       me: { phoneCallsEnabled: true, spaceId: meSpaceId },
     });
-    if (afterStorage === null) localStorage.removeItem("rakazo:space-id");
-    else localStorage.setItem("rakazo:space-id", afterStorage);
+    if (afterStorage === null) localStorage.removeItem("gbot:space-id");
+    else localStorage.setItem("gbot:space-id", afterStorage);
 
     onAnswered!("bot-1", answeredSpaceId);
     expect(navigate).toHaveBeenCalledWith("/app/bot-1");
@@ -176,8 +176,8 @@ it.each([
       initialStorage,
       me: { phoneCallsEnabled: true, spaceId: meSpaceId },
     });
-    if (afterStorage === null) localStorage.removeItem("rakazo:space-id");
-    else localStorage.setItem("rakazo:space-id", afterStorage);
+    if (afterStorage === null) localStorage.removeItem("gbot:space-id");
+    else localStorage.setItem("gbot:space-id", afterStorage);
 
     onAnswered!("bot-1", answeredSpaceId);
     expect(navigate).not.toHaveBeenCalled();
@@ -191,7 +191,7 @@ it("keeps its queries pinned to the Space captured on mount", async () => {
   });
   expect(useSpaceQueries).toHaveBeenLastCalledWith("space-a");
 
-  localStorage.setItem("rakazo:space-id", "space-b");
+  localStorage.setItem("gbot:space-id", "space-b");
   await act(async () => {
     root.render(<CallLayout />);
   });

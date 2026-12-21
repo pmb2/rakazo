@@ -6,17 +6,17 @@ import type {
   MessagingSurface,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { createAdapterContext } from "@rakazo/adapter-kit";
-import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import { createAdapterContext } from "@g-bot/adapter-kit";
+import type { MessagingDelivery, MessagingInstallations, TeamChat } from "@g-bot/adapters";
 import {
   applyMessagingOutboundStatus,
   createMessagingTeamChatHistory,
   messagingAddresses,
-} from "@rakazo/adapters";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { provisionMessagingIdentity, runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { provisionMessagingIdentity, runAsSystem } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { Hono } from "hono";
 import { transcribeInboundVoice } from "../calls/voice.js";
 import { storeInboundAttachment } from "../content/artifacts.js";

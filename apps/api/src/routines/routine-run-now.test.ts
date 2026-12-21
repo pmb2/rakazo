@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import { routineSkillSnapshot } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import { routineSkillSnapshot } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterContext } from "../routes/context.js";
 import { findRoutineTestRun, routineRunNowTarget, routineTestRunNonce } from "./routines.js";

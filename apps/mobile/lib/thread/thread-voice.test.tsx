@@ -49,7 +49,7 @@ vi.mock("../api/mobile-types", () => ({
 vi.mock("../api/api", () => ({
   captureApiRequestContext: vi.fn(async () => ({
     apiBase: "https://api.example.test",
-    headers: { "x-rakazo-space-id": "space-riley" },
+    headers: { "x-gbot-space-id": "space-riley" },
     sessionGeneration: currentSessionGeneration(),
   })),
   rpc: vi.fn(async () => {
@@ -138,7 +138,7 @@ describe("useThreadVoiceCall hand-over", () => {
   });
 
   async function legacyChoice(device = true) {
-    await SecureStore.setItemAsync("rakazo.device-voice", "1");
+    await SecureStore.setItemAsync("gbot.device-voice", "1");
     await SecureStore.setItemAsync(DEVICE_VOICE_KEY, device ? "1" : "0");
   }
 
@@ -292,7 +292,7 @@ describe("useThreadVoiceCall hand-over", () => {
     expect(startCall).toHaveBeenCalledWith(
       expect.objectContaining({
         requestContext: expect.objectContaining({
-          headers: expect.objectContaining({ "x-rakazo-space-id": "space-riley" }),
+          headers: expect.objectContaining({ "x-gbot-space-id": "space-riley" }),
         }),
       }),
     );

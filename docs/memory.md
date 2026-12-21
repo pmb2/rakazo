@@ -19,7 +19,7 @@ By default a bot can save 16,000 characters per memory document. It aims to incl
 4,000 characters from each memory index in a turn. It keeps the opening notes, selects
 entries that match the request and favors recent entries when matches tie. Handwritten
 lines without a saved date stay visible subject to the overall prompt size limit. For
-existing self-hosted installations an explicit `RAKAZO_BOT_MEMORY_MAX_KB` still sets
+existing self-hosted installations an explicit `GBOT_BOT_MEMORY_MAX_KB` still sets
 both limits in kilobytes. Existing notes stay stored even if a limit is lowered.
 The bot can still make edits that keep the same size or shrink the document. Further
 growth requires making room first. The default overall memory prompt cap is 32 KiB.
@@ -52,9 +52,9 @@ their notes. In **Settings → Memory**, choose **Connect memory provider**:
 - **Supermemory**: its cloud service, or your own instance. Bots can forget a memory by id, but
   only one they can recall: their own, or the Space's shared memory with the Shared scope.
 - **Serenity**: choose **Recall and write**, or **Recall only** to keep it read-only.
-- **Honcho**: saves and recalls facts using Rakazo’s own peers. Optionally, enter a workspace
+- **Honcho**: saves and recalls facts using GBot’s own peers. Optionally, enter a workspace
   and **User peer** to also recall what Honcho already knows about you. That existing peer stays
-  read-only; Rakazo writes new facts to its own peers in the same workspace.
+  read-only; GBot writes new facts to its own peers in the same workspace.
 - **Hindsight**: its cloud service, or your own server. Each bot keeps its own memory; with the
   Shared scope, bots also share one memory for the Space, including learned direct-chat turns.
   Bots learn from their conversations (their
@@ -76,17 +76,17 @@ their notes. In **Settings → Memory**, choose **Connect memory provider**:
   sessions, including groups it left. Other bots' independently learned copies remain.
   To let bots read memories another app keeps in the same Hindsight, list its banks
   under **Recall from banks**. Bots read those banks only through explicit recall and never write
-  to them. Names beginning with `rakazo-` are reserved for Space isolation and cannot be imported.
+  to them. Names beginning with `gbot-` are reserved for Space isolation and cannot be imported.
   With **Isolated** scope, Hindsight reflection answers questions using only the bot's bank. With
   **Shared** scope, bots can also recall facts from the Space bank. Reflection queries both banks
   in parallel and combines the available answers, so it can make two synthesis requests.
-  Summaries of long chats stay in Rakazo: Hindsight learns from the conversation itself, not from
+  Summaries of long chats stay in GBot: Hindsight learns from the conversation itself, not from
   summaries of it.
-- **Mnemoverse**: its cloud service only; enter an API key. Rakazo saves explicit facts in a
+- **Mnemoverse**: its cloud service only; enter an API key. GBot saves explicit facts in a
   domain per bot. With the Shared scope a fact is saved to one domain for the Space instead, which
   bots recall together with their own; Isolated bots never see it. Bots can forget a memory by id,
   but only one in a domain they can recall from, not the rest of your Mnemoverse account. A fact over 10,000 characters is not saved.
-  Summaries of long chats stay in Rakazo.
+  Summaries of long chats stay in GBot.
 
 To change a connected provider's settings, choose **Edit**. You only need to enter the key again
 when you change where it connects or what it can read.

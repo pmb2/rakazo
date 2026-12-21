@@ -1,6 +1,6 @@
-import type { Actor, ExternalConversation, ExternalConversationPolicy } from "@rakazo/contracts";
-import { AutomatedSenderPoliciesSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import type { Actor, ExternalConversation, ExternalConversationPolicy } from "@g-bot/contracts";
+import { AutomatedSenderPoliciesSchema } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import { isOwnerRole } from "../billing/billing.js";
 import { visibleBotWhere } from "../bots/bot-access.js";
 import type { Prisma, PrismaClient } from "../database/client.js";

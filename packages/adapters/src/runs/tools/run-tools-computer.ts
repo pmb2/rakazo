@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import type { BrowserProvider, ComputerObservation, SandboxProvider } from "@rakazo/adapter-kit";
-import { SandboxCwdMissingError } from "@rakazo/adapter-kit";
-import type { ComputerCommand } from "@rakazo/contracts";
-import { COMPUTER_COMMAND_OUTPUT_MAX_CHARS } from "@rakazo/contracts";
-import { redactSecrets } from "@rakazo/core";
-import { sandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
-import { RunHistoryWriteError, releasePayment } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { BrowserProvider, ComputerObservation, SandboxProvider } from "@g-bot/adapter-kit";
+import { SandboxCwdMissingError } from "@g-bot/adapter-kit";
+import type { ComputerCommand } from "@g-bot/contracts";
+import { COMPUTER_COMMAND_OUTPUT_MAX_CHARS } from "@g-bot/contracts";
+import { redactSecrets } from "@g-bot/core";
+import { sandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
+import { RunHistoryWriteError, releasePayment } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { recordPagePayment } from "../../billing/spending-gate.js";
 import { getActiveTeachingSession } from "../../bots/teaching-session.js";
 import {
@@ -681,7 +681,7 @@ export const computerTools: ToolHandlers = {
                   "bash",
                   "-c",
                   BACKGROUND_WORK_LAUNCH,
-                  "rakazo-background-launch",
+                  "gbot-background-launch",
                   // Marker id must match sleepComputerIfIdle's probe (DB id), not ComputerRef.id
                   // (providerRef via toComputerRef). Scope launches to this run for cancel teardown.
                   ctx.computer.stored.id,

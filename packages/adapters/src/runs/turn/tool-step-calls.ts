@@ -1,9 +1,9 @@
-import type { AgentRunRequest, AgentToolCompletion } from "@rakazo/adapter-kit";
-import type { ToolStepCall } from "@rakazo/contracts";
-import { storedImageMimeType } from "@rakazo/contracts";
-import { isRecord, redactSecrets } from "@rakazo/core";
-import { isForeignKeyViolation } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { AgentRunRequest, AgentToolCompletion } from "@g-bot/adapter-kit";
+import type { ToolStepCall } from "@g-bot/contracts";
+import { storedImageMimeType } from "@g-bot/contracts";
+import { isRecord, redactSecrets } from "@g-bot/core";
+import { isForeignKeyViolation } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { redactToolArgsForReview } from "../../approvals/auto-review.js";
 import { redactKeptToolText, sanitizeConnectorError } from "../../integrations/connector-safety.js";
 import { PICTURE_READING_TOOLS } from "../../media/tool-result-image.js";

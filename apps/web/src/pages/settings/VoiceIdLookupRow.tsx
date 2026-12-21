@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { SettingsScope, VoiceInfo } from "@rakazo/contracts";
-import { Button, Disclosure, Input } from "@rakazo/ui-web";
+import type { SettingsScope, VoiceInfo } from "@g-bot/contracts";
+import { Button, Disclosure, Input } from "@g-bot/ui-web";
 import { useRef, useState } from "react";
 import { useSpaceRpc } from "../../lib/query/space-rpc";
 import { errorText } from "../../lib/query/user-error";

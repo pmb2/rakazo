@@ -1,10 +1,10 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@g-bot/adapter-kit";
 import {
   CredentialProxyPaused,
   CredentialProxyRefused,
   CredentialProxySignUpEnded,
   CredentialProxyWrongKind,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createCredentialProxyProvider } from "../../../credential-proxy/credential-proxy-factory.js";
 
@@ -137,7 +137,7 @@ describe("OneCLI session requests", () => {
       name: "Researcher",
       vaultId: "vault_1",
       vault: { id: "vault_1", name: "Work" },
-      kind: "rakazo",
+      kind: "gbot",
       provider: null,
       runtime: null,
       status: "live",
@@ -167,7 +167,7 @@ describe("OneCLI session requests", () => {
     await vi.advanceTimersByTimeAsync(1_000);
     expect(await answer).toEqual({ credential: TOKEN, expiresAt: new Date(ends) });
     const body = JSON.parse(String(requests[0]?.init?.body));
-    expect(body).toEqual({ name: expect.stringMatching(/^Bot name Bot/), kind: "rakazo" });
+    expect(body).toEqual({ name: expect.stringMatching(/^Bot name Bot/), kind: "gbot" });
     expect(body.name).toHaveLength(64);
   });
 

@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import type {
-  RakazoDesktopMacAppFailure,
-  RakazoDesktopMacAppRequest,
-  RakazoDesktopMacAppResponse,
-} from "@rakazo/contracts";
-import { NATIVE_CALENDAR_WINDOW_MS, NATIVE_DEVICE_START_WINDOW_MS } from "@rakazo/contracts";
+  GBotDesktopMacAppFailure,
+  GBotDesktopMacAppRequest,
+  GBotDesktopMacAppResponse,
+} from "@g-bot/contracts";
+import { NATIVE_CALENDAR_WINDOW_MS, NATIVE_DEVICE_START_WINDOW_MS } from "@g-bot/contracts";
 import type { WebContents } from "electron";
 import { t } from "../i18n.js";
 import type { IpcCaller } from "../ipc/ipc.js";
@@ -35,8 +35,8 @@ export interface MacAppContext {
 }
 
 type MacAppPrepared =
-  | { perform: () => Promise<RakazoDesktopMacAppResponse> }
-  | RakazoDesktopMacAppFailure;
+  | { perform: () => Promise<GBotDesktopMacAppResponse> }
+  | GBotDesktopMacAppFailure;
 
 /**
  * One of the Mac's own apps. `prepare` validates the server's operation again, asks macOS for
@@ -47,7 +47,7 @@ export interface MacAppHandler {
   prepare: (operation: unknown, context: MacAppContext) => Promise<MacAppPrepared>;
 }
 
-export type MacAppHandlers = Record<RakazoDesktopMacAppRequest["kind"], MacAppHandler>;
+export type MacAppHandlers = Record<GBotDesktopMacAppRequest["kind"], MacAppHandler>;
 
 export const ok = (data: unknown) => ({ status: "ok", data }) as const;
 export const UNAVAILABLE = { status: "unavailable" } as const;
@@ -68,7 +68,7 @@ export const accountLabel = ({ name, accountName }: { name: string; accountName:
 export function helperFailure(
   answer: MacHelperAnswer & { ok: false },
   write = false,
-): RakazoDesktopMacAppFailure {
+): GBotDesktopMacAppFailure {
   if (answer.error === "denied") return { status: "denied" };
   return { status: write && answer.error === "failed" ? "uncertain" : "unavailable" };
 }
@@ -108,7 +108,7 @@ export function createMacApps(deps: {
       request: unknown;
       controller: AbortController;
       signal: AbortSignal;
-      perform: () => Promise<RakazoDesktopMacAppResponse>;
+      perform: () => Promise<GBotDesktopMacAppResponse>;
       expiresAt: number;
     }
   >();
@@ -124,7 +124,7 @@ export function createMacApps(deps: {
     async prepare(
       event: IpcCaller,
       request: unknown,
-    ): Promise<{ ticket: string } | RakazoDesktopMacAppFailure> {
+    ): Promise<{ ticket: string } | GBotDesktopMacAppFailure> {
       const {
         kind,
         operation,
@@ -218,7 +218,7 @@ export function createMacApps(deps: {
       return { ticket };
     },
 
-    async perform(event: IpcCaller, ticket: unknown): Promise<RakazoDesktopMacAppResponse> {
+    async perform(event: IpcCaller, ticket: unknown): Promise<GBotDesktopMacAppResponse> {
       if (typeof ticket !== "string" || pending.has(ticket)) return UNAVAILABLE;
       const entry = tickets.get(ticket);
       if (!entry) return UNAVAILABLE;

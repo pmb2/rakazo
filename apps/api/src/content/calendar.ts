@@ -1,18 +1,18 @@
-import type { CalendarSource } from "@rakazo/adapter-kit";
+import type { CalendarSource } from "@g-bot/adapter-kit";
 import type {
   Actor,
   CalendarEntry,
   CalendarRangeInput,
   CreateCalendarEntryInput,
   UpdateCalendarEntryInput,
-} from "@rakazo/contracts";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   createWorkspaceCalendarEntry,
   deleteWorkspaceCalendarEntry,
   listWorkspaceCalendarRange,
   updateWorkspaceCalendarEntry,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { requireSpaceMembership } from "./space-membership.js";
 
 export async function listCalendarRange(

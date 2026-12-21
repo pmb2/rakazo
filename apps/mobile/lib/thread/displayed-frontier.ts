@@ -1,4 +1,4 @@
-import { newestMessageSeq, threadWindowMessages } from "@rakazo/core";
+import { newestMessageSeq, threadWindowMessages } from "@g-bot/core";
 import type { MobileMessage } from "../api/mobile-types";
 
 export function displayedFrontierSeq(

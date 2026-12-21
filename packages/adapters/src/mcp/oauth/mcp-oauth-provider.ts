@@ -12,9 +12,9 @@ import type {
   OAuthClientMetadata,
   OAuthTokens,
 } from "@modelcontextprotocol/sdk/shared/auth.js";
-import { parseMcpOAuthAuthorizationParams } from "@rakazo/contracts";
-import { ClientError, isAbortError, mcpOAuthIssuerHint } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { parseMcpOAuthAuthorizationParams } from "@g-bot/contracts";
+import { ClientError, isAbortError, mcpOAuthIssuerHint } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { REFRESH_REQUEST_TIMEOUT_MS } from "../../locks/refresh-lock.js";
 import { MCP_DYNAMIC_REGISTRATION_UNSUPPORTED } from "../mcp-server-health.js";
 import { MAX_AUTHORIZATION_URL_LENGTH, validateUrl } from "../mcp-transport.js";
@@ -265,7 +265,7 @@ export class StoredMcpOAuthProvider implements OAuthClientProvider {
     const grants = discovery?.authorizationServerMetadata?.grant_types_supported;
     return {
       redirect_uris: [redirectUri],
-      client_name: "Rakazo",
+      client_name: "GBot",
       grant_types:
         grants?.length && !grants.includes("refresh_token")
           ? ["authorization_code"]

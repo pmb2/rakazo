@@ -1,8 +1,8 @@
 import type { Readable } from "node:stream";
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import type { Pool, PoolClient, PrismaClient } from "@rakazo/db";
-import { bootstrapUserSpace, IsolationError, ownedOrganizationId } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { ObjectStorage } from "@g-bot/adapter-kit";
+import type { Pool, PoolClient, PrismaClient } from "@g-bot/db";
+import { bootstrapUserSpace, IsolationError, ownedOrganizationId } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { BundleEnd, BundleHeader } from "./transfer-bundle.js";
 import { readBundle } from "./transfer-bundle.js";
 import { holdOpen, TransferClock } from "./transfer-export.js";

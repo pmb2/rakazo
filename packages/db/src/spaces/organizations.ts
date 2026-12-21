@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { Actor, OrganizationList } from "@rakazo/contracts";
-import { OrganizationPolicySchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import type { Actor, OrganizationList } from "@g-bot/contracts";
+import { OrganizationPolicySchema } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import {
   createOrganizationWithDefaultSpace,
   lockWorkspaceSetup,

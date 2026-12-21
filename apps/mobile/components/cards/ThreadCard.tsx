@@ -1,4 +1,4 @@
-import { mobileRadius } from "@rakazo/ui-tokens";
+import { mobileRadius } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import type { StyleProp, ViewProps, ViewStyle } from "react-native";
 import { StyleSheet, useWindowDimensions, View } from "react-native";

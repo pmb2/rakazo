@@ -1,6 +1,6 @@
-import type { BillingSubscriptionSnapshot } from "@rakazo/adapter-kit";
-import type { ByokTier, EXPERIMENTS } from "@rakazo/contracts";
-import { BYOK_TIERS, ByokTierSchema } from "@rakazo/contracts";
+import type { BillingSubscriptionSnapshot } from "@g-bot/adapter-kit";
+import type { ByokTier, EXPERIMENTS } from "@g-bot/contracts";
+import { BYOK_TIERS, ByokTierSchema } from "@g-bot/contracts";
 import type { BillingAccount, PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { isUniqueViolation } from "../database/prisma-errors.js";

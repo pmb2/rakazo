@@ -1,5 +1,5 @@
-import type { ComposerMention, ComposerMentionBinding } from "@rakazo/core";
-import { composerSelectedMentions } from "@rakazo/core";
+import type { ComposerMention, ComposerMentionBinding } from "@g-bot/core";
+import { composerSelectedMentions } from "@g-bot/core";
 import type { RefObject } from "react";
 import { createContext, useContext, useEffect, useImperativeHandle, useRef } from "react";
 import type { PageSession } from "../pages/pages";

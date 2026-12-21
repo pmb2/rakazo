@@ -6,10 +6,10 @@ import { ph } from "@lingui/core/macro";
 
 import { MenuView } from "@expo/ui/community/menu";
 import { useLingui } from "@lingui/react/macro";
-import type { CredentialProviderConnection, ProviderLogin } from "@rakazo/contracts";
-import { isIdentityConfirmationRequired, itemHttpsSites, neverAnswered } from "@rakazo/contracts";
-import { siteHost } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { CredentialProviderConnection, ProviderLogin } from "@g-bot/contracts";
+import { isIdentityConfirmationRequired, itemHttpsSites, neverAnswered } from "@g-bot/contracts";
+import { siteHost } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";

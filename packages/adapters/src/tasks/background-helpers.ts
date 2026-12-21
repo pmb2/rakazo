@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { canonicalPiProviderId, MCP_APP_MIME_TYPE } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
+import { canonicalPiProviderId, MCP_APP_MIME_TYPE } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   HELPER_RESULT_TRIGGER,
@@ -7,8 +7,8 @@ import {
   isConversationalRun,
   QUEUE_HOLDING_RUN_STATUSES,
   STOPPED_HELPER_RESULT,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   appendEventInTransaction,
   assertRunCanWriteHistory,
@@ -17,7 +17,7 @@ import {
   loadRunSourceAttachmentMessages,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { withoutDeclinedModels } from "../models/model-ai-recipient.js";
 import { resolveModelChoice } from "../models/model-choice.js";
 import {

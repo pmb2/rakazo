@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import type { Routine } from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Routine } from "@g-bot/contracts";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect, useLayoutEffect } from "react";
@@ -307,7 +307,7 @@ beforeEach(() => {
   session.generation += 1;
   requestContext.mockImplementation(async () => ({
     apiBase: "https://api.example",
-    headers: { "x-rakazo-space-id": "space-a" },
+    headers: { "x-gbot-space-id": "space-a" },
     sessionGeneration: session.generation,
   }));
 });
@@ -923,7 +923,7 @@ describe("routines screen", () => {
       {
         requestContext: {
           apiBase: "https://api.example",
-          headers: { "x-rakazo-space-id": "space-a" },
+          headers: { "x-gbot-space-id": "space-a" },
           sessionGeneration: session.generation,
         },
       },
@@ -1097,7 +1097,7 @@ describe("routines screen", () => {
       {
         requestContext: {
           apiBase: "https://api.example",
-          headers: { "x-rakazo-space-id": "space-a" },
+          headers: { "x-gbot-space-id": "space-a" },
           sessionGeneration: session.generation,
         },
       },

@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MessageReaction, ThreadMessage } from "@rakazo/contracts";
-import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@rakazo/contracts";
+import type { MessageReaction, ThreadMessage } from "@g-bot/contracts";
+import { canReactToThreadMessage, MESSAGE_REACTIONS } from "@g-bot/contracts";
 import {
   canMarkMessageUnread,
   canPinMessage,
@@ -9,9 +9,9 @@ import {
   formatTimeSeparator,
   replyPageBlocks,
   skippableMessageImages,
-} from "@rakazo/core";
-import { imageSkipActionLabel, imageSkipFailedLabel } from "@rakazo/i18n/image-skip";
-import { replyPageDescription } from "@rakazo/i18n/page-review";
+} from "@g-bot/core";
+import { imageSkipActionLabel, imageSkipFailedLabel } from "@g-bot/i18n/image-skip";
+import { replyPageDescription } from "@g-bot/i18n/page-review";
 import {
   CopyTextFallback,
   DropdownMenu,
@@ -22,7 +22,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   useCopyText,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import {
   Check,
   Copy,

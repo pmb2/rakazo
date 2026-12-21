@@ -7,8 +7,8 @@ import {
   isRecord,
   readBoundedJsonResponse,
   withAbort,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { mcpArgumentHeaders, mcpHeaderParams } from "./mcp-param-headers.js";
 import {
   MCP_REQUEST_ID,
@@ -20,7 +20,7 @@ import {
 } from "./mcp-request-protocol.js";
 import { MAX_MCP_RESPONSE_BYTES } from "./mcp-response-limit.js";
 
-export const DEFAULT_MCP_CLIENT_INFO = { name: "rakazo", version: "0.1.0" };
+export const DEFAULT_MCP_CLIENT_INFO = { name: "gbot", version: "0.1.0" };
 const DISCOVERY_TIMEOUT_MS = 2_000;
 const RELIST_TIMEOUT_MS = 15_000;
 const RELIST_MAX_PAGES = 20;

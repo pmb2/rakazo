@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from "node:crypto";
-import { isRecord } from "@rakazo/core";
+import { isRecord } from "@g-bot/core";
 
 /**
  * Versioned content ciphertext: `rkz1:<space key id>:<base64url(iv | ciphertext | tag)>`.
@@ -147,7 +147,7 @@ const MAX_HAN_PAIRS = 512;
 const HAN = /\p{Script=Han}/u;
 
 function searchKey(key: DataKey): Buffer {
-  return Buffer.from(hkdfSync("sha256", key.key, Buffer.alloc(0), "rakazo/search/v1", 32));
+  return Buffer.from(hkdfSync("sha256", key.key, Buffer.alloc(0), "gbot/search/v1", 32));
 }
 
 export function searchTerms(text: string): string[] {

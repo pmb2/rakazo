@@ -1,22 +1,22 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ModelRoleView } from "@rakazo/contracts";
+import type { ModelRoleView } from "@g-bot/contracts";
 import {
   canonicalPiProviderId,
   compatibleEndpointPresets,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   providerDisplayName,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   isFirstModelConnection,
   MAIN_MODEL_PROVIDER_OPTIONS,
   modelMark,
   moreModelsSectionState,
   popularModelProvidersFirst,
-} from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { fetchFresh } from "@g-bot/core/query";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { isCancelledError, useQuery } from "@tanstack/react-query";
 import type { Href } from "expo-router";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";

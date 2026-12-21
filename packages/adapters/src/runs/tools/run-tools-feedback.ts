@@ -1,7 +1,7 @@
-import { FEEDBACK_DESCRIPTION_MAX_LENGTH, FEEDBACK_KINDS } from "@rakazo/contracts";
-import { isBackgroundRunTrigger, redactSecrets } from "@rakazo/core";
-import { THREAD_LOCK_TRANSACTION_OPTIONS, withTransactionRetry } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { FEEDBACK_DESCRIPTION_MAX_LENGTH, FEEDBACK_KINDS } from "@g-bot/contracts";
+import { isBackgroundRunTrigger, redactSecrets } from "@g-bot/core";
+import { THREAD_LOCK_TRANSACTION_OPTIONS, withTransactionRetry } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { z } from "zod";
 import type { RunContext } from "../assembly/run-context.js";
 import { persistMessageInTransaction, runLeaseFor } from "../assembly/run-messages.js";

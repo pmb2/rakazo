@@ -3,8 +3,8 @@ import type {
   DecisionProvider,
   DecisionRequest,
   DecisionResult,
-} from "@rakazo/adapter-kit";
-import { lastingWriteKind } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { lastingWriteKind } from "@g-bot/core";
 import type { ApprovalCase } from "./approval.js";
 import {
   EARLIER_STEPS_NOTE,

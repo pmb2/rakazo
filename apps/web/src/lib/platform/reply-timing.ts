@@ -1,4 +1,4 @@
-import type { ThreadMessage } from "@rakazo/contracts";
+import type { ThreadMessage } from "@g-bot/contracts";
 import { reportReplyTime } from "./monitoring";
 
 type Sample = {

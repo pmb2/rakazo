@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { createRefreshCoalescer, isRetryableError, reportUiLocale } from "@rakazo/core";
-import { needsFirstBot } from "@rakazo/core/first-bot";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { createRefreshCoalescer, isRetryableError, reportUiLocale } from "@g-bot/core";
+import { needsFirstBot } from "@g-bot/core/first-bot";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useFocusEffect } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";

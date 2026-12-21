@@ -12,10 +12,10 @@ import type {
   MailThreadStateInput,
   MailThreadSummary,
   TransactionalEmailProvider,
-} from "@rakazo/adapter-kit";
-import { BotEmailRecipientSchema } from "@rakazo/contracts";
-import { ClientError, matchesSearchQuery, redactSecrets } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { BotEmailRecipientSchema } from "@g-bot/contracts";
+import { ClientError, matchesSearchQuery, redactSecrets } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   contentEncryptionOf,
   createRowId,
@@ -23,8 +23,8 @@ import {
   Prisma,
   reserveBotEmailSend,
   storedEmailAttachments,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import {
   effectiveThreadId,
   makeOutboundMessageId,

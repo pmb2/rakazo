@@ -1,6 +1,6 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { wakeRun } from "@rakazo/adapters";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { wakeRun } from "@g-bot/adapters";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 
 const RUNS_NEEDING_CONTINUE = new Set(["queued", "waiting_takeover"]);
 

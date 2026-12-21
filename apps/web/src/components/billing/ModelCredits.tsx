@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ORPCError } from "@orpc/client";
-import type { BillingStatus, ByokInterval, ByokTier, HeldCreditAmount } from "@rakazo/contracts";
+import type { BillingStatus, ByokInterval, ByokTier, HeldCreditAmount } from "@g-bot/contracts";
 import {
   byokTierChangeOffered,
   byokTrialRenewalOffered,
@@ -11,20 +11,20 @@ import {
   MODEL_CREDIT_AMOUNTS,
   ModelCreditAmountSchema,
   offeredCreditAmounts,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   formatComputerHoursLeft,
   ownKeySubscriptionCents,
   subscribedTier,
   tierPriceCents,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   billingDateLabel,
   formatBillingAmount,
   formatBillingDate,
   formatBillingPrice,
-} from "@rakazo/i18n/billing";
-import { tierComputerDescription } from "@rakazo/i18n/computer-usage";
+} from "@g-bot/i18n/billing";
+import { tierComputerDescription } from "@g-bot/i18n/computer-usage";
 import {
   Button,
   Dialog,
@@ -34,7 +34,7 @@ import {
   DialogTitle,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { analyticsSurface } from "../../lib/platform/desktop";
@@ -564,7 +564,7 @@ export function ModelCreditsSettings({
             })
           }
         >
-          <Trans>Use Rakazo credits</Trans>
+          <Trans>Use GBot credits</Trans>
         </Button>
       ) : null}
       {status.canManage && status.funding !== "byok" && (!recurring || status.cancelAtPeriodEnd) ? (

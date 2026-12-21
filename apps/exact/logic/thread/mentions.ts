@@ -1,11 +1,11 @@
-import type { SpaceNavigation } from "@rakazo/contracts";
+import type { SpaceNavigation } from "@g-bot/contracts";
 import {
   buildComposerMentionOptions,
   composerMentionQuery,
   filterComposerMentionTargets,
   splitMentionText,
   toThreadMentionPayload,
-} from "@rakazo/core/thread-cards";
+} from "@g-bot/core/thread-cards";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { KEPT, rethrowBake, rpc, serverBase } from "../api/client.ts";
 import { botAvatar, NO_AVATAR } from "../bots/avatar.ts";

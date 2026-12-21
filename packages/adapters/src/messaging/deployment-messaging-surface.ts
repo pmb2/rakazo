@@ -4,8 +4,8 @@ import type {
   MessagingPlatformDescriptor,
   MessagingSendRequest,
   MessagingSurface,
-} from "@rakazo/adapter-kit";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { bestEffort } from "@g-bot/logging";
 import {
   ChatSdkMessagingSurface,
   MessagingSendError,

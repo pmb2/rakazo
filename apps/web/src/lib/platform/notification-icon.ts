@@ -1,5 +1,5 @@
-import { notificationAvatarSource } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { notificationAvatarSource } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 
 const ICON_SIZE = 96;
 

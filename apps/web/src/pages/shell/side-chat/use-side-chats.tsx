@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { isDurableMessage } from "@rakazo/core";
-import { Button, toast } from "@rakazo/ui-web";
+import { isDurableMessage } from "@g-bot/core";
+import { Button, toast } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 import type { createSpaceRpc } from "../../../lib/query/rpc";

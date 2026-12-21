@@ -1,13 +1,13 @@
-import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@rakazo/adapter-kit";
-import type { MeetingCalendarService, MeetingService } from "@rakazo/adapters";
+import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@g-bot/adapter-kit";
+import type { MeetingCalendarService, MeetingService } from "@g-bot/adapters";
 import {
   deleteRetiredMemberComputers,
   expireComputerControl,
   stopCancelledGroupRuns,
   wakeRun,
-} from "@rakazo/adapters";
-import type { PrismaClient, SpaceDeparture, ThreadEvents } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import type { PrismaClient, SpaceDeparture, ThreadEvents } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 
 /**
  * After someone leaves a Space, is removed, or deletes their account: tell clients their runs

@@ -1,18 +1,18 @@
-import type { ConnectorRoute, ConnectorTool, DevSandboxProviderMethods } from "@rakazo/adapter-kit";
-import type { BotMessageIntent } from "@rakazo/contracts";
+import type { ConnectorRoute, ConnectorTool, DevSandboxProviderMethods } from "@g-bot/adapter-kit";
+import type { BotMessageIntent } from "@g-bot/contracts";
 import {
   disabledBuiltinToolSet,
   FLEET_TOOL_NAMES,
   FLEET_WRITE_TOOL_NAMES,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   approvalCardExpires,
   BACKGROUND_HELPER_TRIGGER,
   isBackgroundRunTrigger,
   isOwnerStartedRun,
   PERSON_RUN_TRIGGERS,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { READ_USAGE } from "../../billing/read-usage.tool-definition.js";
 import { selectCloudAgentTools } from "../../cloud-agents/cloud-agent-tools-select.js";
 import { isKnownSandboxKind } from "../../computers/computer-providers.js";

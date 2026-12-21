@@ -18,12 +18,12 @@ import type {
   RemoteDiskMount,
   RemoteDiskProvider,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError, WorkspaceTooLargeError } from "@rakazo/adapter-kit";
-import { deadlineSignal, mapConcurrent, retry } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { SandboxFileTooLargeError, WorkspaceTooLargeError } from "@g-bot/adapter-kit";
+import { deadlineSignal, mapConcurrent, retry } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { runAsSystem } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { normalizeWorkspacePath } from "../computers/screens/computer-support.js";
 import { LocalAgentHomeStore, newRevision } from "./home.js";
 import {
@@ -674,7 +674,7 @@ export class RemoteDiskAgentHomeStore extends LocalAgentHomeStore {
 
   /**
    * Retries revoking any stale mount tokens left on computers without a guest after transient
-   * errors, then deletes orphaned Rakazo-owned remote disks past grace age.
+   * errors, then deletes orphaned GBot-owned remote disks past grace age.
    */
   async sweep(now = Date.now(), signal?: AbortSignal): Promise<number> {
     const context = defaultContext(SWEEP_TIMEOUT_MS, signal);

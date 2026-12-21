@@ -1,4 +1,4 @@
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@g-bot/logging";
 import type { ComputerEgressMode } from "./computer-spec.js";
 import { COMPUTER_IMAGE } from "./computer-spec.js";
 import {
@@ -13,7 +13,7 @@ import { EgressDnsUnreachable, EgressNotEnforced, verifyRestrictedEgress } from 
 // `auto` starts open and becomes restricted once the probe shows the host rules are in place.
 export let computerEgressMode: ComputerEgressMode =
   computerEgressSetting === "restricted" ? "restricted" : "open";
-// Enforcement is host-side (DOCKER-USER/INPUT on rakazo-c* bridges); the flag only
+// Enforcement is host-side (DOCKER-USER/INPUT on gbot-c* bridges); the flag only
 // names the interfaces. Refuse restricted computers until a probe shows the host
 // rules are in place. Only success is cached, so installing the rules needs no restart.
 // `auto` keeps a restricted answer. When a completed probe finds the rules missing it runs open

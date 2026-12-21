@@ -1,8 +1,8 @@
 import { setTimeout as sleep } from "node:timers/promises";
-import type { JobPublisher, JobQueueOrder, JobWorkerHost } from "@rakazo/adapter-kit";
-import { liveModelCatalogEnabled, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import { stopOnShutdownSignals } from "@rakazo/core/node/shutdown-signals";
+import type { JobPublisher, JobQueueOrder, JobWorkerHost } from "@g-bot/adapter-kit";
+import { liveModelCatalogEnabled, unwrapEnvFromKeyManager } from "@g-bot/adapters";
+import { loadRootEnv } from "@g-bot/core/node/load-root-env";
+import { stopOnShutdownSignals } from "@g-bot/core/node/shutdown-signals";
 import { startWorkerHealth, watchWorkerMemory } from "./health.js";
 
 loadRootEnv();
@@ -61,15 +61,15 @@ import {
   userDeviceForwardSecret,
   withHostComputerScreen,
   withRunWorker,
-} from "@rakazo/adapters";
-import { emailCopyAvailable } from "@rakazo/auth/email-copy";
-import { LIFECYCLE_EMAIL_KINDS } from "@rakazo/contracts";
-import { abortableDelay, parseEnvFlag } from "@rakazo/core";
+} from "@g-bot/adapters";
+import { emailCopyAvailable } from "@g-bot/auth/email-copy";
+import { LIFECYCLE_EMAIL_KINDS } from "@g-bot/contracts";
+import { abortableDelay, parseEnvFlag } from "@g-bot/core";
 import {
   MAX_SANDBOX_COMMAND_TIMEOUT_MS,
   sandboxCommandTimeoutExceedsMax,
-} from "@rakazo/core/node/sandbox-command";
-import { resolveEncryptionKey, resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
+} from "@g-bot/core/node/sandbox-command";
+import { resolveEncryptionKey, resolveSupervisorToken } from "@g-bot/core/node/secrets-guard";
 import {
   createBoardEvents,
   createDb,
@@ -77,11 +77,11 @@ import {
   databaseOutage,
   parsePositiveInteger,
   runAsSystem,
-} from "@rakazo/db";
-import { bestEffort, SERVICE_NAMES } from "@rakazo/logging";
-import { createRootLogger } from "@rakazo/logging/axiom";
-import { watchEventLoopStalls } from "@rakazo/logging/event-loop";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@g-bot/db";
+import { bestEffort, SERVICE_NAMES } from "@g-bot/logging";
+import { createRootLogger } from "@g-bot/logging/axiom";
+import { watchEventLoopStalls } from "@g-bot/logging/event-loop";
+import { MarkdownMemoryStore } from "@g-bot/memory";
 
 const logger = await createRootLogger(SERVICE_NAMES.worker);
 
@@ -104,7 +104,7 @@ async function main() {
   const created = createDb(databaseUrl, {
     poolMax,
     idleTimeoutMillis: parsePositiveInteger(process.env.DB_POOL_IDLE_MS, 0),
-    applicationName: "rakazo-worker",
+    applicationName: "gbot-worker",
     keyProvider: contentKeyProviderFromEnv(),
   });
   const { pool } = created;

@@ -1,19 +1,19 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { McpOAuthEnvField } from "@rakazo/contracts";
+import type { AdapterContext, SecretStore } from "@g-bot/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import type { McpOAuthEnvField } from "@g-bot/contracts";
 import {
   isLocalhostOrLoopbackIp,
   mcpOAuthEnvReferences,
   resolveMcpOAuthEnv,
   resolveMcpOAuthFileTemplate,
-} from "@rakazo/contracts";
-import { withAbort } from "@rakazo/core";
-import type { McpServer, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { mcpServerIn, serverSecretIn } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { withAbort } from "@g-bot/core";
+import type { McpServer, PrismaClient, ThreadEvents } from "@g-bot/db";
+import { mcpServerIn, serverSecretIn } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { sanitizeConnectorError } from "../../integrations/connector-safety.js";
 import { closeMcpResource } from "../mcp-close.js";
 import type { InstalledMcpBin } from "../mcp-package-installer.js";
@@ -809,7 +809,7 @@ export class McpSessions {
           // One private directory per launched process. A file path replaces an env value of
           // the same name; the API rejects such overlaps, so this is only a safe fallback.
           credentialDir = await mkdtemp(
-            join(this.options.credentialTempRoot ?? tmpdir(), "rakazo-mcp-"),
+            join(this.options.credentialTempRoot ?? tmpdir(), "gbot-mcp-"),
           );
           const dir = credentialDir;
           const previousOnClose = session.client.onclose;

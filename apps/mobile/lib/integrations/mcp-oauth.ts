@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { RpcInput, RpcOutput } from "@rakazo/contracts";
-import { MOBILE_MCP_OAUTH_CALLBACK_URL } from "@rakazo/contracts";
+import type { RpcInput, RpcOutput } from "@g-bot/contracts";
+import { MOBILE_MCP_OAUTH_CALLBACK_URL } from "@g-bot/contracts";
 import type { SaveSend } from "../query/query";
 
 type McpSignIn = "connected" | "cancelled" | RpcOutput<"mcp/oauth/begin">["status"];

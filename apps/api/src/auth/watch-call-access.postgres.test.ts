@@ -4,9 +4,9 @@ import { createServer, get } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { WatchCallCredential } from "@rakazo/contracts/voice-live";
-import { VOICE_LIVE_WATCH_PATH, VOICE_LIVE_WS_PATH } from "@rakazo/contracts/voice-live";
-import { asSystem, createDb } from "@rakazo/db";
+import type { WatchCallCredential } from "@g-bot/contracts/voice-live";
+import { VOICE_LIVE_WATCH_PATH, VOICE_LIVE_WS_PATH } from "@g-bot/contracts/voice-live";
+import { asSystem, createDb } from "@g-bot/db";
 import { expect, it, vi } from "vitest";
 import { createApp } from "../app.js";
 
@@ -16,7 +16,7 @@ const origin = "http://127.0.0.1:5173";
 it.skipIf(!databaseUrl)(
   "lets a watch open live calls, and nothing else, for as long as its phone is signed in",
   async () => {
-    const dataDir = await mkdtemp(join(tmpdir(), "rakazo-watch-call-"));
+    const dataDir = await mkdtemp(join(tmpdir(), "gbot-watch-call-"));
     const db = createDb(databaseUrl!);
     const handles = await createApp({
       databaseUrl: databaseUrl!,
@@ -64,7 +64,7 @@ it.skipIf(!databaseUrl)(
         get(`http://127.0.0.1:${port}${path}`, {
           headers: {
             authorization: `Bearer ${credential}`,
-            origin: "rakazo://",
+            origin: "gbot://",
             connection: "Upgrade",
             upgrade: "websocket",
             "sec-websocket-version": "13",

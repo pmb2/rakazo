@@ -7,8 +7,8 @@ import {
   voiceDeploymentConnectionSupported,
   voiceDeploymentModelSupported,
   voiceTranscriptionUsageUnit,
-} from "@rakazo/adapters";
-import { MIN_VOICE_API_KEY_LENGTH } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import { MIN_VOICE_API_KEY_LENGTH } from "@g-bot/contracts";
 import { z } from "zod";
 
 export const MAX_DEPLOYMENT_LIVE_SECONDS = 600;

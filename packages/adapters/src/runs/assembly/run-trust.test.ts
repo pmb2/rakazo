@@ -1,4 +1,4 @@
-import { meetingTranscriptMessage } from "@rakazo/core";
+import { meetingTranscriptMessage } from "@g-bot/core";
 import { describe, expect, it, vi } from "vitest";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import { connectorTrustKeys, createRunTrustLoaders } from "./run-trust.js";

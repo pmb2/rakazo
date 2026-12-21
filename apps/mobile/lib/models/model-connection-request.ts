@@ -1,10 +1,10 @@
-import type { ModelRoleChoice } from "@rakazo/contracts";
-import type { ChatModelChoice, ModelProviderAuth } from "@rakazo/core";
+import type { ModelRoleChoice } from "@g-bot/contracts";
+import type { ChatModelChoice, ModelProviderAuth } from "@g-bot/core";
 import {
   connectableCliChoices,
   connectableCliProviderId,
   isFirstModelConnection,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { Href } from "expo-router";
 import type { SettingsTarget } from "../query/settings-target";
 import { ACCOUNT_SETTINGS } from "../query/settings-target";

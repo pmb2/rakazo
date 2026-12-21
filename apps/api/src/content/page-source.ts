@@ -4,20 +4,20 @@ import type {
   ConnectorCall,
   ConnectorProvider,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { connectedContextFor, declaredRead } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import { connectedContextFor, declaredRead } from "@g-bot/adapters";
 import type {
   PageLiveBinding,
   PageSourceError,
   PageSourceRead,
   PageSourceReadInput,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   PAGE_LIVE_RESULT_MAX_BYTES,
   PAGE_SOURCE_ERROR_CODES,
   pageLiveRefreshSeconds,
-} from "@rakazo/contracts";
-import type { ActionApprovalRule, ClientErrorKind } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ActionApprovalRule, ClientErrorKind } from "@g-bot/core";
 import {
   abortableDelay,
   ClientError,
@@ -26,11 +26,11 @@ import {
   deadlineSignal,
   watchToolRefusal,
   withAbort,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, listApprovalRules } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
-import { pageLiveBindings } from "@rakazo/page-kit/compile";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { IsolationError, listApprovalRules } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
+import { pageLiveBindings } from "@g-bot/page-kit/compile";
 import { windowCounter } from "../http/window-counter.js";
 import { readPageReview } from "./page-collaboration.js";
 

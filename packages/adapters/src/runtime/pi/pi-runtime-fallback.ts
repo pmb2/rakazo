@@ -8,14 +8,14 @@ import type {
 } from "@earendil-works/pi-ai";
 import { getSupportedThinkingLevels } from "@earendil-works/pi-ai";
 import { AssistantMessageEventStream } from "@earendil-works/pi-ai/utils/event-stream";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
 import {
   isModelCredentialRejected,
   isRetryableProviderUnavailable,
   isTransientModelError,
-} from "@rakazo/adapter-kit";
-import { providerRateLimitResetAt } from "@rakazo/contracts";
-import type { ModelBackupOutcome } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { providerRateLimitResetAt } from "@g-bot/contracts";
+import type { ModelBackupOutcome } from "@g-bot/core";
 import {
   abortableDelay,
   isAbortError,
@@ -25,8 +25,8 @@ import {
   MODEL_OUTPUT_LIMIT_ERROR,
   MODEL_REQUEST_LIMIT_ERROR,
   providerRejection,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { affordableOpenRouterOutput } from "../../models/endpoints/openrouter-output-budget.js";
 import type { PacerSlot } from "../../models/endpoints/token-pacer.js";
 import { pacerTokensPerMinute, sharedTokenPacer } from "../../models/endpoints/token-pacer.js";
@@ -402,7 +402,7 @@ export function fallbackAwareModelStream(
         sentTarget.model.contextWindow,
         operatorMaxTokens(sentTarget.model),
       );
-      // Wait only as long as RAKAZO_LOCAL_TOKENS_PER_MINUTE needs (token-pacer.ts).
+      // Wait only as long as GBOT_LOCAL_TOKENS_PER_MINUTE needs (token-pacer.ts).
       let paceSlot: PacerSlot | undefined;
       const paceLimit = pacerTokensPerMinute(target.config.provider);
       if (paceLimit !== undefined) {

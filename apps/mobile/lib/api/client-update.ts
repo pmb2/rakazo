@@ -7,9 +7,9 @@ import {
   formatClientBuild,
   IOS_APP_STORE_URL,
   MOBILE_APP_HEADER,
-} from "@rakazo/contracts";
-import { requestDeadline, withAbort } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { requestDeadline, withAbort } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import * as Updates from "expo-updates";
 import type { AppStateStatus } from "react-native";
 import { Alert, AppState, Linking, Platform } from "react-native";
@@ -131,7 +131,7 @@ async function androidUpdateUrl(): Promise<string> {
   return new Promise((resolve) => {
     Alert.alert(
       t`Update required`,
-      t`Choose where you installed Rakazo.`,
+      t`Choose where you installed GBot.`,
       [
         { text: t`Google Play`, onPress: () => resolve(ANDROID_APP_STORE_URL) },
         { text: t`GitHub APK`, onPress: () => resolve(ANDROID_APK_URL) },

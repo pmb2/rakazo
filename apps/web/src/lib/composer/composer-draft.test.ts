@@ -1,4 +1,4 @@
-import { chatThreadKey, shownBotThreadId } from "@rakazo/core";
+import { chatThreadKey, shownBotThreadId } from "@g-bot/core";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -40,8 +40,8 @@ function memoryStorage(initial: Record<string, string> = {}) {
 
 describe("composer drafts", () => {
   it("scopes stored drafts per thread", () => {
-    expect(composerDraftStorageKey("bot:1")).toBe("rakazo.composerDraft.bot:1");
-    expect(composerDraftStorageKey("group:2")).toBe("rakazo.composerDraft.group:2");
+    expect(composerDraftStorageKey("bot:1")).toBe("gbot.composerDraft.bot:1");
+    expect(composerDraftStorageKey("group:2")).toBe("gbot.composerDraft.group:2");
   });
 
   it("keeps a bot's private and shared chats in separate drafts", () => {
@@ -289,7 +289,7 @@ describe("composer drafts", () => {
   it("drops only the deleted chat's draft and recording across tabs", async () => {
     const discard = vi.fn();
     const close = syncDraftDeletions(discard);
-    const other = new BroadcastChannel("rakazo.deleted-chat");
+    const other = new BroadcastChannel("gbot.deleted-chat");
     try {
       const active = beginDraftDictation("bot:removed:thread");
       writeComposerDraft("bot:removed:thread", "text", null);
@@ -412,18 +412,18 @@ describe("legacy send envelope cleanup", () => {
 
   it("removes envelopes for unopened chats on upgrade while preserving drafts and nonces", async () => {
     const storage = browserStorage();
-    storage.setItem("rakazo.composerSend.bot:old", "private payload");
-    storage.setItem("rakazo.composerSend.group:old", "private reply");
-    storage.setItem("rakazo.composerDraft.bot:old", "draft");
-    storage.setItem("rakazo.composerNonce.bot:old", "nonce");
+    storage.setItem("gbot.composerSend.bot:old", "private payload");
+    storage.setItem("gbot.composerSend.group:old", "private reply");
+    storage.setItem("gbot.composerDraft.bot:old", "draft");
+    storage.setItem("gbot.composerNonce.bot:old", "nonce");
     storage.setItem("unrelated", "keep");
     vi.stubGlobal("localStorage", storage);
     try {
       vi.resetModules();
       await import("./composer-draft.js");
       expect(storage.length).toBe(3);
-      expect(storage.getItem("rakazo.composerDraft.bot:old")).toBe("draft");
-      expect(storage.getItem("rakazo.composerNonce.bot:old")).toBe("nonce");
+      expect(storage.getItem("gbot.composerDraft.bot:old")).toBe("draft");
+      expect(storage.getItem("gbot.composerNonce.bot:old")).toBe("nonce");
       expect(storage.getItem("unrelated")).toBe("keep");
     } finally {
       vi.unstubAllGlobals();
@@ -457,8 +457,8 @@ describe("legacy send envelope cleanup", () => {
       "composerNonce",
       "composerBindings",
     ]) {
-      storage.setItem(`rakazo.${namespace}.bot:old`, "private");
-      storage.setItem(`rakazo.${namespace}.group:old`, "private");
+      storage.setItem(`gbot.${namespace}.bot:old`, "private");
+      storage.setItem(`gbot.${namespace}.group:old`, "private");
     }
     storage.setItem("unrelated", "keep");
     vi.stubGlobal("localStorage", storage);
@@ -478,17 +478,17 @@ describe("legacy send envelope cleanup", () => {
       end: 4,
       mention: { kind: "bot" as const, id: "bot-2", name: "Ada" },
     };
-    storage.setItem("rakazo.composerDraft.bot:bot-1", "@Ada follow up");
+    storage.setItem("gbot.composerDraft.bot:bot-1", "@Ada follow up");
     storage.setItem(
-      "rakazo.composerBindings.bot:bot-1",
+      "gbot.composerBindings.bot:bot-1",
       JSON.stringify({ version: 1, text: "@Ada follow up", bindings: [binding] }),
     );
-    storage.setItem("rakazo.composerNonce.bot:bot-1", "nonce-1");
+    storage.setItem("gbot.composerNonce.bot:bot-1", "nonce-1");
 
     expect(readComposerDraft("bot:bot-1:thread-shared", storage)).toBe("@Ada follow up");
     expect(readComposerDraftBindings("bot:bot-1:thread-shared", storage)).toEqual([binding]);
     expect(readComposerRetryNonce("bot:bot-1:thread-shared", storage)).toBe("nonce-1");
-    expect(storage.getItem("rakazo.composerDraft.bot:bot-1")).toBeNull();
+    expect(storage.getItem("gbot.composerDraft.bot:bot-1")).toBeNull();
     // Moving to a private chat thread later starts clean rather than re-reading the legacy entry.
     expect(readComposerDraft("bot:bot-1:thread-private", storage)).toBe("");
   });

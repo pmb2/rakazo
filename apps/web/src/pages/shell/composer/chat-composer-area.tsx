@@ -5,10 +5,10 @@ import type {
   Group,
   ThreadMessage,
   ThreadSnapshot,
-} from "@rakazo/contracts";
-import type { SlashActionId } from "@rakazo/core";
-import { chatThreadKey, messageAuthorName, shownBotThreadId, sideChatQuestion } from "@rakazo/core";
-import { Button, toast } from "@rakazo/ui-web";
+} from "@g-bot/contracts";
+import type { SlashActionId } from "@g-bot/core";
+import { chatThreadKey, messageAuthorName, shownBotThreadId, sideChatQuestion } from "@g-bot/core";
+import { Button, toast } from "@g-bot/ui-web";
 import type { ComponentProps } from "react";
 import { Suspense, useEffect } from "react";
 import { ErrorBoundary } from "../../../components/ErrorBoundary";

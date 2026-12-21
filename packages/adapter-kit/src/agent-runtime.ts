@@ -2,7 +2,7 @@ import type {
   CacheCapabilities as ConnectionCacheCapabilities,
   HistoryToolStep,
   ModelApiProtocol,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import type { ConnectorRoute, ConnectorTool } from "./connectors.js";
 
 /**
@@ -181,7 +181,7 @@ export interface AgentRunRequest {
       | "checkpoint_start"
       | "checkpoint_done",
   ) => void;
-  recordCodeMode?: (entry: import("@rakazo/contracts").CodeModeActivity) => Promise<void>;
+  recordCodeMode?: (entry: import("@g-bot/contracts").CodeModeActivity) => Promise<void>;
   routineScript?: { code?: string; save: (code: string) => void };
   /** Awaited producer-side accounting, independent of event-consumer cancellation. */
   onUsage?: (event: Extract<AgentRuntimeEvent, { type: "usage" }>) => void | Promise<void>;

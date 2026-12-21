@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
@@ -46,7 +46,7 @@ it("says under a choice only what its title does not", async () => {
           title="Plan"
           owner={{ name: "RJ", image: null }}
           visibility={visibility}
-          shareUrl={visibility === "link" ? "https://rakazo.example/p/1" : null}
+          shareUrl={visibility === "link" ? "https://gbot.example/p/1" : null}
           open
           onOpenChange={() => {}}
           onVisibilityChange={() => {}}

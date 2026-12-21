@@ -1,8 +1,8 @@
-import type { AdapterContext, ComputerRef } from "@rakazo/adapter-kit";
-import type { ComputerMode } from "@rakazo/contracts";
-import { ClientError, deadlineSignal, withAbort } from "@rakazo/core";
-import { runAsSystem, runAsSystemInTransaction } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { AdapterContext, ComputerRef } from "@g-bot/adapter-kit";
+import type { ComputerMode } from "@g-bot/contracts";
+import { ClientError, deadlineSignal, withAbort } from "@g-bot/core";
+import { runAsSystem, runAsSystemInTransaction } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import {
   BROWSER_EGRESS_RUN_TRIGGERS,
   browserEgressApproval,

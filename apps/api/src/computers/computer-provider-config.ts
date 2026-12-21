@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
-import type { SandboxProvider, SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import type { SandboxProvider, SecretStore } from "@g-bot/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
 import type {
   ComputerGrant,
   ComputerSignInClient,
@@ -8,7 +8,7 @@ import type {
   SecretCleanup,
   SecretCleanupDeps,
   StoredComputerSettings,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   assertSafeWebUrl,
   COMPUTER_PROVIDER_SECRET_KIND,
@@ -29,14 +29,14 @@ import {
   refreshComputerProvider,
   revokeComputerGrant,
   savedSecretIn,
-} from "@rakazo/adapters";
-import type { Actor, ComputerProviderSettings, ComputerProviderUpdate } from "@rakazo/contracts";
-import { COMPUTER_SIGN_IN_CALLBACK_PATH } from "@rakazo/contracts";
-import { computerProviderProblems } from "@rakazo/contracts/computer";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { Prisma, runAsSystem, withTransactionRetry } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import type { Actor, ComputerProviderSettings, ComputerProviderUpdate } from "@g-bot/contracts";
+import { COMPUTER_SIGN_IN_CALLBACK_PATH } from "@g-bot/contracts";
+import { computerProviderProblems } from "@g-bot/contracts/computer";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { Prisma, runAsSystem, withTransactionRetry } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { requireAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 

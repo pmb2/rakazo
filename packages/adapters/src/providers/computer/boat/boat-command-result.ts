@@ -1,4 +1,4 @@
-import type { ProcessEvent } from "@rakazo/adapter-kit";
+import type { ProcessEvent } from "@g-bot/adapter-kit";
 
 export interface BoatCommandResult {
   stdout: string;

@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput, MessageReaction } from "@rakazo/contracts";
+import type { LoginFieldInput, MessageReaction } from "@g-bot/contracts";
 import {
   MAX_REPLY_QUOTES,
   messageTextFits,
   THREAD_MESSAGE_TEXT_MAX_LENGTH,
-} from "@rakazo/contracts";
-import type { SlashActionId } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { SlashActionId } from "@g-bot/core";
 import {
   applyThreadSendReceipt,
   attachmentsForThread,
@@ -15,7 +15,7 @@ import {
   replyTextWithComments,
   resolveComposerSendPlan,
   sideChatQuestion,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useNavigation, useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";

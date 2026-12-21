@@ -1,6 +1,6 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { computerSleepJob } from "@rakazo/adapter-kit";
-import { bestEffort } from "@rakazo/logging";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { computerSleepJob } from "@g-bot/adapter-kit";
+import { bestEffort } from "@g-bot/logging";
 import {
   computerIdleSleepEnabled,
   routineSleepNotAfter,

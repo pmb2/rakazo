@@ -1,4 +1,4 @@
-import type { MacMessagesOperation } from "@rakazo/contracts";
+import type { MacMessagesOperation } from "@g-bot/contracts";
 import { describe, expect, it, vi } from "vitest";
 import type { MacAppContext } from "./mac-apps.js";
 import type { MacHelperAnswer } from "./mac-helper.js";

@@ -1,6 +1,6 @@
-import type { CredentialProxyProvider, CredentialProxySignUp } from "@rakazo/adapter-kit";
-import { CredentialProxySignUpEnded } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
+import type { CredentialProxyProvider, CredentialProxySignUp } from "@g-bot/adapter-kit";
+import { CredentialProxySignUpEnded } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import type { CredentialProxySignUpState, RunContext } from "../runs/assembly/run-context.js";
 import type { ToolCall } from "../runs/tools/run-tool-gate.js";

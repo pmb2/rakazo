@@ -1,9 +1,9 @@
-import type { AgentRuntimeEvent } from "@rakazo/adapter-kit";
+import type { AgentRuntimeEvent } from "@g-bot/adapter-kit";
 import {
   buildBotMessageWakePrompt,
   meetingTranscriptMessage,
   STEERING_CONTINUATION_PROMPT,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { describe, expect, it, vi } from "vitest";
 import { helperPrompt, resultPrompt } from "../tasks/background-helpers.prompt.js";
 import { withoutRunningSubagents } from "./scripted-prompt-blocks.js";

@@ -6,9 +6,9 @@ import type {
   PageImages,
   PageSectionAnchor,
   PageState,
-} from "@rakazo/contracts";
-import { pageSourceErrorOf } from "@rakazo/contracts";
-import type { PageCitation, PageSelection } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { pageSourceErrorOf } from "@g-bot/contracts";
+import type { PageCitation, PageSelection } from "@g-bot/core";
 import {
   createPageSourceFollower,
   ensureAiDataConsent,
@@ -18,8 +18,8 @@ import {
   pageReply,
   pageReplyText,
   pageViewerDocument,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { QueryKey } from "@tanstack/react-query";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {

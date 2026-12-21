@@ -1,8 +1,8 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { validateToolArguments } from "@earendil-works/pi-ai/utils/validation";
-import { MCP_SOURCE_PRESETS } from "@rakazo/core";
-import { approvalEffectKey } from "@rakazo/core/node/approval-effect-key";
+import { MCP_SOURCE_PRESETS } from "@g-bot/core";
+import { approvalEffectKey } from "@g-bot/core/node/approval-effect-key";
 import { describe, expect, it, vi } from "vitest";
 import {
   approvedCatalogReplay,
@@ -227,7 +227,7 @@ describe("OpenAPI connector import", () => {
       signal: new AbortController().signal,
     } as never;
     const execute = (await provider.discoverTools(context))[2]!;
-    const marker = "__rakazoCatalogTool";
+    const marker = "__gbotCatalogTool";
     const approvedRequest = catalogApprovalRequest(
       execute.name,
       { id: "api-approved:operation_20", arguments: {} },

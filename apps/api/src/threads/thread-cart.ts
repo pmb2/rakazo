@@ -1,15 +1,15 @@
 import { randomUUID } from "node:crypto";
-import type { Actor, CartItem } from "@rakazo/contracts";
-import { MessageBlock } from "@rakazo/contracts";
-import { ClientError, messageProductItems, productBuyTarget } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { Actor, CartItem } from "@g-bot/contracts";
+import { MessageBlock } from "@g-bot/contracts";
+import { ClientError, messageProductItems, productBuyTarget } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   eligibleWaitingTextQuestion,
   readJsonColumn,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withoutPeerRunMessages,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import * as z from "zod";
 import type { ThreadTarget } from "./thread-target.js";
 

@@ -1,5 +1,5 @@
-import { PAGE_APP_API_PATH } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { PAGE_APP_API_PATH } from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
 
 export type WidgetStore = {
   pageWidgetId?(id: string): string | null;

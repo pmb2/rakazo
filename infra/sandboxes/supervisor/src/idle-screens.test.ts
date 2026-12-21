@@ -1,8 +1,8 @@
 import type * as NodeHttp from "node:http";
 import { Readable } from "node:stream";
-import { resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import { resolveSupervisorToken } from "@g-bot/core/node/secrets-guard";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { computerNetworkNameFor } from "./computer-spec.js";
 import { releaseAssignedScreen, SCREEN_IDLE_MS } from "./supervisor-logic.js";
@@ -66,7 +66,7 @@ function fixture() {
         throw Object.assign(new Error("daemon unavailable"), { statusCode: 500 });
       return {
         Config: {
-          Labels: { "rakazo.managed": "true", "rakazo.botId": "bot", "rakazo.spaceId": "space" },
+          Labels: { "gbot.managed": "true", "gbot.botId": "bot", "gbot.spaceId": "space" },
         },
         HostConfig: { NetworkMode: computerNetworkNameFor("bot") },
         State: { Running: computer.running, StartedAt: computer.startedAt },
@@ -93,7 +93,7 @@ function fixture() {
 
 async function supervisor() {
   const { supervisorApp } = await import("./index.js");
-  const { getLogger } = await import("@rakazo/logging");
+  const { getLogger } = await import("@g-bot/logging");
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
   const logError = vi.spyOn(getLogger(), "error").mockImplementation(() => undefined);
   const screenMode = (body: object, options: { leaseId?: string; screenId?: string } = {}) =>
@@ -102,10 +102,10 @@ async function supervisor() {
       headers: {
         authorization: `Bearer ${token}`,
         "content-type": "application/json",
-        "x-rakazo-bot-id": "bot",
-        "x-rakazo-space-id": "space",
-        "x-rakazo-screen-id": options.screenId ?? "writer",
-        ...(options.leaseId ? { "x-rakazo-screen-lease-id": options.leaseId } : {}),
+        "x-gbot-bot-id": "bot",
+        "x-gbot-space-id": "space",
+        "x-gbot-screen-id": options.screenId ?? "writer",
+        ...(options.leaseId ? { "x-gbot-screen-lease-id": options.leaseId } : {}),
       },
       body: JSON.stringify(body),
     });
@@ -114,11 +114,11 @@ async function supervisor() {
       method: "DELETE",
       headers: {
         authorization: `Bearer ${token}`,
-        "x-rakazo-bot-id": "bot",
-        "x-rakazo-space-id": "space",
-        "x-rakazo-screen-id": "writer",
-        "x-rakazo-screen-lease-id": leaseId,
-        "x-rakazo-preserve-screen": "1",
+        "x-gbot-bot-id": "bot",
+        "x-gbot-space-id": "space",
+        "x-gbot-screen-id": "writer",
+        "x-gbot-screen-lease-id": leaseId,
+        "x-gbot-preserve-screen": "1",
       },
     });
   return { logError, screenMode, releaseWarm };

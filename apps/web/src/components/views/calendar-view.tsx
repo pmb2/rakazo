@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CollectionField, CollectionRecord } from "@rakazo/contracts";
+import type { CollectionField, CollectionRecord } from "@g-bot/contracts";
 import {
   collectionRecordTitle,
   entryDayKeys,
   localDateKey,
   monthGridDays,
   startOfDayLocal,
-} from "@rakazo/core";
-import { Button } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { Button } from "@g-bot/ui-web";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 

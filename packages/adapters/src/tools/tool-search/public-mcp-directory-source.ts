@@ -1,11 +1,11 @@
-import type { ToolSearchHit } from "@rakazo/adapter-kit";
-import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@rakazo/contracts";
+import type { ToolSearchHit } from "@g-bot/adapter-kit";
+import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@g-bot/contracts";
 import {
   CATALOG_SEARCH_QUERY_MAX_LENGTH,
   CATALOG_SEARCH_QUERY_MIN_LENGTH,
-} from "@rakazo/contracts";
-import { catalogMcpServers } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { catalogMcpServers } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 
 type PublicMcpCatalogSearch = (
   query: string,

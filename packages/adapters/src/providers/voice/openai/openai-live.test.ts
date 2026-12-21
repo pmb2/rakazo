@@ -1,8 +1,8 @@
 import type { Server } from "node:http";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import type { AdapterContext, RealtimeVoiceEvent } from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
+import type { AdapterContext, RealtimeVoiceEvent } from "@g-bot/adapter-kit";
+import { VoiceAccountError } from "@g-bot/adapter-kit";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { WebSocket, WebSocketServer } from "ws";
 import { OPENAI_LIVE_MODEL, openOpenAILiveSession } from "./openai-live.js";

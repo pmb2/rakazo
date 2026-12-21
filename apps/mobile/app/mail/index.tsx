@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MailFolderView, MailThreadSummaryDto } from "@rakazo/contracts";
-import { MAIL_FOLDERS } from "@rakazo/contracts";
+import type { MailFolderView, MailThreadSummaryDto } from "@g-bot/contracts";
+import { MAIL_FOLDERS } from "@g-bot/contracts";
 import { Stack, useIsFocused, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {

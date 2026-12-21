@@ -1,5 +1,5 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import { getLogger } from "@g-bot/logging";
 
 /** Keep high-volume read telemetry out of the account audit log and the request's DB transaction. */
 export async function readModelCredential(

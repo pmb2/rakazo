@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { agentImportErrorReason, GROK_BOT_EXPORT_MAX_LENGTH } from "@rakazo/contracts";
-import type { GrokBotExportBundle, GrokBotExportErrorCode } from "@rakazo/core";
+import { agentImportErrorReason, GROK_BOT_EXPORT_MAX_LENGTH } from "@g-bot/contracts";
+import type { GrokBotExportBundle, GrokBotExportErrorCode } from "@g-bot/core";
 import {
   AGENT_IMPORT_ARCHIVE_LIMITS,
   AgentImportArchiveError,
@@ -10,7 +10,7 @@ import {
   mergeGrokGroups,
   parseGrokBotBundle,
   readGrokBotArchive,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
 
@@ -114,7 +114,7 @@ export function grokExportErrorText(code: GrokBotExportErrorCode): string {
     case "too_large":
       return t`This export is too large to import.`;
     case "newer_version":
-      return t`This export is newer than Rakazo can read. Update Rakazo and try again.`;
+      return t`This export is newer than GBot can read. Update GBot and try again.`;
   }
 }
 

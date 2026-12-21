@@ -1,8 +1,8 @@
 import {
   addScreenProxyCapability,
   SCREEN_TARGET_ENDPOINT,
-} from "@rakazo/core/node/screen-capability";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core/node/screen-capability";
+import type { PrismaClient } from "@g-bot/db";
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import { mountScreenTarget } from "./screen-proxy.js";

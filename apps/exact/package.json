@@ -1,5 +1,5 @@
 {
-  "name": "@rakazo/exact",
+  "name": "@g-bot/exact",
   "private": true,
   "scripts": {
     "parity": "node ../../scripts/feature-map/parity.mjs",
@@ -10,11 +10,11 @@
   },
   "dependencies": {
     "@orpc/contract": "1.16.2",
-    "@rakazo/contracts": "workspace:*",
-    "@rakazo/core": "workspace:*",
-    "@rakazo/i18n": "workspace:*",
-    "@rakazo/logging": "workspace:*",
-    "@rakazo/ui-tokens": "workspace:*",
+    "@g-bot/contracts": "workspace:*",
+    "@g-bot/core": "workspace:*",
+    "@g-bot/i18n": "workspace:*",
+    "@g-bot/logging": "workspace:*",
+    "@g-bot/ui-tokens": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {

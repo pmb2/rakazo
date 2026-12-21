@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { SpaceBot } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { SpaceBot } from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert } from "react-native";
 import type { ApiRequestContext } from "../api/api";
@@ -31,7 +31,7 @@ async function spaceRequestContext(
     return null;
   }
   if (spaceId === selectedSpaceId()) return context;
-  return { ...context, headers: { ...context.headers, "x-rakazo-space-id": spaceId } };
+  return { ...context, headers: { ...context.headers, "x-gbot-space-id": spaceId } };
 }
 
 /**

@@ -8,8 +8,8 @@ import https from "node:https";
 import net from "node:net";
 import path from "node:path";
 import type { Duplex } from "node:stream";
-import { wuyingScreenPolicy } from "@rakazo/adapters/wuying-screen-policy";
-import type { DesktopStackProbeResponse } from "@rakazo/contracts";
+import { wuyingScreenPolicy } from "@g-bot/adapters/wuying-screen-policy";
+import type { DesktopStackProbeResponse } from "@g-bot/contracts";
 import {
   appContentSecurityPolicy,
   COMPUTER_SCREEN_RUNTIME_PATH,
@@ -17,7 +17,7 @@ import {
   contentSecurityPolicyFor,
   parseContentSecuritySources,
   parseCrispWebsiteId,
-} from "@rakazo/contracts/content-security-policy";
+} from "@g-bot/contracts/content-security-policy";
 import {
   DESKTOP_STACK_CHALLENGE_HEADER,
   DESKTOP_STACK_PROOF_HEADER,
@@ -25,13 +25,13 @@ import {
   loopbackIpAddress,
   normalizeStackIdentityHost,
   stackIdentityProof,
-} from "@rakazo/core/node/desktop-stack-identity";
+} from "@g-bot/core/node/desktop-stack-identity";
 import {
   safeScreenProxyResponseHeaders,
   stripSensitiveHandshakeHeaders,
-} from "@rakazo/core/node/screen-proxy-response";
-import { resolveScreenProxySecret } from "@rakazo/core/node/secrets-guard";
-import type { Logger } from "@rakazo/logging";
+} from "@g-bot/core/node/screen-proxy-response";
+import { resolveScreenProxySecret } from "@g-bot/core/node/secrets-guard";
+import type { Logger } from "@g-bot/logging";
 import { ASSET_ARCHIVE_DIR, archiveAssets } from "./asset-archive.js";
 import { indexPageMiddleware, publicOrigin, withAbsoluteSocialImage } from "./index-page.js";
 import { instanceThemeMiddleware, withInstanceThemeLink } from "./instance-theme.js";
@@ -77,8 +77,8 @@ export type WebServerHost = {
   } | null;
 };
 
-const DESKTOP_STACK_PROBE_PATH = "/.well-known/rakazo-desktop-stack";
-const DESKTOP_STACK_TOKEN_HEADER = "x-rakazo-desktop-stack-token";
+const DESKTOP_STACK_PROBE_PATH = "/.well-known/gbot-desktop-stack";
+const DESKTOP_STACK_TOKEN_HEADER = "x-gbot-desktop-stack-token";
 const SCREEN_UPSTREAM_TIMEOUT_MS = 20_000;
 /** Headers a proxy adds to what it forwards. A request carrying one did not come straight from the app. */
 const PROXY_REQUEST_HEADERS = [
@@ -534,13 +534,13 @@ export function attachNovncProxy(server: WebServerHost, settings: WebServerSetti
 
 /** The web server's environment, read once. Invalid CSP origins throw, so it refuses to start. */
 export function webServerSettings(read: (name: string) => string | undefined, log: Logger) {
-  const themeFile = read("RAKAZO_THEME");
+  const themeFile = read("GBOT_THEME");
   return {
     log,
     api: read("API_PROXY_TARGET") ?? "http://127.0.0.1:3100",
     allowedHosts: [
-      read("RAKAZO_HOST") ?? "localhost",
-      ...(read("RAKAZO_ALLOWED_HOSTS") ?? "")
+      read("GBOT_HOST") ?? "localhost",
+      ...(read("GBOT_ALLOWED_HOSTS") ?? "")
         .split(",")
         .map((entry) => entry.trim())
         .filter(Boolean),
@@ -552,23 +552,23 @@ export function webServerSettings(read: (name: string) => string | undefined, lo
         SANDBOX_SUPERVISOR_TOKEN: read("SANDBOX_SUPERVISOR_TOKEN"),
         BETTER_AUTH_SECRET: read("BETTER_AUTH_SECRET"),
       }),
-    performanceAssetDelayMs: Number(read("RAKAZO_PERFORMANCE_ASSET_DELAY_MS") ?? 0),
-    desktopStackToken: read("RAKAZO_DESKTOP_STACK_TOKEN") ?? "",
+    performanceAssetDelayMs: Number(read("GBOT_PERFORMANCE_ASSET_DELAY_MS") ?? 0),
+    desktopStackToken: read("GBOT_DESKTOP_STACK_TOKEN") ?? "",
     instanceTheme:
       themeFile &&
       instanceThemeMiddleware(themeFile, (reason) =>
         log.warn("web.instance_theme_ignored", { reason }),
       ),
-    publicOrigin: publicOrigin(read("RAKAZO_HOST")),
-    imageTag: read("RAKAZO_IMAGE_TAG") ?? "edge",
+    publicOrigin: publicOrigin(read("GBOT_HOST")),
+    imageTag: read("GBOT_IMAGE_TAG") ?? "edge",
     appPolicy: appContentSecurityPolicy({
       scriptSrc: parseContentSecuritySources(
-        "RAKAZO_CSP_SCRIPT_SRC",
-        read("RAKAZO_CSP_SCRIPT_SRC"),
+        "GBOT_CSP_SCRIPT_SRC",
+        read("GBOT_CSP_SCRIPT_SRC"),
       ),
       connectSrc: parseContentSecuritySources(
-        "RAKAZO_CSP_CONNECT_SRC",
-        read("RAKAZO_CSP_CONNECT_SRC"),
+        "GBOT_CSP_CONNECT_SRC",
+        read("GBOT_CSP_CONNECT_SRC"),
       ),
       crisp: parseCrispWebsiteId(read("CRISP_WEBSITE_ID")) !== null,
     }),
@@ -611,7 +611,7 @@ export function attachPreviewMiddleware(
     settings.log.warn("web.asset_archive_failed", { "error.code": socketErrorCode(error) });
   }
   middlewares.use(missingAssetMiddleware(site.assetsDir, site.assetsUrl, archive));
-  // Without RAKAZO_THEME the page never links the theme, so the default deploy is unchanged.
+  // Without GBOT_THEME the page never links the theme, so the default deploy is unchanged.
   if (settings.instanceTheme) middlewares.use(settings.instanceTheme);
   attachDesktopStackProbe(server, settings);
   const delayMs = settings.performanceAssetDelayMs;
@@ -631,7 +631,7 @@ export function attachPreviewMiddleware(
     if (!instanceTheme && !publicOrigin) return;
     middlewares.use(
       indexPageMiddleware(site.outDir, (html) => {
-        // Without RAKAZO_THEME the page never links the theme, so the default deploy is unchanged.
+        // Without GBOT_THEME the page never links the theme, so the default deploy is unchanged.
         const themed = instanceTheme ? withInstanceThemeLink(html) : html;
         return publicOrigin ? withAbsoluteSocialImage(themed, publicOrigin) : themed;
       }),

@@ -1,8 +1,8 @@
 import type { RouterUtils } from "@orpc/tanstack-query";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
-import type { AppBootstrap } from "@rakazo/contracts";
-import { isRetryableError, retryDelayMs } from "@rakazo/core";
-import { toast } from "@rakazo/ui-web";
+import type { AppBootstrap } from "@g-bot/contracts";
+import { isRetryableError, retryDelayMs } from "@g-bot/core";
+import { toast } from "@g-bot/ui-web";
 import type { DataTag, QueryKey } from "@tanstack/react-query";
 import { QueryClient, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useRef, useState } from "react";

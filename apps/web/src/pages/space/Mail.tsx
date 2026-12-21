@@ -5,11 +5,11 @@ import type {
   MailLabelDto,
   MailMailboxDto,
   MailThreadSummaryDto,
-} from "@rakazo/contracts";
-import { MAIL_FOLDERS } from "@rakazo/contracts";
-import { followStream } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { MAIL_FOLDERS } from "@g-bot/contracts";
+import { followStream } from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import {
   Button,
   buttonVariants,
@@ -34,7 +34,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Archive,
@@ -69,8 +69,8 @@ import type { MailLayoutMode } from "./mail/MailThreadList";
 import { MailThreadList } from "./mail/MailThreadList";
 import { ComposeMailDialog, ThreadViewer } from "./mail/MailViewers";
 
-const MAIL_LAYOUT_STORAGE_KEY = "rakazo:mail:layout";
-const MAIL_SIDEBAR_STORAGE_KEY = "rakazo:mail:sidebar-collapsed";
+const MAIL_LAYOUT_STORAGE_KEY = "gbot:mail:layout";
+const MAIL_SIDEBAR_STORAGE_KEY = "gbot:mail:sidebar-collapsed";
 
 function readStoredLayout(): MailLayoutMode {
   try {

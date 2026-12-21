@@ -1,4 +1,4 @@
-import type { CollectionField, CollectionRecord } from "@rakazo/contracts";
+import type { CollectionField, CollectionRecord } from "@g-bot/contracts";
 import { parseLocalDate } from "../primitives/time.js";
 
 export function collectionRecordTitle(

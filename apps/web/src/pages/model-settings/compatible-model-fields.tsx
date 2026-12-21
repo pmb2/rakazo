@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import { modelMenuLabels } from "@rakazo/contracts";
+import { useListSearch } from "@g-bot/chat-ui/hooks";
+import { modelMenuLabels } from "@g-bot/contracts";
 import {
   compatibleModelLabel,
   compatibleModelSearchText,
@@ -8,7 +8,7 @@ import {
   offersFoundModels,
   sameCompatibleModelEndpoint,
   toggleEnabledModelId,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Button,
   Checkbox,
@@ -19,14 +19,14 @@ import {
   Label,
   ListSearchInput,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import type { ReactNode } from "react";
 import { ModelHeadersEditor } from "../../components/models/ModelHeadersEditor";
 import { Notice } from "../../components/Notice";
 
 import type { ModelSettingsState } from "./use-model-settings";
 
-const OTHER_MODEL = "__rakazo_custom_model__";
+const OTHER_MODEL = "__gbot_custom_model__";
 
 export function CompatibleModelFields({
   keyField,

@@ -1,6 +1,6 @@
-import type { Bot, Group, ThreadSnapshot } from "@rakazo/contracts";
-import type { ReadBoundary } from "@rakazo/core";
-import { chatWoke, createChatQueues, newestMessageSeq, settleReadBoundary } from "@rakazo/core";
+import type { Bot, Group, ThreadSnapshot } from "@g-bot/contracts";
+import type { ReadBoundary } from "@g-bot/core";
+import { chatWoke, createChatQueues, newestMessageSeq, settleReadBoundary } from "@g-bot/core";
 import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { autoReadStillWanted } from "../../../lib/chat/auto-read";

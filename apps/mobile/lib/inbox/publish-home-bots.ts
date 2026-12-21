@@ -1,4 +1,4 @@
-import { homeBots, isUnauthorizedError } from "@rakazo/core";
+import { homeBots, isUnauthorizedError } from "@g-bot/core";
 import { requireOptionalNativeModule } from "expo-modules-core";
 import {
   captureApiRequestContext,
@@ -13,7 +13,7 @@ import { currentSessionGeneration, sessionOnlyInMemory } from "../api/session";
 import { selectSpaceAcrossOrganizations } from "../spaces/organizations";
 
 const widgets = requireOptionalNativeModule<{ setHomeBots?(json: string | null): void }>(
-  "RakazoNotifications",
+  "GBotNotifications",
 );
 
 const inboxSpaces = new Set<string>();

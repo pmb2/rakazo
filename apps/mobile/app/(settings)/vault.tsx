@@ -9,7 +9,7 @@ import type {
   VaultPolicy,
   VaultRevealed,
   VaultUse,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   cardExpiry,
   isIdentityConfirmationRequired,
@@ -19,15 +19,15 @@ import {
   vaultImportCounts,
   vaultImportProblems,
   vaultKind,
-} from "@rakazo/contracts";
-import { vaultBotChoices, vaultBotsChoosable } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { vaultBotChoices, vaultBotsChoosable } from "@g-bot/core";
 import {
   vaultBotsNote,
   vaultImportProblemLines,
   vaultImportText,
   vaultOwnSpaceNote,
   vaultSaveNotice,
-} from "@rakazo/i18n/vault";
+} from "@g-bot/i18n/vault";
 import { useQuery } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
 import type { NativeStackNavigationOptions } from "expo-router";

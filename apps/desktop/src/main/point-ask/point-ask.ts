@@ -1,8 +1,8 @@
 import { readFile, stat } from "node:fs/promises";
-import type { RakazoDesktopPointAskSettings, RakazoDesktopPointAskState } from "@rakazo/contracts";
-import { isPointAccelerator, LiveConsentSchema } from "@rakazo/contracts";
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
-import { bestEffort } from "@rakazo/logging";
+import type { GBotDesktopPointAskSettings, GBotDesktopPointAskState } from "@g-bot/contracts";
+import { isPointAccelerator, LiveConsentSchema } from "@g-bot/contracts";
+import { secureHttpOrigin } from "@g-bot/contracts/network-host";
+import { bestEffort } from "@g-bot/logging";
 import {
   app,
   BrowserWindow,
@@ -114,7 +114,7 @@ function registerPointAsk(deps: {
     return device?.allowed ? device.deviceId : undefined;
   }
 
-  function withLiveDevice(state: RakazoDesktopPointAskState | null) {
+  function withLiveDevice(state: GBotDesktopPointAskState | null) {
     if (state?.phase !== "composing" || (!state.startLive && state.sources.length !== 1))
       return state;
     const deviceId = liveDeviceId(pointAskTarget()?.url);
@@ -264,7 +264,7 @@ function registerPointAsk(deps: {
     },
   });
 
-  function settings(): RakazoDesktopPointAskSettings {
+  function settings(): GBotDesktopPointAskSettings {
     const { shortcut, accelerator, tray, liveShortcut } = prefs;
     return {
       shortcut,

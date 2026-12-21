@@ -3,11 +3,11 @@ import type {
   OrganizationInvitation,
   OrganizationMember,
   OrganizationMembers,
-} from "@rakazo/contracts";
-import { parseCreditBudget } from "@rakazo/contracts";
-import type { MemberFilter } from "@rakazo/core";
-import { accountDisplay, filterOrganizationMembers, invitationAddresses } from "@rakazo/core";
-import { memberUsageSummary } from "@rakazo/i18n/member-usage";
+} from "@g-bot/contracts";
+import { parseCreditBudget } from "@g-bot/contracts";
+import type { MemberFilter } from "@g-bot/core";
+import { accountDisplay, filterOrganizationMembers, invitationAddresses } from "@g-bot/core";
+import { memberUsageSummary } from "@g-bot/i18n/member-usage";
 import {
   Badge,
   Button,
@@ -21,7 +21,7 @@ import {
   Input,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal, X } from "lucide-react";
 import { useId, useState } from "react";

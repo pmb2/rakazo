@@ -12,7 +12,7 @@ import type {
   PaymentWalletProvider,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   memoryRetainTurnJob,
   memoryRetainTurnRecoveryJobKey,
@@ -20,11 +20,11 @@ import {
   SandboxRateLimitError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { runAsSystem, runAsTenant, SpacePausedError, spacePaused } from "@rakazo/db";
-import { enrichLogContext, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { deadlineSignal } from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { runAsSystem, runAsTenant, SpacePausedError, spacePaused } from "@g-bot/db";
+import { enrichLogContext, getLogger } from "@g-bot/logging";
 import { expireApprovalCard } from "../../approvals/approval-expiry.js";
 import { expireTaughtSkillTeaching } from "../../bots/teaching-session.js";
 import { settleCallRequest } from "../../calls/call-request.js";

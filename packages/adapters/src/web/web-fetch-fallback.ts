@@ -1,8 +1,8 @@
 import { StreamableHTTPError } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import type { AdapterContext, WebFetchProvider, WebProvider } from "@rakazo/adapter-kit";
-import { WebProviderBusyError } from "@rakazo/adapter-kit";
-import { isRetryableError, isTimeoutError, MAX_RETRY_AFTER_MS } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, WebFetchProvider, WebProvider } from "@g-bot/adapter-kit";
+import { WebProviderBusyError } from "@g-bot/adapter-kit";
+import { isRetryableError, isTimeoutError, MAX_RETRY_AFTER_MS } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { WebHttpError } from "./web-ssrf.js";
 
 const DEFAULT_BUSY_MS = 30_000;

@@ -24,17 +24,17 @@ import type {
   UnreferencedMachine,
   UnreferencedMachineRecords,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   DEV_SANDBOX_IDLE_TTL_SECONDS,
   SandboxCwdMissingError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
   WorkspaceSaveFailedError,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { deadlineSignal } from "@g-bot/core";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import {
   installAgentBrowserCommand,
   installPageBrowserCommand,
@@ -106,7 +106,7 @@ export { archiveBoatWorkspaceCommand, BOAT_WRITABLE_WORKSPACE_COMMAND } from "./
 const DISPLAY_START = 20;
 const BOAT_BROWSER_PROFILES = `${BOAT_WORKSPACE}/.browser-profiles`;
 /** Outside the workspace so checkpoints never carry it. Boat runs every command as `user`. */
-const BOAT_COMMAND_ENV = "/home/user/.rakazo-command-env";
+const BOAT_COMMAND_ENV = "/home/user/.gbot-command-env";
 /** Boat archives an abandoned build sandbox soon after a crashed build. */
 const BOAT_SNAPSHOT_BUILD_TTL_SECONDS = 30 * 60;
 /**
@@ -279,8 +279,8 @@ export class BoatSandboxProvider extends LinuxDesktopSandbox implements SandboxP
             ttlSeconds: BOAT_TTL_SECONDS,
             noEnv: true,
             env: {
-              RAKAZO_BOT_ID: request.botId,
-              RAKAZO_SANDBOX: "computer",
+              GBOT_BOT_ID: request.botId,
+              GBOT_SANDBOX: "computer",
             },
             ...(from ? { from } : {}),
             ...(type ? { type } : {}),
@@ -814,8 +814,8 @@ export class BoatSandboxProvider extends LinuxDesktopSandbox implements SandboxP
             ttlSeconds: request.ttlSeconds,
             noEnv: true,
             env: {
-              RAKAZO_BOT_ID: request.botId,
-              RAKAZO_SANDBOX: "dev",
+              GBOT_BOT_ID: request.botId,
+              GBOT_SANDBOX: "dev",
             },
             type,
             ...(request.templateRef ? { from: request.templateRef } : {}),

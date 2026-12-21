@@ -44,7 +44,7 @@ it("falls back when the system opener throws instead of rejecting", async () => 
 it("never hands another scheme to the system opener", async () => {
   await openExternalUrl("javascript:alert(1)");
   await openExternalUrl("file:///etc/passwd");
-  await openExternalUrl("rakazo://auth/callback?token=secret");
+  await openExternalUrl("gbot://auth/callback?token=secret");
   expect(mocks.openURL).not.toHaveBeenCalled();
   expect(mocks.openBrowserAsync).not.toHaveBeenCalled();
 });
@@ -67,7 +67,7 @@ it("opens provider pages in a browser tab on Android, where the provider's app w
   expect(mocks.openBrowserAsync).toHaveBeenCalledWith("https://chatgpt.com/#settings/Security");
 });
 
-it("keeps Rakazo visible above an Android sheet and reports when it closes", async () => {
+it("keeps GBot visible above an Android sheet and reports when it closes", async () => {
   mocks.platform.OS = "android";
   let close = () => {};
   const remove = vi.fn();

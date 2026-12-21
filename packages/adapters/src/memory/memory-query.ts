@@ -1,6 +1,6 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { byteLength } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import { byteLength } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { resolveDeploymentEmbedding } from "../models/deployment-model.js";
 import type { MemoryPromptDocument } from "./memory-context.prompt.js";
 import { withoutStamp } from "./memory-expiry.js";

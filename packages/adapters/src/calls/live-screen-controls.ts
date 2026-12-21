@@ -1,4 +1,4 @@
-import { looksLikeCredential } from "@rakazo/core/credentials";
+import { looksLikeCredential } from "@g-bot/core/credentials";
 import { z } from "zod";
 import type { ScreenDestination } from "../computers/screens/host-screen.js";
 import {

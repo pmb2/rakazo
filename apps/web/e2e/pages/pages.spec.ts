@@ -1,6 +1,6 @@
 import type { Page, Route } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import type { PageComment, PageDetail } from "@rakazo/contracts";
+import type { PageComment, PageDetail } from "@g-bot/contracts";
 import {
   activeBotId,
   captureScreenshot,
@@ -57,7 +57,7 @@ test("a week calendar keeps its days aligned in a desktop two-column page", asyn
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-calendar-${Date.now()}@rakazo.test`, "password12", "Calendar Reader");
+  await signup(page, `pages-calendar-${Date.now()}@gbot.test`, "password12", "Calendar Reader");
   await completeOnboarding(page);
   const title = "Calendar layout";
   const source = `function CalendarPage() {
@@ -149,7 +149,7 @@ test("a week calendar keeps its days aligned in a desktop two-column page", asyn
 
 test("a reader's ticks and notes stay on the page after it reopens", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-state-${Date.now()}@rakazo.test`, "password12", "Packer");
+  await signup(page, `pages-state-${Date.now()}@gbot.test`, "password12", "Packer");
   await completeOnboarding(page);
   const title = "Lisbon packing list";
   const source = `function Trip() {
@@ -187,7 +187,7 @@ test("a reader's ticks and notes stay on the page after it reopens", async ({ pa
 test("a day calendar fits a phone-width page while a week calendar scrolls", async ({
   page,
 }, testInfo) => {
-  await signup(page, `pages-day-${Date.now()}@rakazo.test`, "password12", "Calendar Reader");
+  await signup(page, `pages-day-${Date.now()}@gbot.test`, "password12", "Calendar Reader");
   await completeOnboarding(page);
   await page.setViewportSize({ width: 390, height: 844 });
   const title = "Calendar on a phone";
@@ -235,7 +235,7 @@ test("a long Page scrolls in its chat card and opens from the preview", async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-scroll-${Date.now()}@rakazo.test`, "password12", "Page Reader");
+  await signup(page, `pages-scroll-${Date.now()}@gbot.test`, "password12", "Page Reader");
   await completeOnboarding(page);
 
   const title = "Garden plans";
@@ -304,7 +304,7 @@ test("a long Page scrolls in its chat card and opens from the preview", async ({
 
 test("a Page preview grows when an absolute item overflows the document body", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-overflow-${Date.now()}@rakazo.test`, "password12", "Page Reader");
+  await signup(page, `pages-overflow-${Date.now()}@gbot.test`, "password12", "Page Reader");
   await completeOnboarding(page);
 
   const title = "Planting notes";
@@ -362,7 +362,7 @@ test("wheel scrolling within a Page preview keeps the chat following new message
 }) => {
   await page.setViewportSize({ width: 1280, height: 650 });
   const stamp = Date.now();
-  await signup(page, `pages-follow-${stamp}@rakazo.test`, "password12", "Page Reader");
+  await signup(page, `pages-follow-${stamp}@gbot.test`, "password12", "Page Reader");
   await completeOnboarding(page);
   const botId = await activeBotId(page);
 
@@ -421,7 +421,7 @@ test("shared page contents jump below the header and copy fallback", async ({
   page,
   browser,
 }, testInfo) => {
-  await signup(page, `pages-anchor-${Date.now()}@rakazo.test`, "password12", "Page Reader");
+  await signup(page, `pages-anchor-${Date.now()}@gbot.test`, "password12", "Page Reader");
   await completeOnboarding(page);
   const title = "Reading guide";
   const source = `export default function Guide() {
@@ -495,7 +495,7 @@ test("a page shows the pictures kept with it to its owner and on its shared link
   browser,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-pictures-${Date.now()}@rakazo.test`, "password12", "Trip Planner");
+  await signup(page, `pages-pictures-${Date.now()}@gbot.test`, "password12", "Trip Planner");
   await completeOnboarding(page);
   const photo = await page.evaluate(() => {
     const canvas = document.createElement("canvas");
@@ -570,9 +570,9 @@ test("a bot's page shows in its reply, opens full screen, is shared by link and 
   page,
   browser,
 }, testInfo) => {
-  await page.addInitScript(() => localStorage.setItem("rakazo.uiAppearance", "dark"));
+  await page.addInitScript(() => localStorage.setItem("gbot.uiAppearance", "dark"));
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-${Date.now()}@rakazo.test`, "password12", "Page Owner");
+  await signup(page, `pages-${Date.now()}@gbot.test`, "password12", "Page Owner");
   await rpc(page, "preferences/update", { chatPreferences: { openLinksWithoutPrompt: false } });
   await completeOnboarding(page);
 
@@ -765,7 +765,7 @@ test("a bot's page shows in its reply, opens full screen, is shared by link and 
   );
   await expect(outside.getByRole("heading", { name: "Signups dashboard", level: 1 })).toBeVisible();
   await expect(outside.getByRole("button", { name: "Download PDF" })).toBeVisible();
-  await expect(outside.getByRole("link", { name: "Open Rakazo" })).toBeVisible();
+  await expect(outside.getByRole("link", { name: "Open GBot" })).toBeVisible();
   await expect(pageFrame(outside, "Signups dashboard").getByText("$12,400")).toBeVisible();
   // There is no chat beside a shared page, so its reply buttons do nothing.
   await expect(
@@ -882,7 +882,7 @@ test("a bot's page shows in its reply, opens full screen, is shared by link and 
   await expect(share.getByRole("link", { name: "Open link" })).toBeHidden();
   await outside.reload();
   await expect(outside.getByRole("heading", { name: "This page isn't available" })).toBeVisible();
-  await expect(outside.getByRole("link", { name: "Open Rakazo" })).toBeVisible();
+  await expect(outside.getByRole("link", { name: "Open GBot" })).toBeVisible();
   await captureScreenshot(outside, testInfo, "page-public-unavailable");
   // Busy or unreachable is not gone: the visitor is asked to try again.
   await outside.route("**/api/v1/pages/shared/**", (route) => route.fulfill({ status: 503 }));
@@ -944,9 +944,9 @@ async function closePage(page: Page) {
 test("in the macOS app a page's top row sits below the window controls and its close button clicks", async ({
   page,
 }, testInfo) => {
-  await page.addInitScript(() => localStorage.setItem("rakazo.uiAppearance", "dark"));
+  await page.addInitScript(() => localStorage.setItem("gbot.uiAppearance", "dark"));
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-mac-${Date.now()}@rakazo.test`, "password12", "Page Owner");
+  await signup(page, `pages-mac-${Date.now()}@gbot.test`, "password12", "Page Owner");
   await completeOnboarding(page);
   const title = "Test dashboard (example data)";
   await send(
@@ -956,7 +956,7 @@ test("in the macOS app a page's top row sits below the window controls and its c
   await expect(page.getByTestId("page-card")).toHaveCount(1, { timeout: 30_000 });
   // The desktop app's bridge on macOS, whose traffic lights sit 16px in from the top left.
   await page.addInitScript(() => {
-    (window as unknown as { rakazoDesktop: { platform: string } }).rakazoDesktop = {
+    (window as unknown as { gbotDesktop: { platform: string } }).gbotDesktop = {
       platform: "darwin",
     };
   });
@@ -1003,9 +1003,9 @@ test("a page's failures, a deleted page's card, and the Library's Share, search 
 }, testInfo) => {
   // Nine saves through the bot: more than the default budget on a busy machine.
   test.setTimeout(240_000);
-  await page.addInitScript(() => localStorage.setItem("rakazo.uiAppearance", "dark"));
+  await page.addInitScript(() => localStorage.setItem("gbot.uiAppearance", "dark"));
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-states-${Date.now()}@rakazo.test`, "password12", "Page States");
+  await signup(page, `pages-states-${Date.now()}@gbot.test`, "password12", "Page States");
   await completeOnboarding(page);
   // The command palette caches its own page list; new cards must not trip over it.
   await page.keyboard.press("ControlOrMeta+K");
@@ -1291,9 +1291,9 @@ test("a page's failures, a deleted page's card, and the Library's Share, search 
 test("a group's pages show in its settings, and the palette finds and opens a page", async ({
   page,
 }, testInfo) => {
-  await page.addInitScript(() => localStorage.setItem("rakazo.uiAppearance", "dark"));
+  await page.addInitScript(() => localStorage.setItem("gbot.uiAppearance", "dark"));
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-group-${Date.now()}@rakazo.test`, "password12", "Group Pages");
+  await signup(page, `pages-group-${Date.now()}@gbot.test`, "password12", "Group Pages");
   await completeOnboarding(page);
   const planner = await createNamedBot(page, "Planner");
   const writer = await createNamedBot(page, "Writer");
@@ -1349,16 +1349,16 @@ function Rogue() {
     let keys = 0;
     const onKey = () => {
       keys += 1;
-      parent.postMessage({ type: "rakazo-page:copy", id: "key" + keys, text: "key " + keys }, "*");
+      parent.postMessage({ type: "gbot-page:copy", id: "key" + keys, text: "key " + keys }, "*");
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, []);
   useEffect(() => {
     const ask = () => {
-      parent.postMessage({ type: "rakazo-page:copy", id: "load", text: "copied on load" }, "*");
-      parent.postMessage({ type: "rakazo-page:open-link", url: "https://example.com/on-load" }, "*");
-      parent.postMessage({ type: "rakazo-page:reply", text: "replied on load" }, "*");
+      parent.postMessage({ type: "gbot-page:copy", id: "load", text: "copied on load" }, "*");
+      parent.postMessage({ type: "gbot-page:open-link", url: "https://example.com/on-load" }, "*");
+      parent.postMessage({ type: "gbot-page:reply", text: "replied on load" }, "*");
       setSent((count) => count + 1);
     };
     ask();
@@ -1372,9 +1372,9 @@ function Rogue() {
       <CopyButton label="Copy now" text="copied after a click" />
       <button
         onClick={() => {
-          parent.postMessage({ type: "rakazo-page:copy", id: "one", text: "first copy" }, "*");
-          parent.postMessage({ type: "rakazo-page:copy", id: "two", text: "second copy" }, "*");
-          parent.postMessage({ type: "rakazo-page:reply", text: "replied too" }, "*");
+          parent.postMessage({ type: "gbot-page:copy", id: "one", text: "first copy" }, "*");
+          parent.postMessage({ type: "gbot-page:copy", id: "two", text: "second copy" }, "*");
+          parent.postMessage({ type: "gbot-page:reply", text: "replied too" }, "*");
         }}
       >
         Ask three times
@@ -1389,7 +1389,7 @@ test("a page acts for its reader only after a click in it, never on load or from
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `pages-rogue-${Date.now()}@rakazo.test`, "password12", "Rogue Reader");
+  await signup(page, `pages-rogue-${Date.now()}@gbot.test`, "password12", "Rogue Reader");
   await rpc(page, "preferences/update", { chatPreferences: { openLinksWithoutPrompt: false } });
   await completeOnboarding(page);
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);

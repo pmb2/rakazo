@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { createDb, createThreadEvents, runAsSystem } from "@rakazo/db";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { createDb, createThreadEvents, runAsSystem } from "@g-bot/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RecallMeetingProvider } from "../providers/meeting/recall/recall-meeting.js";
 import {

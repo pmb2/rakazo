@@ -4,8 +4,8 @@ import {
   messageTextFits,
   REPLY_QUOTE_COMMENT_MAX_LENGTH,
   truncateReplyQuote,
-} from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Result, Sources, Storage } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rethrowBake, serverBase } from "../api/client.ts";
 import type { SharedAttachment } from "./shared-attachments.ts";

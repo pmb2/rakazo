@@ -1,4 +1,4 @@
-import { isRetryableError } from "@rakazo/core";
+import { isRetryableError } from "@g-bot/core";
 import { describe, expect, it } from "vitest";
 import {
   crossSiteCookieGet,
@@ -78,16 +78,16 @@ describe("crossSiteCookieGet", () => {
 describe("nativeDeviceRequest", () => {
   it("takes the desktop page's marker on a cookie request but never on another bearer client", () => {
     expect(
-      nativeDeviceRequest(rpcRequest({ cookie: "session=1", "x-rakazo-native-device": "1" })),
+      nativeDeviceRequest(rpcRequest({ cookie: "session=1", "x-gbot-native-device": "1" })),
     ).toBe(false);
-    const marker = { "sec-rakazo-native-device": "1" };
+    const marker = { "sec-gbot-native-device": "1" };
     expect(nativeDeviceRequest(rpcRequest(marker))).toBe(false);
     expect(nativeDeviceRequest(rpcRequest({ cookie: "session=1", ...marker }))).toBe(true);
     expect(nativeDeviceRequest(rpcRequest({ authorization: "Bearer token", ...marker }))).toBe(
       false,
     );
     expect(
-      nativeDeviceRequest(rpcRequest({ authorization: "Bearer token", origin: "rakazo://" })),
+      nativeDeviceRequest(rpcRequest({ authorization: "Bearer token", origin: "gbot://" })),
     ).toBe(true);
     expect(nativeDeviceRequest(rpcRequest({ cookie: "session=1" }))).toBe(false);
   });

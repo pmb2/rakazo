@@ -68,7 +68,7 @@ export const calendarSignInSources: Pick<
         state !== pending.state ||
         ["state", "code", "error"].some((key) => params.getAll(key).length > 1)
       ) {
-        throw new Refusal("Start calendar sign-in again in Rakazo.");
+        throw new Refusal("Start calendar sign-in again in GBot.");
       }
       store.forget(KEPT.calendarSignIn);
       ({ botId, space } = pending);

@@ -1,9 +1,9 @@
 import path from "node:path";
-import type { AgentToolExecutionResult, ProcessEvent } from "@rakazo/adapter-kit";
-import type { ApprovalMode } from "@rakazo/core";
-import { redactSecrets } from "@rakazo/core";
-import { sandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { AgentToolExecutionResult, ProcessEvent } from "@g-bot/adapter-kit";
+import type { ApprovalMode } from "@g-bot/core";
+import { redactSecrets } from "@g-bot/core";
+import { sandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { internalAgentToolResult } from "../../approvals/approval-effect.js";
 import type { HostComputerEnvironment } from "../../computers/host/host-computer-protocol.js";
 import { nativeShellCommandArgv } from "../../computers/host/native-shell.js";
@@ -51,7 +51,7 @@ export {
 export type UserComputerState = "paired" | "unpaired" | undefined;
 
 const USER_COMPUTER_UNAVAILABLE =
-  'The user\'s computer is not connected. If the task needs it, ask them to open the Rakazo desktop app and turn on "Let bots use this computer" in its settings.';
+  'The user\'s computer is not connected. If the task needs it, ask them to open the GBot desktop app and turn on "Let bots use this computer" in its settings.';
 
 /**
  * Whose own computer this run may reach: the bot owner's, when their own message started it or it

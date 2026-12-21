@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { VoiceStatus } from "@rakazo/contracts";
-import { INCLUDED_VOICE } from "@rakazo/contracts";
+import type { VoiceStatus } from "@g-bot/contracts";
+import { INCLUDED_VOICE } from "@g-bot/contracts";
 
 export function cloudDefaultLabel() {
   return t`Cloud default`;

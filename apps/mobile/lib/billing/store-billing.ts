@@ -1,5 +1,5 @@
-import type { BillingStatus } from "@rakazo/contracts";
-import { paymentOverdue } from "@rakazo/contracts";
+import type { BillingStatus } from "@g-bot/contracts";
+import { paymentOverdue } from "@g-bot/contracts";
 import { Platform } from "react-native";
 
 // Installer metadata cannot reliably distinguish Play review installs from sideloads.

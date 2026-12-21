@@ -125,7 +125,7 @@ describe("development icon", () => {
 
 describe("window background", () => {
   it("matches the web background token for the system appearance so the app does not flash", async () => {
-    const { webDarkTokens, webLightTokens } = await import("@rakazo/ui-tokens");
+    const { webDarkTokens, webLightTokens } = await import("@g-bot/ui-tokens");
     expect(appWindowBackground(null, true)).toBe(webDarkTokens.background);
     expect(appWindowBackground(null, false)).toBe(webLightTokens.background);
   });
@@ -171,7 +171,7 @@ describe("window background", () => {
   });
 
   it("keeps the always-dark setup page on the dark background", async () => {
-    const { webDarkTokens } = await import("@rakazo/ui-tokens");
+    const { webDarkTokens } = await import("@g-bot/ui-tokens");
     for (const platform of ["darwin", "win32", "linux"] as const) {
       expect(setupWindowOptions(platform, laptop).backgroundColor).toBe(webDarkTokens.background);
     }

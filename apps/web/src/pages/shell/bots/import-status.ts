@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { useLingui } from "@lingui/react/macro";
-import type { AgentImportNeed, AgentImportStatus } from "@rakazo/contracts";
-import { englishImportNeed, importNeedMessage } from "@rakazo/i18n/import-need";
+import type { AgentImportNeed, AgentImportStatus } from "@g-bot/contracts";
+import { englishImportNeed, importNeedMessage } from "@g-bot/i18n/import-need";
 
 /** Short labels for what an imported item needs, shared by the preview and the chat checklist. */
 export function useImportStatusText() {
@@ -20,8 +20,8 @@ export function useImportStatusText() {
         return t`Contains code to run`;
       case "unsupported":
         return value.reason === "not_in_catalog"
-          ? t`Not in Rakazo's catalog`
-          : t`Not supported in Rakazo`;
+          ? t`Not in GBot's catalog`
+          : t`Not supported in GBot`;
     }
   };
   return { need, status };

@@ -2,9 +2,9 @@ import {
   ROUTINE_EVENT_CONTAINS_MAX,
   ROUTINE_EVENT_PHRASE_MAX_LENGTH,
   RoutineWatchSchema,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { JsonColumnMismatchError } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { JsonColumnMismatchError } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   canonicalToolEvents,

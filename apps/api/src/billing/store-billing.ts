@@ -4,17 +4,17 @@ import type {
   BillingSubscriptionSnapshot,
   RealtimeFanout,
   StoreBillingProvider,
-} from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { BillingAccount, PrismaClient, syncBillingSnapshot } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { BillingAccount, PrismaClient, syncBillingSnapshot } from "@g-bot/db";
 import {
   creditAccount,
   hasBillingAccess,
   needsBillingPortal,
   publishOrganizationChange,
   releaseByokTrialCheckouts,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { withCheckoutLease } from "./checkout-lease.js";
 
 export function storeCheckoutOpen(account: BillingAccount): boolean {

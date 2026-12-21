@@ -1,7 +1,7 @@
-import type { BackgroundJob, JobPublisher } from "@rakazo/adapter-kit";
-import { computerSleepJob } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { BackgroundJob, JobPublisher } from "@g-bot/adapter-kit";
+import { computerSleepJob } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { sandboxIdleMs } from "./computer-idle-policy.js";
 import { sandboxKindsWhere } from "./sandbox/sandbox-kind-capabilities.js";
 

@@ -1,10 +1,10 @@
 import type {
   Bot,
   MessageBlock,
-  RakazoDesktopPointAskState,
+  GBotDesktopPointAskState,
   ThreadMessage,
-} from "@rakazo/contracts";
-import { BotAvatar } from "@rakazo/ui-web";
+} from "@g-bot/contracts";
+import { BotAvatar } from "@g-bot/ui-web";
 import { AppWindow } from "lucide-react";
 import { use } from "react";
 import { isLiveMessage } from "../../../lib/composer/pending-send";
@@ -49,7 +49,7 @@ export const pointPanelParts = {
 };
 
 export function pointComposerProps(
-  state: RakazoDesktopPointAskState,
+  state: GBotDesktopPointAskState,
   selected: Pick<Bot, "id"> | undefined,
   active: Pick<Bot, "id" | "avatarSet" | "color"> | undefined,
   inGroup: boolean,

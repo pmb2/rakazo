@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
 import type {
   ExternalConversation,
   MessagingAgentConnection,
@@ -10,7 +10,7 @@ import type {
   MessagingStatus,
   PersonalLinqConnection,
   PersonalLinqProvider,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   abortableDelay,
   createMessagingLinkGuard,
@@ -19,8 +19,8 @@ import {
   messagingChatApps,
   messagingLinkUrl,
   messagingRequests,
-} from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
+} from "@g-bot/core";
+import { fetchFresh, writeSaved } from "@g-bot/core/query";
 import {
   Button,
   buttonVariants,
@@ -36,7 +36,7 @@ import {
   DropdownMenuTrigger,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, EllipsisIcon, PlusIcon } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";

@@ -1,7 +1,7 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { Actor, ModelCredential } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { comparePreferenceOrder, newestModelCredentialOrder, personalModelIn } from "@rakazo/db";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { Actor, ModelCredential } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { comparePreferenceOrder, newestModelCredentialOrder, personalModelIn } from "@g-bot/db";
 import { modelCredentialDto } from "./model-connect.js";
 import { loadModelDetails } from "./model-display.js";
 import { modelProviderAllowed, modelProviderAllowlist } from "./model-provider-allowlist.js";

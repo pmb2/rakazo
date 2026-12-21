@@ -1,4 +1,4 @@
-import type { PageReview } from "@rakazo/contracts";
+import type { PageReview } from "@g-bot/contracts";
 import { expect, it } from "vitest";
 import { pageReviewSections, pageSelectionRequest } from "../computers/artifact-sandbox.js";
 import {
@@ -61,7 +61,7 @@ it("uses only the authorized review and matching revision's headings", () => {
 });
 
 it("offers distinct choices for repeated headings and accepts labels from older runtimes", () => {
-  const type = "rakazo-page:sections";
+  const type = "gbot-page:sections";
   const sections = ["Timeline", "Timeline"];
   const first = { section: "Timeline", sectionOccurrence: 0 };
   const second = { section: "Timeline", sectionOccurrence: 1 };
@@ -78,7 +78,7 @@ it("offers distinct choices for repeated headings and accepts labels from older 
 
 it("keeps the quoted passage and repeated heading together within the comment limit", () => {
   const message = {
-    type: "rakazo-page:comment",
+    type: "gbot-page:comment",
     text: "  August  ",
     section: "Timeline",
     sectionOccurrence: 1,

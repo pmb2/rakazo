@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { typeScale } from "@rakazo/ui-tokens";
+import { typeScale } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import { useContext } from "react";
 import { Pressable, Text, View } from "react-native";

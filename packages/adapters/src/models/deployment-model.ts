@@ -1,11 +1,11 @@
 import { getEnvApiKey } from "@earendil-works/pi-ai/compat";
-import type { ModelUsageLookup, SecretStore } from "@rakazo/adapter-kit";
+import type { ModelUsageLookup, SecretStore } from "@g-bot/adapter-kit";
 import {
   assertHeaderSafeApiKey,
   canonicalPiProviderId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { modelCreditOfferings } from "../model-credits/offerings.js";
 import { LOCAL_PROVIDER_ID, localModelIds } from "../runtime/pi/models/pi-local-provider-id.js";
 import type { PiCatalogEntry } from "../runtime/pi/models/pi-models.js";
@@ -77,15 +77,15 @@ export function resolveDeploymentModel(env: NodeJS.ProcessEnv = process.env) {
 
 /** Only an explicit operator connection may receive notes. Never inherit chat credentials. */
 export function resolveDeploymentEmbedding(env: NodeJS.ProcessEnv = process.env) {
-  const modelId = usableModelId(env.RAKAZO_EMBEDDING_MODEL);
-  const baseUrl = env.RAKAZO_EMBEDDING_BASE_URL?.trim();
+  const modelId = usableModelId(env.GBOT_EMBEDDING_MODEL);
+  const baseUrl = env.GBOT_EMBEDDING_BASE_URL?.trim();
   if (!modelId || !baseUrl) return undefined;
   const connection = prepareOpenAiCompatibleConnect(
     {
       provider: OPENAI_COMPATIBLE_PROVIDER_ID,
       modelId,
       baseUrl,
-      apiKey: env.RAKAZO_EMBEDDING_API_KEY,
+      apiKey: env.GBOT_EMBEDDING_API_KEY,
     },
     { allowPrivate: true },
   );

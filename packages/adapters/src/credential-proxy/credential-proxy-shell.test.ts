@@ -4,12 +4,12 @@ import type {
   ComputerRef,
   CredentialProxyProvider,
   ProcessEvent,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   CredentialProxyPaused,
   CredentialProxyRefused,
   CredentialProxyWrongKind,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../runs/assembly/run-context.js";
 import { credentialProxyEnvironment, credentialProxySession } from "./credential-proxy-shell.js";
@@ -83,7 +83,7 @@ function commandSees(
   const seen: Record<string, string> = JSON.parse(ran.stdout);
   return Object.fromEntries(
     Object.entries(seen).filter(([name]) =>
-      /^(FAKE_|ONECLI_|RAKAZO_|OTHER|HTTPS_PROXY$)/.test(name),
+      /^(FAKE_|ONECLI_|GBOT_|OTHER|HTTPS_PROXY$)/.test(name),
     ),
   );
 }
@@ -331,7 +331,7 @@ describe("shell commands through the credential proxy", () => {
     // A login file's own setting counts unexported too, as the command's shell has it.
     expect(commandSees(proxied, { startup: "FAKE_OWNER_KEY=fake-owner-key" })).toEqual(alone);
     // One that drops a default leaves the set incomplete, so none go.
-    expect(commandSees(proxied, { startup: "unset RAKAZO_PROXY_DEFAULT_FAKE_HOST" })).toEqual(
+    expect(commandSees(proxied, { startup: "unset GBOT_PROXY_DEFAULT_FAKE_HOST" })).toEqual(
       alone,
     );
   });

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { SpaceMember } from "@rakazo/contracts";
-import { accountDisplay, spaceInvitee } from "@rakazo/core";
-import { spaceSharingConfirmation } from "@rakazo/i18n/space-sharing";
+import type { SpaceMember } from "@g-bot/contracts";
+import { accountDisplay, spaceInvitee } from "@g-bot/core";
+import { spaceSharingConfirmation } from "@g-bot/i18n/space-sharing";
 import {
   Badge,
   Button,
@@ -16,7 +16,7 @@ import {
   InputGroupButton,
   InputGroupInput,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Copy, Link, LogOut, Mail, MoreHorizontal, UserPlus } from "lucide-react";
 import { useRef, useState } from "react";

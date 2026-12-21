@@ -5,22 +5,22 @@ import type {
   RealtimeFanout,
   RealtimeVoiceEvent,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
 import type {
   LiveVoiceClientMessage,
   LiveVoiceResume,
   LiveVoiceServerMessage,
-} from "@rakazo/contracts/voice-live";
-import { VOICE_LIVE_WS_PATH } from "@rakazo/contracts/voice-live";
-import { ClientError, callClientNonce, newClientId } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/contracts/voice-live";
+import { VOICE_LIVE_WS_PATH } from "@g-bot/contracts/voice-live";
+import { ClientError, callClientNonce, newClientId } from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   runAsTenant,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { WebSocket } from "ws";
 import { WebSocketServer } from "ws";
 import type { UserDeviceGateway } from "../computers/host/user-device-protocol.js";
@@ -95,7 +95,7 @@ function toFetchRequest(request: IncomingMessage, spaceId?: string): Request {
       headers.set(key, value);
     }
   }
-  if (spaceId) headers.set("x-rakazo-space-id", spaceId);
+  if (spaceId) headers.set("x-gbot-space-id", spaceId);
   const host = request.headers.host ?? "localhost";
   const url = `http://${host}${request.url ?? "/"}`;
   return new Request(url, { method: "GET", headers });
@@ -733,7 +733,7 @@ export class LiveVoiceBridge {
           voiceId: setup?.voiceId,
           instructions:
             setup?.instructions ??
-            liveVoiceInstructions({ botName: "Rakazo", screen: true, standalone: true }),
+            liveVoiceInstructions({ botName: "GBot", screen: true, standalone: true }),
           initialHistory: setup?.chat || undefined,
           delegation: setup?.delegation,
           tools: params.screen

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { Bot, MessageBlock, ThreadMessage } from "@rakazo/contracts";
-import { MODEL_RETRY_ACTIVITY, reduceLiveMessageBlocks } from "@rakazo/core";
+import type { Bot, MessageBlock, ThreadMessage } from "@g-bot/contracts";
+import { MODEL_RETRY_ACTIVITY, reduceLiveMessageBlocks } from "@g-bot/core";
 import { act, useCallback, useMemo, useRef } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
@@ -364,7 +364,7 @@ it("shows only the pointed exchange in the point panel, the bot alone first and 
   expect(container.querySelector('[data-testid="message-old"]')).toBeNull();
   for (const id of ["asked", "answer"])
     expect(container.querySelector(`[data-testid="message-${id}"]`)).not.toBeNull();
-  expect(container.textContent).not.toContain("Open in Rakazo");
+  expect(container.textContent).not.toContain("Open in GBot");
   expect(working()?.querySelector('[role="img"]')?.getAttribute("aria-label")).toBe("Thinking…");
   expect(working()?.textContent).toBe("");
   expect(dots()).toBeNull();

@@ -1,7 +1,7 @@
-import type { ComputerRef } from "@rakazo/adapter-kit";
-import type { ComputerState } from "@rakazo/contracts";
-import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@rakazo/contracts";
-import { RELEASED_CONTROL } from "@rakazo/core";
+import type { ComputerRef } from "@g-bot/adapter-kit";
+import type { ComputerState } from "@g-bot/contracts";
+import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@g-bot/contracts";
+import { RELEASED_CONTROL } from "@g-bot/core";
 import { mayHaveRefusedSaveOnDisk } from "./computer-disk.js";
 import { sandboxKindCapabilities } from "./sandbox/sandbox-kind-capabilities.js";
 

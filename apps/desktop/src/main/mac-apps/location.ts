@@ -1,4 +1,4 @@
-import { LocationFix, LocationOperation } from "@rakazo/contracts";
+import { LocationFix, LocationOperation } from "@g-bot/contracts";
 import { t } from "../i18n.js";
 import type { MacAppHandler } from "./mac-apps.js";
 import { helperFailure, UNAVAILABLE } from "./mac-apps.js";

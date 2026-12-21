@@ -1,5 +1,5 @@
-import { deferred, flush } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+import { deferred, flush } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
 import { expect, it, vi } from "vitest";
 import type { HostComputerRequest } from "../computers/host/host-computer-protocol.js";
 import type { UserDeviceGateway } from "../computers/host/user-device-protocol.js";

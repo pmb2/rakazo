@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ThreadMessage, ToolQuestionDraft, ToolQuestionField } from "@rakazo/contracts";
+import type { ThreadMessage, ToolQuestionDraft, ToolQuestionField } from "@g-bot/contracts";
 import {
   toolApprovalChoices,
   toolApprovalText,
@@ -7,8 +7,8 @@ import {
   toolQuestionReceipt,
   toolQuestionSentValues,
   toolQuestionShownStatus,
-} from "@rakazo/contracts";
-import { toolApprovalLabel, toolApprovalSource } from "@rakazo/i18n/approval-action";
+} from "@g-bot/contracts";
+import { toolApprovalLabel, toolApprovalSource } from "@g-bot/i18n/approval-action";
 import {
   Button,
   Checkbox,
@@ -17,7 +17,7 @@ import {
   FieldLabel,
   Input,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useId, useState } from "react";
 import type { ArtifactTarget } from "../../lib/pages/artifact-open";
 import { useSave } from "../../lib/query/query";

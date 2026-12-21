@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="gbot_channel_live">Live-Agent-Status</string>
+  <string name="gbot_channel_messages">Agentennachrichten</string>
+  <string name="gbot_channel_scheduled">Geplante Aufgaben</string>
+  <string name="gbot_channel_attention">Aufmerksamkeit erforderlich</string>
+
+  <string name="gbot_live_one">%1$s arbeitet</string>
+  <string name="gbot_live_many">%1$s und %2$d weitere arbeiten</string>
+  <string name="gbot_live_working">Arbeitet</string>
+
+  <string name="gbot_scheduled_title">%1$s · Geplante Aufgabe</string>
+  <string name="gbot_replied_group">%1$s hat in %2$s geantwortet</string>
+  <string name="gbot_replied">%1$s hat geantwortet</string>
+
+  <string name="gbot_attention_failed">%1$s ist auf ein Problem gestoßen</string>
+  <string name="gbot_attention_takeover">%1$s braucht dich am Bildschirm</string>
+  <string name="gbot_attention_input">%1$s braucht deine Eingabe</string>
+</resources>

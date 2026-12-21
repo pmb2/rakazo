@@ -2,8 +2,8 @@ import type {
   AgentToolExecutionResult,
   ComputerAction,
   ComputerObservation,
-} from "@rakazo/adapter-kit";
-import { scrollDirection } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { scrollDirection } from "@g-bot/core";
 import { internalAgentToolResult } from "../../approvals/approval-effect.js";
 import { computerActionCount, MAX_ACTIONS_PER_CALL } from "../../runs/turn/tool-loop.js";
 

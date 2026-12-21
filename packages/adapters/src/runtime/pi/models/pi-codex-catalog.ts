@@ -1,9 +1,9 @@
 import type { OAuthCredential } from "@earendil-works/pi-ai";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { ThinkingLevel } from "@rakazo/contracts";
-import { ThinkingLevelSchema } from "@rakazo/contracts";
-import { isTimeoutError, readResponseWithin } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { ThinkingLevel } from "@g-bot/contracts";
+import { ThinkingLevelSchema } from "@g-bot/contracts";
+import { isTimeoutError, readResponseWithin } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { readModelCredential } from "../../../models/model-credential-read.js";
 import type { StoredModelSecret } from "../../../models/model-secret.js";
 import { parseModelSecret } from "../../../models/model-secret.js";
@@ -98,7 +98,7 @@ export async function fetchCodexCatalog(
       headers: {
         authorization: `Bearer ${accessToken}`,
         "chatgpt-account-id": accountId,
-        originator: "rakazo",
+        originator: "gbot",
         accept: "application/json",
       },
       redirect: "error",

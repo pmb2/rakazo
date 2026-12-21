@@ -1,5 +1,5 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
 import { describe, expect, it, vi } from "vitest";
 import { checkpointAnswerHistory } from "./checkpoint-answer-history.js";
 import { messageToAgentHistoryText } from "./reply-context.js";

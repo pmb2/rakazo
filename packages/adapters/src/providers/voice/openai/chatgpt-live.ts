@@ -3,10 +3,10 @@ import type {
   AdapterContext,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { ClientError, deadlineSignal, retry } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { VoiceAccountError } from "@g-bot/adapter-kit";
+import { ClientError, deadlineSignal, retry } from "@g-bot/core";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import {
   CODEX_RESIDENCY_HEADER,
   codexComputeResidency,
@@ -136,8 +136,8 @@ async function openSession(
     authorization: `Bearer ${request.apiKey}`,
     "chatgpt-account-id": accountId,
     "openai-alpha": "quicksilver=v2",
-    originator: "rakazo",
-    "user-agent": "rakazo",
+    originator: "gbot",
+    "user-agent": "gbot",
     "session-id": randomUUID(),
     "thread-id": randomUUID(),
     "x-session-id": randomUUID(),

@@ -1,9 +1,9 @@
 import { ORPCError } from "@orpc/server";
-import type { CodexLiveCatalog } from "@rakazo/adapters";
-import { isStopMessage, nativeCalendarDeviceDigest } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { AttachmentValidationError, ClientError, MODEL_REQUIRED_SEND_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { CodexLiveCatalog } from "@g-bot/adapters";
+import { isStopMessage, nativeCalendarDeviceDigest } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { AttachmentValidationError, ClientError, MODEL_REQUIRED_SEND_ERROR } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { assertTeachingSendAllowed } from "../bots/taught-skills.js";
 import type { RouterDeps } from "../router.js";
 import { botsRunOwnModels, modelSetup } from "../routes/shared.js";

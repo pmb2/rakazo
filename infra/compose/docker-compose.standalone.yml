@@ -1,7 +1,7 @@
 # Generated from docker-compose.images.yml and docker-compose.standalone.overlay.yml by
 # `node infra/compose/build-standalone.mjs`. Do not edit.
 # Starts with no .env: the first start generates the secrets (docs/self-host.md#from-a-docker-panel).
-name: rakazo
+name: gbot
 services:
   postgres:
     image: ${POSTGRES_IMAGE:-postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5}
@@ -16,24 +16,24 @@ services:
     pids_limit: 512
     mem_limit: ${POSTGRES_MEMORY_LIMIT:-2g}
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-rakazo}
+      POSTGRES_USER: ${POSTGRES_USER:-gbot}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
-      POSTGRES_DB: ${POSTGRES_DB:-rakazo}
+      POSTGRES_DB: ${POSTGRES_DB:-gbot}
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - secrets-postgres:/run/rakazo-secrets:ro
+      - secrets-postgres:/run/gbot-secrets:ro
     networks:
       - data
     healthcheck:
       test:
         - CMD-SHELL
-        - pg_isready -h 127.0.0.1 -U ${POSTGRES_USER:-rakazo} -d ${POSTGRES_DB:-rakazo}
+        - pg_isready -h 127.0.0.1 -U ${POSTGRES_USER:-gbot} -d ${POSTGRES_DB:-gbot}
       interval: 5s
       timeout: 5s
       retries: 20
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/gbot-secrets/start
       - docker-entrypoint.sh
     command:
       - postgres
@@ -41,7 +41,7 @@ services:
       secrets:
         condition: service_completed_successfully
   computer:
-    image: ${RAKAZO_COMPUTER_IMAGE:-ghcr.io/elie222/rakazo/computer}:${RAKAZO_COMPUTER_IMAGE_TAG:-latest}
+    image: ${GBOT_COMPUTER_IMAGE:-ghcr.io/elie222/gbot/computer}:${GBOT_COMPUTER_IMAGE_TAG:-latest}
     pull_policy: missing
     command:
       - "true"
@@ -80,7 +80,7 @@ services:
     volumes:
       - appdata:/data
   supervisor:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${GBOT_IMAGE:-ghcr.io/elie222/gbot/app}:${GBOT_IMAGE_TAG:-latest}
     restart: unless-stopped
     logging:
       driver: local
@@ -90,7 +90,7 @@ services:
     command:
       - pnpm
       - --filter
-      - "@rakazo/sandbox-supervisor"
+      - "@g-bot/sandbox-supervisor"
       - start
     init: true
     user: root
@@ -106,11 +106,11 @@ services:
       SUPERVISOR_HOST: 0.0.0.0
       SUPERVISOR_PORT: "7091"
       DOCKER_SOCKET: /var/run/docker.sock
-      RAKAZO_COMPUTER_IMAGE: ${RAKAZO_COMPUTER_IMAGE:-ghcr.io/elie222/rakazo/computer}:${RAKAZO_COMPUTER_IMAGE_TAG:-latest}
-      RAKAZO_COMPUTER_MEMORY: ${RAKAZO_COMPUTER_MEMORY:-2g}
-      RAKAZO_COMPUTER_SWAP: ${RAKAZO_COMPUTER_SWAP:-0}
-      RAKAZO_COMPUTER_CPUS: ${RAKAZO_COMPUTER_CPUS:-2}
-      RAKAZO_COMPUTER_PIDS_LIMIT: ${RAKAZO_COMPUTER_PIDS_LIMIT:-2048}
+      GBOT_COMPUTER_IMAGE: ${GBOT_COMPUTER_IMAGE:-ghcr.io/elie222/gbot/computer}:${GBOT_COMPUTER_IMAGE_TAG:-latest}
+      GBOT_COMPUTER_MEMORY: ${GBOT_COMPUTER_MEMORY:-2g}
+      GBOT_COMPUTER_SWAP: ${GBOT_COMPUTER_SWAP:-0}
+      GBOT_COMPUTER_CPUS: ${GBOT_COMPUTER_CPUS:-2}
+      GBOT_COMPUTER_PIDS_LIMIT: ${GBOT_COMPUTER_PIDS_LIMIT:-2048}
       SANDBOX_COMMAND_TIMEOUT_MS: ${SANDBOX_COMMAND_TIMEOUT_MS:-300000}
       SANDBOX_TEAM_SCREEN_LIMIT: ${SANDBOX_TEAM_SCREEN_LIMIT:-0}
       SANDBOX_MAX_COMPUTERS_PER_SPACE: ${SANDBOX_MAX_COMPUTERS_PER_SPACE:-0}
@@ -135,7 +135,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - appdata:/data
-      - secrets-supervisor:/run/rakazo-secrets:ro
+      - secrets-supervisor:/run/gbot-secrets:ro
     networks:
       - app
     depends_on:
@@ -156,10 +156,10 @@ services:
       retries: 20
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/gbot-secrets/start
       - docker-entrypoint.sh
   migrate:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${GBOT_IMAGE:-ghcr.io/elie222/gbot/app}:${GBOT_IMAGE_TAG:-latest}
     working_dir: /app/apps/api
     command:
       - pnpm
@@ -177,9 +177,9 @@ services:
     pids_limit: 256
     mem_limit: 1536m
     environment:
-      DATABASE_URL: postgres://rakazo_app:${POSTGRES_APP_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-rakazo}
-      DATABASE_MIGRATION_URL: postgres://${POSTGRES_USER:-rakazo}:${POSTGRES_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-rakazo}
-      RAKAZO_DEPLOYED_MIGRATIONS:
+      DATABASE_URL: postgres://rakazo_app:${POSTGRES_APP_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-gbot}
+      DATABASE_MIGRATION_URL: postgres://${POSTGRES_USER:-gbot}:${POSTGRES_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-gbot}
+      GBOT_DEPLOYED_MIGRATIONS:
     networks:
       - data
     depends_on:
@@ -189,12 +189,12 @@ services:
         condition: service_completed_successfully
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/gbot-secrets/start
       - docker-entrypoint.sh
     volumes:
-      - secrets-migrate:/run/rakazo-secrets:ro
+      - secrets-migrate:/run/gbot-secrets:ro
   api:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${GBOT_IMAGE:-ghcr.io/elie222/gbot/app}:${GBOT_IMAGE_TAG:-latest}
     restart: unless-stopped
     logging:
       driver: local
@@ -213,12 +213,12 @@ services:
     cap_drop:
       - ALL
     pids_limit: 256
-    mem_limit: ${RAKAZO_API_MEMORY_LIMIT:-1536m}
+    mem_limit: ${GBOT_API_MEMORY_LIMIT:-1536m}
     extra_hosts:
       - host.docker.internal:host-gateway
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://rakazo_app:${POSTGRES_APP_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-rakazo}
+      DATABASE_URL: postgres://rakazo_app:${POSTGRES_APP_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-gbot}
       REALTIME_DATABASE_URL:
       DB_POOL_MAX:
       DB_POOL_IDLE_MS:
@@ -254,20 +254,20 @@ services:
       REMOTE_DISK_OBJECT_ENDPOINT:
       WAKEUP_DRIVER: graphile
       AGENT_RUNTIME: pi
-      API_URL: ${API_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
+      API_URL: ${API_URL:-${GBOT_PUBLIC_URL:-http://127.0.0.1:5173}}
       MAX_UPLOAD_SIZE_MB:
       MAX_ATTACHMENTS_PER_MESSAGE:
       WORKSPACE_SAVE_MAX_GB:
-      RAKAZO_UPDATE_RESTART_SUPERVISOR:
+      GBOT_UPDATE_RESTART_SUPERVISOR:
       TICKET_BOARD_ENABLED:
       AUTH_RATE_LIMIT_ENABLED:
       USER_DEVICES_ENABLED:
-      RAKAZO_MESSAGE_USER_MAX_CHARS:
-      RAKAZO_BOT_MEMORY_MAX_KB:
-      RAKAZO_EMBEDDING_MODEL:
-      RAKAZO_EMBEDDING_BASE_URL:
-      RAKAZO_EMBEDDING_API_KEY:
-      RAKAZO_MAX_PARALLEL_SUBAGENTS:
+      GBOT_MESSAGE_USER_MAX_CHARS:
+      GBOT_BOT_MEMORY_MAX_KB:
+      GBOT_EMBEDDING_MODEL:
+      GBOT_EMBEDDING_BASE_URL:
+      GBOT_EMBEDDING_API_KEY:
+      GBOT_MAX_PARALLEL_SUBAGENTS:
       TEACH_RECORDING_TTL_MS:
       STUCK_WORK_NOTIFY_AFTER_MS:
       STUCK_WORK_EXPIRE_AFTER_MS:
@@ -283,7 +283,7 @@ services:
       EMAIL_FROM:
       EMAIL_REPLY_TO:
       EMAIL_COPY_DIR: ${EMAIL_COPY_DIR:-/app/email-copy}
-      RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP:
+      GBOT_SECRETS_ALLOW_PRIVATE_HTTP:
       EXPO_ACCESS_TOKEN:
       APNS_VOIP_KEY_ID:
       APNS_VOIP_TEAM_ID:
@@ -331,7 +331,7 @@ services:
       PI_DEFAULT_MODEL:
       PI_DEFAULT_CREDENTIALS:
       PI_SESSION_RECORDING:
-      RAKAZO_LIVE_MODEL_CATALOG:
+      GBOT_LIVE_MODEL_CATALOG:
       OPENROUTER_API_KEY:
       ANTHROPIC_API_KEY:
       TYPESAFE_API_KEY:
@@ -343,26 +343,26 @@ services:
       MODEL_CONNECT_TIMEOUT_MS:
       MODEL_CREDIT_OFFERINGS:
       MODEL_STREAM_IDLE_TIMEOUT_MS:
-      RAKAZO_LOCAL_MODELS:
-      RAKAZO_LOCAL_MODELS_URL:
-      RAKAZO_LOCAL_MODELS_API_KEY:
-      RAKAZO_LOOPBACK_HOST: host.docker.internal
-      RAKAZO_LOCAL_VISION_MODELS:
-      RAKAZO_LOCAL_REASONING_MODELS:
-      RAKAZO_LOCAL_CONTEXT_WINDOW:
-      RAKAZO_REPLAYED_TOOL_TEXT_BUDGET_BYTES:
-      RAKAZO_LOCAL_MAX_TOKENS:
-      RAKAZO_LOCAL_TOKENS_PER_MINUTE:
-      RAKAZO_LOCAL_PROMPT_CACHE:
-      RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS:
-      RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC:
-      RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS:
-      RAKAZO_MODEL_PROVIDER_ALLOWLIST:
-      RAKAZO_AUTO_REVIEW_PROVIDER:
-      RAKAZO_AUTO_REVIEW_MODEL:
-      RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE:
-      RAKAZO_AUTO_REVIEW_TIMEOUT_MS:
-      RAKAZO_CREDENTIAL_PROVIDER_ORIGINS:
+      GBOT_LOCAL_MODELS:
+      GBOT_LOCAL_MODELS_URL:
+      GBOT_LOCAL_MODELS_API_KEY:
+      GBOT_LOOPBACK_HOST: host.docker.internal
+      GBOT_LOCAL_VISION_MODELS:
+      GBOT_LOCAL_REASONING_MODELS:
+      GBOT_LOCAL_CONTEXT_WINDOW:
+      GBOT_REPLAYED_TOOL_TEXT_BUDGET_BYTES:
+      GBOT_LOCAL_MAX_TOKENS:
+      GBOT_LOCAL_TOKENS_PER_MINUTE:
+      GBOT_LOCAL_PROMPT_CACHE:
+      GBOT_OPENAI_COMPATIBLE_VISION_MODELS:
+      GBOT_OPENAI_COMPAT_ALLOW_PUBLIC:
+      GBOT_OPENAI_COMPAT_PRIVATE_HOSTS:
+      GBOT_MODEL_PROVIDER_ALLOWLIST:
+      GBOT_AUTO_REVIEW_PROVIDER:
+      GBOT_AUTO_REVIEW_MODEL:
+      GBOT_AUTO_REVIEW_MIN_CONFIDENCE:
+      GBOT_AUTO_REVIEW_TIMEOUT_MS:
+      GBOT_CREDENTIAL_PROVIDER_ORIGINS:
       RELEASE_WATCH_EVAL_MODEL:
       FISH_TTS_MODEL:
       FISH_ASR_MODEL:
@@ -499,7 +499,7 @@ services:
       RAILWAY_ENVIRONMENT_ID:
       RAILWAY_SANDBOX_REGION:
       RAILWAY_MAX_WORKSPACE_FILE_BYTES:
-      RAKAZO_COMPUTER_PROXY:
+      GBOT_COMPUTER_PROXY:
       WUYING_ACCESS_KEY_ID:
       WUYING_ACCESS_KEY_SECRET:
       WUYING_DESKTOP_ID:
@@ -601,14 +601,14 @@ services:
       http_proxy: ${http_proxy:-${HTTP_PROXY:-}}
       https_proxy: ${https_proxy:-${HTTPS_PROXY:-}}
       no_proxy: ${no_proxy:-${NO_PROXY:-}}
-      RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
+      GBOT_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
       INGRESS_UPSTREAM_URL: http://api:${INGRESS_PORT:-3101}
       API_HOST: 0.0.0.0
       API_PORT:
       BETTER_AUTH_SECRET:
-      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
-      WEB_ORIGIN: ${WEB_ORIGIN:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
-      RAKAZO_EXTRA_AUTH_ORIGINS:
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-${GBOT_PUBLIC_URL:-http://127.0.0.1:5173}}
+      WEB_ORIGIN: ${WEB_ORIGIN:-${GBOT_PUBLIC_URL:-http://127.0.0.1:5173}}
+      GBOT_EXTRA_AUTH_ORIGINS:
       AUTH_PASSWORD_ENABLED: ${AUTH_PASSWORD_ENABLED:-true}
       AUTH_SOCIAL_ENABLED: ${AUTH_SOCIAL_ENABLED:-}
       AUTH_BREACHED_PASSWORD_CHECK_ENABLED: ${AUTH_BREACHED_PASSWORD_CHECK_ENABLED:-false}
@@ -636,13 +636,13 @@ services:
       AUTH_ENROLLMENT_ORGANIZATION_ID: ${AUTH_ENROLLMENT_ORGANIZATION_ID:-}
       SCIM_BEARER_TOKEN: ${SCIM_BEARER_TOKEN:-}
       SIGNUPS_ENABLED:
-      RAKAZO_FIRST_ACCOUNT_SETUP:
+      GBOT_FIRST_ACCOUNT_SETUP:
       SIGNUP_ALLOWLIST:
       BLOCK_DISPOSABLE_EMAILS:
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:-}
-      RAKAZO_DESKTOP_STACK_TOKEN: ${RAKAZO_DESKTOP_STACK_TOKEN:-}
-      RAKAZO_DESKTOP_PHONE_PAIRING: ${RAKAZO_DESKTOP_PHONE_PAIRING:-}
-      RAKAZO_GIT_SHA:
+      GBOT_DESKTOP_STACK_TOKEN: ${GBOT_DESKTOP_STACK_TOKEN:-}
+      GBOT_DESKTOP_PHONE_PAIRING: ${GBOT_DESKTOP_PHONE_PAIRING:-}
+      GBOT_GIT_SHA:
       SENTRY_BROWSER_DSN: ${SENTRY_BROWSER_DSN:-}
       PRIVACY_POLICY_URL:
       INBOUND_EMAIL_SECRET:
@@ -654,24 +654,24 @@ services:
       CRISP_WEBSITE_ID:
       PLUGIN_SHARE_CARDS_URL:
       TEAM_CHAT_BOT_ID:
-      SLACK_RAKAZO_BOT_ID:
+      SLACK_GBOT_BOT_ID:
       SPACE_TEARDOWN_TIMEOUT_MS:
-      RAKAZO_MIN_CLIENT_BUILD:
-      RAKAZO_NAV_LINKS:
-      RAKAZO_ADMIN_EMAILS:
+      GBOT_MIN_CLIENT_BUILD:
+      GBOT_NAV_LINKS:
+      GBOT_ADMIN_EMAILS:
       CREDIT_CODES:
       DEPLOYMENT_VOICE:
       VOICE_SUMMARY_MIN_CHARS:
       MAX_API_KEYS_PER_ACCOUNT:
       API_KEY_REQUESTS_PER_MINUTE:
-      RAKAZO_UPDATER_URL: ""
-      RAKAZO_UPDATER_TOKEN: ""
+      GBOT_UPDATER_URL: ""
+      GBOT_UPDATER_TOKEN: ""
     ports:
-      - 127.0.0.1:${RAKAZO_API_PORT:-3100}:3100
+      - 127.0.0.1:${GBOT_API_PORT:-3100}:3100
     volumes:
       - appdata:/data
       - ingress:/run/ingress
-      - secrets-api:/run/rakazo-secrets:ro
+      - secrets-api:/run/gbot-secrets:ro
     networks:
       - app
       - data
@@ -697,10 +697,10 @@ services:
       retries: 20
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/gbot-secrets/start
       - docker-entrypoint.sh
   worker:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${GBOT_IMAGE:-ghcr.io/elie222/gbot/app}:${GBOT_IMAGE_TAG:-latest}
     restart: unless-stopped
     logging:
       driver: local
@@ -729,12 +729,12 @@ services:
     cap_drop:
       - ALL
     pids_limit: 512
-    mem_limit: ${RAKAZO_WORKER_MEMORY_LIMIT:-2g}
+    mem_limit: ${GBOT_WORKER_MEMORY_LIMIT:-2g}
     extra_hosts:
       - host.docker.internal:host-gateway
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://rakazo_app:${POSTGRES_APP_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-rakazo}
+      DATABASE_URL: postgres://rakazo_app:${POSTGRES_APP_PASSWORD:-}@postgres:5432/${POSTGRES_DB:-gbot}
       REALTIME_DATABASE_URL:
       DB_POOL_MAX:
       DB_POOL_IDLE_MS:
@@ -770,20 +770,20 @@ services:
       REMOTE_DISK_OBJECT_ENDPOINT:
       WAKEUP_DRIVER: graphile
       AGENT_RUNTIME: pi
-      API_URL: ${API_URL:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
+      API_URL: ${API_URL:-${GBOT_PUBLIC_URL:-http://127.0.0.1:5173}}
       MAX_UPLOAD_SIZE_MB:
       MAX_ATTACHMENTS_PER_MESSAGE:
       WORKSPACE_SAVE_MAX_GB:
-      RAKAZO_UPDATE_RESTART_SUPERVISOR:
+      GBOT_UPDATE_RESTART_SUPERVISOR:
       TICKET_BOARD_ENABLED:
       AUTH_RATE_LIMIT_ENABLED:
       USER_DEVICES_ENABLED:
-      RAKAZO_MESSAGE_USER_MAX_CHARS:
-      RAKAZO_BOT_MEMORY_MAX_KB:
-      RAKAZO_EMBEDDING_MODEL:
-      RAKAZO_EMBEDDING_BASE_URL:
-      RAKAZO_EMBEDDING_API_KEY:
-      RAKAZO_MAX_PARALLEL_SUBAGENTS:
+      GBOT_MESSAGE_USER_MAX_CHARS:
+      GBOT_BOT_MEMORY_MAX_KB:
+      GBOT_EMBEDDING_MODEL:
+      GBOT_EMBEDDING_BASE_URL:
+      GBOT_EMBEDDING_API_KEY:
+      GBOT_MAX_PARALLEL_SUBAGENTS:
       TEACH_RECORDING_TTL_MS:
       STUCK_WORK_NOTIFY_AFTER_MS:
       STUCK_WORK_EXPIRE_AFTER_MS:
@@ -799,7 +799,7 @@ services:
       EMAIL_FROM:
       EMAIL_REPLY_TO:
       EMAIL_COPY_DIR: ${EMAIL_COPY_DIR:-/app/email-copy}
-      RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP:
+      GBOT_SECRETS_ALLOW_PRIVATE_HTTP:
       EXPO_ACCESS_TOKEN:
       APNS_VOIP_KEY_ID:
       APNS_VOIP_TEAM_ID:
@@ -847,7 +847,7 @@ services:
       PI_DEFAULT_MODEL:
       PI_DEFAULT_CREDENTIALS:
       PI_SESSION_RECORDING:
-      RAKAZO_LIVE_MODEL_CATALOG:
+      GBOT_LIVE_MODEL_CATALOG:
       OPENROUTER_API_KEY:
       ANTHROPIC_API_KEY:
       TYPESAFE_API_KEY:
@@ -859,26 +859,26 @@ services:
       MODEL_CONNECT_TIMEOUT_MS:
       MODEL_CREDIT_OFFERINGS:
       MODEL_STREAM_IDLE_TIMEOUT_MS:
-      RAKAZO_LOCAL_MODELS:
-      RAKAZO_LOCAL_MODELS_URL:
-      RAKAZO_LOCAL_MODELS_API_KEY:
-      RAKAZO_LOOPBACK_HOST: host.docker.internal
-      RAKAZO_LOCAL_VISION_MODELS:
-      RAKAZO_LOCAL_REASONING_MODELS:
-      RAKAZO_LOCAL_CONTEXT_WINDOW:
-      RAKAZO_REPLAYED_TOOL_TEXT_BUDGET_BYTES:
-      RAKAZO_LOCAL_MAX_TOKENS:
-      RAKAZO_LOCAL_TOKENS_PER_MINUTE:
-      RAKAZO_LOCAL_PROMPT_CACHE:
-      RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS:
-      RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC:
-      RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS:
-      RAKAZO_MODEL_PROVIDER_ALLOWLIST:
-      RAKAZO_AUTO_REVIEW_PROVIDER:
-      RAKAZO_AUTO_REVIEW_MODEL:
-      RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE:
-      RAKAZO_AUTO_REVIEW_TIMEOUT_MS:
-      RAKAZO_CREDENTIAL_PROVIDER_ORIGINS:
+      GBOT_LOCAL_MODELS:
+      GBOT_LOCAL_MODELS_URL:
+      GBOT_LOCAL_MODELS_API_KEY:
+      GBOT_LOOPBACK_HOST: host.docker.internal
+      GBOT_LOCAL_VISION_MODELS:
+      GBOT_LOCAL_REASONING_MODELS:
+      GBOT_LOCAL_CONTEXT_WINDOW:
+      GBOT_REPLAYED_TOOL_TEXT_BUDGET_BYTES:
+      GBOT_LOCAL_MAX_TOKENS:
+      GBOT_LOCAL_TOKENS_PER_MINUTE:
+      GBOT_LOCAL_PROMPT_CACHE:
+      GBOT_OPENAI_COMPATIBLE_VISION_MODELS:
+      GBOT_OPENAI_COMPAT_ALLOW_PUBLIC:
+      GBOT_OPENAI_COMPAT_PRIVATE_HOSTS:
+      GBOT_MODEL_PROVIDER_ALLOWLIST:
+      GBOT_AUTO_REVIEW_PROVIDER:
+      GBOT_AUTO_REVIEW_MODEL:
+      GBOT_AUTO_REVIEW_MIN_CONFIDENCE:
+      GBOT_AUTO_REVIEW_TIMEOUT_MS:
+      GBOT_CREDENTIAL_PROVIDER_ORIGINS:
       RELEASE_WATCH_EVAL_MODEL:
       FISH_TTS_MODEL:
       FISH_ASR_MODEL:
@@ -1015,7 +1015,7 @@ services:
       RAILWAY_ENVIRONMENT_ID:
       RAILWAY_SANDBOX_REGION:
       RAILWAY_MAX_WORKSPACE_FILE_BYTES:
-      RAKAZO_COMPUTER_PROXY:
+      GBOT_COMPUTER_PROXY:
       WUYING_ACCESS_KEY_ID:
       WUYING_ACCESS_KEY_SECRET:
       WUYING_DESKTOP_ID:
@@ -1117,13 +1117,13 @@ services:
       http_proxy: ${http_proxy:-${HTTP_PROXY:-}}
       https_proxy: ${https_proxy:-${HTTPS_PROXY:-}}
       no_proxy: ${no_proxy:-${NO_PROXY:-}}
-      RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
-      WEB_ORIGIN: ${WEB_ORIGIN:-${RAKAZO_PUBLIC_URL:-http://127.0.0.1:5173}}
+      GBOT_PROXY_CONNECT_BY_HOSTNAME_HOSTS:
+      WEB_ORIGIN: ${WEB_ORIGIN:-${GBOT_PUBLIC_URL:-http://127.0.0.1:5173}}
       GRAPHILE_WORKER_CONCURRENCY:
       RUN_DRAIN_ENABLED:
     volumes:
       - appdata:/data
-      - secrets-worker:/run/rakazo-secrets:ro
+      - secrets-worker:/run/gbot-secrets:ro
     networks:
       - app
       - data
@@ -1140,10 +1140,10 @@ services:
         condition: service_completed_successfully
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/gbot-secrets/start
       - docker-entrypoint.sh
   web:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-latest}
+    image: ${GBOT_IMAGE:-ghcr.io/elie222/gbot/app}:${GBOT_IMAGE_TAG:-latest}
     restart: unless-stopped
     logging:
       driver: local
@@ -1160,7 +1160,7 @@ services:
       - "5173"
     volumes:
       - webassets:/app/apps/web/asset-archive
-      - secrets-web:/run/rakazo-secrets:ro
+      - secrets-web:/run/gbot-secrets:ro
     init: true
     security_opt:
       - no-new-privileges:true
@@ -1172,18 +1172,18 @@ services:
       NODE_ENV: production
       RAYON_NUM_THREADS: "4"
       API_PROXY_TARGET: http://api:3100
-      RAKAZO_HOST: ${RAKAZO_HOST:-localhost}
-      RAKAZO_ALLOWED_HOSTS: ${RAKAZO_ALLOWED_HOSTS:-}
-      RAKAZO_DESKTOP_STACK_TOKEN: ${RAKAZO_DESKTOP_STACK_TOKEN:-}
-      RAKAZO_IMAGE_TAG: ${RAKAZO_IMAGE_TAG:-latest}
+      GBOT_HOST: ${GBOT_HOST:-localhost}
+      GBOT_ALLOWED_HOSTS: ${GBOT_ALLOWED_HOSTS:-}
+      GBOT_DESKTOP_STACK_TOKEN: ${GBOT_DESKTOP_STACK_TOKEN:-}
+      GBOT_IMAGE_TAG: ${GBOT_IMAGE_TAG:-latest}
       SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:-}
-      RAKAZO_CSP_SCRIPT_SRC: ${RAKAZO_CSP_SCRIPT_SRC:-}
-      RAKAZO_CSP_CONNECT_SRC: ${RAKAZO_CSP_CONNECT_SRC:-}
-      RAKAZO_THEME: ${RAKAZO_THEME:-}
+      GBOT_CSP_SCRIPT_SRC: ${GBOT_CSP_SCRIPT_SRC:-}
+      GBOT_CSP_CONNECT_SRC: ${GBOT_CSP_CONNECT_SRC:-}
+      GBOT_THEME: ${GBOT_THEME:-}
       CRISP_WEBSITE_ID:
-      RAKAZO_PUBLIC_URL: ${RAKAZO_PUBLIC_URL:-}
+      GBOT_PUBLIC_URL: ${GBOT_PUBLIC_URL:-}
     ports:
-      - ${RAKAZO_WEB_BIND:-127.0.0.1}:${RAKAZO_WEB_PORT:-5173}:5173
+      - ${GBOT_WEB_BIND:-127.0.0.1}:${GBOT_WEB_PORT:-5173}:5173
     networks:
       - app
     depends_on:
@@ -1193,7 +1193,7 @@ services:
         condition: service_completed_successfully
     entrypoint:
       - sh
-      - /run/rakazo-secrets/start
+      - /run/gbot-secrets/start
       - docker-entrypoint.sh
   tailscale-ingress:
     image: ${TAILSCALE_IMAGE:-tailscale/tailscale:v1.94.2@sha256:95e528798bebe75f39b10e74e7051cf51188ee615934f232ba7ad06a3390ffa1}
@@ -1236,15 +1236,15 @@ services:
       - no-new-privileges:true
     environment:
       TS_AUTHKEY: ${TAILSCALE_AUTH_KEY:-}
-      TS_HOSTNAME: ${TAILSCALE_HOSTNAME:-rakazo}
+      TS_HOSTNAME: ${TAILSCALE_HOSTNAME:-gbot}
       TS_STATE_DIR: /var/lib/tailscale
       TS_USERSPACE: "true"
       TS_SERVE_CONFIG: /tmp/serve.json
-      RAKAZO_SERVE_CONFIG: '{"TCP": {"443": {"HTTPS": true}}, "Web": {"$${TS_CERT_DOMAIN}:443": {"Handlers": {"/": {"Proxy": "http://web:5173"}}}}}'
+      GBOT_SERVE_CONFIG: '{"TCP": {"443": {"HTTPS": true}}, "Web": {"$${TS_CERT_DOMAIN}:443": {"Handlers": {"/": {"Proxy": "http://web:5173"}}}}}'
     entrypoint:
       - /bin/sh
       - -c
-      - printf "%s" "$$RAKAZO_SERVE_CONFIG" > /tmp/serve.json && exec /usr/local/bin/containerboot
+      - printf "%s" "$$GBOT_SERVE_CONFIG" > /tmp/serve.json && exec /usr/local/bin/containerboot
     volumes:
       - tailscale-state:/var/lib/tailscale
     networks:
@@ -1259,7 +1259,7 @@ services:
       - |
         set -eu
         umask 077
-        for entry in $$RAKAZO_GENERATED_SECRETS; do
+        for entry in $$GBOT_GENERATED_SECRETS; do
           name=$${entry%%:*}
           rest=$${entry#*:}
           bytes=$${rest%%:*}
@@ -1271,21 +1271,21 @@ services:
         done
         sync
         find /services -mindepth 2 -delete
-        for entry in $$RAKAZO_GENERATED_SECRETS; do
+        for entry in $$GBOT_GENERATED_SECRETS; do
           name=$${entry%%:*}
           for service in $$(echo "$${entry##*:}" | tr , ' '); do
             cp "/secrets/$$name" "/services/$$service/$$name"
           done
         done
         for dir in /services/*; do
-          printf '%s' "$$RAKAZO_START" > "$$dir/start"
+          printf '%s' "$$GBOT_START" > "$$dir/start"
         done
         chown -R 1000:1000 /services
         chmod -R u=rX,go= /services
     environment:
-      RAKAZO_GENERATED_SECRETS: POSTGRES_PASSWORD:16:postgres,migrate POSTGRES_APP_PASSWORD:16:migrate,api,worker BETTER_AUTH_SECRET:32:api ENCRYPTION_KEY:32:api,worker SCREEN_PROXY_SECRET:32:api,web SANDBOX_SUPERVISOR_TOKEN:32:api,worker,supervisor
-      RAKAZO_START: |
-        for file in /run/rakazo-secrets/*; do
+      GBOT_GENERATED_SECRETS: POSTGRES_PASSWORD:16:postgres,migrate POSTGRES_APP_PASSWORD:16:migrate,api,worker BETTER_AUTH_SECRET:32:api ENCRYPTION_KEY:32:api,worker SCREEN_PROXY_SECRET:32:api,web SANDBOX_SUPERVISOR_TOKEN:32:api,worker,supervisor
+      GBOT_START: |
+        for file in /run/gbot-secrets/*; do
           name=$${file##*/}
           case $$name in '' | *[!A-Z0-9_]*) continue ;; esac
           eval "current=\$${$$name:-}"
@@ -1297,10 +1297,10 @@ services:
         case $${DATABASE_MIGRATION_URL-} in
           *://*:@*) export DATABASE_MIGRATION_URL="$${DATABASE_MIGRATION_URL%%:@*}:$$POSTGRES_PASSWORD@$${DATABASE_MIGRATION_URL#*:@}" ;;
         esac
-        if [ -n "$${RAKAZO_PUBLIC_URL-}" ]; then
-          host=$${RAKAZO_PUBLIC_URL#*://}
+        if [ -n "$${GBOT_PUBLIC_URL-}" ]; then
+          host=$${GBOT_PUBLIC_URL#*://}
           host=$${host%%[/?#]*}
-          export RAKAZO_ALLOWED_HOSTS="$${RAKAZO_ALLOWED_HOSTS:+$$RAKAZO_ALLOWED_HOSTS,}$${host%%:*}"
+          export GBOT_ALLOWED_HOSTS="$${GBOT_ALLOWED_HOSTS:+$$GBOT_ALLOWED_HOSTS,}$${host%%:*}"
         fi
         exec "$$@"
     network_mode: none

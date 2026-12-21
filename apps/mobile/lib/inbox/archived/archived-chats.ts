@@ -66,7 +66,7 @@ export async function loadArchivedChatsBySpace(signal?: AbortSignal, organizatio
       visible.map(async (space) => {
         const loaded = await loadArchivedChats(signal, {
           ...context,
-          headers: { ...context.headers, "x-rakazo-space-id": space.id },
+          headers: { ...context.headers, "x-gbot-space-id": space.id },
         });
         return {
           spaceId: space.id,

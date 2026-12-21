@@ -1,5 +1,5 @@
 import { mkdir } from "node:fs/promises";
-import type { AdapterContext, ComputerRef, SandboxProvider } from "@rakazo/adapter-kit";
+import type { AdapterContext, ComputerRef, SandboxProvider } from "@g-bot/adapter-kit";
 import {
   computerControlExpireJobKey,
   machineCleanupJobKey,
@@ -8,8 +8,8 @@ import {
   SandboxSizeUnavailableError,
   SandboxUnavailableError,
   SandboxUnresponsiveError,
-} from "@rakazo/adapter-kit";
-import type { ComputerSize } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { ComputerSize } from "@g-bot/contracts";
 import {
   abortableDelay,
   anySignal,
@@ -17,16 +17,16 @@ import {
   isAbortError,
   isRetryableError,
   pollUntil,
-} from "@rakazo/core";
-import { parseScreenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import { parseScreenLeaseId } from "@g-bot/core/node/screen-lease";
+import type { PrismaClient } from "@g-bot/db";
 import {
   computerServesBot,
   parseComputerMode,
   planComputerStart,
   recordComputerRunStart,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { configureComputerBrowser } from "../browser/computer-browser-install.js";
 import { LocalAgentHomeStore, resolveAgentHomePath } from "../storage/home.js";
 import { ObjectAgentHomeStore, unwrapObjectAgentHomeStore } from "../storage/home-object-store.js";

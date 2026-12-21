@@ -1,7 +1,7 @@
 import { mkdtemp, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@g-bot/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { handleIpc } from "../ipc/ipc.js";
 import {
@@ -27,7 +27,7 @@ vi.mock("../ipc/ipc.js", () => ({ handleIpc: vi.fn() }));
 let userData: string;
 
 beforeEach(async () => {
-  userData = await mkdtemp(path.join(tmpdir(), "rakazo-setup-"));
+  userData = await mkdtemp(path.join(tmpdir(), "gbot-setup-"));
 });
 
 afterEach(async () => {
@@ -40,10 +40,10 @@ describe("setup store", () => {
   });
 
   it("keeps the chosen instance across launches", async () => {
-    await writeSetup(userData, { mode: "existing", serverUrl: "https://rakazo.example.com" }, []);
+    await writeSetup(userData, { mode: "existing", serverUrl: "https://gbot.example.com" }, []);
     await expect(readSetup(userData)).resolves.toEqual({
       mode: "existing",
-      serverUrl: "https://rakazo.example.com",
+      serverUrl: "https://gbot.example.com",
     });
   });
 
@@ -57,7 +57,7 @@ describe("setup store", () => {
       serverUrl: `https://server-${index}.example.com`,
       headers,
     }));
-    const current = { mode: "existing" as const, serverUrl: "https://rakazo.example.com" };
+    const current = { mode: "existing" as const, serverUrl: "https://gbot.example.com" };
 
     const kept = await writeSetup(userData, current, servers);
 
@@ -66,7 +66,7 @@ describe("setup store", () => {
   });
 
   it("clears saved setup so first-run runs again", async () => {
-    await writeSetup(userData, { mode: "existing", serverUrl: "https://rakazo.example.com" }, []);
+    await writeSetup(userData, { mode: "existing", serverUrl: "https://gbot.example.com" }, []);
     await clearSetup(userData);
     await expect(readSetup(userData)).resolves.toBeNull();
   });
@@ -81,7 +81,7 @@ describe("setup store", () => {
   });
 
   it.runIf(process.platform !== "win32")("keeps the saved address private", async () => {
-    await writeSetup(userData, { mode: "existing", serverUrl: "https://rakazo.example.com" }, []);
+    await writeSetup(userData, { mode: "existing", serverUrl: "https://gbot.example.com" }, []);
     const info = await stat(setupFilePath(userData));
     expect(info.mode & 0o777).toBe(0o600);
   });
@@ -92,7 +92,7 @@ describe("setup store", () => {
       const target = path.join(userData, "linked-setup.json");
       await writeFile(
         target,
-        JSON.stringify({ mode: "existing", serverUrl: "https://rakazo.example.com" }),
+        JSON.stringify({ mode: "existing", serverUrl: "https://gbot.example.com" }),
         "utf8",
       );
       await symlink(target, setupFilePath(userData));
@@ -108,11 +108,11 @@ describe("setup store", () => {
       await writeFile(victim, "untouched", "utf8");
       await symlink(victim, setupFilePath(userData));
 
-      await writeSetup(userData, { mode: "existing", serverUrl: "https://rakazo.example.com" }, []);
+      await writeSetup(userData, { mode: "existing", serverUrl: "https://gbot.example.com" }, []);
 
       await expect(readSetup(userData)).resolves.toEqual({
         mode: "existing",
-        serverUrl: "https://rakazo.example.com",
+        serverUrl: "https://gbot.example.com",
       });
       await expect(readFile(victim, "utf8")).resolves.toBe("untouched");
     },

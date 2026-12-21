@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
-import type { OrganizationMember } from "@rakazo/contracts";
+import type { OrganizationMember } from "@g-bot/contracts";
 
 export function memberUsageSummary(usage: NonNullable<OrganizationMember["monthlyUsage"]>) {
   const money = new Intl.NumberFormat(i18n.locale || "en", {

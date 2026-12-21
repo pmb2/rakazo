@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@rakazo/contracts";
+import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@g-bot/contracts";
 import {
   approvalMenuAnswers,
   askOptionLetter,
   inlineCustomAskAnswer,
   resolveAskChoice,
-} from "@rakazo/core";
-import { routineApprovalActionLabel } from "@rakazo/i18n/routine-approval";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { routineApprovalActionLabel } from "@g-bot/i18n/routine-approval";
+import { typeScale } from "@g-bot/ui-tokens";
 import { useState } from "react";
 import type { ViewProps } from "react-native";
 import { ActivityIndicator, Alert, Pressable, StyleSheet, TextInput, View } from "react-native";

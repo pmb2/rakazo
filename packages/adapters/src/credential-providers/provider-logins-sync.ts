@@ -1,14 +1,14 @@
 import { isDeepStrictEqual } from "node:util";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { ExternalLoginReference, ProviderCatalogItem } from "@rakazo/contracts";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { ExternalLoginReference, ProviderCatalogItem } from "@g-bot/contracts";
 import {
   BotSecretAuth,
   encodeExternalLoginReference,
   itemHttpsSites,
   parseExternalLoginReference,
-} from "@rakazo/contracts";
-import { deadlineSignal, mapConcurrent, retry, withAbort } from "@rakazo/core";
-import type { HeldLease, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { deadlineSignal, mapConcurrent, retry, withAbort } from "@g-bot/core";
+import type { HeldLease, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   assertLeaseHeld,
   LeaseHeldError,
@@ -16,8 +16,8 @@ import {
   settingsTarget,
   vaultChangesScope,
   withLease,
-} from "@rakazo/db";
-import { bestEffort, getLogger, warnExpectedFailure } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger, warnExpectedFailure } from "@g-bot/logging";
 import type { BotSecretScope } from "../secrets/vault/vault-access.js";
 import {
   lockVault,

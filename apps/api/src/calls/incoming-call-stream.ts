@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { loadUserIncomingCalls } from "@rakazo/adapters";
+import { loadUserIncomingCalls } from "@g-bot/adapters";
 import type { RouterContext } from "../routes/context.js";
 import { HEARTBEAT, withHeartbeats } from "../routes/shared.js";
 

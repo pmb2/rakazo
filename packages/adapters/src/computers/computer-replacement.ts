@@ -3,11 +3,11 @@ import type {
   AgentHomeStore,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { computerControlExpireJobKey } from "@rakazo/adapter-kit";
-import type { ComputerUpdate } from "@rakazo/contracts";
-import { RELEASED_CONTROL, stoppedComputer } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { computerControlExpireJobKey } from "@g-bot/adapter-kit";
+import type { ComputerUpdate } from "@g-bot/contracts";
+import { RELEASED_CONTROL, stoppedComputer } from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   computerServesBot,
   Prisma,
@@ -15,8 +15,8 @@ import {
   retryWhileDatabaseUnavailable,
   runsOnComputer,
   spaceTakesWork,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import {
   ComputerBusyError,
   computerReplacementRuns,

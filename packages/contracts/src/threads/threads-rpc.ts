@@ -280,7 +280,7 @@ export const threadsRpc = {
       .input(
         chatTarget.safeExtend({
           // Highest sequence the client has actually rendered. Caps the advance so a cached
-          // transcript cannot acknowledge unseen messages (rakazo#8449); omitted reads to latest.
+          // transcript cannot acknowledge unseen messages (gbot#8449); omitted reads to latest.
           displayedSeq: z.number().int().nonnegative().optional(),
         }),
       )

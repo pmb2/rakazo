@@ -5,10 +5,10 @@ export {
 } from "./app-connect-account.js";
 export { usePageRoutineConfirmation } from "./page-routine-action.js";
 
-import type { AnalyticsSurface, StarterCreditRecoveryInput } from "@rakazo/contracts";
-import type { ListSearchOptions, VoiceChatGroup } from "@rakazo/core";
-import { listSearch, voiceChatDuration } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { AnalyticsSurface, StarterCreditRecoveryInput } from "@g-bot/contracts";
+import type { ListSearchOptions, VoiceChatGroup } from "@g-bot/core";
+import { listSearch, voiceChatDuration } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 
 /** Mount with the recovery button. A quick tap can precede the impression response. */

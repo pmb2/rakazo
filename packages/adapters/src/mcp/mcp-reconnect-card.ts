@@ -1,14 +1,14 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { McpTransportSchema } from "@rakazo/contracts";
-import type { McpServer, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { MessageBlock } from "@g-bot/contracts";
+import { McpTransportSchema } from "@g-bot/contracts";
+import type { McpServer, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   otherMembersRuns,
   readMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { McpReauthorizationRequiredError } from "./oauth/mcp-oauth-errors.js";
 
 const RECENT_MESSAGES = 50;

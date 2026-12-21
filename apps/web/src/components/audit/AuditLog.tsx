@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { AuditEvent, AuditEventFilter } from "@rakazo/contracts";
-import { auditExportPath } from "@rakazo/core";
-import { Button } from "@rakazo/ui-web";
+import type { AuditEvent, AuditEventFilter } from "@g-bot/contracts";
+import { auditExportPath } from "@g-bot/core";
+import { Button } from "@g-bot/ui-web";
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { downloadArtifactBytes } from "../../lib/pages/artifact-open";
@@ -48,7 +48,7 @@ async function downloadExport(spaceId: string, filter: AuditEventFilter): Promis
   }
   const name =
     /filename="([^"]+)"/.exec(response.headers.get("content-disposition") ?? "")?.[1] ??
-    "rakazo-audit-log.jsonl";
+    "gbot-audit-log.jsonl";
   downloadArtifactBytes(name, "application/x-ndjson", new Uint8Array(await response.arrayBuffer()));
 }
 

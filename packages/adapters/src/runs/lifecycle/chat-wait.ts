@@ -4,10 +4,10 @@ import {
   isAppConnectionFollowUp,
   PERSON_RUN_TRIGGERS,
   QUEUE_HOLDING_RUN_STATUSES,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { HOLDS_CHAT, handQueuedRunToWorkingRun } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
+import { HOLDS_CHAT, handQueuedRunToWorkingRun } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { dueRoutineHandoverPrompt } from "../../routines/routine-conversation.prompt.js";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import { wakeRun } from "../wakeups/wake-run.js";

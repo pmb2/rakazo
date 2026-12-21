@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { productListingTarget } from "@rakazo/core";
+import { productListingTarget } from "@g-bot/core";
 
 type BuyItem = Parameters<typeof productListingTarget>[0];
 

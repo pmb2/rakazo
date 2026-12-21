@@ -1,6 +1,6 @@
-import type { BillingProvider } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { BillingProvider } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { describe, expect, it, vi } from "vitest";
 import { createReferrals } from "./referrals.js";
 
@@ -8,7 +8,7 @@ describe("createReferrals.settle", () => {
   it("catches free_period transaction failures so billing sync is never aborted", async () => {
     const previous = getLogger();
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-api", sinks: [sink] }));
 
     try {
       const prisma = {

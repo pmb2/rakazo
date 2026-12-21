@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { loadPeerHistory, peerConversations } from "@rakazo/core/thread-cards";
+import type { MessageBlock } from "@g-bot/contracts";
+import { loadPeerHistory, peerConversations } from "@g-bot/core/thread-cards";
 import type { Result, Store } from "../../app.contract.d.ts";
 import { KEPT, reply, rpc, serverBase } from "../api/client.ts";
 import { productCards } from "./product-cards.ts";

@@ -1,5 +1,5 @@
-import type { RealtimeFanout } from "@rakazo/adapter-kit";
-import { COMPUTER_BUSY_ERROR } from "@rakazo/contracts";
+import type { RealtimeFanout } from "@g-bot/adapter-kit";
+import { COMPUTER_BUSY_ERROR } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   abortableDelay,
@@ -10,9 +10,9 @@ import {
   PERSON_RUN_TRIGGERS,
   pollUntil,
   WakeLatch,
-} from "@rakazo/core";
-import { screenLeaseId } from "@rakazo/core/node/screen-lease";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import { screenLeaseId } from "@g-bot/core/node/screen-lease";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   computerLeaseTopic,
   computerServesBot,
@@ -20,8 +20,8 @@ import {
   isUniqueViolation,
   runsOnComputer,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { ExportClaim } from "../storage/home-records.js";
 export const EXECUTION_LEASE_MS = 5 * 60_000;
 /**

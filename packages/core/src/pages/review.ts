@@ -1,4 +1,4 @@
-import type { PageComment, PageImages, PageReview, PageSectionAnchor } from "@rakazo/contracts";
+import type { PageComment, PageImages, PageReview, PageSectionAnchor } from "@g-bot/contracts";
 import { pageLink, quotePageContent } from "../messages/page-links.js";
 import { newClientId } from "../primitives/client-id.js";
 

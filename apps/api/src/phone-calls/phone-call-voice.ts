@@ -1,6 +1,6 @@
-import type { RealtimeVoiceSession, RealtimeVoiceSessionRequest } from "@rakazo/adapter-kit";
-import type { PhoneCallOwner } from "@rakazo/adapters";
-import { runAsTenant } from "@rakazo/db";
+import type { RealtimeVoiceSession, RealtimeVoiceSessionRequest } from "@g-bot/adapter-kit";
+import type { PhoneCallOwner } from "@g-bot/adapters";
+import { runAsTenant } from "@g-bot/db";
 import type { VoiceDeps } from "../calls/voice.js";
 import {
   loadDefaultVoiceCredential,

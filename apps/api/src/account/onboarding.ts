@@ -1,7 +1,7 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import type { ConnectorRegistry } from "@rakazo/adapters";
-import { isMcpPresetConnected, mcpToolName, wakeRun } from "@rakazo/adapters";
-import type { Actor, ConnectionCatalogItem, MessageBlock } from "@rakazo/contracts";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import type { ConnectorRegistry } from "@g-bot/adapters";
+import { isMcpPresetConnected, mcpToolName, wakeRun } from "@g-bot/adapters";
+import type { Actor, ConnectionCatalogItem, MessageBlock } from "@g-bot/contracts";
 import {
   APP_CONNECTION_FOLLOW_UP_NONCE_PREFIX,
   appConnectCard,
@@ -10,8 +10,8 @@ import {
   matchAppCatalog,
   mcpPresetForBlock,
   normalizeMcpEndpoint,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   allowSignedInMcpServer,
   appendEventInTransaction,
@@ -21,8 +21,8 @@ import {
   organizationItemIn,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { requireBotThread } from "../bots/bot-thread.js";
 import { appConnectedPrompt } from "../bots/hidden-turns.prompt.js";
 import { AppCardChangedError, ensureAppServerAccess } from "../integrations/assign-mcp-server.js";

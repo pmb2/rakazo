@@ -1,14 +1,14 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { AuthEnv, DirectoryAccountChange } from "@rakazo/auth";
-import { CLIENT_IP_HEADER, createDirectory } from "@rakazo/auth";
-import { createSerialQueue } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { AuthEnv, DirectoryAccountChange } from "@g-bot/auth";
+import { CLIENT_IP_HEADER, createDirectory } from "@g-bot/auth";
+import { createSerialQueue } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   enrollOrganizationMember,
   recordAuditEventInTransaction,
   spaceCreationOptions,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { Hono } from "hono";
 import type { AccountStatusDeps } from "../account/account-status.js";
 import { settleDirectoryChange } from "../account/account-status.js";

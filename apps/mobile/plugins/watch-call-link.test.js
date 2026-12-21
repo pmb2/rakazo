@@ -17,7 +17,7 @@ it.skipIf(process.platform !== "darwin").each([
   [
     "lowers queued iOS speech during an interruption",
     "5",
-    "modules/rakazo-live-audio/ios/LiveSpeechPlayer.swift",
+    "modules/gbot-live-audio/ios/LiveSpeechPlayer.swift",
     "voice-overlap",
   ],
 ])(

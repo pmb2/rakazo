@@ -1,7 +1,7 @@
-import type { AccountSecurity } from "@rakazo/contracts";
-import { identityConfirmationProviders } from "@rakazo/contracts/auth";
-import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@rakazo/core/password-policy";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { AccountSecurity } from "@g-bot/contracts";
+import { identityConfirmationProviders } from "@g-bot/contracts/auth";
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@g-bot/core/password-policy";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import {
   ApiError,

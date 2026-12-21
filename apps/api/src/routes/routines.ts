@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
+import { routineJobKey, routineWakeupJob } from "@g-bot/adapter-kit";
 import {
   botsWithEventRoutines,
   captureRoutineCreated,
@@ -30,21 +30,21 @@ import {
   validateRoutineWatch,
   wakeRun,
   watchBinding,
-} from "@rakazo/adapters";
-import type { Actor, PageRoutineAction, RoutineWatch } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, PageRoutineAction, RoutineWatch } from "@g-bot/contracts";
 import {
   canonicalPiProviderId,
   ROUTINE_TRIGGER_REQUIRED,
   RoutineEventFiltersSchema,
   routineEventFiltersIssue,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   ClientError,
   hasMixedOneShotSchedule,
   isOneShotRoutineCrons,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   assertCanChangeBot,
   IsolationError,
@@ -57,7 +57,7 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   visibleBotWhere,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { assertRoutineModel } from "../bots/model-pins.js";
 import {
   lockPageRoutineAction,

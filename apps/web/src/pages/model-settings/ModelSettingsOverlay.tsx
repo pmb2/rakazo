@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ModelSignInCancelReason, SettingsScope } from "@rakazo/contracts";
+import type { ModelSignInCancelReason, SettingsScope } from "@g-bot/contracts";
 import {
   connectedModelLabel,
   modelConnectionNames,
   modelRoleChoiceKey,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   catalogEntryFor,
   connectionModels,
@@ -14,9 +14,9 @@ import {
   isFirstModelConnection,
   moreModelsSectionState,
   popularModelProvidersFirst,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { Button, Disclosure, FormActions, SectionHeading, Spinner } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
+import { Button, Disclosure, FormActions, SectionHeading, Spinner } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Unplug, X } from "lucide-react";
 import type { ReactNode } from "react";

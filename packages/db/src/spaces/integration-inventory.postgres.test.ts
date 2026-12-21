@@ -88,7 +88,7 @@ it.skipIf(!url)(
           { id: randomUUID(), spaceId: other, organizationId: other, userId, createdAt },
         ],
       });
-      await listener.query("LISTEN rakazo_events");
+      await listener.query("LISTEN gbot_events");
       const app = await system.connection.create({
         data: {
           spaceId,

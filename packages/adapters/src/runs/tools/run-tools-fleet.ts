@@ -1,5 +1,5 @@
-import { BotSettingsValuesSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import { BotSettingsValuesSchema } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import {
   appendEventInTransaction,
   assertCanChangeBot,
@@ -17,8 +17,8 @@ import {
   SpaceLimitError,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   writeBotInstructions,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { uncertainEffectResult } from "../../approvals/approval-effect.js";
 import { updateChildBot } from "../../bots/child-bot-settings.js";
 import { archiveSpawnedBot, spawnBot } from "../../bots/child-bots.js";

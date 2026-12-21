@@ -1,7 +1,7 @@
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
-import { ROUTINE_NAME_MAX_LENGTH, TimeZoneSchema } from "@rakazo/contracts";
-import { isOneShotRoutineCrons, nextCronDateAcross, offsetDateTime } from "@rakazo/core";
-import { Prisma } from "@rakazo/db";
+import { routineJobKey, routineWakeupJob } from "@g-bot/adapter-kit";
+import { ROUTINE_NAME_MAX_LENGTH, TimeZoneSchema } from "@g-bot/contracts";
+import { isOneShotRoutineCrons, nextCronDateAcross, offsetDateTime } from "@g-bot/core";
+import { Prisma } from "@g-bot/db";
 import { mcpEventToolError, validateMcpRoutineEvent } from "../../mcp/events/event-client.js";
 import {
   routineEndError,

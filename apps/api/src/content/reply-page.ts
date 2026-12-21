@@ -1,16 +1,16 @@
-import type { Actor } from "@rakazo/contracts";
-import { MessageBlock, PageTitleSchema } from "@rakazo/contracts";
+import type { Actor } from "@g-bot/contracts";
+import { MessageBlock, PageTitleSchema } from "@g-bot/contracts";
 import {
   ClientError,
   pageLinksAsTitles,
   plainTextFromMarkdown,
   replyPageBlocks,
   visibleTranscriptBlock,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { readMessageBlocks, signalPageUsers, withoutPeerRunMessages } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
-import { checkPageSource } from "@rakazo/page-kit/validate";
+} from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { readMessageBlocks, signalPageUsers, withoutPeerRunMessages } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
+import { checkPageSource } from "@g-bot/page-kit/validate";
 import { canReadThreadBlocks } from "../threads/thread-message-pages.js";
 
 // Keep message content inside a string literal even when the viewer is inlined in HTML.

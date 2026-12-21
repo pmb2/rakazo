@@ -1,4 +1,4 @@
-import type { CollectionField } from "@rakazo/contracts";
+import type { CollectionField } from "@g-bot/contracts";
 import { describe, expect, it } from "vitest";
 import { formatFieldValue } from "./record-format.js";
 

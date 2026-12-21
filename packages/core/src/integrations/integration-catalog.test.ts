@@ -1,4 +1,4 @@
-import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@rakazo/contracts";
+import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@g-bot/contracts";
 import { describe, expect, it } from "vitest";
 import {
   addMenuPresets,
@@ -89,20 +89,20 @@ describe("mcpSourcePresetsFor", () => {
   const ids = (webOrigin: string) => mcpSourcePresetsFor(webOrigin).map(({ id }) => id);
 
   it("offers a service that limits sign-in origins only where it signs in", () => {
-    expect(ids("https://app.rakazo.com")).toContain("postiz");
+    expect(ids("https://app.gbot.backus.agency")).toContain("postiz");
     expect(ids("http://127.0.0.1:5173")).toContain("postiz");
-    expect(ids("https://rakazo.self-hosted.example")).not.toContain("postiz");
-    expect(ids("https://rakazo.self-hosted.example")).toContain("linear");
+    expect(ids("https://gbot.self-hosted.example")).not.toContain("postiz");
+    expect(ids("https://gbot.self-hosted.example")).toContain("linear");
   });
 
   it("leaves out an aggregator the deployment already runs as its integration provider", () => {
-    expect(ids("https://rakazo.self-hosted.example")).toContain("composio");
+    expect(ids("https://gbot.self-hosted.example")).toContain("composio");
     expect(
-      mcpSourcePresetsFor("https://rakazo.self-hosted.example", ["composio"]).map(({ id }) => id),
+      mcpSourcePresetsFor("https://gbot.self-hosted.example", ["composio"]).map(({ id }) => id),
     ).not.toContain("composio");
-    expect(ids("https://rakazo.self-hosted.example")).toContain("treg");
+    expect(ids("https://gbot.self-hosted.example")).toContain("treg");
     expect(
-      mcpSourcePresetsFor("https://rakazo.self-hosted.example", ["treg"]).map(({ id }) => id),
+      mcpSourcePresetsFor("https://gbot.self-hosted.example", ["treg"]).map(({ id }) => id),
     ).not.toContain("treg");
   });
 });

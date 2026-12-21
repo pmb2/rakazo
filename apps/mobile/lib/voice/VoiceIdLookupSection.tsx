@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { VoiceInfo } from "@rakazo/contracts";
+import type { VoiceInfo } from "@g-bot/contracts";
 import { useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { DisclosureRow } from "../../components/models/model-connection-fields";

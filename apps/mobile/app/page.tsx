@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { useNativeLinkConfirm } from "@rakazo/chat-ui/native";
-import type { PageDetail } from "@rakazo/contracts";
-import { MAX_REPLY_QUOTES, pageOffersRoutine } from "@rakazo/contracts";
-import type { PageCitation } from "@rakazo/core";
+import { useNativeLinkConfirm } from "@g-bot/chat-ui/native";
+import type { PageDetail } from "@g-bot/contracts";
+import { MAX_REPLY_QUOTES, pageOffersRoutine } from "@g-bot/contracts";
+import type { PageCitation } from "@g-bot/core";
 import {
   citationKey,
   pageAskAnswer,
@@ -17,9 +17,9 @@ import {
   pageSourceAnswer,
   pageSourceRequest,
   pageStateRequest,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { webTokensForAppearance } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
+import { webTokensForAppearance } from "@g-bot/ui-tokens";
 import * as Clipboard from "expo-clipboard";
 import { Stack, useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -273,7 +273,7 @@ function PageReader({ pageId, widgetOpen }: { pageId: string; widgetOpen?: strin
         if (signal) void offerRoutine({ pageId, version: page.version, routineId }, signal);
         return;
       }
-      const reply = message?.type === "rakazo-page:reply" ? pageReplyText(message.text) : null;
+      const reply = message?.type === "gbot-page:reply" ? pageReplyText(message.text) : null;
       const canReply = reply && page && pageChat(page);
       const url = pageLinkRequest(message);
       const copy = pageCopyRequest(message);

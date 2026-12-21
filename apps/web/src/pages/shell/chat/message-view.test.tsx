@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
-import type { ThreadMessage } from "@rakazo/contracts";
+import type { ThreadMessage } from "@g-bot/contracts";
 import type { ComponentProps } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";

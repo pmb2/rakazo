@@ -9,9 +9,9 @@ import {
   UserDevices,
   userDeviceForwardSecret,
   userDeviceInternalAddress,
-} from "@rakazo/adapters";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { runAsSystem } from "@g-bot/db";
 import type { AppEnv } from "../env.js";
 
 export async function appUserDevices(

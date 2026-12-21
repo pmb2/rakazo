@@ -1,4 +1,4 @@
-import { illustratedAvatar } from "@rakazo/core/illustrated-avatar";
+import { illustratedAvatar } from "@g-bot/core/illustrated-avatar";
 import type { BotAvatarProps } from "./bot-avatar.js";
 
 export default function IllustratedAvatar({

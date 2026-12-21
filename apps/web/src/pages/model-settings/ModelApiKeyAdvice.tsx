@@ -1,5 +1,5 @@
-import { modelApiKeyAdvice } from "@rakazo/i18n/model-provider";
-import { FieldDescription } from "@rakazo/ui-web";
+import { modelApiKeyAdvice } from "@g-bot/i18n/model-provider";
+import { FieldDescription } from "@g-bot/ui-web";
 
 export function ModelApiKeyAdvice({ id, show = true }: { id: string; show?: boolean }) {
   return (

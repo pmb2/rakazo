@@ -6,20 +6,20 @@ import {
   remoteImageRenders,
   useLinkFavicon,
   useNativeLinkConfirm,
-} from "@rakazo/chat-ui/native";
-import { productIllustration } from "@rakazo/chat-ui/product-art";
-import type { ProductItem } from "@rakazo/contracts";
+} from "@g-bot/chat-ui/native";
+import { productIllustration } from "@g-bot/chat-ui/product-art";
+import type { ProductItem } from "@g-bot/contracts";
 import {
   productLinkHref,
   productListingTarget,
   productPhotos,
   productRestockCard,
   productStoreName,
-} from "@rakazo/core";
-import { productBuyText } from "@rakazo/i18n/product-buy";
-import { restockNotifyText } from "@rakazo/i18n/restock-notify";
-import type { ColorTokens } from "@rakazo/ui-tokens";
-import { darkTokens, fontWeight, typeScale } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { productBuyText } from "@g-bot/i18n/product-buy";
+import { restockNotifyText } from "@g-bot/i18n/restock-notify";
+import type { ColorTokens } from "@g-bot/ui-tokens";
+import { darkTokens, fontWeight, typeScale } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import { useContext, useRef, useState } from "react";
 import type { StyleProp, ViewInstance, ViewStyle } from "react-native";

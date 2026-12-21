@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { AuthCapabilities } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { AuthCapabilities } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -104,7 +104,7 @@ it.each([
       );
       expect(close).toHaveBeenCalledOnce();
       expect(container.textContent).toBe("You can close this window.");
-      expect(container.querySelector("[data-rakazo-app-state]")).toBeNull();
+      expect(container.querySelector("[data-gbot-app-state]")).toBeNull();
     } finally {
       await act(async () => root.unmount());
       close.mockRestore();

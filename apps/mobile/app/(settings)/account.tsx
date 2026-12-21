@@ -6,7 +6,7 @@ import type {
   UsageSummary,
   WorkspaceAppDescriptor,
   WorkspaceAppId,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   CHANGELOG_URL,
   enabledWorkspaceApps,
@@ -17,16 +17,16 @@ import {
   planWindowRemainingPercent,
   SELF_HOST_URL,
   SUPPORT_EMAIL,
-} from "@rakazo/contracts";
-import { accountDisplay, formatCompactCount } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { accountDisplay, formatCompactCount } from "@g-bot/core";
 import {
   customUsageNames,
   formatUsageCost,
   usageModelCatalog,
   usageModelKey,
   usageModelLabels,
-} from "@rakazo/core/usage-model-labels";
-import { customUsageNote, formatResetWait } from "@rakazo/i18n/billing";
+} from "@g-bot/core/usage-model-labels";
+import { customUsageNote, formatResetWait } from "@g-bot/i18n/billing";
 import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { ComponentProps } from "react";
@@ -700,7 +700,7 @@ export default function Account() {
               <SettingsRow
                 accessibilityRole="button"
                 leading={icon({ ios: "heart", android: "heart-outline" })}
-                title={t`Support Rakazo`}
+                title={t`Support GBot`}
                 onPress={showSelfHostedSupport}
               />
             </>
@@ -709,7 +709,7 @@ export default function Account() {
             <SettingsRow
               accessibilityRole="button"
               leading={icon({ ios: "star", android: "star-outline" })}
-              title={t`Rate Rakazo`}
+              title={t`Rate GBot`}
               onPress={openWriteReview}
             />
           ) : null}

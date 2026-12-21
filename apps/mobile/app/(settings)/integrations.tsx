@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { CapabilityInstall, ConnectionCatalogItem } from "@rakazo/contracts";
-import { SUBMIT_PLUGIN_URL } from "@rakazo/contracts";
+import type { CapabilityInstall, ConnectionCatalogItem } from "@g-bot/contracts";
+import { SUBMIT_PLUGIN_URL } from "@g-bot/contracts";
 import {
   addedMcpEndpoints,
   browsablePlugins,
@@ -22,8 +22,8 @@ import {
   pluginBrands,
   pluginCategories,
   presetsOutsideCatalog,
-} from "@rakazo/core";
-import { pluginCategoryLabel } from "@rakazo/i18n/plugin-catalog";
+} from "@g-bot/core";
+import { pluginCategoryLabel } from "@g-bot/i18n/plugin-catalog";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";

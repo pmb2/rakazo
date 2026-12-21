@@ -11,9 +11,9 @@ const display = {
   workArea: { x: 0, y: 0, width: 1600, height: 900 },
   scaleFactor: 1,
 };
-const URL = "https://rakazo.example";
+const URL = "https://gbot.example";
 
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 
 const flush = () => vi.advanceTimersByTimeAsync(0);
 type Panel = ReturnType<PointHost["panelFor"]> & {
@@ -49,7 +49,7 @@ function setup(options: { enabled?: boolean; wayland?: boolean; mac?: boolean } 
       setBounds(rect) {
         win.bounds = rect as Panel["bounds"];
       },
-      getTitle: () => "Rakazo Point and Ask 1",
+      getTitle: () => "GBot Point and Ask 1",
       show: vi.fn(),
       hide: vi.fn(),
       focus: vi.fn(),
@@ -384,7 +384,7 @@ describe("Point and Ask controller", () => {
     expect(backend.restore).not.toHaveBeenCalled();
   });
 
-  it("refuses a Rakazo window over a previous target", async () => {
+  it("refuses a GBot window over a previous target", async () => {
     const { point, pick, frames, backend } = setup({ mac: true });
     await point.activate();
     await flush();

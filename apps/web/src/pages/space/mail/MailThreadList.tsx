@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MailLabelDto, MailThreadSummaryDto } from "@rakazo/contracts";
+import type { MailLabelDto, MailThreadSummaryDto } from "@g-bot/contracts";
 import {
   Badge,
   Button,
@@ -9,7 +9,7 @@ import {
   EmptyMedia,
   EmptyTitle,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { Archive, ArchiveRestore, Mail as MailIcon, MailOpen, Paperclip } from "lucide-react";
 import { IconTooltip } from "../../../components/IconTooltip";
 import { Notice } from "../../../components/Notice";

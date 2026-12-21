@@ -1,9 +1,9 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { ModelCredentialSchema, ModelSettingsSchema } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { Prisma, readJsonColumn } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import { ModelCredentialSchema, ModelSettingsSchema } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { Prisma, readJsonColumn } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import * as z from "zod";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import { isSealedSecret } from "../secrets/secrets.js";

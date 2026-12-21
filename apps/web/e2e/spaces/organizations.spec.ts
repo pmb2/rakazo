@@ -19,7 +19,7 @@ test.afterEach(async ({ page }) => {
 });
 
 function selectedSpace(page: Page) {
-  return page.evaluate(() => window.localStorage.getItem("rakazo:space-id"));
+  return page.evaluate(() => window.localStorage.getItem("gbot:space-id"));
 }
 
 async function openAvatarMenu(page: Page) {
@@ -63,7 +63,7 @@ async function switchFromAvatarMenu(page: Page, name: string, spaceId: string) {
 }
 
 test("new private Spaces belong to the organization shown in settings", async ({ page }) => {
-  await signup(page, `org-settings-${Date.now()}@rakazo.test`, "password12", "Org Owner");
+  await signup(page, `org-settings-${Date.now()}@gbot.test`, "password12", "Org Owner");
   await completeOnboarding(page);
   const work = await rpc<{ id: string; defaultSpaceId: string }>(page, "organizations/create", {
     name: "Work",
@@ -88,7 +88,7 @@ test("new private Spaces belong to the organization shown in settings", async ({
 
 test("create, switch, rename and delete an organization", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `organizations-${stamp}@rakazo.test`, "password12", "Org Owner");
+  await signup(page, `organizations-${stamp}@gbot.test`, "password12", "Org Owner");
   await completeOnboarding(page);
 
   // The avatar menu names the active organization and opens its switcher.
@@ -200,7 +200,7 @@ test("create, switch, rename and delete an organization", async ({ page }, testI
 
   const inWork = async <T>(procedure: string, json: unknown) => {
     const response = await page.request.post(`/rpc/${procedure}`, {
-      headers: { "x-rakazo-space-id": work.defaultSpaceId },
+      headers: { "x-gbot-space-id": work.defaultSpaceId },
       data: { json },
     });
     expect(response.ok()).toBe(true);
@@ -309,8 +309,8 @@ test("create, switch, rename and delete an organization", async ({ page }, testI
 const auditTest = test.extend({ locale: "de-DE", timezoneId: "America/New_York" });
 
 auditTest("owner activity log uses the UI language", async ({ page }, testInfo) => {
-  await page.addInitScript(() => localStorage.setItem("rakazo.uiLocale", "en"));
-  await signup(page, `audit-log-${Date.now()}@rakazo.test`, "password12", "Audit Owner");
+  await page.addInitScript(() => localStorage.setItem("gbot.uiLocale", "en"));
+  await signup(page, `audit-log-${Date.now()}@gbot.test`, "password12", "Audit Owner");
   await completeOnboarding(page);
   await rpc(page, "spaces/create", { name: "Audited space" });
 

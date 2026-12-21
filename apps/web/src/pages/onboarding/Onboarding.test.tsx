@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -115,7 +115,7 @@ it("marks onboarding as usable for the desktop only once a step shows", async ()
       </MemoryRouter>,
     ),
   );
-  const marked = () => host.querySelector('[data-rakazo-surface="onboarding"]');
+  const marked = () => host.querySelector('[data-gbot-surface="onboarding"]');
   expect(marked()).toBeNull();
 
   await act(async () =>
@@ -227,10 +227,10 @@ it("connects a model once when Continue is clicked again while the first connect
   await act(async () => button("Continue").click());
   await act(async () => button("Continue").click());
   expect(rpc.models.connect).toHaveBeenCalledOnce();
-  expect(button("Try with Rakazo credits")).toBeUndefined();
+  expect(button("Try with GBot credits")).toBeUndefined();
   await act(async () => connect.reject(new Error("Key refused")));
   vi.mocked(rpc.onboarding.firstBot).mockReturnValueOnce(deferred<{ botId: string }>().promise);
-  await act(async () => button("Try with Rakazo credits").click());
+  await act(async () => button("Try with GBot credits").click());
   expect(vi.mocked(rpc.analytics.starterCreditRecovery).mock.calls).toEqual([
     [{ step: "shown", surface: "web" }],
     [{ step: "clicked", attempt: 2 }],
@@ -296,11 +296,11 @@ it.each([false, true])(
       );
       await act(async () =>
         [...document.querySelectorAll<HTMLElement>('[role="option"]')]
-          .find((option) => option.textContent === "Rakazo credits")!
+          .find((option) => option.textContent === "GBot credits")!
           .click(),
       );
     }
-    for (const label of classicModelPicker ? ["Continue"] : ["Rakazo credits", "Continue"])
+    for (const label of classicModelPicker ? ["Continue"] : ["GBot credits", "Continue"])
       await act(async () =>
         [...document.querySelectorAll("button")]
           .find((button) => button.textContent === label)!
@@ -345,7 +345,7 @@ it.each([
   );
   await act(async () =>
     [...document.querySelectorAll("button")]
-      .find((button) => button.textContent === "Rakazo credits")!
+      .find((button) => button.textContent === "GBot credits")!
       .click(),
   );
   expect(Boolean(document.querySelector('[aria-label="Monthly plan"]'))).toBe(!balance);

@@ -1,9 +1,9 @@
 import { ORPCError } from "@orpc/server";
-import { sandboxKindCapabilities } from "@rakazo/adapters";
-import { spaceInvitationEmail } from "@rakazo/auth";
-import type { Actor, SpaceNavigation } from "@rakazo/contracts";
-import { ClientError, linuxComputerBrowsers } from "@rakazo/core";
-import type { createGroupRepos, createRepos, PrismaClient } from "@rakazo/db";
+import { sandboxKindCapabilities } from "@g-bot/adapters";
+import { spaceInvitationEmail } from "@g-bot/auth";
+import type { Actor, SpaceNavigation } from "@g-bot/contracts";
+import { ClientError, linuxComputerBrowsers } from "@g-bot/core";
+import type { createGroupRepos, createRepos, PrismaClient } from "@g-bot/db";
 import {
   acceptSpaceInvite,
   accountPreferencesChangesScope,
@@ -37,7 +37,7 @@ import {
   setSpaceSettingOverride,
   spaceSettingOverrides,
   teamComputerUserId,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { hasChatHistory } from "../account/first-bot.js";
 import { rosterAvatarFile } from "../bots/bot-avatar-file.js";
 import { otherSpaceOfBot, otherSpaceOfGroup } from "../bots/bot-space.js";

@@ -1,4 +1,4 @@
-import { createThreadEvents } from "@rakazo/db";
+import { createThreadEvents } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   fakeJobs,

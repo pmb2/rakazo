@@ -1,5 +1,5 @@
-import type { Actor, ConversationMode } from "@rakazo/contracts";
-import { ClientError, WAITING_ON_USER_RUN_STATUSES, WORKING_RUN_STATUSES } from "@rakazo/core";
+import type { Actor, ConversationMode } from "@g-bot/contracts";
+import { ClientError, WAITING_ON_USER_RUN_STATUSES, WORKING_RUN_STATUSES } from "@g-bot/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { runAsSystemInTransaction } from "../database/row-security.js";
 import { IsolationError } from "../database/scope.js";

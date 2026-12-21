@@ -4,13 +4,13 @@ import type {
   NotificationProvider,
   ProductAnalytics,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   cancelThreadRuns,
   finishThreadStop,
   isStopMessage,
   notifyMemberMessage,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   MentionTargetInput,
@@ -18,8 +18,8 @@ import type {
   PointSourceInput,
   ReplyPreview,
   ReplyQuoteInput,
-} from "@rakazo/contracts";
-import { MessageBlock as MessageBlockSchema, messageTextFits } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { MessageBlock as MessageBlockSchema, messageTextFits } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   BACKGROUND_HELPER_TRIGGER,
@@ -35,9 +35,9 @@ import {
   pointSourceNote,
   QUEUE_HOLDING_RUN_STATUSES,
   runReadsThreadHistory,
-} from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import { messageReplyPreview } from "@g-bot/core/message-quote";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   answerWaitingRunWithTextInTransaction,
   appendEventInTransaction,
@@ -54,8 +54,8 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   touchGroupUpdatedAt,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import {
   buildSendPrompt,
   buildUserMessageBlocks,

@@ -1,8 +1,8 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import type { WatchBinding } from "@rakazo/contracts";
-import { TRANSFERRED_WATCH_ROUTE, WatchBindingSchema } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { mcpServerIn, usableMcpServerIn } from "@rakazo/db";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import type { WatchBinding } from "@g-bot/contracts";
+import { TRANSFERRED_WATCH_ROUTE, WatchBindingSchema } from "@g-bot/contracts";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { mcpServerIn, usableMcpServerIn } from "@g-bot/db";
 import { storedRoutineWatchState } from "./routine-mcp-watch.js";
 import type { RoutineWatchTarget } from "./routine-watch.js";
 import { RoutineWatchRetry } from "./routine-watch-errors.js";

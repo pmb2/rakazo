@@ -17,7 +17,7 @@ import { ANTIGRAVITY_CLI_PROVIDER_ID } from "./provider-id.js";
 let operatorHome: string | undefined;
 
 function useTestHome(): string {
-  operatorHome = mkdtempSync(join(tmpdir(), "rakazo-antigravity-test-"));
+  operatorHome = mkdtempSync(join(tmpdir(), "gbot-antigravity-test-"));
   vi.stubEnv(process.platform === "win32" ? "USERPROFILE" : "HOME", operatorHome);
   return operatorHome;
 }
@@ -29,13 +29,13 @@ afterEach(() => {
 });
 
 describe("antigravityAgent", () => {
-  it("adds Rakazo's instructions to each session", () => {
+  it("adds GBot's instructions to each session", () => {
     expect(
-      antigravityAgent.sessionMeta?.({ instructions: "You are Pip.", toolServer: "rakazo" }),
+      antigravityAgent.sessionMeta?.({ instructions: "You are Pip.", toolServer: "gbot" }),
     ).toEqual({
       antigravity: {
         enabledTools: [],
-        eagerMcpServers: ["rakazo"],
+        eagerMcpServers: ["gbot"],
         systemPrompt: { append: "You are Pip." },
       },
     });
@@ -45,13 +45,13 @@ describe("antigravityAgent", () => {
     });
   });
 
-  it("recognizes a call to Rakazo's tools with or without the CLI's mcp_ prefix", () => {
+  it("recognizes a call to GBot's tools with or without the CLI's mcp_ prefix", () => {
     const reported = (title: string) =>
       antigravityAgent.reportedToolName?.({ sessionUpdate: "tool_call", title });
-    const askUser = antigravityAgent.toolCallName("rakazo", "ask_user");
+    const askUser = antigravityAgent.toolCallName("gbot", "ask_user");
 
-    expect(reported("mcp_rakazo_ask_user")).toBe(askUser);
-    expect(reported("rakazo_ask_user")).toBe(askUser);
+    expect(reported("mcp_gbot_ask_user")).toBe(askUser);
+    expect(reported("gbot_ask_user")).toBe(askUser);
     // The CLI's own tools keep their names, so the runtime still refuses them.
     expect(reported("run_command")).toBe("run_command");
   });
@@ -65,16 +65,16 @@ describe("antigravityAgent", () => {
       cwd,
       files: operatorHome,
       instructions: "You are Pip.",
-      toolServer: "rakazo",
+      toolServer: "gbot",
       env,
     });
-    const profile = join(operatorHome, ".rakazo-antigravity");
+    const profile = join(operatorHome, ".gbot-antigravity");
     const cliBinDir = join(operatorHome, ".antigravity", "antigravity", "bin");
     expect(launch).toEqual({
-      args: ["acp", "--gemini-dir", profile, "--process-per-session", "--agent", "rakazo"],
+      args: ["acp", "--gemini-dir", profile, "--process-per-session", "--agent", "gbot"],
       env: { PATH: `/usr/bin${delimiter}${cliBinDir}`, HOME: operatorHome },
     });
-    const agent = join(cwd, ".agents", "agents", "rakazo.md");
+    const agent = join(cwd, ".agents", "agents", "gbot.md");
     expect(readFileSync(agent, "utf8")).toContain("tools: []");
     expect(readdirSync(profile)).toEqual([]);
   });
@@ -83,7 +83,7 @@ describe("antigravityAgent", () => {
     "refuses a profile accessible to other users",
     async () => {
       const home = useTestHome();
-      const profile = join(home, ".rakazo-antigravity");
+      const profile = join(home, ".gbot-antigravity");
       mkdirSync(profile);
       chmodSync(profile, 0o755);
 
@@ -103,7 +103,7 @@ describe("antigravityAgent", () => {
     const home = useTestHome();
     const target = join(home, "another-profile");
     mkdirSync(target, { mode: 0o700 });
-    symlinkSync(target, join(home, ".rakazo-antigravity"), "junction");
+    symlinkSync(target, join(home, ".gbot-antigravity"), "junction");
 
     await expect(
       antigravityAgent.launch({

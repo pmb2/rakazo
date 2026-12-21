@@ -1,10 +1,10 @@
-import * as adapters from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type * as Database from "@rakazo/db";
-import { admitSpeech, remainingSpeechAllowance, settleSpeech } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import * as adapters from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { AI_DISCLOSURE_VERSION } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
+import type * as Database from "@g-bot/db";
+import { admitSpeech, remainingSpeechAllowance, settleSpeech } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { openInAppRealtime } from "../calls/app-live-voice.js";
 import { includedBotVoice } from "../calls/bot-voice.js";
@@ -22,7 +22,7 @@ import {
 } from "../calls/voice.js";
 import { deploymentVoiceFromEnv } from "./deployment-config.js";
 
-vi.mock("@rakazo/db", async (original) => ({
+vi.mock("@g-bot/db", async (original) => ({
   ...(await original<typeof Database>()),
   admitSpeech: vi.fn(async () => "speech-call"),
   settleSpeech: vi.fn(async () => {}),

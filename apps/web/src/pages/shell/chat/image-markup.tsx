@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { useImageMarkup } from "@rakazo/chat-ui/image-markup";
-import type { ImageMark, ImageMarkPoint } from "@rakazo/contracts";
+import { useImageMarkup } from "@g-bot/chat-ui/image-markup";
+import type { ImageMark, ImageMarkPoint } from "@g-bot/contracts";
 import {
   IMAGE_MARK_COLOR,
   IMAGE_MARK_EDGE_COLOR,
@@ -9,8 +9,8 @@ import {
   imageMarkAnchor,
   imageMarkBox,
   imageMarkPointAt,
-} from "@rakazo/contracts";
-import { Button, Input, ToggleGroup, ToggleGroupItem } from "@rakazo/ui-web";
+} from "@g-bot/contracts";
+import { Button, Input, ToggleGroup, ToggleGroupItem } from "@g-bot/ui-web";
 import { Undo2 } from "lucide-react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { useRef, useState } from "react";

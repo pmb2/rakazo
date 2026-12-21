@@ -1,14 +1,14 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { PageComment, PageReview, PageSectionAnchor } from "@rakazo/contracts";
-import type { PageCommentSubmission, PageSelection } from "@rakazo/core";
+import type { PageComment, PageReview, PageSectionAnchor } from "@g-bot/contracts";
+import type { PageCommentSubmission, PageSelection } from "@g-bot/core";
 import {
   pageCommentActions,
   pageCommentSubmission,
   pageCommentTarget,
   pageSectionChoices,
-} from "@rakazo/core";
-import { pageCommentStatusLabel } from "@rakazo/i18n/page-review";
+} from "@g-bot/core";
+import { pageCommentStatusLabel } from "@g-bot/i18n/page-review";
 import { useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import {

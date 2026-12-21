@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ThreadItem } from "@rakazo/core";
+import type { ThreadItem } from "@g-bot/core";
 import {
   answerableAskMessageIds,
   continuedSenderMessageIds,
@@ -12,7 +12,7 @@ import {
   timeSeparatorIds,
   unreadDividerMessageId,
   voiceChatHoldsMessage,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { Fragment, useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import type { ListRenderItemInfo } from "react-native";
 import { StyleSheet, View } from "react-native";

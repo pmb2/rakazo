@@ -21,7 +21,7 @@ using System.Text;
 using System.Windows.Automation;
 using System.Web.Script.Serialization;
 
-public static class RakazoPoint {
+public static class GBotPoint {
   [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
   [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct PROCESSENTRY32 {
     public uint dwSize, cntUsage, th32ProcessID;
@@ -457,6 +457,6 @@ public static class RakazoPoint {
 
 while ($null -ne ($line = [Console]::In.ReadLine())) {
   if ($line.Length -gt 4096) { continue }
-  $reply = [RakazoPoint]::Handle($line, $OwnPid)
+  $reply = [GBotPoint]::Handle($line, $OwnPid)
   if ($null -ne $reply) { [Console]::Out.WriteLine($reply); [Console]::Out.Flush() }
 }

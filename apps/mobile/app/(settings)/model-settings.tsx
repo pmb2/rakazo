@@ -1,12 +1,12 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { ModelSettings, ThinkingLevel } from "@rakazo/contracts";
+import type { ModelSettings, ThinkingLevel } from "@g-bot/contracts";
 import {
   connectedModelLabel,
   MAX_MODEL_CONTEXT_WINDOW,
   MAX_MODEL_MAX_TOKENS,
-} from "@rakazo/contracts";
-import type { ModelSettingsFields } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ModelSettingsFields } from "@g-bot/core";
 import {
   catalogEntryFor,
   connectionServesModel,
@@ -18,8 +18,8 @@ import {
   modelSettingsFields,
   modelSettingsRequest,
   modelSettingsThinkingLevels,
-} from "@rakazo/core";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@g-bot/core";
+import { thinkingLevelLabel } from "@g-bot/i18n/thinking-level";
 import type { QueryFunction } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";

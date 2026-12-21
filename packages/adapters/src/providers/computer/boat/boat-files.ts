@@ -7,16 +7,16 @@ import type {
   PortableFile,
   StreamedPortableFile,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   SandboxFileTooLargeError,
   SandboxRateLimitError,
   SandboxUnresponsiveError,
   WorkspaceSaveFailedError,
   WorkspaceTooLargeError,
-} from "@rakazo/adapter-kit";
-import { parseRetryAfter, retry } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { parseRetryAfter, retry } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import {
   RestoreFiles,
   writePortableFilesInBatches,
@@ -74,9 +74,9 @@ import { waitWithSignal } from "./boat-lifecycle.js";
 import { inventoryCommand, restoreCommand, uploadRestore } from "./boat-restore.js";
 
 export const BOAT_HOME = "/home/user";
-export const BOAT_WORKSPACE = `${BOAT_HOME}/rakazo-home`;
+export const BOAT_WORKSPACE = `${BOAT_HOME}/gbot-home`;
 /** Keep the archive outside the workspace so it cannot include itself. */
-const BOAT_ARCHIVE_PREFIX = "/tmp/rakazo-workspace-archive-";
+const BOAT_ARCHIVE_PREFIX = "/tmp/gbot-workspace-archive-";
 /** Archiving runs detached: Node's fetch drops a response with no headers after 300 seconds. */
 const BOAT_ARCHIVE_TIMEOUT_MS = 9 * 60_000;
 const EXPORT_MARGIN_MS = 60_000;

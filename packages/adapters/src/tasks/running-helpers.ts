@@ -1,6 +1,6 @@
-import { ACTIVE_RUN_STATUSES, BACKGROUND_HELPER_TRIGGER, redactSecrets } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { storedMessageBlocks, THREAD_LOCK_TRANSACTION_OPTIONS } from "@rakazo/db";
+import { ACTIVE_RUN_STATUSES, BACKGROUND_HELPER_TRIGGER, redactSecrets } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { storedMessageBlocks, THREAD_LOCK_TRANSACTION_OPTIONS } from "@g-bot/db";
 import type { RunContext } from "../runs/assembly/run-context.js";
 import { markReadOutsideContent } from "../runs/assembly/run-context.js";
 import { PASSED_EFFECT_STATUSES } from "../runs/lifecycle/run-effects.js";

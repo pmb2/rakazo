@@ -1,14 +1,14 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { VoiceStatus } from "@rakazo/contracts";
+import type { VoiceStatus } from "@g-bot/contracts";
 import {
   memberName,
   nextAutoSpeakAction,
   resolvePersonaColorDef,
   speechFromBlocks,
-} from "@rakazo/core";
-import { cloudDefaultLabel } from "@rakazo/i18n/voice";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { cloudDefaultLabel } from "@g-bot/i18n/voice";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useFocusEffect, useNavigation, useRouter } from "expo-router";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";

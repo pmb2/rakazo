@@ -1,11 +1,11 @@
-appId: com.rakazo.app
+appId: com.gbot.app
 name: Messaging
 ---
 - runFlow:
     file: ../subflows/sign-in.yaml
     env:
-      RAKAZO_ACTIVE_EMAIL: ${RAKAZO_SCREENSHOT_EMAIL}
-- openLink: "rakazo:///messaging"
+      GBOT_ACTIVE_EMAIL: ${GBOT_SCREENSHOT_EMAIL}
+- openLink: "gbot:///messaging"
 - extendedWaitUntil:
     visible: ".*#launch.*"
     timeout: 15000

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { ComputerExecutionLease } from "@rakazo/adapters";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import type { ComputerExecutionLease } from "@g-bot/adapters";
 import {
   acquireComputerExecutionLease,
   anotherPersonHoldsControl,
@@ -31,9 +31,9 @@ import {
   scheduleHoldRenewal,
   screenLeaseIdForRun,
   toComputerRef,
-} from "@rakazo/adapters";
-import type { Actor, AwakeHours, ComputerStatus } from "@rakazo/contracts";
-import { COMPUTER_CONTROL_ALREADY_HELD } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, AwakeHours, ComputerStatus } from "@g-bot/contracts";
+import { COMPUTER_CONTROL_ALREADY_HELD } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   ClientError,
@@ -43,8 +43,8 @@ import {
   RELEASED_CONTROL,
   stoppedComputer,
   WakeLatch,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   assertCanChangeBot,
   computerLeaseTopic,
@@ -54,8 +54,8 @@ import {
   recordComputerRunEnd,
   runsOnComputer,
   spaceIsShared,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";
 import { resolveComputerWork, toComputerStatus } from "./computer-status.js";

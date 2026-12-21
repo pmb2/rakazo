@@ -1,5 +1,5 @@
-import type { ListedObject, ObjectStorage } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { ListedObject, ObjectStorage } from "@g-bot/adapter-kit";
+import { getLogger } from "@g-bot/logging";
 import { blockOwners } from "./home-incremental.js";
 import { HOMES_PREFIX } from "./home-object.js";
 import type { AgentHomeRecords } from "./home-records.js";

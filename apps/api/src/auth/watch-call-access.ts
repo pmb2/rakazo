@@ -1,9 +1,9 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import type { Actor } from "@rakazo/contracts";
-import type { WatchCallCredential } from "@rakazo/contracts/voice-live";
-import { VOICE_LIVE_WATCH_PATH } from "@rakazo/contracts/voice-live";
-import type { PrismaClient } from "@rakazo/db";
-import { requireMembershipStatus, runAsSystem } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import type { WatchCallCredential } from "@g-bot/contracts/voice-live";
+import { VOICE_LIVE_WATCH_PATH } from "@g-bot/contracts/voice-live";
+import type { PrismaClient } from "@g-bot/db";
+import { requireMembershipStatus, runAsSystem } from "@g-bot/db";
 import type { Hono } from "hono";
 import { z } from "zod";
 import { noStore } from "../http/no-store.js";
@@ -12,7 +12,7 @@ import type { requestSessions } from "./request-session.js";
 import { actorFromMembership } from "./request-session.js";
 import type { isTrustedOrigin } from "./trusted-origins.js";
 
-const PREFIX = "rakazo_watch_";
+const PREFIX = "gbot_watch_";
 const LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
 
 const Claims = z.object({
@@ -35,7 +35,7 @@ export function watchCallAccess(deps: {
   sessions: Pick<ReturnType<typeof requestSessions>, "admit" | "requestSession" | "sessionActor">;
 }) {
   const { prisma, sessions } = deps;
-  const key = createHmac("sha256", deps.authSecret).update("rakazo:watch-live-call:v1").digest();
+  const key = createHmac("sha256", deps.authSecret).update("gbot:watch-live-call:v1").digest();
   const sign = (payload: string) => createHmac("sha256", key).update(payload).digest();
 
   const read = (credential: string): Claims | null => {

@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
-import { pollUntil } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { pollUntil } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import type { LinuxDesktop, SwayNode } from "./linux.js";
 import { hyprctl, rect, SWAY_RUN, SWAY_TREE, swaymsg, toolOptions } from "./linux.js";
 import type { Point, Rect } from "./point-geometry.js";
@@ -10,8 +10,8 @@ type Placement = { kind: "overlay" | "floating"; rect: Rect; display: Rect; focu
 
 type Found = { id: string; frame: Rect };
 
-const TITLES = "^Rakazo Point( and Ask)? [0-9.]+$";
-export const HYPRLAND_RULE = `hl.window_rule({ name = "rakazo-point", match = { title = "${TITLES}" }, float = true, pin = true, no_blur = true, no_dim = true, no_shadow = true, no_anim = true, border_size = 0, rounding = 0 })`;
+const TITLES = "^GBot Point( and Ask)? [0-9.]+$";
+export const HYPRLAND_RULE = `hl.window_rule({ name = "gbot-point", match = { title = "${TITLES}" }, float = true, pin = true, no_blur = true, no_dim = true, no_shadow = true, no_anim = true, border_size = 0, rounding = 0 })`;
 export const SWAY_RULE = `for_window [title="${TITLES}"] floating enable, border none`;
 
 const PROPS: [string, string][] = [

@@ -1,5 +1,5 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import { nextChatWake } from "@rakazo/core";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import { nextChatWake } from "@g-bot/core";
 import { useEffect, useMemo, useState } from "react";
 import { AppState } from "react-native";
 

@@ -1,5 +1,5 @@
-import type { ProductItem } from "@rakazo/contracts";
-import { isBlockedHostname, isRoutineWatchHttpsUrl, normalizeHost } from "@rakazo/contracts";
+import type { ProductItem } from "@g-bot/contracts";
+import { isBlockedHostname, isRoutineWatchHttpsUrl, normalizeHost } from "@g-bot/contracts";
 import { cloudAgentHttpsUrl } from "../integrations/cloud-agent.js";
 import { flatProductText } from "./product-text.js";
 

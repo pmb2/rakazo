@@ -1,13 +1,13 @@
-import type { RealtimeFanout } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
+import type { RealtimeFanout } from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   CALL_CLIENT_NONCE_PREFIX,
   HELPER_RESULT_TRIGGER,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { runAsTenant, storedMessageBlocks } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { runAsTenant, storedMessageBlocks } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { USER_PROGRESS_CLIENT_NONCE_PREFIX } from "../runs/lifecycle/user-progress.js";
 import type { LiveVoiceNews } from "./live-voice-news.js";
 import { liveVoiceFailure } from "./live-voice-news.js";

@@ -1,5 +1,5 @@
 import type { Api, Model, SimpleStreamOptions } from "@earendil-works/pi-ai";
-import type { CacheCapabilities } from "@rakazo/adapter-kit";
+import type { CacheCapabilities } from "@g-bot/adapter-kit";
 import { promptCacheDeclaredOff } from "../models/pi-local-provider-id.js";
 
 function usesAnthropicMarkers(model: Pick<Model<Api>, "api" | "compat">) {
