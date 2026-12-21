@@ -378,6 +378,13 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
       maxPasswordLength: MAX_PASSWORD_LENGTH,
       revokeSessionsOnPasswordReset: true,
       onPasswordReset: async ({ user }) => {
+        // A delivered reset token proves mailbox control; mark verified so invited users can sign in.
+        if (!user.emailVerified) {
+          await prisma.user.updateMany({
+            where: { id: user.id, emailVerified: false },
+            data: { emailVerified: true },
+          });
+        }
         await revokePageApps(prisma, user.id);
         await recordSecurityEvent({
           type: "auth.password.changed",

@@ -25,7 +25,6 @@ import {
 } from "../../components/computers/ComputerDeviceSettings";
 import { computersAreUnavailable } from "../../components/computers/ComputersUnavailableHint";
 import { PhonePairingSettings } from "../../components/computers/PhonePairingSettings";
-import { DesktopUpdateSection } from "../../components/DesktopUpdates";
 import { AppUpdateSection } from "../../components/updates/AppUpdateSection";
 import { ApprovalRulesSettings } from "../../components/settings/ApprovalRulesSettings";
 import { SETTINGS_CONTENT_WIDTH } from "../../components/settings/SettingsRows";
