@@ -416,14 +416,18 @@ index 4432c0709f..485bc98b93 100644
  function desktopDeviceRequest(request: Request) {
 diff --git a/apps/api/src/models/model-suggestions.test.ts b/apps/api/src/models/model-suggestions.test.ts
 new file mode 100644
-index 0000000000..ac06568e8a
+index 0000000000..97819d086f
 --- /dev/null
 +++ b/apps/api/src/models/model-suggestions.test.ts
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,143 @@
 +import type { ModelCatalogEntry } from "@g-bot/contracts";
 +import type { PrismaClient } from "@g-bot/db";
 +import { describe, expect, it } from "vitest";
-+import { buildModelSuggestions, SUGGESTION_WINDOW_DAYS } from "./model-suggestions.js";
++import {
++  buildModelSuggestions,
++  SUGGESTION_WINDOW_DAYS,
++  withModelAvailability,
++} from "./model-suggestions.js";
 +
 +const NOW = Date.parse("2026-11-21T12:00:00.000Z");
 +const hoursAgo = (hours: number) => new Date(NOW - hours * 3_600_000);
@@ -525,15 +529,49 @@ index 0000000000..ac06568e8a
 +    );
 +  });
 +});
++
++describe("withModelAvailability", () => {
++  it("annotates every catalog row with run-based availability", async () => {
++    const prisma = stubPrisma([
++      row("deepseek", "deepseek-v4-pro", "failed", 3, hoursAgo(0.5)),
++      row("anthropic", "claude-opus-5", "completed", 2, hoursAgo(1)),
++    ]);
++    const withLive: ModelCatalogEntry[] = [
++      ...catalog,
++      {
++        provider: "openai-compatible",
++        id: "brand-new",
++        label: "Brand New",
++        billing: "api",
++        live: true,
++      },
++    ];
++
++    const annotated = await withModelAvailability(prisma, "user-1", withLive, NOW);
++
++    expect(annotated.find((entry) => entry.id === "deepseek-v4-pro")).toMatchObject({
++      status: "exhausted",
++      exhaustedReason: expect.stringContaining("3 failed"),
++    });
++    expect(annotated.find((entry) => entry.id === "claude-opus-5")).toMatchObject({
++      status: "available",
++    });
++    expect(annotated.find((entry) => entry.id === "gpt-6")).toMatchObject({ status: "unknown" });
++    expect(annotated.find((entry) => entry.id === "brand-new")).toMatchObject({
++      status: "new",
++      isNew: true,
++    });
++  });
++});
 diff --git a/apps/api/src/models/model-suggestions.ts b/apps/api/src/models/model-suggestions.ts
 new file mode 100644
-index 0000000000..9dcb3a12b6
+index 0000000000..d14e0ba900
 --- /dev/null
 +++ b/apps/api/src/models/model-suggestions.ts
-@@ -0,0 +1,86 @@
+@@ -0,0 +1,137 @@
 +import type { ModelCatalogEntry, ModelSuggestion } from "@g-bot/contracts";
 +import type { ModelSuggestionUsage } from "@g-bot/core";
-+import { rankModelSuggestions } from "@g-bot/core";
++import { modelAvailability, rankModelSuggestions } from "@g-bot/core";
 +import type { PrismaClient } from "@g-bot/db";
 +
 +/** How far back "recently used" reaches for the picker's suggestions. */
@@ -549,17 +587,11 @@ index 0000000000..9dcb3a12b6
 +  return left ?? null;
 +}
 +
-+/**
-+ * Top models for a space's picker: every model it can already run, ranked by
-+ * recent runs. Reads the run history instead of storing a second health table,
-+ * so exhaustion follows real outcomes and needs no migration.
-+ */
-+export async function buildModelSuggestions(
++async function loadSuggestionUsage(
 +  prisma: PrismaClient,
 +  userId: string,
-+  catalog: readonly ModelCatalogEntry[],
-+  now = Date.now(),
-+): Promise<ModelSuggestion[]> {
++  now: number,
++): Promise<ModelSuggestionUsage[]> {
 +  const since = new Date(now - SUGGESTION_WINDOW_DAYS * DAY_MS);
 +  const rows = await prisma.run.groupBy({
 +    by: ["modelProvider", "modelId", "status"],
@@ -597,6 +629,63 @@ index 0000000000..9dcb3a12b6
 +      current.lastFailedAt = newer(current.lastFailedAt, row._max.createdAt);
 +    usage.set(key, current);
 +  }
++  return [...usage.values()];
++}
++
++function usageKey(provider: string, modelId: string): string {
++  return `${provider}\0${modelId}`;
++}
++
++/**
++ * Annotate every catalog row with its availability from the member's recent runs,
++ * so model pickers can grey out exhausted rows and sort them behind working models
++ * even when the Suggested list is not loaded. Reads the same run history as
++ * buildModelSuggestions, so both surfaces agree.
++ */
++export async function withModelAvailability(
++  prisma: PrismaClient,
++  userId: string,
++  catalog: readonly ModelCatalogEntry[],
++  now = Date.now(),
++): Promise<ModelCatalogEntry[]> {
++  let usage: ModelSuggestionUsage[];
++  try {
++    usage = await loadSuggestionUsage(prisma, userId, now);
++  } catch {
++    // Availability is advisory; a failed history read must not hide the catalog.
++    return [...catalog];
++  }
++  const byKey = new Map(usage.map((entry) => [usageKey(entry.provider, entry.modelId), entry]));
++  return catalog.map((entry) => {
++    const use = byKey.get(usageKey(entry.provider, entry.id));
++    const availability = modelAvailability(use, {
++      now,
++      windowDays: SUGGESTION_WINDOW_DAYS,
++      isNew: entry.live === true && !use,
++    });
++    return {
++      ...entry,
++      status: availability.status,
++      ...(availability.exhaustedReason ? { exhaustedReason: availability.exhaustedReason } : {}),
++      ...(availability.isNew ? { isNew: true } : {}),
++      ...(availability.lastUsedAt ? { lastUsedAt: availability.lastUsedAt } : {}),
++    };
++  });
++}
++
++/**
++ * Top models for a space's picker: every model it can already run, ranked by
++ * recent runs. Reads the run history instead of storing a second health table,
++ * so exhaustion follows real outcomes and needs no migration.
++ */
++export async function buildModelSuggestions(
++  prisma: PrismaClient,
++  userId: string,
++  catalog: readonly ModelCatalogEntry[],
++  now = Date.now(),
++): Promise<ModelSuggestion[]> {
++  const usage = await loadSuggestionUsage(prisma, userId, now);
++  const used = new Set(usage.map((entry) => usageKey(entry.provider, entry.modelId)));
 +
 +  const candidates = catalog
 +    .filter((entry) => !entry.placeholder)
@@ -608,10 +697,10 @@ index 0000000000..9dcb3a12b6
 +      recommended: entry.recommended,
 +      live: entry.live === true,
 +      // Live entries not seen in recent usage are treated as newly discovered.
-+      isNew: entry.live === true && !usage.has(`${entry.provider}\0${entry.id}`),
++      isNew: entry.live === true && !used.has(usageKey(entry.provider, entry.id)),
 +    }));
 +
-+  return rankModelSuggestions(candidates, [...usage.values()], {
++  return rankModelSuggestions(candidates, usage, {
 +    now,
 +    windowDays: SUGGESTION_WINDOW_DAYS,
 +    limit: 12,
@@ -673,15 +762,19 @@ index 5cac877c0c..cc3d051114 100644
        import: authed.vault.import.handler(({ context, input }) =>
          importVaultLogins(deps, context.actor, input),
 diff --git a/apps/api/src/routes/models.ts b/apps/api/src/routes/models.ts
-index 9392e6bb8e..7f14635250 100644
+index 9392e6bb8e..0b531b8a4a 100644
 --- a/apps/api/src/routes/models.ts
 +++ b/apps/api/src/routes/models.ts
-@@ -1,3 +1,4 @@
-+import { buildModelSuggestions, SUGGESTION_WINDOW_DAYS } from "../models/model-suggestions.js";
+@@ -1,3 +1,8 @@
++import {
++  buildModelSuggestions,
++  SUGGESTION_WINDOW_DAYS,
++  withModelAvailability,
++} from "../models/model-suggestions.js";
  import { ORPCError } from "@orpc/server";
  import {
    isSignInRetryRequest,
-@@ -189,6 +190,17 @@ export function modelsRoutes(ctx: RouterContext) {
+@@ -189,12 +194,27 @@ export function modelsRoutes(ctx: RouterContext) {
      };
    return {
      models: {
@@ -698,7 +791,34 @@ index 9392e6bb8e..7f14635250 100644
 +      ),
        organizationConnections: organizationModelConnectionRoutes(ctx),
        list: authed.models.list.handler(async ({ context }) =>
-         withServingConnections(
+-        withServingConnections(
+-          context.actor,
+-          await chatCatalog(context.actor, "display"),
+-          "display",
++        withModelAvailability(
++          deps.prisma,
++          context.actor.userId,
++          await withServingConnections(
++            context.actor,
++            await chatCatalog(context.actor, "display"),
++            "display",
++          ),
+         ),
+       ),
+       credentials: authed.models.credentials.handler(async ({ context }) => {
+@@ -209,7 +229,11 @@ export function modelsRoutes(ctx: RouterContext) {
+         }
+       }),
+       forRole: authed.models.forRole.handler(async ({ context, input }) =>
+-        modelRoleCatalog(context.actor, input.role, "display"),
++        withModelAvailability(
++          deps.prisma,
++          context.actor.userId,
++          await modelRoleCatalog(context.actor, input.role, "display"),
++        ),
+       ),
+       role: authed.models.role.handler(async ({ context, input }) => {
+         if (input.expectedUserId && input.expectedUserId !== context.actor.userId)
 diff --git a/apps/mobile/app.json b/apps/mobile/app.json
 index 5c36490f4d..d264c38f6a 100644
 --- a/apps/mobile/app.json
@@ -777,6 +897,29 @@ index b90083633f..fc665724b9 100644
    // Read each render, so model names follow a change of language.
    const state =
      me.data && catalog.data && credentials.data
+diff --git a/apps/mobile/app/chat-model.tsx b/apps/mobile/app/chat-model.tsx
+index 25ea14c19d..3990374b57 100644
+--- a/apps/mobile/app/chat-model.tsx
++++ b/apps/mobile/app/chat-model.tsx
+@@ -21,8 +21,16 @@ export default function ChatModelScreen() {
+   const botRead = rpcQuery("bots/get", { botId });
+   const bot = useScreenQuery(botRead);
+   const me = useScreenQuery(rpcQuery("me"));
+-  const catalog = useScreenQuery(rpcQuery("models/list"));
+-  const credentials = useScreenQuery(rpcQuery("models/credentials"));
++  const catalog = useScreenQuery({
++    ...rpcQuery("models/list"),
++    refetchInterval: 20_000,
++    staleTime: 10_000,
++  });
++  const credentials = useScreenQuery({
++    ...rpcQuery("models/credentials"),
++    refetchInterval: 30_000,
++    staleTime: 10_000,
++  });
+   const save = useSave({
+     // A model pick also resets thinking; a thinking pick sends only the level.
+     save: (patch: { modelKey?: string; thinkingLevel: ThinkingLevel | null }, send) =>
 diff --git a/apps/mobile/components/cards/chat-surface-card.tsx b/apps/mobile/components/cards/chat-surface-card.tsx
 new file mode 100644
 index 0000000000..b223261702
@@ -831,6 +974,109 @@ index 6b027eb827..2c59c46575 100644
  import { useQuery } from "@tanstack/react-query";
  import { usePathname, useRouter } from "expo-router";
  import { useEffect, useRef } from "react";
+diff --git a/apps/mobile/components/models/model-picker-list.tsx b/apps/mobile/components/models/model-picker-list.tsx
+index 3b2dcac745..897bd7a08c 100644
+--- a/apps/mobile/components/models/model-picker-list.tsx
++++ b/apps/mobile/components/models/model-picker-list.tsx
+@@ -230,6 +230,7 @@ export function ModelPickerList({
+   );
+ 
+   const noMatchesMessage = emptyMessage ?? t`No matching models`;
++  const exhaustedLabel = t`Exhausted`;
+   const noMatches = choices !== null && sections.length === 0;
+ 
+   // The search field keeps focus, so tell screen readers once when the results run out.
+@@ -316,6 +317,7 @@ export function ModelPickerList({
+       }
+       renderItem={({ item, index, section }) => {
+         const selected = item.key === selectedKey;
++        const exhausted = item.status === "exhausted";
+         return (
+           <View
+             style={[
+@@ -326,13 +328,29 @@ export function ModelPickerList({
+           >
+             <SettingsRow
+               accessibilityRole="button"
+-              accessibilityLabel={item.detail ? `${item.label}, ${item.detail}` : item.label}
+-              accessibilityHint={item.images === false ? t`Can't read images` : undefined}
+-              accessibilityState={{ selected }}
+-              onPress={() => onSelect(item)}
++              accessibilityLabel={
++                exhausted
++                  ? `${item.detail ? `${item.label}, ${item.detail}` : item.label}, ${exhaustedLabel}`
++                  : item.detail
++                    ? `${item.label}, ${item.detail}`
++                    : item.label
++              }
++              accessibilityHint={
++                exhausted
++                  ? (item.exhaustedReason ?? exhaustedLabel)
++                  : item.images === false
++                    ? t`Can't read images`
++                    : undefined
++              }
++              accessibilityState={{ selected, disabled: exhausted }}
++              disabled={exhausted}
++              dimmed={exhausted}
++              onPress={() => {
++                if (!exhausted) onSelect(item);
++              }}
+               title={item.title ?? item.label}
+               detail={item.detail}
+-              value={section.connect ? t`Connect` : undefined}
++              value={section.connect ? t`Connect` : exhausted ? exhaustedLabel : undefined}
+               chevron={section.connect ? "right" : undefined}
+               trailing={
+                 item.images === false || selected ? (
+diff --git a/apps/mobile/components/models/model-role-settings.tsx b/apps/mobile/components/models/model-role-settings.tsx
+index 72585c2398..fcef4f77bf 100644
+--- a/apps/mobile/components/models/model-role-settings.tsx
++++ b/apps/mobile/components/models/model-role-settings.tsx
+@@ -297,6 +297,7 @@ export function ModelRoleSettings({
+         )
+       : undefined;
+     const picks = new Map(pool.map((option) => [modelRoleChoiceKey(option), option]));
++    const catalog = narrowed?.catalog ?? state.catalog;
+     return {
+       title: slot === "add" ? t`Add fallback` : title,
+       connectionNotice: narrowed ? t`Provider connected. Choose a model.` : undefined,
+@@ -319,17 +320,24 @@ export function ModelRoleSettings({
+           : []),
+         ...pool
+           .filter((option) => primarySlot || canAddModelRoleChoice(option, others))
+-          .map((option) => ({
+-            key: modelRoleChoiceKey(option),
+-            label: withConnectionName(
+-              option.label,
+-              option.creditOfferingId ? t`Included` : option.connectionName,
+-            ),
+-            modelLabel: option.label,
+-            providerLabel: option.creditOfferingId ? t`Included` : option.connectionName,
+-            provider: option.provider,
+-            modelId: option.modelId,
+-          })),
++          .map((option) => {
++            const entry = catalogEntryFor(catalog, option.provider, option.modelId);
++            return {
++              key: modelRoleChoiceKey(option),
++              label: withConnectionName(
++                option.label,
++                option.creditOfferingId ? t`Included` : option.connectionName,
++              ),
++              modelLabel: option.label,
++              providerLabel: option.creditOfferingId ? t`Included` : option.connectionName,
++              provider: option.provider,
++              modelId: option.modelId,
++              ...(entry?.status ? { status: entry.status } : {}),
++              ...(entry?.exhaustedReason ? { exhaustedReason: entry.exhaustedReason } : {}),
++              ...(entry?.isNew !== undefined ? { isNew: entry.isNew } : {}),
++              ...(entry?.recommended !== undefined ? { recommended: entry.recommended } : {}),
++            };
++          }),
+         ...(offerOrganization
+           ? organizationConnections.map((entry) => ({
+               key: organizationChoiceKey(entry.id),
 diff --git a/apps/mobile/components/settings/app-update-section.tsx b/apps/mobile/components/settings/app-update-section.tsx
 new file mode 100644
 index 0000000000..0464ac81d5
@@ -1526,44 +1772,130 @@ index 0000000000..4e9084e387
 +    canApply: available && phase !== "updating",
 +  };
 +}
+diff --git a/apps/web/src/pages/model-settings/ModelRoleSettings.tsx b/apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+index 1d24879809..4aa56463f0 100644
+--- a/apps/web/src/pages/model-settings/ModelRoleSettings.tsx
++++ b/apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+@@ -166,7 +166,7 @@ export function ModelRoleSettings({
+     const catalogQuery = {
+       queryKey: queries.models.forRole.queryKey({ input: catalogInput }),
+       queryFn: () => rpc.models.forRole(catalogInput, { context: { spaceId } }),
+-      staleTime: 5 * 60_000,
++      staleTime: 30_000,
+     };
+     const input = { role, expectedUserId: userId, scope };
+     const settingsKey = queries.models.role.queryKey({ input });
+diff --git a/apps/web/src/pages/model-settings/list-search.test.tsx b/apps/web/src/pages/model-settings/list-search.test.tsx
+index 617aa15fb7..618f52f03e 100644
+--- a/apps/web/src/pages/model-settings/list-search.test.tsx
++++ b/apps/web/src/pages/model-settings/list-search.test.tsx
+@@ -279,6 +279,58 @@ it("does not mark or pick a connection of your own when the included model is in
+   expect(onPick).toHaveBeenCalledWith(null);
+ });
+ 
++it("orders working models before exhausted ones and refuses to pick an exhausted model", async () => {
++  const onPick = vi.fn();
++  await act(async () =>
++    root.render(
++      <RoleModelPicker
++        trigger={<button type="button">Choose</button>}
++        label="Choose"
++        options={[
++          {
++            id: "dead",
++            label: "Dead",
++            provider: "fixture",
++            providerName: "Fixture",
++            billing: "",
++            status: "exhausted",
++            exhaustedReason: "Recent runs failed (3 failed, 0 completed)",
++          },
++          {
++            id: "recommended",
++            label: "Best",
++            provider: "fixture",
++            providerName: "Fixture",
++            billing: "",
++            status: "available",
++            recommended: true,
++          },
++          {
++            id: "live-new",
++            label: "Fresh",
++            provider: "fixture",
++            providerName: "Fixture",
++            billing: "",
++            status: "new",
++            isNew: true,
++          },
++        ]}
++        providers={[]}
++        onPick={onPick}
++        onConnect={() => {}}
++      />,
++    ),
++  );
++  await click("Choose");
++  expect(options()).toEqual(["BestRecommended", "FreshNew", "DeadExhausted"]);
++  const dead = [...document.querySelectorAll<HTMLElement>("[cmdk-item]")].find((row) =>
++    row.textContent?.includes("Dead"),
++  )!;
++  expect(dead.getAttribute("data-disabled")).toBe("true");
++  await act(async () => dead.click());
++  expect(onPick).not.toHaveBeenCalled();
++});
++
+ it("checks a model saved under a provider's older id", async () => {
+   const onPick = vi.fn();
+   await act(async () =>
 diff --git a/apps/web/src/pages/model-settings/role-model-picker.tsx b/apps/web/src/pages/model-settings/role-model-picker.tsx
-index 62e214bb55..a575e79682 100644
+index 62e214bb55..d57e94a5ed 100644
 --- a/apps/web/src/pages/model-settings/role-model-picker.tsx
 +++ b/apps/web/src/pages/model-settings/role-model-picker.tsx
-@@ -108,11 +108,22 @@ export function RoleModelPicker({
+@@ -108,11 +108,27 @@ export function RoleModelPicker({
      const grouped = new Map<string, RoleModelOption[]>();
      for (const row of visible) {
        if (!row.option) continue;
 -      const option = row.option;
-+      const option = row.option as RoleModelOption & { status?: string; isNew?: boolean; live?: boolean };
++      const option: RoleModelOption = row.option;
 +      if (option.placeholder) continue;
        const name = option.providerName ?? option.provider;
        grouped.set(name, [...(grouped.get(name) ?? []), option]);
      }
 -    return [...grouped].map(([name, entries]) => [name, newestModelsFirst(entries)] as const);
-+    const rank = (o: any) => {
-+      const status = o.status;
-+      const exhausted = status === "exhausted";
-+      const recommended = o.recommended === true;
-+      const isNew = o.isNew === true || o.live === true;
-+      return exhausted ? 3 : recommended ? 0 : isNew ? 1 : 2;
++    // Working models first, newest within each tier; exhausted models stay listed,
++    // greyed out at the end so a failure never hides a provider's newest models.
++    const rank = (option: RoleModelOption) => {
++      if (option.status === "exhausted") return 3;
++      if (option.recommended === true) return 0;
++      if (option.isNew === true) return 1;
++      return 2;
 +    };
 +    return [...grouped].map(([name, entries]) => [
 +      name,
-+      [...newestModelsFirst(entries)].sort((a: any, b: any) => rank(a) - rank(b) || Number(Boolean(b.recommended)) - Number(Boolean(a.recommended))),
++      [...newestModelsFirst(entries)].sort(
++        (a, b) =>
++          rank(a) - rank(b) ||
++          Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)),
++      ),
 +    ] as const);
    }, [visible]);
    const needle = query.trim();
    const matchingProviders = visible.flatMap((row) => (row.provider ? [row.provider] : []));
-@@ -235,20 +246,28 @@ export function RoleModelPicker({
+@@ -235,20 +251,38 @@ export function RoleModelPicker({
              ) : null}
              {groups.map(([name, entries]) => (
                <CommandGroup key={name} heading={name}>
 -                {entries.map((option) => (
-+                {entries.map((option: any) => {
++                {entries.map((option) => {
 +                  const exhausted = option.status === "exhausted";
-+                  const isNew = option.isNew === true || option.live === true;
-+                  const badge = exhausted ? t`Exhausted` : option.recommended ? t`Recommended` : isNew ? t`New` : null;
++                  const badge = exhausted
++                    ? t`Exhausted`
++                    : option.recommended
++                      ? t`Recommended`
++                      : option.isNew
++                        ? t`New`
++                        : null;
 +                  return (
                    <CommandItem
                      key={optionValue(option)}
@@ -1578,7 +1910,12 @@ index 62e214bb55..a575e79682 100644
                      }}
                    >
 -                    <span className="min-w-0 wrap-anywhere">{option.label}</span>
-+                    <span className={`min-w-0 wrap-anywhere ${exhausted ? "text-muted-foreground line-through opacity-60" : ""}`}>{option.label}</span>
++                    <span
++                      title={exhausted ? option.exhaustedReason : undefined}
++                      className={`min-w-0 wrap-anywhere ${exhausted ? "text-muted-foreground line-through opacity-60" : ""}`}
++                    >
++                      {option.label}
++                    </span>
 +                    {badge ? <span className={`ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${exhausted ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary"}`}>{badge}</span> : null}
                    </CommandItem>
 -                ))}
@@ -1800,7 +2137,7 @@ index a48e03b02f..339bb8bea9 100644
            onChange={onModelChange}
            disabled={locked !== undefined || disabled}
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
-index 861a5fa012..a2ef365d31 100644
+index 861a5fa012..479419c059 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 @@ -1,5 +1,6 @@
@@ -1830,7 +2167,7 @@ index 861a5fa012..a2ef365d31 100644
      );
    const options = () => [...document.querySelectorAll('[role="option"]')];
    const search = (text: string) =>
-@@ -252,6 +261,44 @@ describe("ChatModelPicker", () => {
+@@ -252,6 +261,66 @@ describe("ChatModelPicker", () => {
      expect(document.body.textContent).toContain("No matching models");
    });
  
@@ -1872,11 +2209,33 @@ index 861a5fa012..a2ef365d31 100644
 +    expect(options().map((option) => option.textContent)).toEqual(["Model 7"]);
 +  });
 +
++  it("greys out and disables exhausted models from catalog status without suggestions", async () => {
++    const list = choices(2).map((choice, index) =>
++      index === 1
++        ? {
++            ...choice,
++            status: "exhausted" as const,
++            exhaustedReason: "Recent runs failed (3 failed, 0 completed)",
++          }
++        : choice,
++    );
++    render(list, "");
++    act(() => container.querySelector<HTMLButtonElement>("button#model")!.click());
++    const exhausted = options().find((option) =>
++      option.getAttribute("aria-label")?.startsWith("Model 1 ("),
++    )!;
++    expect(exhausted.getAttribute("data-disabled")).toBe("true");
++    expect(exhausted.textContent).toContain("Exhausted");
++    expect(exhausted.querySelector("span")?.className).toContain("line-through");
++    act(() => (exhausted as HTMLElement).click());
++    expect(onChange).not.toHaveBeenCalled();
++  });
++
    it("lets the popup flip vertically without switching axes", () => {
      render(choices(11), "");
      act(() => container.querySelector<HTMLButtonElement>("button#model")!.click());
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.tsx
-index 413d143f00..d094c9a88f 100644
+index 413d143f00..7159ffa3bb 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.tsx
 @@ -1,5 +1,6 @@
@@ -2044,27 +2403,54 @@ index 413d143f00..d094c9a88f 100644
              <ChevronRightIcon className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
            </span>
          </PopoverTrigger>
-@@ -232,7 +290,17 @@ export function ChatModelPicker({
+@@ -232,28 +290,71 @@ export function ChatModelPicker({
                      ) : undefined
                    }
                  >
 -                  {section.data.map((choice) => (
 +                  {section.data.map((choice) => {
 +                    const suggestion = suggestionByKey.get(choiceModelKey(choice));
-+                    const badge =
-+                      suggestion?.status === "exhausted"
-+                        ? t`Exhausted`
-+                        : suggestion?.reason === "new-aligned" || suggestion?.recommended
-+                          ? t`Recommended`
-+                          : suggestion?.isNew
-+                            ? t`New`
-+                            : null;
++                    const exhausted =
++                      choice.status === "exhausted" || suggestion?.status === "exhausted";
++                    const recommended =
++                      choice.recommended === true ||
++                      suggestion?.recommended === true ||
++                      suggestion?.reason === "new-aligned";
++                    // The full catalog marks every never-used live model as new;
++                    // only the curated Suggested rows should badge them.
++                    const isNew = suggestion?.isNew === true;
++                    const badge = exhausted
++                      ? t`Exhausted`
++                      : recommended
++                        ? t`Recommended`
++                        : isNew
++                          ? t`New`
++                          : null;
 +                    return (
                      <CommandItem
                        key={choice.key}
                        aria-label={choice.label}
-@@ -247,13 +315,27 @@ export function ChatModelPicker({
-                       <span className="min-w-0 flex-1 wrap-anywhere">
+                       value={choice.key || "space-default"}
+                       data-checked={choice.key === value}
+                       aria-describedby={choice.images === false ? imagesHintId : undefined}
++                      disabled={exhausted}
+                       onSelect={() => {
++                        if (exhausted) return;
+                         onChange(choice.key);
+                         if (!staysOpen?.(choice.key)) openChange(false);
+                       }}
+                     >
+-                      <span className="min-w-0 flex-1 wrap-anywhere">
++                      <span
++                        title={
++                          exhausted
++                            ? (suggestion?.exhaustedReason ?? choice.exhaustedReason)
++                            : undefined
++                        }
++                        className={`min-w-0 flex-1 wrap-anywhere ${
++                          exhausted ? "text-muted-foreground line-through opacity-60" : ""
++                        }`}
++                      >
                          {choice.title ?? choice.label}
                        </span>
 -                      {choice.images === false ? (
@@ -2072,8 +2458,8 @@ index 413d143f00..d094c9a88f 100644
 -                          <TextOnlyMark />
 +                      {badge ? (
 +                        <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
-+                          suggestion?.status === "exhausted"
-+                            ? "bg-destructive/10 text-destructive"
++                          exhausted
++                            ? "bg-muted text-muted-foreground"
 +                            : "bg-primary/10 text-primary"
 +                        }`}>
 +                          {badge}
@@ -2134,6 +2520,51 @@ index fd99a0db72..a0574ee63c 100644
            if (block.kind === "card") {
              return (
                <div key={i} className="flex justify-start">
+diff --git a/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx b/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
+index 5565f3f369..428c1e1832 100644
+--- a/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
++++ b/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
+@@ -14,6 +14,7 @@ vi.mock("../../../lib/query/rpc", () => {
+     bots: { update: vi.fn(), list: vi.fn(async () => []) },
+     models: {
+       credentials: vi.fn(async () => [{ provider: "acme", label: "Acme" }]),
++      suggested: vi.fn(async () => ({ checkedAt: "", windowDays: 14, suggestions: [] })),
+       list: vi.fn(async () => [
+         { provider: "acme", id: "fast", label: "Fast", thinkingLevels: ["low", "high"] },
+         { provider: "acme", id: "smart", label: "Smart" },
+diff --git a/apps/web/src/pages/shell/composer/composer-model-picker.tsx b/apps/web/src/pages/shell/composer/composer-model-picker.tsx
+index df1121dd03..5c108e07e4 100644
+--- a/apps/web/src/pages/shell/composer/composer-model-picker.tsx
++++ b/apps/web/src/pages/shell/composer/composer-model-picker.tsx
+@@ -50,8 +50,18 @@ export function ComposerModelPicker({
+ }) {
+   const { t } = useLingui();
+   const queries = useSpaceQueries();
+-  const credentials = useQuery(queries.models.credentials.queryOptions()).data;
+-  const catalog = useQuery(queries.models.list.queryOptions()).data;
++  const credentials = useQuery({
++    ...queries.models.credentials.queryOptions(),
++    refetchInterval: 30_000,
++  }).data;
++  const catalog = useQuery({
++    ...queries.models.list.queryOptions(),
++    refetchInterval: 20_000,
++  }).data;
++  const suggestions = useQuery({
++    ...queries.models.suggested.queryOptions(),
++    refetchInterval: 30_000,
++  }).data?.suggestions;
+   const me = useQuery(queries.me.queryOptions()).data;
+   // A model the Space locks is not the chat's to change.
+   const locked = Boolean(useMemberLimits().model);
+@@ -142,6 +152,7 @@ export function ComposerModelPicker({
+       compact
+       choices={choices}
+       value={shownKey}
++      suggestions={suggestions}
+       // The button names the model alone; the list keeps each row's full name.
+       selectedLabel={selectedName}
+       mark={selectedMark}
 diff --git a/apps/web/src/pages/shell/sidebar/sidebar-footer.tsx b/apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 index 3789481c6a..831a2c9d6c 100644
 --- a/apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
@@ -2393,6 +2824,34 @@ index 9cc8cfc51a..09af88d3d4 100644
    }
    const builtInPublicHost =
      url.protocol === "https:" && url.port === "" && builtInPublicModelHosts().has(url.hostname);
+diff --git a/packages/adapters/src/models/model-selection.ts b/packages/adapters/src/models/model-selection.ts
+index a979bebf4a..f89f6b4c66 100644
+--- a/packages/adapters/src/models/model-selection.ts
++++ b/packages/adapters/src/models/model-selection.ts
+@@ -1195,6 +1195,23 @@ async function validateSelectedModelChoice(
+     }
+     return UNKNOWN_PROVIDER_MODEL;
+   }
++  // A compatible endpoint can publish models newer than the connection's saved
++  // enabled list. Accept them when the endpoint's live catalog (or the account's
++  // saved selection) lists them, just as bundled providers accept live ids.
++  if (
++    await credentialLiveListsModel(
++      prisma,
++      secretStore,
++      actor.userId,
++      credential.secretId,
++      provider,
++      modelId,
++      resolution.codexCatalog,
++      resolution.reads,
++    )
++  ) {
++    return undefined;
++  }
+   const savedChoice = await prisma.userModelPreference.findFirst({
+     where: {
+       userId: actor.userId,
 diff --git a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts
 index ff857e5303..779fd9f5d0 100644
 --- a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts
@@ -3139,7 +3598,7 @@ index 0b4c668af8..de8c118d3e 100644
      return call.finish(await savePage(ctx, call));
    },
 diff --git a/packages/adapters/src/runtime/pi/models/pi-live-catalog.ts b/packages/adapters/src/runtime/pi/models/pi-live-catalog.ts
-index dd6601efe5..05750f4d81 100644
+index dd6601efe5..8c8cb85d25 100644
 --- a/packages/adapters/src/runtime/pi/models/pi-live-catalog.ts
 +++ b/packages/adapters/src/runtime/pi/models/pi-live-catalog.ts
 @@ -18,6 +18,10 @@ import {
@@ -3322,7 +3781,7 @@ index dd6601efe5..05750f4d81 100644
          const apiKey = await credential.apiKey();
          if (!apiKey || signal.aborted) return { attempted: true, models: undefined };
          const ids = await this.probe({ provider: credential.provider, apiKey }, undefined, signal);
-@@ -221,16 +283,23 @@ export async function providerLiveCatalogsForSpace(
+@@ -221,18 +283,37 @@ export async function providerLiveCatalogsForSpace(
    if (!cache.enabled) return new Map();
    const slots = new Map<string, string>();
    for (const provider of Object.keys(auth.byProvider)) {
@@ -3348,15 +3807,47 @@ index dd6601efe5..05750f4d81 100644
 +      if (probeable && id) slots.set(id, provider);
      }
    }
++  // A compatible server lists its own models; every configured compatible
++  // connection takes part, even one without a saved preference row yet.
++  const compatibleConfigured =
++    auth.byProvider[OPENAI_COMPATIBLE_PROVIDER_ID] === "openai_compatible" ||
++    Object.values(auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {}).includes("openai_compatible");
++  if (compatibleConfigured) {
++    const rows = await prisma.userModelCredential.findMany({
++      where: { userId: scope.userId, provider: OPENAI_COMPATIBLE_PROVIDER_ID },
++      select: { secretId: true },
++    });
++    for (const row of rows) slots.set(row.secretId, OPENAI_COMPATIBLE_PROVIDER_ID);
++  }
    const out = new Map<string, string[]>();
-@@ -250,9 +319,17 @@ export async function providerLiveCatalogsForSpace(
+   if (!slots.size) return out;
+   const rows = await prisma.secret.findMany({
+@@ -247,12 +328,35 @@ export async function providerLiveCatalogsForSpace(
+       if (ids) out.set(row.id, ids);
+     }),
+   );
++  // A compatible provider has several connections: mark each live model as
++  // governed by the connection whose own listing reported it, so every
++  // connection's newest models reach the merged catalog.
++  for (const [secretId, ids] of out) {
++    if (slots.get(secretId) !== OPENAI_COMPATIBLE_PROVIDER_ID) continue;
++    const modelKinds = auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {};
++    const modelSecrets = auth.secretIdByModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {};
++    for (const id of ids) {
++      if (modelKinds[id] !== undefined) continue;
++      modelKinds[id] = "openai_compatible";
++      modelSecrets[id] = secretId;
++    }
++    auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] = modelKinds;
++    auth.secretIdByModel[OPENAI_COMPATIBLE_PROVIDER_ID] = modelSecrets;
++  }
    return out;
  }
  
 -export const providerCatalogCache = new ProviderCatalogCache();
 +export const providerCatalogCache = new ProviderCatalogCache({
-+  ttlMs: 15 * 60_000,
-+  failureTtlMs: 2 * 60_000,
++  ttlMs: 5 * 60_000,
++  failureTtlMs: 60_000,
 +});
 +
 +function openAiCompatibleModelIds(secret: { kind?: string; enabledModelIds?: string[] } | undefined): string[] {
@@ -3369,7 +3860,7 @@ index dd6601efe5..05750f4d81 100644
  function readSecretCatalog(
    cache: ProviderCatalogCache,
    secrets: Pick<SecretStore, "load">,
-@@ -269,6 +346,19 @@ function readSecretCatalog(
+@@ -269,6 +373,19 @@ function readSecretCatalog(
        );
        return secret.kind === "api_key" ? secret.key : undefined;
      },
@@ -3389,6 +3880,25 @@ index dd6601efe5..05750f4d81 100644
    });
  }
  
+@@ -306,7 +423,7 @@ export async function providerLiveListsModel(
+   provider = canonicalPiProviderId(provider);
+   if (
+     !cache.enabled ||
+-    !catalogProviderProbeBaseUrl(provider) ||
++    (!catalogProviderProbeBaseUrl(provider) && provider !== OPENAI_COMPATIBLE_PROVIDER_ID) ||
+     !liveCatalogEntry(provider, modelId)
+   )
+     return false;
+@@ -320,6 +437,9 @@ export async function providerLiveListsModel(
+   const ids = await readSecretCatalog(cache, secrets, provider, row);
+   if (!ids) return false;
+   if (ids.includes(modelId)) return true;
++  // Saved account choices do not prove which compatible connection lists a live
++  // model; its own listing (plus enabled ids merged into it) is the evidence.
++  if (provider === OPENAI_COMPATIBLE_PROVIDER_ID) return false;
+   const selections = await readOnce(reads, `selections:${userId}`, () =>
+     savedCatalogSelections(prisma, userId),
+   );
 diff --git a/packages/adapters/src/runtime/pi/models/pi-openai-compatible-provider.ts b/packages/adapters/src/runtime/pi/models/pi-openai-compatible-provider.ts
 index 82da6a3c52..3ebf456827 100644
 --- a/packages/adapters/src/runtime/pi/models/pi-openai-compatible-provider.ts
@@ -3618,12 +4128,122 @@ index e4c10ecf37..301f8d074e 100644
    exact: { prefix: EXACT_MCP_OAUTH_STATE_PREFIX, url: EXACT_MCP_OAUTH_CALLBACK_URL },
  };
  
+diff --git a/packages/contracts/src/models/model-backups.test.ts b/packages/contracts/src/models/model-backups.test.ts
+index 24ff708b25..57ed858bae 100644
+--- a/packages/contracts/src/models/model-backups.test.ts
++++ b/packages/contracts/src/models/model-backups.test.ts
+@@ -367,6 +367,42 @@ describe("connected backup model choices", () => {
+     ]);
+   });
+ 
++  it("offers live compatible catalog models beside saved enabled ids", () => {
++    const liveCatalog: ModelCatalogEntry[] = [
++      ...catalog,
++      {
++        provider: "openai-compatible",
++        providerName: "OpenAI-compatible",
++        id: "live-new",
++        label: "Live New",
++        billing: "",
++        live: true,
++      },
++      {
++        provider: "openai-compatible",
++        providerName: "OpenAI-compatible",
++        id: "other-server-model",
++        label: "Other Server Model",
++        billing: "",
++        live: true,
++        credentialIds: ["another-connection"],
++      },
++    ];
++    const server = {
++      ...credentials[1]!,
++      enabledModelIds: ["saved"],
++      modelId: "saved",
++    };
++    expect(
++      connectedBackupOptions(liveCatalog, [server])
++        .filter((option) => option.provider === "openai-compatible")
++        .map((option) => [option.modelId, option.label]),
++    ).toEqual([
++      ["saved", "saved"],
++      ["live-new", "Live New"],
++    ]);
++  });
++
+   it("offers a provider's models once per connection, named by the connection", () => {
+     const work: ModelCredential = {
+       ...credentials[0]!,
+diff --git a/packages/contracts/src/models/model-backups.ts b/packages/contracts/src/models/model-backups.ts
+index c4f335e27e..4336bbbe4d 100644
+--- a/packages/contracts/src/models/model-backups.ts
++++ b/packages/contracts/src/models/model-backups.ts
+@@ -342,8 +342,11 @@ export function connectedBackupOptions(
+       (c) => [c.id, connectionDisplayName(c, compatibleName)] as const,
+     ),
+   );
++  const compatibleModels = catalog.filter(
++    (entry) => entry.provider === compatible && !entry.placeholder,
++  );
+   for (const credential of credentials) {
+-    const isCompatible = credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID;
++    const isCompatible = credential.provider === compatible;
+     const isCli = credential.authKind === "cli";
+     if (!isCompatible && (!isCli || !includeCli || computerUse)) continue;
+     if (
+@@ -354,7 +357,22 @@ export function connectedBackupOptions(
+     )
+       continue;
+     const seen = new Set<string>();
+-    for (const raw of credential.enabledModelIds ?? [credential.modelId ?? ""]) {
++    // Live models a compatible endpoint serves appear beside its saved enabled ids,
++    // so newly published provider models are selectable without editing the connection.
++    const servedLive = isCompatible
++      ? compatibleModels.filter(
++          (entry) =>
++            entry.live === true &&
++            (!entry.credentialIds || entry.credentialIds.includes(credential.id)),
++        )
++      : [];
++    const ids = [
++      ...new Set([
++        ...(credential.enabledModelIds ?? [credential.modelId ?? ""]),
++        ...servedLive.map((entry) => entry.id),
++      ]),
++    ];
++    for (const raw of ids) {
+       const modelId = raw.trim();
+       if (!modelId || modelId === credential.displayOnlyModelId || seen.has(modelId)) continue;
+       if (isCompatible && computerUse && !credential.visionModelIds?.includes(modelId)) continue;
 diff --git a/packages/contracts/src/models/model-connections.ts b/packages/contracts/src/models/model-connections.ts
-index 5a8053d60d..d6cc32a7bc 100644
+index 5a8053d60d..7d1c815ec4 100644
 --- a/packages/contracts/src/models/model-connections.ts
 +++ b/packages/contracts/src/models/model-connections.ts
-@@ -544,3 +544,31 @@ export const ModelCatalogEntrySchema = z.object({
+@@ -482,6 +482,14 @@ export const CompatibleEndpointPresetSchema = z.object({
+ });
+ export type CompatibleEndpointPreset = z.infer<typeof CompatibleEndpointPresetSchema>;
+ 
++export const ModelAvailabilityStatusSchema = z.enum([
++  "available",
++  "exhausted",
++  "new",
++  "unknown",
++]);
++export type ModelAvailabilityStatus = z.infer<typeof ModelAvailabilityStatusSchema>;
++
+ export const ModelCatalogEntrySchema = z.object({
+   /** Omitted by older servers and ordinary chat connections. */
+   protocol: z.enum(["chat", "decisions"]).optional(),
+@@ -542,5 +550,39 @@ export const ModelCatalogEntrySchema = z.object({
+   endpointPresets: z.array(CompatibleEndpointPresetSchema).optional(),
+   /** Listed by the provider's live models list but not in the bundled catalog. */
    live: z.literal(true).optional(),
++  /** Runtime availability from the member's recent runs; omitted by older servers. */
++  status: ModelAvailabilityStatusSchema.optional(),
++  exhaustedReason: z.string().optional(),
++  isNew: z.boolean().optional(),
++  lastUsedAt: z.string().nullable().optional(),
  });
  export type ModelCatalogEntry = z.infer<typeof ModelCatalogEntrySchema>;
 +
@@ -3640,11 +4260,12 @@ index 5a8053d60d..d6cc32a7bc 100644
 +  recentRuns: z.number().int().min(0),
 +  successRatePct: z.number().min(0).max(100),
 +  lastUsedAt: z.string().nullable(),
-+  status: z.enum(["available", "exhausted", "new", "unknown"]).optional(),
++  status: ModelAvailabilityStatusSchema.optional(),
 +  isNew: z.boolean().optional(),
 +  recommended: z.boolean().optional(),
 +  recommendedFrom: z.string().nullable().optional(),
 +  recommendedReason: z.string().nullable().optional(),
++  exhaustedReason: z.string().nullable().optional(),
 +});
 +export type ModelSuggestion = z.infer<typeof ModelSuggestionSchema>;
 +
@@ -3807,14 +4428,231 @@ index fa1b542fce..0199f9a1f4 100644
      case "point_source":
        return `${block.app}: ${block.label}`;
      case "tool_question":
+diff --git a/packages/core/src/models/model-providers.test.ts b/packages/core/src/models/model-providers.test.ts
+index 7c4aa83837..8aef048eed 100644
+--- a/packages/core/src/models/model-providers.test.ts
++++ b/packages/core/src/models/model-providers.test.ts
+@@ -403,6 +403,65 @@ describe("connected model choices", () => {
+     );
+   });
+ 
++  it("offers live compatible models beside saved ids and carries availability", () => {
++    const choices = connectedModelChoices(
++      [
++        {
++          id: "gateway",
++          provider: "openai-compatible",
++          label: "Gateway",
++          enabledModelIds: ["saved"],
++          modelLabels: { saved: "Saved" },
++        },
++      ],
++      [
++        {
++          provider: "openai-compatible",
++          providerName: "OpenAI-compatible",
++          id: "saved",
++          label: "saved",
++          live: true,
++          status: "exhausted",
++          exhaustedReason: "Recent runs failed (3 failed, 0 completed)",
++        },
++        {
++          provider: "openai-compatible",
++          providerName: "OpenAI-compatible",
++          id: "vendor/model-2",
++          label: "vendor/model-2",
++          live: true,
++          status: "new",
++          isNew: true,
++        },
++        {
++          provider: "openai-compatible",
++          providerName: "OpenAI-compatible",
++          id: "vendor/model-10",
++          label: "vendor/model-10",
++          live: true,
++          status: "available",
++        },
++      ],
++    );
++    expect(choices.map((choice) => choice.modelId)).toEqual([
++      "saved",
++      "vendor/model-2",
++      "vendor/model-10",
++    ]);
++    expect(choices[0]).toMatchObject({
++      label: "Saved (Gateway)",
++      status: "exhausted",
++      exhaustedReason: "Recent runs failed (3 failed, 0 completed)",
++    });
++    expect(choices[1]).toMatchObject({ status: "new", isNew: true });
++    const grouped = groupModelChoices(choices, "");
++    expect(grouped[0]?.data.map((choice) => choice.modelId)).toEqual([
++      "vendor/model-10",
++      "vendor/model-2",
++      "saved",
++    ]);
++  });
++
+   it("finds a credential by enabled model id or by its default model", () => {
+     const compatible = {
+       provider: "openai-compatible",
+diff --git a/packages/core/src/models/model-providers.ts b/packages/core/src/models/model-providers.ts
+index f07b8ba6fb..9f9497758b 100644
+--- a/packages/core/src/models/model-providers.ts
++++ b/packages/core/src/models/model-providers.ts
+@@ -176,6 +176,11 @@ export type ConnectedModelChoice = {
+   modelLabel?: string;
+   /** The catalog says whether the model reads images; unknown for free-form ids. */
+   images?: boolean;
++  /** Runtime availability from the member's recent runs. */
++  status?: "available" | "exhausted" | "new" | "unknown";
++  exhaustedReason?: string;
++  isNew?: boolean;
++  recommended?: boolean;
+ };
+ 
+ type CatalogModelRef = {
+@@ -190,6 +195,10 @@ type CatalogModelRef = {
+   images?: boolean;
+   /** The connections that serve the model, when not every connection of its provider does. */
+   credentialIds?: readonly string[];
++  status?: ModelCatalogEntry["status"];
++  exhaustedReason?: string;
++  isNew?: boolean;
++  recommended?: boolean;
+ };
+ 
+ type CredentialModelRef = {
+@@ -304,6 +313,18 @@ function freeFormChoice(credential: CredentialModelRef, modelId: string): Connec
+   };
+ }
+ 
++function availabilityFields(
++  entry: Pick<CatalogModelRef, "status" | "exhaustedReason" | "isNew" | "recommended"> | undefined,
++): Pick<ConnectedModelChoice, "status" | "exhaustedReason" | "isNew" | "recommended"> {
++  if (!entry) return {};
++  return {
++    ...(entry.status ? { status: entry.status } : {}),
++    ...(entry.exhaustedReason ? { exhaustedReason: entry.exhaustedReason } : {}),
++    ...(entry.isNew !== undefined ? { isNew: entry.isNew } : {}),
++    ...(entry.recommended !== undefined ? { recommended: entry.recommended } : {}),
++  };
++}
++
+ function catalogChoices(
+   providerModels: readonly CatalogModelRef[],
+   preserveModelOrder?: boolean,
+@@ -319,6 +340,7 @@ function catalogChoices(
+       providerLabel: entry.providerName ?? entry.provider,
+       modelLabel: entry.label,
+       images: entry.images,
++      ...availabilityFields(entry),
+     };
+   });
+ }
+@@ -511,23 +533,51 @@ export function connectedModelChoices(
+     )
+       .map((id) => id.trim())
+       .filter(Boolean);
+-    let next: ConnectedModelChoice[] =
+-      enabled.length > 0
+-        ? enabled.map((id) => {
+-            const known = providerModels.find((entry) => entry.id === id)?.images;
+-            const own = credential.modelSettings?.[id]?.images;
+-            const served = credential.visionModelIds?.includes(id);
+-            return {
+-              ...freeFormChoice(credential, id),
+-              images:
+-                credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID
+-                  ? (served ?? own ?? known)
+-                  : (known ?? own),
+-            };
+-          })
+-        : raw && !resolvedInCatalog
+-          ? [freeFormChoice(credential, resolved || raw)]
+-          : catalogChoices(providerModels, credential.preserveModelOrder);
++    const compatible = credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID;
++    const enabledRows: ConnectedModelChoice[] = enabled.map((id) => {
++      const entry = providerModels.find((candidate) => candidate.id === id);
++      const own = credential.modelSettings?.[id]?.images;
++      const served = credential.visionModelIds?.includes(id);
++      return {
++        ...freeFormChoice(credential, id),
++        images: compatible
++          ? (served ?? own ?? entry?.images)
++          : (entry?.images ?? own),
++        ...availabilityFields(entry),
++      };
++    });
++    const rawRow: ConnectedModelChoice | undefined =
++      raw && !resolvedInCatalog
++        ? {
++            ...freeFormChoice(credential, resolved || raw),
++            ...availabilityFields(
++              providerModels.find((entry) => entry.id === (resolved || raw)),
++            ),
++          }
++        : undefined;
++    let next: ConnectedModelChoice[];
++    if (compatible) {
++      // A compatible server's live catalog can be far newer than its saved enabled list:
++      // offer both, with the live models that connection serves alongside its saved ids.
++      const liveRows: ConnectedModelChoice[] = providerModels.map((entry) => ({
++        ...freeFormChoice(credential, entry.id),
++        images:
++          credential.visionModelIds?.includes(entry.id) ??
++          credential.modelSettings?.[entry.id]?.images ??
++          entry.images,
++        ...availabilityFields(entry),
++      }));
++      const extras = enabledRows.length > 0 ? enabledRows : rawRow ? [rawRow] : [];
++      const extraIds = new Set(extras.map((row) => row.modelId));
++      next = [...extras, ...liveRows.filter((row) => !extraIds.has(row.modelId))];
++    } else {
++      next =
++        enabledRows.length > 0
++          ? enabledRows
++          : rawRow
++            ? [rawRow]
++            : catalogChoices(providerModels, credential.preserveModelOrder);
++    }
+     if (credential.displayOnlyModelId)
+       next = next.filter((row) => row.modelId !== credential.displayOnlyModelId);
+     choices.push(
+@@ -699,6 +749,10 @@ export type ChatModelChoice = {
+   title?: string;
+   detail?: string;
+   images?: boolean;
++  status?: "available" | "exhausted" | "new" | "unknown";
++  exhaustedReason?: string;
++  isNew?: boolean;
++  recommended?: boolean;
+ };
+ 
+ function modelHeading(choice: ChatModelChoice) {
+@@ -740,7 +794,11 @@ export function groupModelChoices(choices: readonly ChatModelChoice[], query: st
+         .filter((c) => !c.preserveModelOrder)
+         .map((choice) => ({ id: choice.modelId ?? "", choice })),
+     ).map((entry) => entry.choice);
+-    section.data = [...others, ...own];
++    const availableFirst = (rows: ChatModelChoice[]) => [
++      ...rows.filter((row) => row.status !== "exhausted"),
++      ...rows.filter((row) => row.status === "exhausted"),
++    ];
++    section.data = [...availableFirst(others), ...availableFirst(own)];
+   }
+   return sections;
+ }
 diff --git a/packages/core/src/models/model-suggestions.test.ts b/packages/core/src/models/model-suggestions.test.ts
 new file mode 100644
-index 0000000000..de0aec0ed9
+index 0000000000..5c3506b95e
 --- /dev/null
 +++ b/packages/core/src/models/model-suggestions.test.ts
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,116 @@
 +import { describe, expect, it } from "vitest";
-+import { rankModelSuggestions } from "./model-suggestions.js";
++import { modelAvailability, rankModelSuggestions } from "./model-suggestions.js";
 +
 +const NOW = Date.parse("2026-11-21T12:00:00.000Z");
 +const hoursAgo = (hours: number) => new Date(NOW - hours * 3_600_000).toISOString();
@@ -3906,12 +4744,35 @@ index 0000000000..de0aec0ed9
 +    expect(ranked).toEqual([]);
 +  });
 +});
++
++describe("modelAvailability", () => {
++  it("reports recent failures as exhausted with a reason", () => {
++    expect(
++      modelAvailability(
++        usage({ runs: 3, successes: 0, failures: 3, lastFailedAt: hoursAgo(0.25) }),
++        { now: NOW },
++      ),
++    ).toMatchObject({
++      status: "exhausted",
++      isNew: false,
++      exhaustedReason: expect.stringContaining("3 failed"),
++    });
++  });
++
++  it("marks an unused live model as new and an unused bundled model unknown", () => {
++    expect(modelAvailability(undefined, { now: NOW, isNew: true })).toMatchObject({
++      status: "new",
++      isNew: true,
++    });
++    expect(modelAvailability(undefined, { now: NOW })).toMatchObject({ status: "unknown" });
++  });
++});
 diff --git a/packages/core/src/models/model-suggestions.ts b/packages/core/src/models/model-suggestions.ts
 new file mode 100644
-index 0000000000..732e589253
+index 0000000000..d2179339f9
 --- /dev/null
 +++ b/packages/core/src/models/model-suggestions.ts
-@@ -0,0 +1,194 @@
+@@ -0,0 +1,246 @@
 +/**
 + * Ranking for the model picker's "Suggested" section.
 + *
@@ -3963,12 +4824,69 @@ index 0000000000..732e589253
 +  recommended?: boolean;
 +  recommendedFrom?: string | null;
 +  recommendedReason?: string | null;
++  exhaustedReason?: string | null;
 +};
 +
 +const DAY_MS = 86_400_000;
 +const DEFAULT_WINDOW_DAYS = 14;
 +const DEFAULT_FAILURE_WINDOW_MINUTES = 60;
 +const MIN_FAILURES_TO_EXHAUST = 2;
++
++export type ModelAvailability = {
++  status: "available" | "exhausted" | "new" | "unknown";
++  exhaustedReason?: string;
++  isNew: boolean;
++  recent: boolean;
++  recentRuns: number;
++  successRatePct: number;
++  lastUsedAt: string | null;
++};
++
++/**
++ * Availability of one model from its recent run totals. Shared by the catalog
++ * annotation (status/exhaustedReason/isNew) and suggestion ranking, so pickers
++ * grey out the same exhausted models the Suggested list demotes.
++ */
++export function modelAvailability(
++  use: ModelSuggestionUsage | undefined,
++  options: {
++    now?: number;
++    windowDays?: number;
++    failureWindowMinutes?: number;
++    isNew?: boolean;
++  } = {},
++): ModelAvailability {
++  const now = options.now ?? Date.now();
++  const windowDays = options.windowDays ?? DEFAULT_WINDOW_DAYS;
++  const failureWindowMs = (options.failureWindowMinutes ?? DEFAULT_FAILURE_WINDOW_MINUTES) * 60_000;
++  const lastUsed = time(use?.lastUsedAt);
++  const ageDays = lastUsed === null ? Infinity : Math.max(0, (now - lastUsed) / DAY_MS);
++  const recent = ageDays <= windowDays;
++  const failures = use?.failures ?? 0;
++  const successes = use?.successes ?? 0;
++  const lastFailed = time(use?.lastFailedAt);
++  const exhausted =
++    Boolean(use) &&
++    failures >= MIN_FAILURES_TO_EXHAUST &&
++    lastFailed !== null &&
++    now - lastFailed <= failureWindowMs &&
++    failures > successes;
++  const attempts = successes + failures;
++  const successRate = attempts > 0 ? successes / attempts : 0;
++  const isNew = options.isNew === true;
++  const status = exhausted ? "exhausted" : isNew ? "new" : recent ? "available" : "unknown";
++  return {
++    status,
++    ...(exhausted
++      ? { exhaustedReason: `Recent runs failed (${failures} failed, ${successes} completed)` }
++      : {}),
++    isNew,
++    recent,
++    recentRuns: use?.runs ?? 0,
++    successRatePct: Math.round(successRate * 1000) / 10,
++    lastUsedAt: recent ? (use?.lastUsedAt ?? null) : null,
++  };
++}
 +
 +const key = (provider: string, modelId: string) =>
 +  `${provider.trim().toLowerCase()}\0${modelId.trim().toLowerCase()}`;
@@ -3999,7 +4917,6 @@ index 0000000000..732e589253
 +  const now = options.now ?? Date.now();
 +  const limit = Math.max(1, options.limit ?? 10);
 +  const windowDays = options.windowDays ?? DEFAULT_WINDOW_DAYS;
-+  const failureWindowMs = (options.failureWindowMinutes ?? DEFAULT_FAILURE_WINDOW_MINUTES) * 60_000;
 +  const excluded = new Set(
 +    [...(options.excludeProviders ?? [])].map((provider) => provider.trim().toLowerCase()),
 +  );
@@ -4052,26 +4969,21 @@ index 0000000000..732e589253
 +    seen.add(id);
 +
 +    const use = usageByKey.get(id);
-+    const lastUsed = time(use?.lastUsedAt);
-+    const ageDays = lastUsed === null ? Infinity : Math.max(0, (now - lastUsed) / DAY_MS);
-+    const recent = ageDays <= windowDays;
-+    const lastFailed = time(use?.lastFailedAt);
-+
-+    const exhausted =
-+      Boolean(use) &&
-+      use!.failures >= MIN_FAILURES_TO_EXHAUST &&
-+      lastFailed !== null &&
-+      now - lastFailed <= failureWindowMs &&
-+      use!.failures > use!.successes;
-+
-+    const attempts = use ? use.successes + use.failures : 0;
-+    const successRate = attempts > 0 ? use!.successes / attempts : 0;
-+    const isNew = candidate.isNew === true || (candidate.live === true && !use);
++    const availability = modelAvailability(use, {
++      now,
++      windowDays,
++      failureWindowMinutes: options.failureWindowMinutes,
++      isNew: candidate.isNew === true || (candidate.live === true && !use),
++    });
++    const recent = availability.recent;
++    const exhausted = availability.status === "exhausted";
++    const successRate = availability.successRatePct / 100;
++    const isNew = availability.isNew;
 +    const family = familyKey(candidate.modelId);
 +    const alignedNew = isNew && !exhausted && !!topRecent && !!family && family === topRecent.family;
 +    const usageScore = recent
 +      ? 100 *
-+        (0.55 * (1 - ageDays / windowDays) +
++        (0.55 * (1 - Math.max(0, (now - (time(use?.lastUsedAt) ?? now)) / DAY_MS) / windowDays) +
 +          0.3 * (Math.log1p(use!.runs) / Math.log1p(Math.max(1, maxRuns))) +
 +          0.15 * successRate)
 +      : 0;
@@ -4082,16 +4994,17 @@ index 0000000000..732e589253
 +      ...candidate,
 +      reason: alignedNew ? "new-aligned" : recent ? "recent" : "available",
 +      score: Math.round(score * 10) / 10,
-+      recentRuns: use?.runs ?? 0,
-+      successRatePct: Math.round(successRate * 1000) / 10,
-+      lastUsedAt: recent ? (use?.lastUsedAt ?? null) : null,
-+      status: exhausted ? "exhausted" : isNew ? "new" : recent ? "available" : "unknown",
++      recentRuns: availability.recentRuns,
++      successRatePct: availability.successRatePct,
++      lastUsedAt: availability.lastUsedAt,
++      status: availability.status,
 +      isNew,
 +      recommended: alignedNew || candidate.recommended === true,
 +      recommendedFrom: alignedNew ? topRecent?.label ?? null : null,
 +      recommendedReason: alignedNew
 +        ? `New model aligned with ${topRecent?.label ?? "your recent model"}`
 +        : null,
++      exhaustedReason: availability.exhaustedReason ?? null,
 +    });
 +  }
 +

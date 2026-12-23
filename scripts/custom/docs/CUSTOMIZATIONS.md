@@ -1,6 +1,6 @@
 ﻿# TBA Customizations — OmniRoute & G-Bot
 
-Last updated: 2026-12-23
+Last updated: 2026-12-22
 
 This file is the standing inventory of local customizations that must survive
 upstream upgrades. Daily rebase/deploy work should re-apply every item here
@@ -20,6 +20,60 @@ nothing unverified is shipped.
 - Preserve local ModelSelectModal / SSE chat handler / chatHelpers behavior when
   non-conflicting; document any dropped hunks in the daily changelog.
 
+### Local emergency fallback (Ollama)
+- **Why:** when every remote tier (including the global fallback) fails, serve
+  the request from a local Ollama model instead of returning an error.
+- **What:** `src/sse/handlers/chat.ts` `handleAdmittedChat` calls
+  `ensureLocalModelServer()` (starts Ollama on demand) and re-dispatches through
+  `handleSingleModelChat` with `emergencyFallbackTried: true`; provider row
+  `ollama-local` / "Local Fallback (Ollama)".
+- **2026-12-15 fix:** the fallback guard referenced `runtimeOptions`, which is
+  only in scope inside `handleSingleModelChat`, so every exhausted request logged
+  `ReferenceError: runtimeOptions is not defined` and skipped the fallback. The
+  redundant guard was removed (recursion is already blocked by
+  `emergencyFallbackTried`). `next.config.mjs` has
+  `typescript.ignoreBuildErrors: true`, so the build shipped it unnoticed — check
+  `omniroute-svc-err.log` for `ReferenceError` after upgrades.
+- **Global fallback (2026-12-15):** `globalFallbackModel` must stay
+  `llama-cpp/qwen4-35b-a3b-obliterated`. It was
+  `ollama-local/huihui_ai/qwen3.5-abliterated:27b`, so any failed utility request
+  (e.g. `ds/deepseek-v4-flash` with no DeepSeek credentials) loaded a 27B Ollama
+  model (~14.8 GB) beside Qwen's 20.4 GB. Qwen prefill fell from ~1.9k to
+  ~190 tok/s and a 17.9k-token G-Bot prompt hit the 95 s stream stall. With the
+  fallback on Qwen, a 17,607-token / 29-tool streaming request through OmniRoute
+  completed in 12.3 s (5.8 s warm) and no Ollama model was loaded. Re-verified
+  2026-12-15: `hermes-workhorse-combo` exhausted, logged `GLOBAL_FALLBACK`, and
+  returned `qwen4-35b-a3b-obliterated` in ~1 s with no Ollama process.
+- **Local emergency tier disabled (2026-12-15):** `OMNIROUTE_LOCAL_FALLBACK=false`
+  in the NSSM service environment (`nssm get OmniRoute AppEnvironmentExtra`) and
+  in both `.env` files. NSSM is authoritative: its env overrides `.env` because
+  dotenv does not replace existing process variables, so editing `.env` alone had
+  no effect. The tier fires on *any* failed combo and auto-spawns Ollama on
+  `127.0.0.1:11434`; with only ~0.5 GB of VRAM free it loaded a 27B model beside
+  Qwen (the 13:26 contention event) and could wait up to 180 s for a model that
+  can never serve G-Bot's 17k prompts inside the 95 s window. The `ollama-local`
+  provider row stays configured for manual use, but OmniRoute no longer starts
+  it. When Qwen is down the watchdog restores it in ~14 s, so a fail-fast error
+  is safer than a competing model. Re-enable only with
+  `OMNIROUTE_LOCAL_FALLBACK=true` in the NSSM env and a fallback model that fits
+  beside Qwen. Live check: an `ollama-local/*` request now logs
+  `Local model not ready (...): local fallback disabled` and starts no process.
+
+### Live deployment paths (standalone)
+
+- The service runs `.build\next\standalone\server.js`, which `chdir`s into that
+  directory. The live `.env` is `.build\next\standalone\.env`; the live DB is
+  `.build\next\standalone\data\storage.sqlite`. The repo-root `.env` and
+  `.build-data\storage.sqlite` are staging copies, not what the running process
+  reads.
+- NSSM `AppEnvironmentExtra` overrides `.env`. Change service-level env with
+  `nssm set OmniRoute AppEnvironmentExtra` (elevated) and restart; `.env` edits
+  alone can be silently ignored.
+- The updater snapshots live data to `.build-data` before a rebuild, then copies
+  it into the new standalone output. A fix applied only to the live DB survives
+  the next build, but a fix applied only to `.build-data` does not affect the
+  running service until that build.
+
 ### Build environment note (Windows)
 - SWC native binding cache must not inherit AppContainer/Users write ACEs under
   the profile tree. Use a private cache such as `C:\OmniRouteBuildCache\swc`
@@ -27,6 +81,48 @@ nothing unverified is shipped.
   `node_modules\@swc\core\swc.win32-x64-msvc.node` exists (copy from
   `@swc/core-win32-x64-msvc` when needed). Production updater uses `npm run build`,
   not full-repo `tsc`.
+
+## Local Qwen router (`qwen4-35b-a3b-obliterated`, `127.0.0.1:9931`)
+
+- **On-demand architecture (2026-12-22):** `gbot-ops\qwen-recovery\qwen-ondemand-proxy.mjs`
+  owns the stable public port `127.0.0.1:9931` (OmniRoute/OpenCode/G-Bot configs
+  stay unchanged). NInfer itself runs on the private port `127.0.0.1:9933` only
+  while needed. Static `GET`/`HEAD` discovery (`/health`, `/models`, `/v1/models`,
+  `/props`, `/__qwen/status`) is answered by the proxy and never wakes the GPU.
+  The first `POST` inference request spawns NInfer (cold load ~13.6-15 s); after
+  `QWEN_IDLE_MS` (default 300000 ms = 5 min) with no active requests the proxy
+  terminates it and frees the VRAM (~24.2 GiB used while loaded, ~400 MiB / ~23.9 GiB
+  free when stopped). NInfer also gets `--unload-idle-seconds` (idle + 60 s) as an
+  orphan safety net. `/__qwen/status` reports engine state/PID/active requests.
+- **Supervisor:** `gbot-ops\qwen-recovery\ensure-qwen.ps1`, launched windowless by
+  `ensure-qwen.vbs` from scheduled task `TBA-Qwen-Router-Watchdog` (every 5 min,
+  `MultipleInstances=IgnoreNew`, 3-minute cap, hidden). It supervises the proxy
+  only: if the proxy is healthy on 9931 it returns without touching 9933 (so a
+  loaded engine is not interrupted); it migrates a legacy always-on `infer-serve.exe`
+  off 9931 and cleans an orphaned engine on 9933 only when (re)starting the proxy.
+  It also keeps the 9932 Ollama-compat shim (`ollama-compat-proxy.mjs`) alive.
+- **Preset** `gbot-ops\qwen-recovery\models.ini`: `max-context = 32768`,
+  `kv-capacity = 32768`, `max-concurrency = 2`, `kv-dtype = int8`,
+  `vision-residency = resident` (this model demands a resident vision tower -
+  `overlay` refuses to load), `load-on-startup = true`. The preset stays
+  `load-on-startup = true` for NInfer itself, but the proxy only launches the
+  process when an inference request arrives.
+- **Why on-demand:** keeps the RTX 3090 free for other work while OmniRoute,
+  OpenCode and G-Bot still see a live local catalog, and the G-Bot computer role
+  uses this vision model on demand without `gemini-3-flash-preview` errors.
+- **Measured effect:** state 937 MiB (was 3.75 GiB), WDDM spill 842 MiB (was
+  ~16 GiB), 16,036-token prefill 8.3 s at ~1.93k tok/s (was ~100 s / ~175 tok/s),
+  startup load 13.6-13.8 s cold (was 45.4 s). A 17k-token G-Bot prompt now
+  finishes well inside OmniRoute's 95 s content-stall window. Verified 2026-12-22:
+  static endpoints do not spawn NInfer; first inference cold-starts it; idle
+  timeout logs `stopping engine (idle for 300s, pid ...)` and frees VRAM; a G-Bot
+  computer-mode run served screenshot-bearing requests through OmniRoute/llama-cpp
+  Qwen4 with no `gemini-3-flash-preview`/`model_not_found` error.
+- **Logs:** proxy lifecycle `C:\Users\TBA\.omniroute\logs\qwen-9931.err`; NInfer
+  request/engine log `C:\Users\TBA\.omniroute\logs\qwen-engine-9933.err`.
+- **Port ownership:** only the Qwen router may bind 9931 (now the proxy) and only
+  the proxy owns private engine port 9933; 9932 is the Ollama-compat shim. Leave
+  `Inkling llama-server autostart` Disabled (it also targets 9931).
 
 ## G-Bot / Rakazo customizations (`ops/custom-rebase-*` worktrees)
 
@@ -54,6 +150,41 @@ nothing unverified is shipped.
   remains for webhook secret reveal.
 - **Why:** credentials are bot-use secrets; UI/API must not expose plaintext back.
 
+### Computer page-browser helper image (2026-12-22)
+- **Symptom:** G-Bot computer tasks / supervisor `POST /computers/:id/browser`
+  returned `Page browser unavailable or interrupted` and `purchase_check`
+  failed with `purchase_page_unreadable`; supervisor logs also showed
+  `env: 'gbot-focus-or-launch': No such file or directory`.
+- **Root cause:** `C:\Users\TBA\rakazo\.env` selected
+  `GBOT_COMPUTER_IMAGE=ghcr.io/elie222/rakazo/computer` +
+  `GBOT_COMPUTER_IMAGE_TAG=edge`. The `edge` image (built 2026-11-13) lacks
+  `/usr/local/bin/gbot-page-browser`, `/usr/local/bin/gbot-focus-or-launch`, and
+  `/usr/local/lib/gbot/session_hydrate.py`, which the supervisor expects in every
+  computer container.
+- **Fix:** rebuilt `gbot/computer:local` (base image plus all current
+  `infra\sandboxes\computer` helper/runtime files; helper is 155,359 bytes,
+  SHA256 `e27bb92715b4e8591983ed96d225145a1a3c2ac70fdcc3225dea8c924606fc5e`,
+  matching the worktree source; `session_hydrate.py`, `page_secrets.py`, and
+  `agent-browser 0.41.0` present). Switched `.env` to
+  `GBOT_COMPUTER_IMAGE=gbot/computer` / `GBOT_COMPUTER_IMAGE_TAG=local` (backup
+  `.env.bak-20261222-computer-image`) and recreated `rakazo-supervisor-1`;
+  `/health` reports `{"ok":true,"image":"gbot/computer:local"}`.
+  Note: a full `docker build` of the computer Dockerfile was cancelled after
+  slow apt mirrors exceeded 15 minutes; the verified image was produced by an
+  overlay build copying the current helper/runtime files onto the prior local
+  base, so no Chrome/apt layers changed.
+- **Verified:** fresh container
+  `gbot-bot-cmxz7tvyzgf5xsm009shwng6r` runs `gbot/computer:local`; supervisor
+  `/computers/<containerId>/browser` `navigate`/`snapshot` to
+  `https://example.com` returned `ok:true`, title `Example Domain`; `purchase_check`
+  returned `ok:true` with `site:"example.com"`, `purchase:null`; no page-browser
+  or focus helper errors. Full G-Bot run `cmxzbi0s0004u06o7eoypitw9` then used
+  `Browser navigate` + `Browser snapshot` on the fresh container and answered
+  with the exact H1 `Example Domain` and first body sentence; worker/API logs had
+  no `Page browser unavailable`, `purchase_page_unreadable`, or focus-helper
+  errors. Pre-existing running containers (e.g. team desktop) keep the old image
+  until recreated/booted.
+
 ### Pending / requested
 - **Vision bridge:** when the selected chat model lacks image capability, use a
   small local vision model (Inkling) to interpret attachments; show a purple/blue
@@ -61,6 +192,41 @@ nothing unverified is shipped.
 - Daily customization rebase + live deploy + changelog report in Dev chat.
 - OpenCode/local-model backup path that does **not** depend on OmniRoute during
   self-upgrades; shut sessions down when finished.
+
+### Native app origin schemes: gbot:// and rakazo:// (2026-12-22)
+- The installed Rakazo Android app sends `Origin: rakazo://` (newer GBot builds send `gbot://`). Sign-in failed with `Invalid origin: rakazo://` / `INVALID_ORIGIN`.
+- `packages/auth/src/index.ts`: `APP_SCHEME_ORIGINS = ["gbot://", "rakazo://"]`, both spread into Better Auth `trustedOrigins`; `buildTrustedOrigins` filters both from listed origins. `EXACT_SCHEME_ORIGIN` (`gbot-exact://`) stays separate.
+- `apps/api/src/auth/trusted-origins.ts`: `isAppSchemeOrigin`, production/dev `mobileAuthOrigins` include both, `isTrustedOrigin` accepts both.
+- `apps/api/src/http/rpc-route.ts`: native bearer RPC requests accept either app-scheme origin.
+- `apps/api/src/app.ts`: CORS returns `env.webOrigin` for app-scheme origins (valid HTTP(S) `Access-Control-Allow-Origin`) and `isTrustedOrigin` gates trust.
+- Tests: `apps/api/src/auth/auth-origins.test.ts`, `apps/api/src/http/rpc-route.test.ts`, `packages/auth/src/index.test.ts` (50 tests passed on 2026-12-22).
+- Live verification: POST `/api/auth/sign-in/email` with `Origin: rakazo://` and `Origin: gbot://` returns `INVALID_EMAIL_OR_PASSWORD` for a probe (not `Invalid origin`), with `Access-Control-Allow-Origin: https://gbot.backus.agency` and no new `INVALID_ORIGIN` security event.
+- Canonical public host from container env is `https://gbot.backus.agency`; `gbot.bacus.agency` did not resolve in DNS (2026-12-22).
+
+### Hailey account separation and model providers (2026-12-22)
+- Hailey Belanger (`haileybelanger21@gmail.com`, user `Lh164jmFHfMnB4TG2aR0ICtCikNdDly0`) is fully separate from the owner (`RojbwlTxuwB2W53Vj5rn2tE3BsYnC6Fw`). Removed her from the owner org/space (`df8d6e089d7151d6d1a7307342d1c272` / `Paulie`); owner remains sole member with 30 bots. Bootstrapped her own workspace org/space `fa9f593b01df89c993687dd4693ae455` (`Personal`, slug `user-Lh164jmFHfMn`) with her own bot `Chief`, computer, thread, memory and settings. Do not re-add her to the owner's org.
+- Copied the owner's 7 model connections/secrets into Hailey's account as her own rows: secrets decrypted with `EncryptedSecretStore.load(ciphertext, recordId)`, re-sealed under fresh record IDs (`put`), stored with `userId=Hailey`, `spaceId=null`, `organizationId=null`, `kind="model"`, `modelDisplay` regenerated from new ciphertext. Copied 5 `user_model_preferences` and 13 `user_model_role_choices` with credential ID mapping (NULLs preserved). Her `main` position 0 is Qwen4 (`llama-cpp/qwen4-35b-a3b-obliterated`) via her mapped OmniRoute credential; all owner provider models are available.
+- Script: `gbot-ops\hailey-models-20261222\copy-hailey-models.ts` (idempotent by provider+label; run in `rakazo-api-1` from `/app/apps/api` with `node --import tsx`).
+- Upgrade rule: credentials stay personal to each account; re-encrypt/copy secrets instead of sharing an organization. Never log plaintext keys or re-expose vault values.
+
+### Live deployment record (2026-12-22)
+- Built `gbot-app:fix-20261222` from `C:\Users\TBA\gbot-ops\rakazo-fix-20261222` (commit `8686920407` on top of `b9fb33d181`); pre-deploy DB dump verified at `C:\Users\TBA\gbot-backups\rakazo-pre-deploy-20261222-204651.dump`.
+- Migrate exit 0; recreated `rakazo-api-1`, `rakazo-web-1`, `rakazo-worker-1` on `gbot-app:fix-20261222`; supervisor unchanged `rakazo-supervisor:a5dc969b830e`. Updated `C:\Users\TBA\rakazo\.env` `GBOT_IMAGE_TAG=fix-20261222` and `gbot-ops\last-good.json` appImage.
+- Verified local `/health` 200, public `https://gbot.backus.agency` 200, `Origin: rakazo://` sign-in origin accepted, Hailey isolation intact, owner credentials/preferences/roles unchanged.
+- Regenerated `scripts/custom/patches/gbot-custom.patch` in `Projects\rakazo` from `dcaacf3727..8686920407` = 74 files, 2629 insertions, 170 deletions.
+
+## Scheduled tasks (windowless)
+
+- `G-Bot OmniRoute Update` and `G-Bot Upstream Sync` run with
+  `-WindowStyle Hidden` (set 2026-12-15 from inside the elevated update task).
+- `TBA-Qwen-Router-Watchdog` stays hidden via `wscript //B` + `-WindowStyle Hidden`.
+
+## OmniRoute fork pushes
+
+- The persistent `GITHUB_TOKEN` PAT cannot write repository contents to
+  `pmb2/OmniRoute` (403), but the gh OAuth keyring token can. Use
+  `gbot-ops\push-omniroute.ps1` for one-shot pushes. Commit `0515108158` is
+  published on `fork/local/main-v3.8.54`.
 
 ## Daily operating rules
 1. Verify canonical upstream + production targets before integrating.
@@ -94,22 +260,6 @@ G-Bot’s chat model picker.
 - Daily job: rebase customizations, deploy through production paths, verify live
   revisions/health, publish changelog in Dev chat, commit/push docs & patches.
 
-### Native app origin schemes: gbot:// and rakazo:// (2026-12-22)
-- The installed Rakazo Android app sends `Origin: rakazo://` (newer GBot builds send `gbot://`). Sign-in from the app failed with `Invalid origin: rakazo://` / `INVALID_ORIGIN` because only `gbot://` was trusted.
-- `packages/auth/src/index.ts`: `APP_SCHEME_ORIGINS = ["gbot://", "rakazo://"]`; both are spread into Better Auth `trustedOrigins`; `buildTrustedOrigins` filters both out of listed origins before the app-scheme entries are added. `EXACT_SCHEME_ORIGIN` (`gbot-exact://`) stays separate.
-- `apps/api/src/auth/trusted-origins.ts`: `isAppSchemeOrigin` accepts either scheme; production `mobileAuthOrigins` returns `["gbot://", "rakazo://"]` (dev also includes both plus Expo/loopback origins); `isTrustedOrigin` accepts both.
-- `apps/api/src/http/rpc-route.ts`: native bearer RPC requests accept `Origin` `gbot://` or `rakazo://` through `isAppSchemeOrigin`.
-- `apps/api/src/app.ts`: CORS returns `env.webOrigin` for app-scheme origins because `Access-Control-Allow-Origin` must be an HTTP(S) origin; `isTrustedOrigin` remains the trust gate.
-- Tests: `apps/api/src/auth/auth-origins.test.ts`, `apps/api/src/http/rpc-route.test.ts`, `packages/auth/src/index.test.ts`.
-- Upgrade rule: keep **both** `gbot://` and `rakazo://` trusted in Better Auth, RPC native-device detection, and CORS. Mobile MCP OAuth callback stays `rakazo://mcp-oauth` as documented above.
-
-### Hailey account separation and model providers (2026-12-22)
-- Hailey Belanger (`haileybelanger21@gmail.com`, user `Lh164jmFHfMnB4TG2aR0ICtCikNdDly0`) is a completely separate account with her own personal workspace (`Personal`, org/space `fa9f593b01df89c993687dd4693ae455`, slug `user-Lh164jmFHfMn`), her own bot/computer/thread data, and **no** membership in the owner's org/space (`df8d6e089d7151d6d1a7307342d1c272`, `Paulie`). Do not re-add her to the owner's organization; the owner keeps the 30 existing bots and she keeps her own `Chief` bot.
-- Provider/model access is per-account, not via organization sharing. Copied the owner's 7 model connections and encrypted model secrets into Hailey's own account with fresh secret record IDs: owner secrets are decrypted with `EncryptedSecretStore.load(ciphertext, recordId)`, re-sealed with `put(plaintext, context, { recordId })`, stored as `secrets` rows with `userId=Hailey`, `spaceId=null`, `organizationId=null`, `kind="model"`, and `modelDisplay` regenerated from the new ciphertext. Copied 5 `user_model_preferences` and 13 `user_model_role_choices` with credential IDs remapped and NULL credential IDs preserved.
-- Hailey's `main` role position 0 is local Qwen4 (`llama-cpp/qwen4-35b-a3b-obliterated`) using her mapped OmniRoute Gateway credential; the rest of the `main`, `approval`, and `computer` role choices follow the owner's order and expose all owner provider models.
-- Reusable idempotent copy script: `C:\Users\TBA\gbot-ops\hailey-models-20261222\copy-hailey-models.ts` (run inside `rakazo-api-1` from `/app/apps/api` with `node --import tsx`; matches existing Hailey connections by provider+label and reuses them on rerun).
-- Upgrade/ops rule: never log plaintext keys or re-expose vault secrets; if owner providers change, re-run the copy script or otherwise re-encrypt secrets for Hailey's user instead of adding her to the owner's organization.
-
 ## 2026-12-04 integration notes
 - OmniRoute worktree: `C:\Users\TBA\gbot-ops\omni-integration-20261204`
   branch `dev/integrate-20261204` (pushed to `pmb2`).
@@ -140,11 +290,6 @@ G-Bot’s chat model picker.
   runtime. A string literal absolute path can make Turbopack panic during
   `next build` while resolving module paths.
 
-### MCP OAuth mobile return scheme (2026-12-19)
-- Mobile-started MCP sign-ins return to `rakazo://mcp-oauth` (the stock Rakazo app only registers that scheme); desktop keeps `gbot://mcp-oauth`. Patch files: `packages/contracts/src/integrations/mcp-oauth-return.ts` (+ its test), `apps/mobile/app.json` (`scheme: ["gbot", "rakazo"]`), and two mobile test literals.
-- Why: rebranding rewrote the mobile callback to `gbot://`, so the stock app never received the code and the callback page never called `mcp.oauth.complete` (zero completions in 72h logs, Dec 19).
-- Upgrade rule: if upstream changes `MOBILE_MCP_OAUTH_CALLBACK_URL` or `appReturns`, keep mobile on `rakazo://mcp-oauth` and desktop on `gbot://mcp-oauth`.
-
 ### 2026-12-23 upstream-sync regression: `shareConversationContext` validation and deferred custom patch (fixed)
 - **Incident:** the 04:24 local scheduled sync deployed `gbot-app:770627879fc8` (degraded: 4 custom files deferred). Afterward every `spaces/list` RPC returned 500 `Output validation failed: current.bots.0.shareConversationContext: expected boolean, received undefined` for both the owner and Hailey. Owner clients had failed since 09:24 UTC; adding Hailey as an additional signed-in account on Android at 12:45 UTC simply exercised the same broken endpoint. This was not an account-link/org-sharing issue.
 - **Root cause:** `packages/contracts/src/bots/bot.ts` requires `shareConversationContext: z.boolean().nullable()`, but the failed `packages/db/src/bots/bot-repository.ts` patch hunk left the field out of `mapBot()` and `listSpaceBotsForSpaces()` (and `createBot` input). The same sync also deferred `apps/api/src/app.ts` (losing app-scheme CORS), `chat-model-picker.tsx`, and `message-view.tsx`. Upstream `770627879f` moved CORS into `createApiCors()` in `apps/api/src/auth/trusted-origins.ts`, so the old app.ts hunk is obsolete.
@@ -153,3 +298,23 @@ G-Bot’s chat model picker.
 - **Deploy guard:** `scripts/custom/upstream-sync.ps1` (and live `C:\Users\TBA\gbot-ops\upstream-sync.ps1`) now calls `Hold` when `$skipped.Count -gt 0` after patch application, before DB backup/build/deploy: "custom patch: N files deferred (...); refusing to deploy a mixed build". Dry-run still reports deferred files. Future upstream syncs must rebase the custom commit and regenerate the patch instead of shipping partial customizations.
 - **Live deploy (2026-12-23):** built `gbot-app:fix-20261223` from `e9e64522af`; verified pre-deploy dump `rakazo-pre-deploy-20261223-092117.dump`; migrate exit 0 (no pending migrations; 493 migrations found); updated `.env` `GBOT_IMAGE_TAG=fix-20261223`; recreated `rakazo-api-1`, `rakazo-web-1`, `rakazo-worker-1`; supervisor unchanged `rakazo-supervisor:770627879fc8`; updated `last-good.json` and sync status (`applied: 74`, `deferred: []`).
 - **Verification:** 10 test files / 136 tests passed inside `gbot-test:20261223c` (`auth-origins`, `rpc-route`, `auth/index`, `chat-model-picker`, `bot-repository`, `space-roster`, model suggestions API/core, admin commands, MCP OAuth return); local and public `/health` 200; live authenticated `POST /rpc/spaces/list` http=200 for Hailey session `xnZSSkxlVkR34rG0muqDrCybWlLV3EGc` (`Personal`, 1 bot `Chief`, `shareConversationContext: null`) and Owner session (`Paulie`, 30 bots); no `spaces/list` or 5xx errors in API logs after deploy; `Origin: rakazo://` and `Origin: gbot://` sign-in probes return 401 credential validation with `Access-Control-Allow-Origin: https://gbot.backus.agency`; no `auth.invalid_origin` events; owner/Hailey org and space isolation unchanged. Hailey keeps her own providers/Qwen4 default and the owner can view her bots via the app's additional-account session without organization sharing.
+
+### 2026-12-23 live model catalog, availability and picker refresh (G-Bot + OmniRoute)
+- **Symptoms:** G-Bot model selectors only showed the stale `enabledModelIds` subsets saved on OpenAI-compatible connections (OmniRoute Gateway 60 of ~2000 live models; OpenRouter Free 13; CLIProxy 29; YunWu 13; Ollama 6). Live catalog entries all carried `credentialIds: []`, so no model beyond an enabled list was usable; catalog entries had no run-based availability metadata, so exhausted models were not greyed out in the chat/composer/role/mobile pickers, and only the bot panel loaded the Suggested list.
+- **Root causes:** `providerLiveListsModel()` rejected `openai-compatible` because `catalogProviderProbeBaseUrl(provider)` is null; `connectedModelChoices()`/`connectedBackupOptions()` only expanded a compatible connection's saved enabled list; `validateSelectedModelChoice()` only accepted compatible ids in the enabled list or a saved preference; `ProviderCatalogCache` was configured at 15m; `providerLiveCatalogsForSpace()` only probed auth-referenced compatible secrets and left all live ids unattributed; `models/list` and `models/forRole` had no runtime status; pickers only greyed/disabled exhausted rows via the bot-panel suggestions prop.
+- **G-Bot server fix:**
+  - `packages/adapters/src/runtime/pi/models/pi-live-catalog.ts`: compatible live probe now works through `readSecretCatalog`; cache TTL 5 minutes (failure 60s); `providerLiveCatalogsForSpace()` probes every configured OpenAI-compatible connection (not just preference-referenced secrets) and attributes each live model id to the secret/connection that listed it; saved account selections no longer count as proof that a particular compatible connection lists a model (`providerLiveListsModel`).
+  - `packages/adapters/src/models/model-selection.ts`: compatible model validation accepts ids the chosen connection's live catalog lists (in addition to saved preference/enabled list).
+  - `packages/contracts/...`: `ModelCatalogEntrySchema` carries optional `status` (`available|exhausted|new|unknown`), `exhaustedReason`, `isNew`, `lastUsedAt`; suggestion schema carries `exhaustedReason`. `connectedBackupOptions()` unions each compatible connection's enabled ids with live catalog entries it serves (respecting `credentialIds`).
+  - `packages/core/src/models/model-providers.ts`: `connectedModelChoices()` unions enabled ids with live catalog entries for compatible connections, carries availability fields onto choices, and puts exhausted models last in grouped sections.
+  - `packages/core/src/models/model-suggestions.ts`: shared `modelAvailability()` helper; same exhaustion thresholds as suggestions (`>=2` failed runs, last failure within 60 minutes, failures > successes), plus human-readable `exhaustedReason`.
+  - `apps/api/src/models/model-suggestions.ts`: `withModelAvailability()` annotates `models/list` and `models/forRole` entries from the member's recent runs; a history read failure leaves the catalog unannotated rather than failing the list.
+- **G-Bot UI fix:**
+  - Web `ChatModelPicker` and `RoleModelPicker`: exhausted rows from catalog status are disabled, line-through/dimmed, and badged; working/recommended/new models sort first; exhausted rows last. Chat picker only badges `New` from curated suggestions (not every unused live model).
+  - Composer picker loads `models/suggested` like the bot panel and polls catalog/credentials/suggestions every 20-30s; model role catalog stale time reduced to 30s; mobile `chat-model` polls 20-30s (bot model already did).
+  - Mobile `ModelPickerList` dims and disables exhausted rows with accessible labels; mobile role picker carries catalog availability fields into its choices.
+- **OmniRoute fix:** `src/lib/db/usageAnalytics.ts` adds `getRecentModelOutcomeRows()` (raw `usage_history` successes/failures over 60 minutes); `src/lib/models/modelAudit.ts` marks a model `exhausted` with `exhaustedReason` when it has `>=2` recent failures and more failures than successes, so `/api/models/ranked` and `/api/models/suggested` detect model-level working state without probing every model. Existing 15-minute model sync (`MODEL_SYNC_INTERVAL_HOURS=0.25`) and 5-minute credential health (`CREDENTIAL_HEALTH_CHECK_INTERVAL=300000`) schedules remain enabled; `/v1/models` is cached no-store/60s. Deployed as local branch commit `402f40568b` (merged origin release/v3.8.56); live service health 200.
+- **Qwen local recovery:** scheduled task `TBA-Qwen-Router-Watchdog` was disabled and `127.0.0.1:9931` was down (OmniRoute `llama-cpp` 502). Re-enabled and started the watchdog; proxy health `ok`; qwen4 is live again and G-Bot attributes `llama-cpp/qwen4-35b-a3b-obliterated` to the OmniRoute Gateway credential.
+- **Tests:** 11 test files / 371 tests passed in the container harness (`model-suggestions` core/API, `model-providers`, `model-backups`, `models-backups`, `router-model-catalog`, `chat-model-picker`, `composer-model-picker`, `list-search`, `model-selection`, `pi-live-catalog`).
+- **Deploy:** pre-deploy verified dumps `rakazo-pre-deploy-20261223-110137.dump` and `rakazo-pre-deploy-20261223-110718.dump`; built and deployed `gbot-app:models2-20261223` from commit `f8217a8d3a45c808e10d2a3a945e57a72b5d6d15` (first candidate `models-20261223` from `dc9f86b28c` superseded by the credential-attribution fix); migrate exit 0 (493 migrations, no pending); recreated api/web/worker, kept supervisor `rakazo-supervisor:770627879fc8`; updated `last-good.json` and `upstream-sync-status.json` (`current`, `applied: 74`, `deferred: []`).
+- **Live verification:** `models/list` and `models/forRole` return 200 for Hailey and Owner: 4034 catalog entries, 2423 live OpenAI-compatible entries, all 2423 attributed to serving credentials across all 5 compatible connections (top serving counts 1974 Gateway, 379 CLIProxy, 47 YunWu, 13 Ollama, 11 OpenRouter Free; shared models may count under more than one), including Qwen4 on `cmxzgyuw1zmrbb2cq4fb2cny0` (Hailey) / `cmwfcji7w000607od73d5ndtt` (Owner) with status `available`. Each still has 7 own credentials; `spaces/list` 200 (`Personal` / `Paulie`, 30 bots); no org/account sharing introduced. Catalog statuses are populated (`new`/`available`/`unknown`); no run failed in the last 60 minutes after Qwen recovery, so none are `exhausted` right now. Patch regenerated from `02def30499..f8217a8d3a` = **86 files, 3255 insertions, 218 deletions**.
