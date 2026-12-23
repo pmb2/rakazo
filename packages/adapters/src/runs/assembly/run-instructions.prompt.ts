@@ -276,6 +276,11 @@ function secretGuidance(disabled?: ReadonlySet<string>): string[] {
     clauses.push(
       "For a sign-in code, use browser_act fill_code with secret if list_secrets shows the login's authenticatorCode. If the site sent it to an inbox you can read, yours or the user's connected email, read it there and type it; otherwise use request_secret oneTimeCode and fill_code.",
     );
+    if (builtinOffered(disabled, "list_secrets")) {
+      clauses.push(
+        "On sign-in pages that offer Google sign-in (Continue with Google, Sign in with Google, or the Google logo), prefer it whenever the browser is already signed into Google or list_secrets shows a login saved for https://accounts.google.com: click the Google option, fill the Google login with browser_act fill_secret fields username and password, and finish the account chooser or consent; if no Google login is saved, offer once to save one with request_secret. Do not ask for a site password when Google sign-in can work. If Google needs a passkey, CAPTCHA or a code you cannot get, use the saved authenticatorCode or request_takeover; never ask for a Google password in chat.",
+      );
+    }
   }
   if (builtinOffered(disabled, "generate_secret")) {
     clauses.push(

@@ -114,6 +114,25 @@ A login can also keep an **Authenticator key**, a base32 secret or an `otpauth:/
 
 Logins saved before fields existed read as a visible Username and a hidden Password, and fill exactly as before.
 
+### Google sign-in
+
+Save a Google account once to let bots use "Continue with Google" or "Sign in with Google" on sites
+that offer it, instead of asking for a site password or creating a new one. In
+**Settings → Vault**, choose **New → Login**, set the site to `https://accounts.google.com`, enter
+the account's email and password (and an **Authenticator key** if the account uses one), and save.
+You can also ask any bot to connect or save your Google login; it shows the same protected card.
+Never send a Google password in chat.
+
+When a sign-in page offers Google sign-in, a bot checks `list_secrets` for a login saved for
+`https://accounts.google.com` (or notices the browser is already signed into Google), chooses the
+Google option, fills the saved Google login on Google's page with `browser_act` `fill_secret`
+fields `username` and `password`, chooses the matching account, finishes consent, and returns to
+the site. If Google asks for a passkey, CAPTCHA, or a code the bot cannot read, it uses the saved
+authenticator code or `oneTimeCode` when available, otherwise `request_takeover`. A Google login
+fills only on `https://accounts.google.com`; it is never typed into another site. If no Google
+login is saved, the bot offers once to save one and falls back to the site's own saved login or
+`request_secret`. The built-in **Google Sign-In** skill covers the same steps.
+
 ## Payment cards
 
 A bot asks for a card with `request_secret` and auth `{ "type": "card" }`, with no origin. The card asks for the number, expiry, security code, name on card and, optionally, a saved contact whose address bills it. The whole card is encrypted like any other value. `list_secrets` shows the bot only its brand, last four digits, expiry, name and billing contact, never the number or security code.

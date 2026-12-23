@@ -23,6 +23,13 @@ describe("GBot skill", () => {
     }
   });
 
+  it("ships the Google Sign-In skill", () => {
+    const skill = BUILTIN_AGENT_SKILLS.find((s) => s.name === "Google Sign-In")!;
+    expect(skill.description).toContain("Google");
+    expect(skill.content).toContain("https://accounts.google.com");
+    expect(skill.content).toContain("Continue with Google");
+  });
+
   it("links the release notes the site serves from the repository's changelog", () => {
     expect(GBOT_DOCS_URLS).toContain(CHANGELOG_URL);
     // The route must serve the repository's own changelog, not a copy of it.
