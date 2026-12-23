@@ -482,6 +482,14 @@ export const CompatibleEndpointPresetSchema = z.object({
 });
 export type CompatibleEndpointPreset = z.infer<typeof CompatibleEndpointPresetSchema>;
 
+export const ModelAvailabilityStatusSchema = z.enum([
+  "available",
+  "exhausted",
+  "new",
+  "unknown",
+]);
+export type ModelAvailabilityStatus = z.infer<typeof ModelAvailabilityStatusSchema>;
+
 export const ModelCatalogEntrySchema = z.object({
   /** Omitted by older servers and ordinary chat connections. */
   protocol: z.enum(["chat", "decisions"]).optional(),
@@ -542,6 +550,11 @@ export const ModelCatalogEntrySchema = z.object({
   endpointPresets: z.array(CompatibleEndpointPresetSchema).optional(),
   /** Listed by the provider's live models list but not in the bundled catalog. */
   live: z.literal(true).optional(),
+  /** Runtime availability from the member's recent runs; omitted by older servers. */
+  status: ModelAvailabilityStatusSchema.optional(),
+  exhaustedReason: z.string().optional(),
+  isNew: z.boolean().optional(),
+  lastUsedAt: z.string().nullable().optional(),
 });
 export type ModelCatalogEntry = z.infer<typeof ModelCatalogEntrySchema>;
 
@@ -558,11 +571,12 @@ export const ModelSuggestionSchema = z.object({
   recentRuns: z.number().int().min(0),
   successRatePct: z.number().min(0).max(100),
   lastUsedAt: z.string().nullable(),
-  status: z.enum(["available", "exhausted", "new", "unknown"]).optional(),
+  status: ModelAvailabilityStatusSchema.optional(),
   isNew: z.boolean().optional(),
   recommended: z.boolean().optional(),
   recommendedFrom: z.string().nullable().optional(),
   recommendedReason: z.string().nullable().optional(),
+  exhaustedReason: z.string().nullable().optional(),
 });
 export type ModelSuggestion = z.infer<typeof ModelSuggestionSchema>;
 

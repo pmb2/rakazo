@@ -299,6 +299,28 @@ describe("ChatModelPicker", () => {
     expect(options().map((option) => option.textContent)).toEqual(["Model 7"]);
   });
 
+  it("greys out and disables exhausted models from catalog status without suggestions", async () => {
+    const list = choices(2).map((choice, index) =>
+      index === 1
+        ? {
+            ...choice,
+            status: "exhausted" as const,
+            exhaustedReason: "Recent runs failed (3 failed, 0 completed)",
+          }
+        : choice,
+    );
+    render(list, "");
+    act(() => container.querySelector<HTMLButtonElement>("button#model")!.click());
+    const exhausted = options().find((option) =>
+      option.getAttribute("aria-label")?.startsWith("Model 1 ("),
+    )!;
+    expect(exhausted.getAttribute("data-disabled")).toBe("true");
+    expect(exhausted.textContent).toContain("Exhausted");
+    expect(exhausted.querySelector("span")?.className).toContain("line-through");
+    act(() => (exhausted as HTMLElement).click());
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it("lets the popup flip vertically without switching axes", () => {
     render(choices(11), "");
     act(() => container.querySelector<HTMLButtonElement>("button#model")!.click());

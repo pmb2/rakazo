@@ -50,8 +50,18 @@ export function ComposerModelPicker({
 }) {
   const { t } = useLingui();
   const queries = useSpaceQueries();
-  const credentials = useQuery(queries.models.credentials.queryOptions()).data;
-  const catalog = useQuery(queries.models.list.queryOptions()).data;
+  const credentials = useQuery({
+    ...queries.models.credentials.queryOptions(),
+    refetchInterval: 30_000,
+  }).data;
+  const catalog = useQuery({
+    ...queries.models.list.queryOptions(),
+    refetchInterval: 20_000,
+  }).data;
+  const suggestions = useQuery({
+    ...queries.models.suggested.queryOptions(),
+    refetchInterval: 30_000,
+  }).data?.suggestions;
   const me = useQuery(queries.me.queryOptions()).data;
   // A model the Space locks is not the chat's to change.
   const locked = Boolean(useMemberLimits().model);
@@ -142,6 +152,7 @@ export function ComposerModelPicker({
       compact
       choices={choices}
       value={shownKey}
+      suggestions={suggestions}
       // The button names the model alone; the list keeps each row's full name.
       selectedLabel={selectedName}
       mark={selectedMark}

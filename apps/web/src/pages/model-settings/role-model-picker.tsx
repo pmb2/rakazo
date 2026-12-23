@@ -108,21 +108,26 @@ export function RoleModelPicker({
     const grouped = new Map<string, RoleModelOption[]>();
     for (const row of visible) {
       if (!row.option) continue;
-      const option = row.option as RoleModelOption & { status?: string; isNew?: boolean; live?: boolean };
+      const option: RoleModelOption = row.option;
       if (option.placeholder) continue;
       const name = option.providerName ?? option.provider;
       grouped.set(name, [...(grouped.get(name) ?? []), option]);
     }
-    const rank = (o: any) => {
-      const status = o.status;
-      const exhausted = status === "exhausted";
-      const recommended = o.recommended === true;
-      const isNew = o.isNew === true || o.live === true;
-      return exhausted ? 3 : recommended ? 0 : isNew ? 1 : 2;
+    // Working models first, newest within each tier; exhausted models stay listed,
+    // greyed out at the end so a failure never hides a provider's newest models.
+    const rank = (option: RoleModelOption) => {
+      if (option.status === "exhausted") return 3;
+      if (option.recommended === true) return 0;
+      if (option.isNew === true) return 1;
+      return 2;
     };
     return [...grouped].map(([name, entries]) => [
       name,
-      [...newestModelsFirst(entries)].sort((a: any, b: any) => rank(a) - rank(b) || Number(Boolean(b.recommended)) - Number(Boolean(a.recommended))),
+      [...newestModelsFirst(entries)].sort(
+        (a, b) =>
+          rank(a) - rank(b) ||
+          Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)),
+      ),
     ] as const);
   }, [visible]);
   const needle = query.trim();
@@ -246,10 +251,15 @@ export function RoleModelPicker({
             ) : null}
             {groups.map(([name, entries]) => (
               <CommandGroup key={name} heading={name}>
-                {entries.map((option: any) => {
+                {entries.map((option) => {
                   const exhausted = option.status === "exhausted";
-                  const isNew = option.isNew === true || option.live === true;
-                  const badge = exhausted ? t`Exhausted` : option.recommended ? t`Recommended` : isNew ? t`New` : null;
+                  const badge = exhausted
+                    ? t`Exhausted`
+                    : option.recommended
+                      ? t`Recommended`
+                      : option.isNew
+                        ? t`New`
+                        : null;
                   return (
                   <CommandItem
                     key={optionValue(option)}
@@ -263,7 +273,12 @@ export function RoleModelPicker({
                       close();
                     }}
                   >
-                    <span className={`min-w-0 wrap-anywhere ${exhausted ? "text-muted-foreground line-through opacity-60" : ""}`}>{option.label}</span>
+                    <span
+                      title={exhausted ? option.exhaustedReason : undefined}
+                      className={`min-w-0 wrap-anywhere ${exhausted ? "text-muted-foreground line-through opacity-60" : ""}`}
+                    >
+                      {option.label}
+                    </span>
                     {badge ? <span className={`ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${exhausted ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary"}`}>{badge}</span> : null}
                   </CommandItem>
                   );

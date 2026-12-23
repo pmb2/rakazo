@@ -166,7 +166,7 @@ export function ModelRoleSettings({
     const catalogQuery = {
       queryKey: queries.models.forRole.queryKey({ input: catalogInput }),
       queryFn: () => rpc.models.forRole(catalogInput, { context: { spaceId } }),
-      staleTime: 5 * 60_000,
+      staleTime: 30_000,
     };
     const input = { role, expectedUserId: userId, scope };
     const settingsKey = queries.models.role.queryKey({ input });

@@ -1195,6 +1195,23 @@ async function validateSelectedModelChoice(
     }
     return UNKNOWN_PROVIDER_MODEL;
   }
+  // A compatible endpoint can publish models newer than the connection's saved
+  // enabled list. Accept them when the endpoint's live catalog (or the account's
+  // saved selection) lists them, just as bundled providers accept live ids.
+  if (
+    await credentialLiveListsModel(
+      prisma,
+      secretStore,
+      actor.userId,
+      credential.secretId,
+      provider,
+      modelId,
+      resolution.codexCatalog,
+      resolution.reads,
+    )
+  ) {
+    return undefined;
+  }
   const savedChoice = await prisma.userModelPreference.findFirst({
     where: {
       userId: actor.userId,

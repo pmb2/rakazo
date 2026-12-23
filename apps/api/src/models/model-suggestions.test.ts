@@ -1,7 +1,11 @@
 import type { ModelCatalogEntry } from "@g-bot/contracts";
 import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it } from "vitest";
-import { buildModelSuggestions, SUGGESTION_WINDOW_DAYS } from "./model-suggestions.js";
+import {
+  buildModelSuggestions,
+  SUGGESTION_WINDOW_DAYS,
+  withModelAvailability,
+} from "./model-suggestions.js";
 
 const NOW = Date.parse("2026-11-21T12:00:00.000Z");
 const hoursAgo = (hours: number) => new Date(NOW - hours * 3_600_000);
@@ -101,5 +105,39 @@ describe("buildModelSuggestions", () => {
     expect(captured?.createdAt?.gte?.toISOString()).toBe(
       new Date(NOW - SUGGESTION_WINDOW_DAYS * 86_400_000).toISOString(),
     );
+  });
+});
+
+describe("withModelAvailability", () => {
+  it("annotates every catalog row with run-based availability", async () => {
+    const prisma = stubPrisma([
+      row("deepseek", "deepseek-v4-pro", "failed", 3, hoursAgo(0.5)),
+      row("anthropic", "claude-opus-5", "completed", 2, hoursAgo(1)),
+    ]);
+    const withLive: ModelCatalogEntry[] = [
+      ...catalog,
+      {
+        provider: "openai-compatible",
+        id: "brand-new",
+        label: "Brand New",
+        billing: "api",
+        live: true,
+      },
+    ];
+
+    const annotated = await withModelAvailability(prisma, "user-1", withLive, NOW);
+
+    expect(annotated.find((entry) => entry.id === "deepseek-v4-pro")).toMatchObject({
+      status: "exhausted",
+      exhaustedReason: expect.stringContaining("3 failed"),
+    });
+    expect(annotated.find((entry) => entry.id === "claude-opus-5")).toMatchObject({
+      status: "available",
+    });
+    expect(annotated.find((entry) => entry.id === "gpt-6")).toMatchObject({ status: "unknown" });
+    expect(annotated.find((entry) => entry.id === "brand-new")).toMatchObject({
+      status: "new",
+      isNew: true,
+    });
   });
 });

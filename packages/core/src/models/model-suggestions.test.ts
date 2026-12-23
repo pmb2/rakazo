@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rankModelSuggestions } from "./model-suggestions.js";
+import { modelAvailability, rankModelSuggestions } from "./model-suggestions.js";
 
 const NOW = Date.parse("2026-11-21T12:00:00.000Z");
 const hoursAgo = (hours: number) => new Date(NOW - hours * 3_600_000).toISOString();
@@ -89,5 +89,28 @@ describe("rankModelSuggestions", () => {
       excludeProviders: ["DeepSeek"],
     });
     expect(ranked).toEqual([]);
+  });
+});
+
+describe("modelAvailability", () => {
+  it("reports recent failures as exhausted with a reason", () => {
+    expect(
+      modelAvailability(
+        usage({ runs: 3, successes: 0, failures: 3, lastFailedAt: hoursAgo(0.25) }),
+        { now: NOW },
+      ),
+    ).toMatchObject({
+      status: "exhausted",
+      isNew: false,
+      exhaustedReason: expect.stringContaining("3 failed"),
+    });
+  });
+
+  it("marks an unused live model as new and an unused bundled model unknown", () => {
+    expect(modelAvailability(undefined, { now: NOW, isNew: true })).toMatchObject({
+      status: "new",
+      isNew: true,
+    });
+    expect(modelAvailability(undefined, { now: NOW })).toMatchObject({ status: "unknown" });
   });
 });

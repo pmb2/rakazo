@@ -297,6 +297,7 @@ export function ModelRoleSettings({
         )
       : undefined;
     const picks = new Map(pool.map((option) => [modelRoleChoiceKey(option), option]));
+    const catalog = narrowed?.catalog ?? state.catalog;
     return {
       title: slot === "add" ? t`Add fallback` : title,
       connectionNotice: narrowed ? t`Provider connected. Choose a model.` : undefined,
@@ -319,17 +320,24 @@ export function ModelRoleSettings({
           : []),
         ...pool
           .filter((option) => primarySlot || canAddModelRoleChoice(option, others))
-          .map((option) => ({
-            key: modelRoleChoiceKey(option),
-            label: withConnectionName(
-              option.label,
-              option.creditOfferingId ? t`Included` : option.connectionName,
-            ),
-            modelLabel: option.label,
-            providerLabel: option.creditOfferingId ? t`Included` : option.connectionName,
-            provider: option.provider,
-            modelId: option.modelId,
-          })),
+          .map((option) => {
+            const entry = catalogEntryFor(catalog, option.provider, option.modelId);
+            return {
+              key: modelRoleChoiceKey(option),
+              label: withConnectionName(
+                option.label,
+                option.creditOfferingId ? t`Included` : option.connectionName,
+              ),
+              modelLabel: option.label,
+              providerLabel: option.creditOfferingId ? t`Included` : option.connectionName,
+              provider: option.provider,
+              modelId: option.modelId,
+              ...(entry?.status ? { status: entry.status } : {}),
+              ...(entry?.exhaustedReason ? { exhaustedReason: entry.exhaustedReason } : {}),
+              ...(entry?.isNew !== undefined ? { isNew: entry.isNew } : {}),
+              ...(entry?.recommended !== undefined ? { recommended: entry.recommended } : {}),
+            };
+          }),
         ...(offerOrganization
           ? organizationConnections.map((entry) => ({
               key: organizationChoiceKey(entry.id),

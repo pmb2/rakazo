@@ -403,6 +403,65 @@ describe("connected model choices", () => {
     );
   });
 
+  it("offers live compatible models beside saved ids and carries availability", () => {
+    const choices = connectedModelChoices(
+      [
+        {
+          id: "gateway",
+          provider: "openai-compatible",
+          label: "Gateway",
+          enabledModelIds: ["saved"],
+          modelLabels: { saved: "Saved" },
+        },
+      ],
+      [
+        {
+          provider: "openai-compatible",
+          providerName: "OpenAI-compatible",
+          id: "saved",
+          label: "saved",
+          live: true,
+          status: "exhausted",
+          exhaustedReason: "Recent runs failed (3 failed, 0 completed)",
+        },
+        {
+          provider: "openai-compatible",
+          providerName: "OpenAI-compatible",
+          id: "vendor/model-2",
+          label: "vendor/model-2",
+          live: true,
+          status: "new",
+          isNew: true,
+        },
+        {
+          provider: "openai-compatible",
+          providerName: "OpenAI-compatible",
+          id: "vendor/model-10",
+          label: "vendor/model-10",
+          live: true,
+          status: "available",
+        },
+      ],
+    );
+    expect(choices.map((choice) => choice.modelId)).toEqual([
+      "saved",
+      "vendor/model-2",
+      "vendor/model-10",
+    ]);
+    expect(choices[0]).toMatchObject({
+      label: "Saved (Gateway)",
+      status: "exhausted",
+      exhaustedReason: "Recent runs failed (3 failed, 0 completed)",
+    });
+    expect(choices[1]).toMatchObject({ status: "new", isNew: true });
+    const grouped = groupModelChoices(choices, "");
+    expect(grouped[0]?.data.map((choice) => choice.modelId)).toEqual([
+      "vendor/model-10",
+      "vendor/model-2",
+      "saved",
+    ]);
+  });
+
   it("finds a credential by enabled model id or by its default model", () => {
     const compatible = {
       provider: "openai-compatible",

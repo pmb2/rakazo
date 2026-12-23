@@ -1,6 +1,6 @@
 import type { ModelCatalogEntry, ModelSuggestion } from "@g-bot/contracts";
 import type { ModelSuggestionUsage } from "@g-bot/core";
-import { rankModelSuggestions } from "@g-bot/core";
+import { modelAvailability, rankModelSuggestions } from "@g-bot/core";
 import type { PrismaClient } from "@g-bot/db";
 
 /** How far back "recently used" reaches for the picker's suggestions. */
@@ -16,17 +16,11 @@ function newer(left: string | null | undefined, right: Date | null | undefined):
   return left ?? null;
 }
 
-/**
- * Top models for a space's picker: every model it can already run, ranked by
- * recent runs. Reads the run history instead of storing a second health table,
- * so exhaustion follows real outcomes and needs no migration.
- */
-export async function buildModelSuggestions(
+async function loadSuggestionUsage(
   prisma: PrismaClient,
   userId: string,
-  catalog: readonly ModelCatalogEntry[],
-  now = Date.now(),
-): Promise<ModelSuggestion[]> {
+  now: number,
+): Promise<ModelSuggestionUsage[]> {
   const since = new Date(now - SUGGESTION_WINDOW_DAYS * DAY_MS);
   const rows = await prisma.run.groupBy({
     by: ["modelProvider", "modelId", "status"],
@@ -64,6 +58,63 @@ export async function buildModelSuggestions(
       current.lastFailedAt = newer(current.lastFailedAt, row._max.createdAt);
     usage.set(key, current);
   }
+  return [...usage.values()];
+}
+
+function usageKey(provider: string, modelId: string): string {
+  return `${provider}\0${modelId}`;
+}
+
+/**
+ * Annotate every catalog row with its availability from the member's recent runs,
+ * so model pickers can grey out exhausted rows and sort them behind working models
+ * even when the Suggested list is not loaded. Reads the same run history as
+ * buildModelSuggestions, so both surfaces agree.
+ */
+export async function withModelAvailability(
+  prisma: PrismaClient,
+  userId: string,
+  catalog: readonly ModelCatalogEntry[],
+  now = Date.now(),
+): Promise<ModelCatalogEntry[]> {
+  let usage: ModelSuggestionUsage[];
+  try {
+    usage = await loadSuggestionUsage(prisma, userId, now);
+  } catch {
+    // Availability is advisory; a failed history read must not hide the catalog.
+    return [...catalog];
+  }
+  const byKey = new Map(usage.map((entry) => [usageKey(entry.provider, entry.modelId), entry]));
+  return catalog.map((entry) => {
+    const use = byKey.get(usageKey(entry.provider, entry.id));
+    const availability = modelAvailability(use, {
+      now,
+      windowDays: SUGGESTION_WINDOW_DAYS,
+      isNew: entry.live === true && !use,
+    });
+    return {
+      ...entry,
+      status: availability.status,
+      ...(availability.exhaustedReason ? { exhaustedReason: availability.exhaustedReason } : {}),
+      ...(availability.isNew ? { isNew: true } : {}),
+      ...(availability.lastUsedAt ? { lastUsedAt: availability.lastUsedAt } : {}),
+    };
+  });
+}
+
+/**
+ * Top models for a space's picker: every model it can already run, ranked by
+ * recent runs. Reads the run history instead of storing a second health table,
+ * so exhaustion follows real outcomes and needs no migration.
+ */
+export async function buildModelSuggestions(
+  prisma: PrismaClient,
+  userId: string,
+  catalog: readonly ModelCatalogEntry[],
+  now = Date.now(),
+): Promise<ModelSuggestion[]> {
+  const usage = await loadSuggestionUsage(prisma, userId, now);
+  const used = new Set(usage.map((entry) => usageKey(entry.provider, entry.modelId)));
 
   const candidates = catalog
     .filter((entry) => !entry.placeholder)
@@ -75,10 +126,10 @@ export async function buildModelSuggestions(
       recommended: entry.recommended,
       live: entry.live === true,
       // Live entries not seen in recent usage are treated as newly discovered.
-      isNew: entry.live === true && !usage.has(`${entry.provider}\0${entry.id}`),
+      isNew: entry.live === true && !used.has(usageKey(entry.provider, entry.id)),
     }));
 
-  return rankModelSuggestions(candidates, [...usage.values()], {
+  return rankModelSuggestions(candidates, usage, {
     now,
     windowDays: SUGGESTION_WINDOW_DAYS,
     limit: 12,

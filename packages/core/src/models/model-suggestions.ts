@@ -49,12 +49,69 @@ export type ModelSuggestion = ModelSuggestionCandidate & {
   recommended?: boolean;
   recommendedFrom?: string | null;
   recommendedReason?: string | null;
+  exhaustedReason?: string | null;
 };
 
 const DAY_MS = 86_400_000;
 const DEFAULT_WINDOW_DAYS = 14;
 const DEFAULT_FAILURE_WINDOW_MINUTES = 60;
 const MIN_FAILURES_TO_EXHAUST = 2;
+
+export type ModelAvailability = {
+  status: "available" | "exhausted" | "new" | "unknown";
+  exhaustedReason?: string;
+  isNew: boolean;
+  recent: boolean;
+  recentRuns: number;
+  successRatePct: number;
+  lastUsedAt: string | null;
+};
+
+/**
+ * Availability of one model from its recent run totals. Shared by the catalog
+ * annotation (status/exhaustedReason/isNew) and suggestion ranking, so pickers
+ * grey out the same exhausted models the Suggested list demotes.
+ */
+export function modelAvailability(
+  use: ModelSuggestionUsage | undefined,
+  options: {
+    now?: number;
+    windowDays?: number;
+    failureWindowMinutes?: number;
+    isNew?: boolean;
+  } = {},
+): ModelAvailability {
+  const now = options.now ?? Date.now();
+  const windowDays = options.windowDays ?? DEFAULT_WINDOW_DAYS;
+  const failureWindowMs = (options.failureWindowMinutes ?? DEFAULT_FAILURE_WINDOW_MINUTES) * 60_000;
+  const lastUsed = time(use?.lastUsedAt);
+  const ageDays = lastUsed === null ? Infinity : Math.max(0, (now - lastUsed) / DAY_MS);
+  const recent = ageDays <= windowDays;
+  const failures = use?.failures ?? 0;
+  const successes = use?.successes ?? 0;
+  const lastFailed = time(use?.lastFailedAt);
+  const exhausted =
+    Boolean(use) &&
+    failures >= MIN_FAILURES_TO_EXHAUST &&
+    lastFailed !== null &&
+    now - lastFailed <= failureWindowMs &&
+    failures > successes;
+  const attempts = successes + failures;
+  const successRate = attempts > 0 ? successes / attempts : 0;
+  const isNew = options.isNew === true;
+  const status = exhausted ? "exhausted" : isNew ? "new" : recent ? "available" : "unknown";
+  return {
+    status,
+    ...(exhausted
+      ? { exhaustedReason: `Recent runs failed (${failures} failed, ${successes} completed)` }
+      : {}),
+    isNew,
+    recent,
+    recentRuns: use?.runs ?? 0,
+    successRatePct: Math.round(successRate * 1000) / 10,
+    lastUsedAt: recent ? (use?.lastUsedAt ?? null) : null,
+  };
+}
 
 const key = (provider: string, modelId: string) =>
   `${provider.trim().toLowerCase()}\0${modelId.trim().toLowerCase()}`;
@@ -85,7 +142,6 @@ export function rankModelSuggestions(
   const now = options.now ?? Date.now();
   const limit = Math.max(1, options.limit ?? 10);
   const windowDays = options.windowDays ?? DEFAULT_WINDOW_DAYS;
-  const failureWindowMs = (options.failureWindowMinutes ?? DEFAULT_FAILURE_WINDOW_MINUTES) * 60_000;
   const excluded = new Set(
     [...(options.excludeProviders ?? [])].map((provider) => provider.trim().toLowerCase()),
   );
@@ -138,26 +194,21 @@ export function rankModelSuggestions(
     seen.add(id);
 
     const use = usageByKey.get(id);
-    const lastUsed = time(use?.lastUsedAt);
-    const ageDays = lastUsed === null ? Infinity : Math.max(0, (now - lastUsed) / DAY_MS);
-    const recent = ageDays <= windowDays;
-    const lastFailed = time(use?.lastFailedAt);
-
-    const exhausted =
-      Boolean(use) &&
-      use!.failures >= MIN_FAILURES_TO_EXHAUST &&
-      lastFailed !== null &&
-      now - lastFailed <= failureWindowMs &&
-      use!.failures > use!.successes;
-
-    const attempts = use ? use.successes + use.failures : 0;
-    const successRate = attempts > 0 ? use!.successes / attempts : 0;
-    const isNew = candidate.isNew === true || (candidate.live === true && !use);
+    const availability = modelAvailability(use, {
+      now,
+      windowDays,
+      failureWindowMinutes: options.failureWindowMinutes,
+      isNew: candidate.isNew === true || (candidate.live === true && !use),
+    });
+    const recent = availability.recent;
+    const exhausted = availability.status === "exhausted";
+    const successRate = availability.successRatePct / 100;
+    const isNew = availability.isNew;
     const family = familyKey(candidate.modelId);
     const alignedNew = isNew && !exhausted && !!topRecent && !!family && family === topRecent.family;
     const usageScore = recent
       ? 100 *
-        (0.55 * (1 - ageDays / windowDays) +
+        (0.55 * (1 - Math.max(0, (now - (time(use?.lastUsedAt) ?? now)) / DAY_MS) / windowDays) +
           0.3 * (Math.log1p(use!.runs) / Math.log1p(Math.max(1, maxRuns))) +
           0.15 * successRate)
       : 0;
@@ -168,16 +219,17 @@ export function rankModelSuggestions(
       ...candidate,
       reason: alignedNew ? "new-aligned" : recent ? "recent" : "available",
       score: Math.round(score * 10) / 10,
-      recentRuns: use?.runs ?? 0,
-      successRatePct: Math.round(successRate * 1000) / 10,
-      lastUsedAt: recent ? (use?.lastUsedAt ?? null) : null,
-      status: exhausted ? "exhausted" : isNew ? "new" : recent ? "available" : "unknown",
+      recentRuns: availability.recentRuns,
+      successRatePct: availability.successRatePct,
+      lastUsedAt: availability.lastUsedAt,
+      status: availability.status,
       isNew,
       recommended: alignedNew || candidate.recommended === true,
       recommendedFrom: alignedNew ? topRecent?.label ?? null : null,
       recommendedReason: alignedNew
         ? `New model aligned with ${topRecent?.label ?? "your recent model"}`
         : null,
+      exhaustedReason: availability.exhaustedReason ?? null,
     });
   }
 

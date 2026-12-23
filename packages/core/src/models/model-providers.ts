@@ -176,6 +176,11 @@ export type ConnectedModelChoice = {
   modelLabel?: string;
   /** The catalog says whether the model reads images; unknown for free-form ids. */
   images?: boolean;
+  /** Runtime availability from the member's recent runs. */
+  status?: "available" | "exhausted" | "new" | "unknown";
+  exhaustedReason?: string;
+  isNew?: boolean;
+  recommended?: boolean;
 };
 
 type CatalogModelRef = {
@@ -190,6 +195,10 @@ type CatalogModelRef = {
   images?: boolean;
   /** The connections that serve the model, when not every connection of its provider does. */
   credentialIds?: readonly string[];
+  status?: ModelCatalogEntry["status"];
+  exhaustedReason?: string;
+  isNew?: boolean;
+  recommended?: boolean;
 };
 
 type CredentialModelRef = {
@@ -304,6 +313,18 @@ function freeFormChoice(credential: CredentialModelRef, modelId: string): Connec
   };
 }
 
+function availabilityFields(
+  entry: Pick<CatalogModelRef, "status" | "exhaustedReason" | "isNew" | "recommended"> | undefined,
+): Pick<ConnectedModelChoice, "status" | "exhaustedReason" | "isNew" | "recommended"> {
+  if (!entry) return {};
+  return {
+    ...(entry.status ? { status: entry.status } : {}),
+    ...(entry.exhaustedReason ? { exhaustedReason: entry.exhaustedReason } : {}),
+    ...(entry.isNew !== undefined ? { isNew: entry.isNew } : {}),
+    ...(entry.recommended !== undefined ? { recommended: entry.recommended } : {}),
+  };
+}
+
 function catalogChoices(
   providerModels: readonly CatalogModelRef[],
   preserveModelOrder?: boolean,
@@ -319,6 +340,7 @@ function catalogChoices(
       providerLabel: entry.providerName ?? entry.provider,
       modelLabel: entry.label,
       images: entry.images,
+      ...availabilityFields(entry),
     };
   });
 }
@@ -511,23 +533,51 @@ export function connectedModelChoices(
     )
       .map((id) => id.trim())
       .filter(Boolean);
-    let next: ConnectedModelChoice[] =
-      enabled.length > 0
-        ? enabled.map((id) => {
-            const known = providerModels.find((entry) => entry.id === id)?.images;
-            const own = credential.modelSettings?.[id]?.images;
-            const served = credential.visionModelIds?.includes(id);
-            return {
-              ...freeFormChoice(credential, id),
-              images:
-                credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID
-                  ? (served ?? own ?? known)
-                  : (known ?? own),
-            };
-          })
-        : raw && !resolvedInCatalog
-          ? [freeFormChoice(credential, resolved || raw)]
-          : catalogChoices(providerModels, credential.preserveModelOrder);
+    const compatible = credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID;
+    const enabledRows: ConnectedModelChoice[] = enabled.map((id) => {
+      const entry = providerModels.find((candidate) => candidate.id === id);
+      const own = credential.modelSettings?.[id]?.images;
+      const served = credential.visionModelIds?.includes(id);
+      return {
+        ...freeFormChoice(credential, id),
+        images: compatible
+          ? (served ?? own ?? entry?.images)
+          : (entry?.images ?? own),
+        ...availabilityFields(entry),
+      };
+    });
+    const rawRow: ConnectedModelChoice | undefined =
+      raw && !resolvedInCatalog
+        ? {
+            ...freeFormChoice(credential, resolved || raw),
+            ...availabilityFields(
+              providerModels.find((entry) => entry.id === (resolved || raw)),
+            ),
+          }
+        : undefined;
+    let next: ConnectedModelChoice[];
+    if (compatible) {
+      // A compatible server's live catalog can be far newer than its saved enabled list:
+      // offer both, with the live models that connection serves alongside its saved ids.
+      const liveRows: ConnectedModelChoice[] = providerModels.map((entry) => ({
+        ...freeFormChoice(credential, entry.id),
+        images:
+          credential.visionModelIds?.includes(entry.id) ??
+          credential.modelSettings?.[entry.id]?.images ??
+          entry.images,
+        ...availabilityFields(entry),
+      }));
+      const extras = enabledRows.length > 0 ? enabledRows : rawRow ? [rawRow] : [];
+      const extraIds = new Set(extras.map((row) => row.modelId));
+      next = [...extras, ...liveRows.filter((row) => !extraIds.has(row.modelId))];
+    } else {
+      next =
+        enabledRows.length > 0
+          ? enabledRows
+          : rawRow
+            ? [rawRow]
+            : catalogChoices(providerModels, credential.preserveModelOrder);
+    }
     if (credential.displayOnlyModelId)
       next = next.filter((row) => row.modelId !== credential.displayOnlyModelId);
     choices.push(
@@ -699,6 +749,10 @@ export type ChatModelChoice = {
   title?: string;
   detail?: string;
   images?: boolean;
+  status?: "available" | "exhausted" | "new" | "unknown";
+  exhaustedReason?: string;
+  isNew?: boolean;
+  recommended?: boolean;
 };
 
 function modelHeading(choice: ChatModelChoice) {
@@ -740,7 +794,11 @@ export function groupModelChoices(choices: readonly ChatModelChoice[], query: st
         .filter((c) => !c.preserveModelOrder)
         .map((choice) => ({ id: choice.modelId ?? "", choice })),
     ).map((entry) => entry.choice);
-    section.data = [...others, ...own];
+    const availableFirst = (rows: ChatModelChoice[]) => [
+      ...rows.filter((row) => row.status !== "exhausted"),
+      ...rows.filter((row) => row.status === "exhausted"),
+    ];
+    section.data = [...availableFirst(others), ...availableFirst(own)];
   }
   return sections;
 }

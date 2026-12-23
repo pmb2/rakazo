@@ -302,6 +302,18 @@ export async function providerLiveCatalogsForSpace(
       if (probeable && id) slots.set(id, provider);
     }
   }
+  // A compatible server lists its own models; every configured compatible
+  // connection takes part, even one without a saved preference row yet.
+  const compatibleConfigured =
+    auth.byProvider[OPENAI_COMPATIBLE_PROVIDER_ID] === "openai_compatible" ||
+    Object.values(auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {}).includes("openai_compatible");
+  if (compatibleConfigured) {
+    const rows = await prisma.userModelCredential.findMany({
+      where: { userId: scope.userId, provider: OPENAI_COMPATIBLE_PROVIDER_ID },
+      select: { secretId: true },
+    });
+    for (const row of rows) slots.set(row.secretId, OPENAI_COMPATIBLE_PROVIDER_ID);
+  }
   const out = new Map<string, string[]>();
   if (!slots.size) return out;
   const rows = await prisma.secret.findMany({
@@ -316,12 +328,27 @@ export async function providerLiveCatalogsForSpace(
       if (ids) out.set(row.id, ids);
     }),
   );
+  // A compatible provider has several connections: mark each live model as
+  // governed by the connection whose own listing reported it, so every
+  // connection's newest models reach the merged catalog.
+  for (const [secretId, ids] of out) {
+    if (slots.get(secretId) !== OPENAI_COMPATIBLE_PROVIDER_ID) continue;
+    const modelKinds = auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {};
+    const modelSecrets = auth.secretIdByModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {};
+    for (const id of ids) {
+      if (modelKinds[id] !== undefined) continue;
+      modelKinds[id] = "openai_compatible";
+      modelSecrets[id] = secretId;
+    }
+    auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] = modelKinds;
+    auth.secretIdByModel[OPENAI_COMPATIBLE_PROVIDER_ID] = modelSecrets;
+  }
   return out;
 }
 
 export const providerCatalogCache = new ProviderCatalogCache({
-  ttlMs: 15 * 60_000,
-  failureTtlMs: 2 * 60_000,
+  ttlMs: 5 * 60_000,
+  failureTtlMs: 60_000,
 });
 
 function openAiCompatibleModelIds(secret: { kind?: string; enabledModelIds?: string[] } | undefined): string[] {
@@ -396,7 +423,7 @@ export async function providerLiveListsModel(
   provider = canonicalPiProviderId(provider);
   if (
     !cache.enabled ||
-    !catalogProviderProbeBaseUrl(provider) ||
+    (!catalogProviderProbeBaseUrl(provider) && provider !== OPENAI_COMPATIBLE_PROVIDER_ID) ||
     !liveCatalogEntry(provider, modelId)
   )
     return false;

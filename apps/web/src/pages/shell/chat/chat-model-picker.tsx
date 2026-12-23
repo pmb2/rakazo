@@ -292,14 +292,22 @@ export function ChatModelPicker({
                 >
                   {section.data.map((choice) => {
                     const suggestion = suggestionByKey.get(choiceModelKey(choice));
-                    const badge =
-                      suggestion?.status === "exhausted"
-                        ? t`Exhausted`
-                        : suggestion?.reason === "new-aligned" || suggestion?.recommended
-                          ? t`Recommended`
-                          : suggestion?.isNew
-                            ? t`New`
-                            : null;
+                    const exhausted =
+                      choice.status === "exhausted" || suggestion?.status === "exhausted";
+                    const recommended =
+                      choice.recommended === true ||
+                      suggestion?.recommended === true ||
+                      suggestion?.reason === "new-aligned";
+                    // The full catalog marks every never-used live model as new;
+                    // only the curated Suggested rows should badge them.
+                    const isNew = suggestion?.isNew === true;
+                    const badge = exhausted
+                      ? t`Exhausted`
+                      : recommended
+                        ? t`Recommended`
+                        : isNew
+                          ? t`New`
+                          : null;
                     return (
                     <CommandItem
                       key={choice.key}
@@ -307,18 +315,29 @@ export function ChatModelPicker({
                       value={choice.key || "space-default"}
                       data-checked={choice.key === value}
                       aria-describedby={choice.images === false ? imagesHintId : undefined}
+                      disabled={exhausted}
                       onSelect={() => {
+                        if (exhausted) return;
                         onChange(choice.key);
                         if (!staysOpen?.(choice.key)) openChange(false);
                       }}
                     >
-                      <span className="min-w-0 flex-1 wrap-anywhere">
+                      <span
+                        title={
+                          exhausted
+                            ? (suggestion?.exhaustedReason ?? choice.exhaustedReason)
+                            : undefined
+                        }
+                        className={`min-w-0 flex-1 wrap-anywhere ${
+                          exhausted ? "text-muted-foreground line-through opacity-60" : ""
+                        }`}
+                      >
                         {choice.title ?? choice.label}
                       </span>
                       {badge ? (
                         <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
-                          suggestion?.status === "exhausted"
-                            ? "bg-destructive/10 text-destructive"
+                          exhausted
+                            ? "bg-muted text-muted-foreground"
                             : "bg-primary/10 text-primary"
                         }`}>
                           {badge}

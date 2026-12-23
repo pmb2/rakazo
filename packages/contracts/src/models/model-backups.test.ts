@@ -367,6 +367,42 @@ describe("connected backup model choices", () => {
     ]);
   });
 
+  it("offers live compatible catalog models beside saved enabled ids", () => {
+    const liveCatalog: ModelCatalogEntry[] = [
+      ...catalog,
+      {
+        provider: "openai-compatible",
+        providerName: "OpenAI-compatible",
+        id: "live-new",
+        label: "Live New",
+        billing: "",
+        live: true,
+      },
+      {
+        provider: "openai-compatible",
+        providerName: "OpenAI-compatible",
+        id: "other-server-model",
+        label: "Other Server Model",
+        billing: "",
+        live: true,
+        credentialIds: ["another-connection"],
+      },
+    ];
+    const server = {
+      ...credentials[1]!,
+      enabledModelIds: ["saved"],
+      modelId: "saved",
+    };
+    expect(
+      connectedBackupOptions(liveCatalog, [server])
+        .filter((option) => option.provider === "openai-compatible")
+        .map((option) => [option.modelId, option.label]),
+    ).toEqual([
+      ["saved", "saved"],
+      ["live-new", "Live New"],
+    ]);
+  });
+
   it("offers a provider's models once per connection, named by the connection", () => {
     const work: ModelCredential = {
       ...credentials[0]!,
