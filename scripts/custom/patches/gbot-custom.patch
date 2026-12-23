@@ -1,35 +1,22 @@
-diff --git a/apps/api/src/app.ts b/apps/api/src/app.ts
-index 2283e01e13..4fbe1ee8e1 100644
---- a/apps/api/src/app.ts
-+++ b/apps/api/src/app.ts
-@@ -106,7 +106,11 @@ import { organizationEnrollment, scimDirectory } from "./auth/directory-route.js
- import { preventSessionResponseCaching, requestSessions } from "./auth/request-session.js";
- import { createAuthResponseAudit } from "./auth/security-audit.js";
- import { accountLifecycleHooks } from "./auth/session-hooks.js";
--import { isTrustedOrigin, mobileAuthOrigins } from "./auth/trusted-origins.js";
-+import {
-+  isAppSchemeOrigin,
-+  isTrustedOrigin,
-+  mobileAuthOrigins,
-+} from "./auth/trusted-origins.js";
- import { mountUserDeviceRoutes } from "./auth/user-devices.js";
- import { mountWatchCallRoute, watchCallAccess } from "./auth/watch-call-access.js";
- import { createBillingService } from "./billing/billing.js";
-@@ -756,6 +760,9 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
-       origin: (origin, c) => {
-         if (isPublicPluginSubmissionPath(c.req.path)) return "*";
-         if (!origin) return env.webOrigin;
-+        // Native mobile apps send gbot:// or rakazo:// as their origin, but
-+        // Access-Control-Allow-Origin must be a valid HTTP(S) origin.
-+        if (isAppSchemeOrigin(origin)) return env.webOrigin;
-         return isTrustedOrigin(origin, env) ? origin : "";
-       },
-       credentials: true,
 diff --git a/apps/api/src/auth/auth-origins.test.ts b/apps/api/src/auth/auth-origins.test.ts
-index 29c42b8c91..7ca4c8b74c 100644
+index 29c42b8c91..13739d536e 100644
 --- a/apps/api/src/auth/auth-origins.test.ts
 +++ b/apps/api/src/auth/auth-origins.test.ts
-@@ -32,6 +32,8 @@ describe("CORS origins", () => {
+@@ -1,6 +1,12 @@
+ import { createAuth } from "@g-bot/auth";
++import { Hono } from "hono";
+ import { describe, expect, it } from "vitest";
+-import { isTrustedOrigin, mobileAuthOrigins, trustedRequestOrigins } from "./trusted-origins.js";
++import {
++  createApiCors,
++  isTrustedOrigin,
++  mobileAuthOrigins,
++  trustedRequestOrigins,
++} from "./trusted-origins.js";
+ 
+ // Better Auth skips its origin middleware under NODE_ENV=test, so check the
+ // matcher that production uses for callback URLs and request origins.
+@@ -32,6 +38,8 @@ describe("CORS origins", () => {
        "http://127.0.0.1:19006",
        "http://[::1]:8081",
        "gbot://sign-in",
@@ -38,16 +25,26 @@ index 29c42b8c91..7ca4c8b74c 100644
        "",
      ]) {
        expect(isTrustedOrigin(origin, env), origin).toBe(true);
-@@ -70,6 +72,8 @@ describe("CORS origins", () => {
+@@ -70,6 +78,18 @@ describe("CORS origins", () => {
      expect(isTrustedOrigin("http://localhost:8081", production)).toBe(false);
      expect(isTrustedOrigin("http://127.0.0.1:19006", production)).toBe(false);
      expect(isTrustedOrigin("gbot://sign-in", production)).toBe(true);
 +    expect(isTrustedOrigin("rakazo://", production)).toBe(true);
 +    expect(mobileAuthOrigins("production")).toEqual(["gbot://", "rakazo://"]);
++  });
++
++  it("answers native app-scheme origins with the web origin from CORS", async () => {
++    const app = new Hono();
++    app.use("*", createApiCors(env));
++    app.get("/ok", (c) => c.text("ok"));
++    for (const origin of ["gbot://", "gbot://sign-in", "rakazo://", "rakazo://sign-in"]) {
++      const response = await app.request("/ok", { headers: { Origin: origin } });
++      expect(response.headers.get("access-control-allow-origin"), origin).toBe(env.webOrigin);
++    }
    });
  });
  
-@@ -84,7 +88,7 @@ describe("request origin list", () => {
+@@ -84,7 +104,7 @@ describe("request origin list", () => {
    }
  
    function previousVariants(origin: string): string[] {
@@ -56,7 +53,7 @@ index 29c42b8c91..7ca4c8b74c 100644
      const variants = [origin, ...previousLoopbackTwins(origin)];
      try {
        const url = new URL(origin);
-@@ -155,9 +159,11 @@ describe("mobile auth origins", () => {
+@@ -155,9 +175,11 @@ describe("mobile auth origins", () => {
      }
    });
  
@@ -70,10 +67,10 @@ index 29c42b8c91..7ca4c8b74c 100644
        "https://app.example.test/sign-in",
      ]) {
 diff --git a/apps/api/src/auth/trusted-origins.ts b/apps/api/src/auth/trusted-origins.ts
-index da5340720d..803ed64547 100644
+index 99013293dc..cff38c8ba2 100644
 --- a/apps/api/src/auth/trusted-origins.ts
 +++ b/apps/api/src/auth/trusted-origins.ts
-@@ -6,15 +6,25 @@ type OriginEnv = Pick<AppEnv, "webOrigin" | "apiUrl" | "authUrl"> & {
+@@ -10,15 +10,25 @@ type OriginEnv = Pick<AppEnv, "webOrigin" | "apiUrl" | "authUrl"> & {
    nodeEnv?: string;
  };
  
@@ -101,7 +98,7 @@ index da5340720d..803ed64547 100644
      "http://localhost:8081",
      "http://127.0.0.1:8081",
      "http://localhost:19006",
-@@ -24,7 +34,7 @@ export function mobileAuthOrigins(nodeEnv: string | undefined) {
+@@ -28,7 +38,7 @@ export function mobileAuthOrigins(nodeEnv: string | undefined) {
  
  export function isTrustedOrigin(origin: string, env: OriginEnv) {
    if (!origin) return true;
@@ -110,6 +107,16 @@ index da5340720d..803ed64547 100644
    return new Set(trustedRequestOrigins(env)).has(origin);
  }
  
+@@ -46,6 +56,9 @@ export function createApiCors(env: OriginEnv): MiddlewareHandler {
+     origin: (origin, c) => {
+       if (isPublicPluginSubmissionPath(c.req.path)) return "*";
+       if (!origin) return env.webOrigin;
++      // Native mobile apps send gbot:// or rakazo:// as their origin, but
++      // Access-Control-Allow-Origin must be a valid HTTP(S) origin.
++      if (isAppSchemeOrigin(origin)) return env.webOrigin;
+       return isTrustedOrigin(origin, env) ? origin : "";
+     },
+     credentials: true,
 diff --git a/apps/api/src/cli/admin/account-invite.ts b/apps/api/src/cli/admin/account-invite.ts
 new file mode 100644
 index 0000000000..153e5c01f2
@@ -409,10 +416,10 @@ index 4432c0709f..485bc98b93 100644
  function desktopDeviceRequest(request: Request) {
 diff --git a/apps/api/src/models/model-suggestions.test.ts b/apps/api/src/models/model-suggestions.test.ts
 new file mode 100644
-index 0000000000..3b413f0ddc
+index 0000000000..ac06568e8a
 --- /dev/null
 +++ b/apps/api/src/models/model-suggestions.test.ts
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,105 @@
 +import type { ModelCatalogEntry } from "@g-bot/contracts";
 +import type { PrismaClient } from "@g-bot/db";
 +import { describe, expect, it } from "vitest";
@@ -424,7 +431,7 @@ index 0000000000..3b413f0ddc
 +const catalog: ModelCatalogEntry[] = [
 +  { provider: "anthropic", id: "claude-opus-5", label: "Claude Opus 5", billing: "subscription" },
 +  { provider: "deepseek", id: "deepseek-v4-pro", label: "DeepSeek V4 Pro", billing: "api" },
-+  { provider: "openai", id: "gpt-6", label: "GPT-6", billing: "api", recommended: true },
++  { provider: "openai", id: "gpt-6", label: "GPT-6", billing: "api" },
 +];
 +
 +function stubPrisma(rows: unknown[]): PrismaClient {
@@ -452,8 +459,8 @@ index 0000000000..3b413f0ddc
 +
 +    expect(suggestions.map((entry) => entry.modelId)).toEqual([
 +      "deepseek-v4-pro",
-+      "gpt-6",
 +      "claude-opus-5",
++      "gpt-6",
 +    ]);
 +    expect(suggestions[0]).toMatchObject({
 +      reason: "recent",
@@ -462,7 +469,7 @@ index 0000000000..3b413f0ddc
 +    });
 +  });
 +
-+  it("drops a model whose last attempts all failed", async () => {
++  it("keeps a model whose last attempts all failed, demoted as exhausted", async () => {
 +    const prisma = stubPrisma([
 +      row("deepseek", "deepseek-v4-pro", "failed", 3, hoursAgo(0.5)),
 +      row("deepseek", "deepseek-v4-pro", "cancelled", 1, hoursAgo(4)),
@@ -470,8 +477,11 @@ index 0000000000..3b413f0ddc
 +
 +    const suggestions = await buildModelSuggestions(prisma, "user-1", catalog, NOW);
 +
-+    expect(suggestions.some((entry) => entry.modelId === "deepseek-v4-pro")).toBe(false);
-+    expect(suggestions).toHaveLength(2);
++    expect(suggestions.find((entry) => entry.modelId === "deepseek-v4-pro")).toMatchObject({
++      status: "exhausted",
++    });
++    expect(suggestions.at(-1)?.modelId).toBe("deepseek-v4-pro");
++    expect(suggestions).toHaveLength(3);
 +  });
 +
 +  it("never suggests a placeholder catalog row", async () => {
@@ -608,7 +618,7 @@ index 0000000000..9dcb3a12b6
 +  });
 +}
 diff --git a/apps/api/src/routes/bots.ts b/apps/api/src/routes/bots.ts
-index 53cf527c54..ff6a861dd7 100644
+index 5cac877c0c..cc3d051114 100644
 --- a/apps/api/src/routes/bots.ts
 +++ b/apps/api/src/routes/bots.ts
 @@ -19,7 +19,6 @@ import {
@@ -619,7 +629,7 @@ index 53cf527c54..ff6a861dd7 100644
    SpaceVaultNotInUseError,
    stopCancelledGroupRuns,
    storeBotSecret,
-@@ -495,6 +494,9 @@ export function botsRoutes(ctx: RouterContext) {
+@@ -491,6 +490,9 @@ export function botsRoutes(ctx: RouterContext) {
              description: input.description,
              instructions: input.instructions,
              notifyOnFinish: input.notifyOnFinish,
@@ -629,7 +639,7 @@ index 53cf527c54..ff6a861dd7 100644
              color: input.color,
              avatarSet,
              avatarSetPinned: owner && avatarSet !== resolveBotAvatarSet(owner.botAvatarSet),
-@@ -921,29 +923,9 @@ export function botsRoutes(ctx: RouterContext) {
+@@ -907,29 +909,9 @@ export function botsRoutes(ctx: RouterContext) {
        put: authed.vault.put.handler(({ context, input }) =>
          saveVaultCredential(deps, vaultScope(context.actor, input.scope, input.everySpace), input),
        ),
@@ -663,7 +673,7 @@ index 53cf527c54..ff6a861dd7 100644
        import: authed.vault.import.handler(({ context, input }) =>
          importVaultLogins(deps, context.actor, input),
 diff --git a/apps/api/src/routes/models.ts b/apps/api/src/routes/models.ts
-index b52bd2251d..4943028b86 100644
+index 9392e6bb8e..7f14635250 100644
 --- a/apps/api/src/routes/models.ts
 +++ b/apps/api/src/routes/models.ts
 @@ -1,3 +1,4 @@
@@ -671,7 +681,7 @@ index b52bd2251d..4943028b86 100644
  import { ORPCError } from "@orpc/server";
  import {
    isSignInRetryRequest,
-@@ -186,6 +187,17 @@ export function modelsRoutes(ctx: RouterContext) {
+@@ -189,6 +190,17 @@ export function modelsRoutes(ctx: RouterContext) {
      };
    return {
      models: {
@@ -703,7 +713,7 @@ index 5c36490f4d..d264c38f6a 100644
      "orientation": "default",
      "userInterfaceStyle": "automatic",
 diff --git a/apps/mobile/app/(settings)/account.tsx b/apps/mobile/app/(settings)/account.tsx
-index 4c785c2dac..6832508e1e 100644
+index ab3ea5ac04..140b538796 100644
 --- a/apps/mobile/app/(settings)/account.tsx
 +++ b/apps/mobile/app/(settings)/account.tsx
 @@ -39,6 +39,7 @@ import { OrganizationRowMenu } from "../../components/inbox/organization-menu";
@@ -714,7 +724,7 @@ index 4c785c2dac..6832508e1e 100644
  import {
    ApprovalModeRow,
    ApprovalRulesRow,
-@@ -440,8 +441,9 @@ export default function Account() {
+@@ -443,8 +444,9 @@ export default function Account() {
            </>
          ) : null}
          <SettingsGroup>
@@ -726,7 +736,7 @@ index 4c785c2dac..6832508e1e 100644
              actions={[
                { id: ACCOUNT_SETTINGS_ACTION, title: t`Account settings`, image: "gearshape" },
                addAccountAction(t`Add account…`),
-@@ -466,7 +468,8 @@ export default function Account() {
+@@ -469,7 +471,8 @@ export default function Account() {
                }
                title={account.label}
              />
@@ -736,7 +746,7 @@ index 4c785c2dac..6832508e1e 100644
            {others.map((other) => (
              <SettingsRow
                key={`${other.apiBase}\n${other.userId}`}
-@@ -730,6 +733,7 @@ export default function Account() {
+@@ -740,6 +743,7 @@ export default function Account() {
            ) : null}
          </View>
  
@@ -1045,10 +1055,10 @@ index 0000000000..0464ac81d5
 +  );
 +}
 diff --git a/apps/mobile/components/thread/message-bubble.tsx b/apps/mobile/components/thread/message-bubble.tsx
-index 19ef7a8420..a6db5bb688 100644
+index 207f2fd0be..57a3eb9268 100644
 --- a/apps/mobile/components/thread/message-bubble.tsx
 +++ b/apps/mobile/components/thread/message-bubble.tsx
-@@ -16,6 +16,7 @@ import { memo, useMemo, useState } from "react";
+@@ -19,6 +19,7 @@ import { memo, useMemo, useState } from "react";
  import type { PressableProps, TextProps } from "react-native";
  import { Alert, Pressable, Text, View } from "react-native";
  import type { MobileBot, MobileMessage, MobileSnapshot } from "../../lib/api/mobile-types";
@@ -1056,7 +1066,7 @@ index 19ef7a8420..a6db5bb688 100644
  import { blockText } from "../../lib/api/mobile-types";
  import { errorText } from "../../lib/api/user-error";
  import { mobileTokens } from "../../lib/appearance/appearance";
-@@ -137,6 +138,7 @@ function isOwnCardBlock(block: MessageBlock): boolean {
+@@ -141,6 +142,7 @@ function isOwnCardBlock(block: MessageBlock): boolean {
      isSpecialMessageBlock(block) ||
      block.kind === "page" ||
      block.kind === "products" ||
@@ -1064,7 +1074,7 @@ index 19ef7a8420..a6db5bb688 100644
      block.kind === "app" ||
      block.kind === "feedback_receipt" ||
      block.kind === "tool_question"
-@@ -159,6 +161,7 @@ function MessageBubbleBody(props: ComponentProps<typeof MessageBubbleContent>) {
+@@ -163,6 +165,7 @@ function MessageBubbleBody(props: ComponentProps<typeof MessageBubbleContent>) {
    const firstContent = pieces.findIndex(pieceShowsSender);
    const content = pieces.map((blocks, index) => {
      const first = blocks[0]!;
@@ -1073,7 +1083,7 @@ index 19ef7a8420..a6db5bb688 100644
        return <PageCard key={`page-${index}`} block={first} messageId={message.id} />;
      if (first.kind === "feedback_receipt")
 diff --git a/apps/mobile/lib/integrations/integrations-screen.test.tsx b/apps/mobile/lib/integrations/integrations-screen.test.tsx
-index 44e87b5858..e908558389 100644
+index 0f2398010c..67e91e72b5 100644
 --- a/apps/mobile/lib/integrations/integrations-screen.test.tsx
 +++ b/apps/mobile/lib/integrations/integrations-screen.test.tsx
 @@ -1292,7 +1292,7 @@ it("registers an OAuth MCP server and starts the existing browser callback flow"
@@ -1103,7 +1113,7 @@ index 44e87b5858..e908558389 100644
    );
  });
  
-@@ -1801,7 +1801,7 @@ it("auto-searches the public catalog when nothing matches locally, and signs in
+@@ -1812,7 +1812,7 @@ it("auto-searches the public catalog when nothing matches locally, and signs in
    );
    expect(state.authSession).toHaveBeenCalledWith(
      "https://identity.example.test/authorize",
@@ -1317,10 +1327,10 @@ index 0000000000..02b5df5ce9
 +}
 diff --git a/apps/web/src/lib/models/vision-bridge.ts b/apps/web/src/lib/models/vision-bridge.ts
 new file mode 100644
-index 0000000000..0aee28ec6c
+index 0000000000..a1851c24e2
 --- /dev/null
 +++ b/apps/web/src/lib/models/vision-bridge.ts
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,46 @@
 +/**
 + * G-Bot vision bridge (UI helpers).
 + *
@@ -1336,8 +1346,6 @@ index 0000000000..0aee28ec6c
 + * 4. null → caller keeps TextOnlyMark
 + */
 +import type { ChatModelChoice } from "@g-bot/core";
-+
-+const DEFAULT_BRIDGE_HINT = "inkling";
 +
 +export function resolveVisionBridgeModel(
 +  choices: readonly ChatModelChoice[],
@@ -1360,8 +1368,6 @@ index 0000000000..0aee28ec6c
 +    locals.find((c) => c.images === true) ?? choices.find((c) => c.images === true && /local|ollama/i.test(c.key));
 +  if (visionLocal) return visionLocal.label || visionLocal.key;
 +
-+  // Keep a stable operator-facing default label even before catalog sync finds it.
-+  if (choices.some((c) => c.images === false)) return DEFAULT_BRIDGE_HINT;
 +  return null;
 +}
 +
@@ -1613,10 +1619,10 @@ index 8599c71511..2b27630694 100644
                      <ModelSettingsOverlay
                        embedded
 diff --git a/apps/web/src/pages/shell/bots/bot-panel.tsx b/apps/web/src/pages/shell/bots/bot-panel.tsx
-index ab9a733c2c..5449f1bcbb 100644
+index 7fab9135a4..c8cd03e7a6 100644
 --- a/apps/web/src/pages/shell/bots/bot-panel.tsx
 +++ b/apps/web/src/pages/shell/bots/bot-panel.tsx
-@@ -55,6 +55,16 @@ import { InstructionSettings } from "./instruction-settings";
+@@ -54,6 +54,16 @@ import { InstructionSettings } from "./instruction-settings";
  import { MeetingSpeechSettings } from "./meeting-speech-settings";
  import { MemorySuggestionsSection } from "./memory-suggestions-section";
  
@@ -1633,7 +1639,7 @@ index ab9a733c2c..5449f1bcbb 100644
  const ScratchpadSection = lazyComponent(() =>
    import("../../space/ScratchpadSection").then((module) => module.ScratchpadSection),
  );
-@@ -113,6 +123,7 @@ export function BotSettings({
+@@ -112,6 +122,7 @@ export function BotSettings({
      color?: string;
      avatarSet?: BotAvatarSet;
      notifyOnFinish?: boolean;
@@ -1641,7 +1647,7 @@ index ab9a733c2c..5449f1bcbb 100644
      computerMode?: ComputerMode;
      autoSpeak?: boolean;
      fleetManagement?: boolean;
-@@ -212,6 +223,9 @@ export function BotSettings({
+@@ -208,6 +219,9 @@ export function BotSettings({
    const [claimingEmail, setClaimingEmail] = useState(false);
    const [voiceId, setVoiceId] = useState(bot.voiceId ?? "");
    const [modelKey, setModelKey] = useState(botModelKey(bot));
@@ -1651,7 +1657,7 @@ index ab9a733c2c..5449f1bcbb 100644
    const [thinkingLevel, setThinkingLevel] = useState(bot.thinkingLevel ?? "");
    const [disabledBuiltinTools, setDisabledBuiltinTools] = useState<string[]>(
      bot.disabledBuiltinTools ?? [],
-@@ -232,8 +246,23 @@ export function BotSettings({
+@@ -228,8 +242,23 @@ export function BotSettings({
    const queries = useSpaceQueries();
    const refresh = { refetchOnMount: "always" } as const;
    const voices = useQuery({ ...queries.voice.voices.queryOptions({ input: {} }), ...refresh }).data;
@@ -1677,7 +1683,7 @@ index ab9a733c2c..5449f1bcbb 100644
    const meQuery = useQuery({ ...queries.me.queryOptions(), ...refresh });
    const credentials = credentialsQuery.data ?? NO_CREDENTIALS;
    const catalog = catalogQuery.data ?? NO_CATALOG;
-@@ -262,6 +291,7 @@ export function BotSettings({
+@@ -258,6 +287,7 @@ export function BotSettings({
          color?: string;
          avatarSet?: BotAvatarSet;
          notifyOnFinish?: boolean;
@@ -1685,7 +1691,7 @@ index ab9a733c2c..5449f1bcbb 100644
          fleetManagement?: boolean;
          crossSpaceCommunication?: boolean;
          dailyCheckIns?: boolean;
-@@ -319,6 +349,8 @@ export function BotSettings({
+@@ -315,6 +345,8 @@ export function BotSettings({
      me,
      modelKey,
    });
@@ -1694,7 +1700,7 @@ index ab9a733c2c..5449f1bcbb 100644
    const lockedModel = useMemberLimits().model;
    const lockedModelLabel = lockedModel
      ? (catalog
-@@ -335,6 +367,7 @@ export function BotSettings({
+@@ -331,6 +363,7 @@ export function BotSettings({
        color?: string;
        avatarSet?: BotAvatarSet;
        notifyOnFinish?: boolean;
@@ -1702,7 +1708,7 @@ index ab9a733c2c..5449f1bcbb 100644
        fleetManagement?: boolean;
        crossSpaceCommunication?: boolean;
        dailyCheckIns?: boolean;
-@@ -360,6 +393,10 @@ export function BotSettings({
+@@ -356,6 +389,10 @@ export function BotSettings({
          await onSave({ fleetManagement: patchOverrides.fleetManagement });
          return;
        }
@@ -1713,7 +1719,7 @@ index ab9a733c2c..5449f1bcbb 100644
        if (patchOverrides?.replyMode !== undefined) {
          await onSave({ replyMode: patchOverrides.replyMode });
          return;
-@@ -393,6 +430,7 @@ export function BotSettings({
+@@ -389,6 +426,7 @@ export function BotSettings({
            ? { avatarSet: nextAvatarSet }
            : {}),
          notifyOnFinish: nextNotify,
@@ -1721,7 +1727,7 @@ index ab9a733c2c..5449f1bcbb 100644
          computerMode,
          autoSpeak,
          voiceId: voiceId || null,
-@@ -519,6 +557,7 @@ export function BotSettings({
+@@ -515,6 +553,7 @@ export function BotSettings({
      color?: string;
      avatarSet?: BotAvatarSet;
      notifyOnFinish?: boolean;
@@ -1729,7 +1735,7 @@ index ab9a733c2c..5449f1bcbb 100644
      fleetManagement?: boolean;
      crossSpaceCommunication?: boolean;
      dailyCheckIns?: boolean;
-@@ -745,6 +784,7 @@ export function BotSettings({
+@@ -748,6 +787,7 @@ export function BotSettings({
                  choices={modelChoices}
                  connectProviders={connectableCliProviders}
                  onConnectProvider={onConnectProvider}
@@ -1737,7 +1743,7 @@ index ab9a733c2c..5449f1bcbb 100644
                  value={shownKey}
                  onModelChange={(key) => {
                    const picked = pickedModelKey(key);
-@@ -759,6 +799,15 @@ export function BotSettings({
+@@ -762,6 +802,15 @@ export function BotSettings({
                  }
                  disabled={saving || !canEdit}
                />
@@ -1794,7 +1800,7 @@ index a48e03b02f..339bb8bea9 100644
            onChange={onModelChange}
            disabled={locked !== undefined || disabled}
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
-index 1ecb77f397..843c5bfe16 100644
+index 861a5fa012..a2ef365d31 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 @@ -1,5 +1,6 @@
@@ -1824,7 +1830,7 @@ index 1ecb77f397..843c5bfe16 100644
      );
    const options = () => [...document.querySelectorAll('[role="option"]')];
    const search = (text: string) =>
-@@ -211,6 +220,44 @@ describe("ChatModelPicker", () => {
+@@ -252,6 +261,44 @@ describe("ChatModelPicker", () => {
      expect(document.body.textContent).toContain("No matching models");
    });
  
@@ -1870,7 +1876,7 @@ index 1ecb77f397..843c5bfe16 100644
      render(choices(11), "");
      act(() => container.querySelector<HTMLButtonElement>("button#model")!.click());
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.tsx
-index 4383539ca3..dac7b4810f 100644
+index 413d143f00..d094c9a88f 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.tsx
 @@ -1,5 +1,6 @@
@@ -1926,8 +1932,8 @@ index 4383539ca3..dac7b4810f 100644
  }) {
    const { t } = useLingui();
    const imagesHintId = useId();
-@@ -99,24 +116,57 @@ export function ChatModelPicker({
-   });
+@@ -109,24 +126,57 @@ export function ChatModelPicker({
+ 
    // Older versions of each model wait behind Show more, one provider at a time.
    const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
 -  const sections = useMemo(
@@ -1995,7 +2001,7 @@ index 4383539ca3..dac7b4810f 100644
    const model = selectedLabel ?? selected?.label ?? t`Choose a model`;
  
    // A list closed by its owner (a keyboard shortcut) starts unfiltered next time too.
-@@ -133,14 +183,18 @@ export function ChatModelPicker({
+@@ -143,14 +193,18 @@ export function ChatModelPicker({
        id={id}
        disabled={disabled}
        aria-label={detail ? t`Model: ${model}, ${detail}` : t`Model: ${model}`}
@@ -2016,7 +2022,7 @@ index 4383539ca3..dac7b4810f 100644
        <ChevronDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
      </PopoverTrigger>
    );
-@@ -162,7 +216,7 @@ export function ChatModelPicker({
+@@ -172,7 +226,7 @@ export function ChatModelPicker({
          <PopoverTrigger
            id={id}
            disabled={disabled}
@@ -2025,7 +2031,7 @@ index 4383539ca3..dac7b4810f 100644
            className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-body text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
          >
            <span className="shrink-0 whitespace-nowrap">
-@@ -170,7 +224,11 @@ export function ChatModelPicker({
+@@ -180,7 +234,11 @@ export function ChatModelPicker({
            </span>
            <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
              <span className="min-w-0 wrap-anywhere">{model}</span>
@@ -2038,7 +2044,7 @@ index 4383539ca3..dac7b4810f 100644
              <ChevronRightIcon className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
            </span>
          </PopoverTrigger>
-@@ -221,7 +279,17 @@ export function ChatModelPicker({
+@@ -232,7 +290,17 @@ export function ChatModelPicker({
                      ) : undefined
                    }
                  >
@@ -2057,7 +2063,7 @@ index 4383539ca3..dac7b4810f 100644
                      <CommandItem
                        key={choice.key}
                        aria-label={choice.label}
-@@ -236,13 +304,27 @@ export function ChatModelPicker({
+@@ -247,13 +315,27 @@ export function ChatModelPicker({
                        <span className="min-w-0 flex-1 wrap-anywhere">
                          {choice.title ?? choice.label}
                        </span>
@@ -2090,19 +2096,19 @@ index 4383539ca3..dac7b4810f 100644
                      <CommandItem
                        value={`more:${section.key}`}
 diff --git a/apps/web/src/pages/shell/chat/message-view.tsx b/apps/web/src/pages/shell/chat/message-view.tsx
-index 1a9c672416..fa4b0965e5 100644
+index fd99a0db72..a0574ee63c 100644
 --- a/apps/web/src/pages/shell/chat/message-view.tsx
 +++ b/apps/web/src/pages/shell/chat/message-view.tsx
-@@ -9,7 +9,7 @@ import type {
+@@ -10,7 +10,7 @@ import type {
    MessageReaction,
    ThreadMessage,
  } from "@g-bot/contracts";
 -import { consecutiveImageRun } from "@g-bot/contracts";
 +import { chatSurfaceLayout, consecutiveImageRun } from "@g-bot/contracts";
- import type { ChildBotBlock, PeerExchange } from "@g-bot/core";
+ import type { ChildBotBlock, PeerExchange, UserMentionTarget } from "@g-bot/core";
  import {
-   blocksWithoutQuoteComments,
-@@ -796,6 +796,25 @@ export const MessageView = memo(function MessageView({
+   accountDisplay,
+@@ -818,6 +818,25 @@ export const MessageView = memo(function MessageView({
                </div>
              );
            }
@@ -2239,10 +2245,10 @@ index 0000000000..5a6fd2b085
 +
 +Web and desktop lay out rows within the chat column and stack them when space runs out. Mobile rows wrap within their parent, allowing for the system font scale. Colors follow the active app theme.
 diff --git a/infra/compose/docker-compose.yml b/infra/compose/docker-compose.yml
-index fa1409f456..916886a99f 100644
+index d7777f71ed..af5f7933a3 100644
 --- a/infra/compose/docker-compose.yml
 +++ b/infra/compose/docker-compose.yml
-@@ -497,7 +497,10 @@ services:
+@@ -498,7 +498,10 @@ services:
        SENTRY_RELEASE: ${SENTRY_RELEASE:-}
      volumes:
        - /var/run/docker.sock:/var/run/docker.sock
@@ -2254,7 +2260,7 @@ index fa1409f456..916886a99f 100644
      depends_on:
        computer:
          condition: service_completed_successfully
-@@ -786,3 +789,7 @@ volumes:
+@@ -791,3 +794,7 @@ volumes:
    postgres:
    pgdata:
    webassets:
@@ -2263,7 +2269,7 @@ index fa1409f456..916886a99f 100644
 +    external: true
 +    name: rakazo_appdata
 diff --git a/infra/sandboxes/computer/Dockerfile b/infra/sandboxes/computer/Dockerfile
-index ac40ed17e8..a633102452 100644
+index 1ecdaacd05..c559a52988 100644
 --- a/infra/sandboxes/computer/Dockerfile
 +++ b/infra/sandboxes/computer/Dockerfile
 @@ -233,6 +233,9 @@ LABEL gbot.control.aimedScroll="1"
@@ -2276,7 +2282,7 @@ index ac40ed17e8..a633102452 100644
  COPY --chmod=755 gbot-focus-or-launch /usr/local/bin/gbot-focus-or-launch
  COPY --chmod=755 gbot-page-browser /usr/local/bin/gbot-page-browser
  COPY --chmod=644 page_secrets.py /usr/local/lib/gbot/page_secrets.py
-@@ -240,6 +243,9 @@ COPY --chmod=644 gbot-browser.desktop /usr/share/applications/gbot-browser.deskt
+@@ -241,6 +244,9 @@ COPY --chmod=644 gbot-browser.desktop /usr/share/applications/gbot-browser.deskt
  # Every type start.sh would register for gbot-browser, so a boot whose home does not
  # override them skips the slow xdg-mime and xdg-settings calls.
  COPY --chmod=644 mimeapps.list /etc/xdg/mimeapps.list
@@ -3042,10 +3048,10 @@ index f2024d463d..1cb467fc55 100644
    try {
      const parsed = new URL(rawUrl, DEFAULT_SEARCH_ENDPOINT);
 diff --git a/packages/adapters/src/runs/assembly/run-assembly-context.ts b/packages/adapters/src/runs/assembly/run-assembly-context.ts
-index ad31035660..b1ace097fd 100644
+index 3e73b010af..c6c43de296 100644
 --- a/packages/adapters/src/runs/assembly/run-assembly-context.ts
 +++ b/packages/adapters/src/runs/assembly/run-assembly-context.ts
-@@ -627,7 +627,15 @@ export async function buildTurnPrompt(
+@@ -628,7 +628,15 @@ export async function buildTurnPrompt(
          context,
        )
      : replayHistory;
@@ -3062,7 +3068,7 @@ index ad31035660..b1ace097fd 100644
    const groupDirectory =
      conversationThread.groupId || ownerComputerRoutine
        ? undefined
-@@ -644,7 +652,9 @@ export async function buildTurnPrompt(
+@@ -645,7 +653,9 @@ export async function buildTurnPrompt(
      basePrompt,
      prompt,
      // A provider returning its first hit must not invalidate the system prefix.
@@ -3073,7 +3079,7 @@ index ad31035660..b1ace097fd 100644
      runtimeHistory,
      resumeHistoryMessageIds: resumeHistory?.representedMessageIds,
      resumeAnswerReplyContexts: resumeHistory?.answerReplyContexts,
-@@ -665,3 +675,13 @@ export function previousMessageAt(
+@@ -666,3 +676,13 @@ export function previousMessageAt(
    }
    return latest;
  }
@@ -3088,10 +3094,10 @@ index ad31035660..b1ace097fd 100644
 +  }
 +}
 diff --git a/packages/adapters/src/runs/tools/run-tool-selection.ts b/packages/adapters/src/runs/tools/run-tool-selection.ts
-index 7bbbec49c3..d36da4d593 100644
+index 17890c4063..ad6ae9d94f 100644
 --- a/packages/adapters/src/runs/tools/run-tool-selection.ts
 +++ b/packages/adapters/src/runs/tools/run-tool-selection.ts
-@@ -179,6 +179,7 @@ const CREATED_RUN_TOOL_NAMES = new Set(["ask_user", "update_bot"]);
+@@ -180,6 +180,7 @@ const CREATED_RUN_TOOL_NAMES = new Set(["ask_user", "update_bot"]);
  
  /** Messaging and media tools a background run is not offered (see selectBuiltinToolsForRun). */
  const BACKGROUND_DROPPED_TOOL_NAMES: ReadonlySet<string> = new Set([
@@ -3099,7 +3105,7 @@ index 7bbbec49c3..d36da4d593 100644
    "message_user",
    "message_bot",
    "handoff_to_bot",
-@@ -193,6 +194,7 @@ const PERSON_TRIGGERS: ReadonlySet<string> = new Set(PERSON_RUN_TRIGGERS);
+@@ -194,6 +195,7 @@ const PERSON_TRIGGERS: ReadonlySet<string> = new Set(PERSON_RUN_TRIGGERS);
  
  /** Delegation stays one level deep; account settings and direct replies remain the parent's. */
  export const SUBAGENT_HIDDEN_TOOLS: ReadonlySet<string> = new Set([
@@ -3108,7 +3114,7 @@ index 7bbbec49c3..d36da4d593 100644
    "stop_subagent",
    "spawn_bot",
 diff --git a/packages/adapters/src/runs/tools/run-tools-pages.ts b/packages/adapters/src/runs/tools/run-tools-pages.ts
-index a7e84fef46..c4df2928ae 100644
+index 0b4c668af8..de8c118d3e 100644
 --- a/packages/adapters/src/runs/tools/run-tools-pages.ts
 +++ b/packages/adapters/src/runs/tools/run-tools-pages.ts
 @@ -1,6 +1,7 @@
@@ -3119,7 +3125,7 @@ index a7e84fef46..c4df2928ae 100644
    Id,
    IsoDate,
    PAGE_ICON_COLORS,
-@@ -662,6 +663,12 @@ function parseAppIcon(
+@@ -678,6 +679,12 @@ function parseAppIcon(
  }
  
  export const pageTools: ToolHandlers = {
@@ -3434,7 +3440,7 @@ index 82da6a3c52..3ebf456827 100644
    return createProvider({
      id: OPENAI_COMPATIBLE_PROVIDER_ID,
 diff --git a/packages/adapters/src/tools/builtin-conversation.tool-definition.ts b/packages/adapters/src/tools/builtin-conversation.tool-definition.ts
-index 5a033e1968..bf76f5abcf 100644
+index 946acafe3f..66e8cb3df7 100644
 --- a/packages/adapters/src/tools/builtin-conversation.tool-definition.ts
 +++ b/packages/adapters/src/tools/builtin-conversation.tool-definition.ts
 @@ -2,6 +2,7 @@ import type { ConnectorTool } from "@g-bot/adapter-kit";
@@ -3445,7 +3451,7 @@ index 5a033e1968..bf76f5abcf 100644
    GenerateSecretInput,
    LOGIN_FIELD_LIMIT,
    MEMORY_INDEX_PATH,
-@@ -273,6 +274,12 @@ export const conversationTools: ConnectorTool[] = [
+@@ -284,6 +285,12 @@ export const conversationTools: ConnectorTool[] = [
        "Show product or hotel cards. Only show listings you found. Copy exact links (href), prices and photos (images, best first) from the source. Use [] for missing photos and omit unknown prices. For hotels set isHotel: true, price to the nightly rate and variant to known dates and guests. Set inStock: false for sold-out items. For an item already ordered, add the order's page as orderHref. The cards show only these details, so say why you picked each one in your reply.",
      inputSchema: z.toJSONSchema(ProductsInputSchema, { io: "input" }),
    },
@@ -3564,10 +3570,10 @@ index de73229d34..02018cb902 100644
      /** The exact stored value the avatar editor opened, including older encodings. */
      expectedColor: z.string().max(BOT_AVATAR_VALUE_MAX_LENGTH).optional(),
 diff --git a/packages/contracts/src/index.ts b/packages/contracts/src/index.ts
-index df55bb1736..ce7c84bea9 100644
+index ea9b7a1310..409c841f69 100644
 --- a/packages/contracts/src/index.ts
 +++ b/packages/contracts/src/index.ts
-@@ -120,6 +120,7 @@ export * from "./text/link-label.js";
+@@ -123,6 +123,7 @@ export * from "./text/link-label.js";
  export * from "./text/markdown-text.js";
  export * from "./text/prompt-data.js";
  export * from "./text/trim-chars.js";
@@ -3613,10 +3619,10 @@ index e4c10ecf37..301f8d074e 100644
  };
  
 diff --git a/packages/contracts/src/models/model-connections.ts b/packages/contracts/src/models/model-connections.ts
-index 091c633ccf..91518448cd 100644
+index 5a8053d60d..d6cc32a7bc 100644
 --- a/packages/contracts/src/models/model-connections.ts
 +++ b/packages/contracts/src/models/model-connections.ts
-@@ -539,3 +539,31 @@ export const ModelCatalogEntrySchema = z.object({
+@@ -544,3 +544,31 @@ export const ModelCatalogEntrySchema = z.object({
    live: z.literal(true).optional(),
  });
  export type ModelCatalogEntry = z.infer<typeof ModelCatalogEntrySchema>;
@@ -3732,10 +3738,10 @@ index 0000000000..cee9915aac
 +  };
 +}
 diff --git a/packages/contracts/src/threads/message-blocks.ts b/packages/contracts/src/threads/message-blocks.ts
-index 0a10dc3960..ca93133064 100644
+index 582bff813b..af4604781b 100644
 --- a/packages/contracts/src/threads/message-blocks.ts
 +++ b/packages/contracts/src/threads/message-blocks.ts
-@@ -10,6 +10,7 @@ import { Id, ThinkingLevelSchema } from "../ids.js";
+@@ -11,6 +11,7 @@ import { Id, ThinkingLevelSchema } from "../ids.js";
  import { AgentImportSetupItemSchema } from "../integrations/agent-import-setup.js";
  import { McpTransportSchema } from "../integrations/mcp.js";
  import { McpAppCspSchema } from "../integrations/mcp-app.js";
@@ -3743,7 +3749,7 @@ index 0a10dc3960..ca93133064 100644
  import { OutgoingDraft } from "../integrations/outgoing-draft.js";
  import { ToolQuestionSchema } from "../integrations/tool-question.js";
  import { PhoneCallEndReason, PhoneCallStatus } from "../phone-calls/phone-calls.js";
-@@ -148,6 +149,7 @@ const RoutineUpdateApproval = z.object({
+@@ -149,6 +150,7 @@ const RoutineUpdateApproval = z.object({
  export type RoutineUpdateApproval = z.infer<typeof RoutineUpdateApproval>;
  
  export const MessageBlock = z.discriminatedUnion("kind", [
@@ -3752,10 +3758,10 @@ index 0a10dc3960..ca93133064 100644
      kind: z.literal("text"),
      text: z.string(),
 diff --git a/packages/core/package.json b/packages/core/package.json
-index 7aa327b070..21dc76b954 100644
+index 16ecaa90fb..0ddf288bf7 100644
 --- a/packages/core/package.json
 +++ b/packages/core/package.json
-@@ -295,6 +295,11 @@
+@@ -300,6 +300,11 @@
        "development": "./src/messages/email-markdown.ts",
        "default": "./src/messages/email-markdown.ts"
      },
@@ -3768,10 +3774,10 @@ index 7aa327b070..21dc76b954 100644
        "types": "./src/computers/screen-reconnect.ts",
        "development": "./src/computers/screen-reconnect.ts",
 diff --git a/packages/core/src/index.ts b/packages/core/src/index.ts
-index a7d2d73b5c..d45bc85d95 100644
+index eee73047ae..a5dbc8240b 100644
 --- a/packages/core/src/index.ts
 +++ b/packages/core/src/index.ts
-@@ -142,6 +142,7 @@ export * from "./messaging/messaging-commands.js";
+@@ -148,6 +148,7 @@ export * from "./messaging/messaging-commands.js";
  export * from "./messaging/messaging-link-guard.js";
  export * from "./messaging/messaging-providers.js";
  export * from "./messaging/messaging-requests.js";
@@ -3780,7 +3786,7 @@ index a7d2d73b5c..d45bc85d95 100644
  export * from "./models/model-connection-form.js";
  export * from "./models/model-marks.js";
 diff --git a/packages/core/src/messages/message-quote.ts b/packages/core/src/messages/message-quote.ts
-index 118bd0b728..bb774300aa 100644
+index fa1b542fce..0199f9a1f4 100644
 --- a/packages/core/src/messages/message-quote.ts
 +++ b/packages/core/src/messages/message-quote.ts
 @@ -1,5 +1,6 @@
@@ -3790,7 +3796,7 @@ index 118bd0b728..bb774300aa 100644
    droppedTableHtmlText,
    linkLabel,
    truncateReplyQuote,
-@@ -208,6 +209,10 @@ function replyBlockText(block: MessageBlock): string {
+@@ -211,6 +212,10 @@ function replyBlockText(block: MessageBlock): string {
        return block.items.map((item) => item.title).join(", ");
      case "app":
        return block.server;
@@ -3803,10 +3809,10 @@ index 118bd0b728..bb774300aa 100644
      case "tool_question":
 diff --git a/packages/core/src/models/model-suggestions.test.ts b/packages/core/src/models/model-suggestions.test.ts
 new file mode 100644
-index 0000000000..749d049afa
+index 0000000000..de0aec0ed9
 --- /dev/null
 +++ b/packages/core/src/models/model-suggestions.test.ts
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,93 @@
 +import { describe, expect, it } from "vitest";
 +import { rankModelSuggestions } from "./model-suggestions.js";
 +
@@ -3835,7 +3841,7 @@ index 0000000000..749d049afa
 +  it("puts a recently used model above an unused one", () => {
 +    const [top] = rankModelSuggestions(
 +      [
-+        candidate({ provider: "openai", modelId: "gpt-6", label: "GPT-6", recommended: true }),
++        candidate({ provider: "openai", modelId: "gpt-6", label: "GPT-6" }),
 +        candidate(),
 +      ],
 +      [usage()],
@@ -3855,13 +3861,14 @@ index 0000000000..749d049afa
 +    expect(top?.lastUsedAt).toBeNull();
 +  });
 +
-+  it("drops a model whose recent attempts all failed", () => {
-+    const ranked = rankModelSuggestions(
++  it("keeps a model whose recent attempts all failed, demoted as exhausted", () => {
++    const [ranked] = rankModelSuggestions(
 +      [candidate()],
 +      [usage({ runs: 2, successes: 0, failures: 2, lastFailedAt: hoursAgo(0.5) })],
 +      { now: NOW },
 +    );
-+    expect(ranked).toEqual([]);
++    expect(ranked?.modelId).toBe("deepseek-v4-pro");
++    expect(ranked?.status).toBe("exhausted");
 +  });
 +
 +  it("keeps a model that failed recently but still succeeds", () => {
@@ -4100,7 +4107,7 @@ index 0000000000..732e589253
 +}
 +
 diff --git a/packages/core/src/peers/peer-exchanges.ts b/packages/core/src/peers/peer-exchanges.ts
-index a4d12929b1..72ccb871d0 100644
+index bd3de8cb1a..a460eeff71 100644
 --- a/packages/core/src/peers/peer-exchanges.ts
 +++ b/packages/core/src/peers/peer-exchanges.ts
 @@ -24,6 +24,7 @@ export function isPeerReplyBlock(block: { kind: unknown }) {
@@ -4159,10 +4166,10 @@ index 0000000000..a3bbb2e39d
 @@ -0,0 +1 @@
 +ALTER TABLE "bots" ADD COLUMN "shareConversationContext" BOOLEAN;
 diff --git a/packages/db/prisma/schema.prisma b/packages/db/prisma/schema.prisma
-index d1904956c2..d16fb5b691 100644
+index 6e07cd6285..0ebc79576e 100644
 --- a/packages/db/prisma/schema.prisma
 +++ b/packages/db/prisma/schema.prisma
-@@ -1415,6 +1415,8 @@ model Bot {
+@@ -1422,6 +1422,8 @@ model Bot {
    avatarSet         String            @default("organic")
    avatarSetPinned   Boolean           @default(false)
    notifyOnFinish    Boolean           @default(true)
@@ -4171,8 +4178,36 @@ index d1904956c2..d16fb5b691 100644
    pinned            Boolean           @default(false)
    position          Int               @default(0)
    sectionId         String?
+diff --git a/packages/db/src/bots/bot-repository.test.ts b/packages/db/src/bots/bot-repository.test.ts
+index a6acbb6fa8..6fd2ae99e0 100644
+--- a/packages/db/src/bots/bot-repository.test.ts
++++ b/packages/db/src/bots/bot-repository.test.ts
+@@ -494,6 +494,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
+         color: "#123456",
+         avatarSet: "organic",
+         notifyOnFinish: false,
++        shareConversationContext: true,
+         pinned: true,
+         sectionId: null,
+         updatedAt: new Date("2026-08-20T00:00:00.000Z"),
+@@ -537,6 +538,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
+         color: "#123456",
+         avatarSet: "organic",
+         notifyOnFinish: false,
++        shareConversationContext: true,
+         pinned: true,
+         sectionId: null,
+         unread: true,
+@@ -570,6 +572,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
+     expect(query.select).not.toHaveProperty("description");
+     expect(query.select).not.toHaveProperty("instructions");
+     expect(query.select).not.toHaveProperty("computer");
++    expect(query.select).toHaveProperty("shareConversationContext", true);
+   });
+ });
+ 
 diff --git a/packages/db/src/bots/bot-repository.ts b/packages/db/src/bots/bot-repository.ts
-index 46b11effd0..a697afba17 100644
+index 9b4ca92b6f..eef64f24ec 100644
 --- a/packages/db/src/bots/bot-repository.ts
 +++ b/packages/db/src/bots/bot-repository.ts
 @@ -110,6 +110,7 @@ function mapBot(
@@ -4207,11 +4242,19 @@ index 46b11effd0..a697afba17 100644
          pinned: bot.pinned,
          sectionId: bot.sectionId,
          unread: unreadFor(bot.thread),
-@@ -797,6 +801,7 @@ export function createRepos(
+@@ -671,6 +675,7 @@ export function createRepos(
+         description: string;
+         instructions: string;
+         notifyOnFinish: boolean;
++        shareConversationContext?: boolean | null;
+         dailyCheckIns?: boolean;
+         fleetManagement?: boolean;
+         replyMode?: string;
+@@ -797,6 +802,7 @@ export function createRepos(
                description: input.description,
                instructions: input.instructions,
                notifyOnFinish: input.notifyOnFinish,
 +              shareConversationContext: input.shareConversationContext,
                dailyCheckIns: input.dailyCheckIns,
                fleetManagement: input.fleetManagement,
-               replyMode: input.replyMode,
+               replyMode: input.replyMode ?? (owner?.shortReplies === false ? "chat" : "messages"),

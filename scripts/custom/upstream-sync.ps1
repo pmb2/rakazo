@@ -203,6 +203,10 @@ if ($DryRun) {
   exit 0
 }
 
+if ($skipped.Count -gt 0) {
+  Hold "custom patch: $($skipped.Count) files deferred ($($skipped -join ', ')); refusing to deploy a mixed build" $up
+}
+
 if (-not (Backup-Database "pre-deploy-$(Get-Date -Format 'yyyyMMdd-HHmmss')")) {
   Hold "database backup failed for $up; refusing to deploy without a verified dump" $up
 }
