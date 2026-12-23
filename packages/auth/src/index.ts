@@ -308,7 +308,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
         origins: [env.webOrigin, env.baseURL],
         extraOrigins: env.extraOrigins,
       }),
-      APP_SCHEME_ORIGIN,
+      ...APP_SCHEME_ORIGINS,
       EXACT_SCHEME_ORIGIN,
       ...socialTrustedOrigins(env.social, request),
     ],
@@ -1197,13 +1197,14 @@ export function buildTrustedOrigins({
   requestOrigins = false,
 }: TrustedOriginsInput): string[] {
   const listed = requestOrigins
-    ? origins.filter((origin) => origin && origin !== APP_SCHEME_ORIGIN)
+    ? origins.filter((origin) => origin && !APP_SCHEME_ORIGINS.includes(origin))
     : origins;
   const variants = listed.flatMap(requestOrigins ? requestOriginVariants : loopbackTwinOrigins);
   return [...new Set([...listed, ...extraOrigins, ...variants])];
 }
 
-const APP_SCHEME_ORIGIN = "gbot://";
+/** Both native app schemes: newer builds send gbot:// and the Rakazo builds send rakazo://. */
+const APP_SCHEME_ORIGINS = ["gbot://", "rakazo://"];
 const EXACT_SCHEME_ORIGIN = `${new URL(EXACT_SIGN_IN_CALLBACK_URL).protocol}//`;
 
 function requestOriginVariants(origin: string): string[] {

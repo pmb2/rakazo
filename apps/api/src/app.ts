@@ -106,7 +106,11 @@ import { organizationEnrollment, scimDirectory } from "./auth/directory-route.js
 import { preventSessionResponseCaching, requestSessions } from "./auth/request-session.js";
 import { createAuthResponseAudit } from "./auth/security-audit.js";
 import { accountLifecycleHooks } from "./auth/session-hooks.js";
-import { isTrustedOrigin, mobileAuthOrigins } from "./auth/trusted-origins.js";
+import {
+  isAppSchemeOrigin,
+  isTrustedOrigin,
+  mobileAuthOrigins,
+} from "./auth/trusted-origins.js";
 import { mountUserDeviceRoutes } from "./auth/user-devices.js";
 import { mountWatchCallRoute, watchCallAccess } from "./auth/watch-call-access.js";
 import { createBillingService } from "./billing/billing.js";
@@ -756,6 +760,9 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
       origin: (origin, c) => {
         if (isPublicPluginSubmissionPath(c.req.path)) return "*";
         if (!origin) return env.webOrigin;
+        // Native mobile apps send gbot:// or rakazo:// as their origin, but
+        // Access-Control-Allow-Origin must be a valid HTTP(S) origin.
+        if (isAppSchemeOrigin(origin)) return env.webOrigin;
         return isTrustedOrigin(origin, env) ? origin : "";
       },
       credentials: true,

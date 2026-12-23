@@ -5,7 +5,7 @@ import { databaseOutage } from "@g-bot/db";
 import { enrichLogContext } from "@g-bot/logging";
 import type { Hono } from "hono";
 import type { requestSessions } from "../auth/request-session.js";
-import { isTrustedOrigin } from "../auth/trusted-origins.js";
+import { isAppSchemeOrigin, isTrustedOrigin } from "../auth/trusted-origins.js";
 import type { AppEnv } from "../env.js";
 import type { createRouter } from "../router.js";
 import {
@@ -144,7 +144,9 @@ export function cookieAuthenticated(request: Request): boolean {
  */
 export function nativeDeviceRequest(request: Request): boolean {
   const bearer = request.headers.get("authorization")?.startsWith("Bearer ") === true;
-  return bearer ? request.headers.get("origin") === "gbot://" : desktopDeviceRequest(request);
+  return bearer
+    ? isAppSchemeOrigin(request.headers.get("origin") ?? "")
+    : desktopDeviceRequest(request);
 }
 
 function desktopDeviceRequest(request: Request) {

@@ -89,6 +89,14 @@ describe("nativeDeviceRequest", () => {
     expect(
       nativeDeviceRequest(rpcRequest({ authorization: "Bearer token", origin: "gbot://" })),
     ).toBe(true);
+    expect(
+      nativeDeviceRequest(rpcRequest({ authorization: "Bearer token", origin: "rakazo://" })),
+    ).toBe(true);
+    expect(
+      nativeDeviceRequest(
+        rpcRequest({ authorization: "Bearer token", origin: "https://evil.example" }),
+      ),
+    ).toBe(false);
     expect(nativeDeviceRequest(rpcRequest({ cookie: "session=1" }))).toBe(false);
   });
 });
