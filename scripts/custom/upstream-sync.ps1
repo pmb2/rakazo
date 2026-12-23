@@ -165,15 +165,20 @@ if (-not (Test-Path $patch)) { Hold 'custom patch missing' $up }
 $parts = Join-Path $env:TEMP ("gbot-patch-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $parts | Out-Null
 $part = $null
-Get-Content -LiteralPath $patch | ForEach-Object {
-  if ($_ -like 'diff --git *') {
-    $file = ($_ -split ' b/')[-1] -replace '[\\/:*?"<>|]', '_'
+$partText = $null
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+$patchText = [IO.File]::ReadAllText($patch) -replace "`r`n", "`n"
+foreach ($line in $patchText -split "`n") {
+  if ($line -like 'diff --git *') {
+    if ($part) { [IO.File]::WriteAllText($part, $partText, $utf8NoBom) }
+    $file = ($line -split ' b/')[-1] -replace '[\\/:*?"<>|]', '_'
     $part = Join-Path $parts $file
-    Set-Content -LiteralPath $part -Value $_ -Encoding utf8
+    $partText = $line + "`n"
   } elseif ($part) {
-    Add-Content -LiteralPath $part -Value $_ -Encoding utf8
+    $partText += $line + "`n"
   }
 }
+if ($part) { [IO.File]::WriteAllText($part, $partText, $utf8NoBom) }
 $applied = 0
 $skipped = New-Object System.Collections.Generic.List[string]
 Get-ChildItem -LiteralPath $parts -File | ForEach-Object {
