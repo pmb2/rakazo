@@ -1,6 +1,6 @@
 ﻿# TBA Customizations — OmniRoute & G-Bot
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 This file is the standing inventory of local customizations that must survive
 upstream upgrades. Daily rebase/deploy work should re-apply every item here
@@ -93,6 +93,22 @@ G-Bot’s chat model picker.
 - Do not point the backup agent at the OmniRoute process being upgraded.
 - Daily job: rebase customizations, deploy through production paths, verify live
   revisions/health, publish changelog in Dev chat, commit/push docs & patches.
+
+### Native app origin schemes: gbot:// and rakazo:// (2026-12-22)
+- The installed Rakazo Android app sends `Origin: rakazo://` (newer GBot builds send `gbot://`). Sign-in from the app failed with `Invalid origin: rakazo://` / `INVALID_ORIGIN` because only `gbot://` was trusted.
+- `packages/auth/src/index.ts`: `APP_SCHEME_ORIGINS = ["gbot://", "rakazo://"]`; both are spread into Better Auth `trustedOrigins`; `buildTrustedOrigins` filters both out of listed origins before the app-scheme entries are added. `EXACT_SCHEME_ORIGIN` (`gbot-exact://`) stays separate.
+- `apps/api/src/auth/trusted-origins.ts`: `isAppSchemeOrigin` accepts either scheme; production `mobileAuthOrigins` returns `["gbot://", "rakazo://"]` (dev also includes both plus Expo/loopback origins); `isTrustedOrigin` accepts both.
+- `apps/api/src/http/rpc-route.ts`: native bearer RPC requests accept `Origin` `gbot://` or `rakazo://` through `isAppSchemeOrigin`.
+- `apps/api/src/app.ts`: CORS returns `env.webOrigin` for app-scheme origins because `Access-Control-Allow-Origin` must be an HTTP(S) origin; `isTrustedOrigin` remains the trust gate.
+- Tests: `apps/api/src/auth/auth-origins.test.ts`, `apps/api/src/http/rpc-route.test.ts`, `packages/auth/src/index.test.ts`.
+- Upgrade rule: keep **both** `gbot://` and `rakazo://` trusted in Better Auth, RPC native-device detection, and CORS. Mobile MCP OAuth callback stays `rakazo://mcp-oauth` as documented above.
+
+### Hailey account separation and model providers (2026-12-22)
+- Hailey Belanger (`haileybelanger21@gmail.com`, user `Lh164jmFHfMnB4TG2aR0ICtCikNdDly0`) is a completely separate account with her own personal workspace (`Personal`, org/space `fa9f593b01df89c993687dd4693ae455`, slug `user-Lh164jmFHfMn`), her own bot/computer/thread data, and **no** membership in the owner's org/space (`df8d6e089d7151d6d1a7307342d1c272`, `Paulie`). Do not re-add her to the owner's organization; the owner keeps the 30 existing bots and she keeps her own `Chief` bot.
+- Provider/model access is per-account, not via organization sharing. Copied the owner's 7 model connections and encrypted model secrets into Hailey's own account with fresh secret record IDs: owner secrets are decrypted with `EncryptedSecretStore.load(ciphertext, recordId)`, re-sealed with `put(plaintext, context, { recordId })`, stored as `secrets` rows with `userId=Hailey`, `spaceId=null`, `organizationId=null`, `kind="model"`, and `modelDisplay` regenerated from the new ciphertext. Copied 5 `user_model_preferences` and 13 `user_model_role_choices` with credential IDs remapped and NULL credential IDs preserved.
+- Hailey's `main` role position 0 is local Qwen4 (`llama-cpp/qwen4-35b-a3b-obliterated`) using her mapped OmniRoute Gateway credential; the rest of the `main`, `approval`, and `computer` role choices follow the owner's order and expose all owner provider models.
+- Reusable idempotent copy script: `C:\Users\TBA\gbot-ops\hailey-models-20261222\copy-hailey-models.ts` (run inside `rakazo-api-1` from `/app/apps/api` with `node --import tsx`; matches existing Hailey connections by provider+label and reuses them on rerun).
+- Upgrade/ops rule: never log plaintext keys or re-expose vault secrets; if owner providers change, re-run the copy script or otherwise re-encrypt secrets for Hailey's user instead of adding her to the owner's organization.
 
 ## 2026-12-04 integration notes
 - OmniRoute worktree: `C:\Users\TBA\gbot-ops\omni-integration-20261204`
