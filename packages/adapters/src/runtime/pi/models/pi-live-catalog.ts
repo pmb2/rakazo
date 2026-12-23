@@ -437,6 +437,9 @@ export async function providerLiveListsModel(
   const ids = await readSecretCatalog(cache, secrets, provider, row);
   if (!ids) return false;
   if (ids.includes(modelId)) return true;
+  // Saved account choices do not prove which compatible connection lists a live
+  // model; its own listing (plus enabled ids merged into it) is the evidence.
+  if (provider === OPENAI_COMPATIBLE_PROVIDER_ID) return false;
   const selections = await readOnce(reads, `selections:${userId}`, () =>
     savedCatalogSelections(prisma, userId),
   );
