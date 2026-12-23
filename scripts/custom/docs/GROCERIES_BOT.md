@@ -124,6 +124,7 @@ Monthly purchase review and trust sweep for Hailey.
 3. Until direct connections exist, share receipts, order confirmations, exports, or screenshots. The bot imports and reconciles them.
 4. Give an initial kitchen inventory (pantry, fridge, freezer), current grocery list, recurring meals, and any foods the household already trusts or avoids.
 5. The bot then builds and maintains the household profile in memory: staples and repurchase cadence, trusted/avoid/review brands with ownership notes, store preferences, price history, recipes, and current kitchen inventory.
+6. Save a Google account once in **Settings → Vault → New → Login** with site `https://accounts.google.com` so Groceries and every other bot can prefer Google sign-in on sites that offer it (see `GOOGLE_ACCOUNT_CONNECTOR.md`).
 
 ## What the bot keeps in memory
 
