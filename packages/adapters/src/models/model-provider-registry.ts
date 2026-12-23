@@ -1,12 +1,12 @@
-import type { MediaGenerationProvider, ModelUsageLookup } from "@rakazo/adapter-kit";
+import type { MediaGenerationProvider, ModelUsageLookup } from "@g-bot/adapter-kit";
 import type {
   ModelCatalogEntry,
   ModelOAuthSignInMode,
   ModelRoutingField,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { GOOGLE_KEY_AUTHENTICATION_ERROR, MODEL_KEY_REJECTED_ERROR } from "@rakazo/contracts";
-import { readBoundedJsonResponse, requestDeadline } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { GOOGLE_KEY_AUTHENTICATION_ERROR, MODEL_KEY_REJECTED_ERROR } from "@g-bot/contracts";
+import { readBoundedJsonResponse, requestDeadline } from "@g-bot/core";
 import type { PlanLimitsProvider } from "../billing/plan-limits-providers.js";
 import {
   chatGptPlanLimitsProvider,
@@ -48,7 +48,7 @@ import { groqRequestContextWindow } from "../providers/model/groq/request-budget
 import { OpenRouterUsageLookup } from "./endpoints/openrouter-usage.js";
 
 /**
- * What Rakazo knows about a model provider beyond the model registry it runs on. A provider
+ * What GBot knows about a model provider beyond the model registry it runs on. A provider
  * without an entry is used exactly as the registry describes it.
  */
 export interface ModelProviderDefinition {
@@ -100,7 +100,7 @@ export interface ModelProviderDefinition {
     billing: string;
     signInCommand: string;
   };
-  /** Subscription sign-in Rakazo offers. */
+  /** Subscription sign-in GBot offers. */
   signIn?: {
     mode: ModelOAuthSignInMode;
     loginLabel: string;
@@ -177,7 +177,7 @@ export const modelProviders = {
       loginLabel: "Sign in with ChatGPT",
       hint: "ChatGPT Plus/Pro",
       billing:
-        "Sign in with ChatGPT Plus or Pro. Uses your OpenAI subscription. Rakazo does not pay.",
+        "Sign in with ChatGPT Plus or Pro. Uses your OpenAI subscription. GBot does not pay.",
       setup: {
         label: "Turn on device code sign-in in ChatGPT security settings",
         url: "https://chatgpt.com/#settings/Security",
@@ -322,7 +322,7 @@ export const modelProviders = {
       mode: "device-code",
       loginLabel: "Sign in with GitHub Copilot",
       hint: "Copilot",
-      billing: "Sign in with GitHub Copilot. Uses your Copilot subscription. Rakazo does not pay.",
+      billing: "Sign in with GitHub Copilot. Uses your Copilot subscription. GBot does not pay.",
     },
   },
   xai: {
@@ -331,7 +331,7 @@ export const modelProviders = {
       mode: "device-code",
       loginLabel: "Sign in with SuperGrok or X Premium",
       hint: "SuperGrok / key",
-      billing: "Sign in with SuperGrok or X Premium, or paste an xAI API key. Rakazo does not pay.",
+      billing: "Sign in with SuperGrok or X Premium, or paste an xAI API key. GBot does not pay.",
     },
   },
   deepseek: {
@@ -368,7 +368,7 @@ export const modelProviders = {
     cliConnection: {
       displayName: "Gemini (Antigravity CLI)",
       hint: "Gemini plan (local CLI)",
-      billing: "Uses your local Antigravity CLI sign-in and Google plan. Rakazo does not pay.",
+      billing: "Uses your local Antigravity CLI sign-in and Google plan. GBot does not pay.",
       signInCommand: ANTIGRAVITY_SIGN_IN_COMMAND,
     },
   },

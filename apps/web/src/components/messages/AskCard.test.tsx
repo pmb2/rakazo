@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import type { LoginFieldInput } from "@rakazo/contracts";
+import type { LoginFieldInput } from "@g-bot/contracts";
 import {
   AGENT_IMPORT_ASK_ACTION_ID,
   BLOCKED_ITEM_ANSWER,
   UNCHOSEN_ITEM_ANSWER,
-} from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+} from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -18,7 +18,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import ConversationAsksPage from "../../pages/ConversationAsksPage";
 
 const favicon = vi.hoisted(() => ({ icon: null as string | null, asked: [] as string[] }));
-vi.mock("@rakazo/chat-ui/web", () => ({
+vi.mock("@g-bot/chat-ui/web", () => ({
   // Routing only: the renderer's own tests prove that Markdown becomes markup.
   ChatMarkdown: ({ children }: { children: ReactNode }) => (
     <span data-testid="chat-markdown">{children}</span>

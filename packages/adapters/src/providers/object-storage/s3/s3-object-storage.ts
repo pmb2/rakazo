@@ -4,8 +4,8 @@ import type { Socket } from "node:net";
 import type { Duplex, Readable } from "node:stream";
 import { addAbortSignal } from "node:stream";
 import type * as S3Sdk from "@aws-sdk/client-s3";
-import type { ListedObject, ObjectStorage } from "@rakazo/adapter-kit";
-import { warnExpectedFailure } from "@rakazo/logging";
+import type { ListedObject, ObjectStorage } from "@g-bot/adapter-kit";
+import { warnExpectedFailure } from "@g-bot/logging";
 import type { ObjectStorageConnection } from "../../../storage/object-storage-common.js";
 import {
   ObjectStorageUnavailableError,

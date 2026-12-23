@@ -1,6 +1,6 @@
-import type { ThinkingLevel } from "@rakazo/contracts";
-import { botModelKey, botModelPick, botModelState } from "@rakazo/core/bot-model";
-import { groupModelChoices } from "@rakazo/core/model-providers";
+import type { ThinkingLevel } from "@g-bot/contracts";
+import { botModelKey, botModelPick, botModelState } from "@g-bot/core/bot-model";
+import { groupModelChoices } from "@g-bot/core/model-providers";
 import type { Sources } from "../../app.contract.d.ts";
 import { reply, rpc } from "../api/client.ts";
 

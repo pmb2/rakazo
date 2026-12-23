@@ -3,11 +3,11 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { AgentRuntimeEvent } from "@rakazo/adapter-kit";
-import { EncryptedSecretStore, FakeSandboxProvider, ScriptedAgentRuntime } from "@rakazo/adapters";
-import type { createApp } from "@rakazo/api/app";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import { runAsSystem } from "@rakazo/db";
+import type { AgentRuntimeEvent } from "@g-bot/adapter-kit";
+import { EncryptedSecretStore, FakeSandboxProvider, ScriptedAgentRuntime } from "@g-bot/adapters";
+import type { createApp } from "@g-bot/api/app";
+import { resolveEncryptionKey } from "@g-bot/core/node/secrets-guard";
+import { runAsSystem } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { discardBotIntroFromCreate } from "../discard-bot-intro.js";
 import { asSystem } from "../system-db.js";
@@ -92,8 +92,8 @@ describe.skipIf(!hasDb)("connecting a bot to a credential proxy", () => {
     // Read once, when the executor is built.
     process.env.CREDENTIAL_PROXY_PROVIDER = "onecli";
     process.env.CREDENTIAL_PROXY_BASE_URL = `http://127.0.0.1:${port}`;
-    dataDir = mkdtempSync(path.join(tmpdir(), "rakazo-credential-proxy-"));
-    const { createApp } = await import("@rakazo/api/app");
+    dataDir = mkdtempSync(path.join(tmpdir(), "gbot-credential-proxy-"));
+    const { createApp } = await import("@g-bot/api/app");
     handles = await createApp({
       databaseUrl: process.env.DATABASE_URL!,
       dataDir,
@@ -177,14 +177,14 @@ describe.skipIf(!hasDb)("connecting a bot to a credential proxy", () => {
         expect.objectContaining({ argv: ["sh", "-c", expect.stringMatching(/^test -s /)] }),
       ]);
       const commands = requests.filter((request) =>
-        request.argv.includes("rakazo-background-launch"),
+        request.argv.includes("gbot-background-launch"),
       );
       expect(commands).toHaveLength(2);
       for (const command of commands) {
         expect(command.env).toMatchObject({
           ONECLI_AGENT_CREDENTIAL: CREDENTIAL,
           HTTPS_PROXY: `https://x:${CREDENTIAL}@${GATEWAY}`,
-          RAKAZO_PROXY_DEFAULT_ONECLI_AGENT_TOKEN: CREDENTIAL,
+          GBOT_PROXY_DEFAULT_ONECLI_AGENT_TOKEN: CREDENTIAL,
         });
         // OneCLI's own settings are exported by the command's login shell, just before it.
         expect(command.argv.at(-1)).toMatch(/compgen -v[\s\S]*\necho (one|two)$/);
@@ -395,7 +395,7 @@ describe.skipIf(!hasDb)("connecting a bot to a credential proxy", () => {
       method: "POST",
       headers: { "content-type": "application/json", origin: "http://127.0.0.1:5173" },
       body: JSON.stringify({
-        email: `credential-proxy-${label}-${stamp}@rakazo.test`,
+        email: `credential-proxy-${label}-${stamp}@gbot.test`,
         password: "password12",
         name: "Owner",
       }),

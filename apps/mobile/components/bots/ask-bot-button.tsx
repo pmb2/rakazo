@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
+import type { Bot } from "@g-bot/contracts";
 import { useRouter } from "expo-router";
 import {
   composerDraftScope,

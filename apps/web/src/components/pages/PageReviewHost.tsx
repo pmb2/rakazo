@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { PageReview, PageSectionAnchor } from "@rakazo/contracts";
-import { pageReviewPath } from "@rakazo/contracts";
-import type { PageReviewSections, PageSelection } from "@rakazo/core";
-import { followStream, pageReviewContent } from "@rakazo/core";
-import { unavailablePageReviewText } from "@rakazo/i18n/page-review";
-import { Button, Dialog, DialogContent, DialogTitle, Spinner } from "@rakazo/ui-web";
+import type { PageReview, PageSectionAnchor } from "@g-bot/contracts";
+import { pageReviewPath } from "@g-bot/contracts";
+import type { PageReviewSections, PageSelection } from "@g-bot/core";
+import { followStream, pageReviewContent } from "@g-bot/core";
+import { unavailablePageReviewText } from "@g-bot/i18n/page-review";
+import { Button, Dialog, DialogContent, DialogTitle, Spinner } from "@g-bot/ui-web";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";

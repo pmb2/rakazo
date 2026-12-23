@@ -1,8 +1,8 @@
-import type { BackgroundJobHandlers } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { DatabaseOutage } from "@rakazo/db";
-import type { LogEvent } from "@rakazo/logging";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { BackgroundJobHandlers } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { DatabaseOutage } from "@g-bot/db";
+import type { LogEvent } from "@g-bot/logging";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { InMemoryRealtimeFanout } from "../../notifications/realtime.js";
 import { RunStarter, RunWorkerHost } from "./run-wakeup.js";

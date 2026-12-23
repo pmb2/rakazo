@@ -1,5 +1,5 @@
-import { SEAT_JOB_PREFIX, SEAT_LEASE_PREFIX, SEAT_SYNC_TASK } from "@rakazo/adapter-kit";
-import { bestEffort, getLogger, unwrapJobPayload } from "@rakazo/logging";
+import { SEAT_JOB_PREFIX, SEAT_LEASE_PREFIX, SEAT_SYNC_TASK } from "@g-bot/adapter-kit";
+import { bestEffort, getLogger, unwrapJobPayload } from "@g-bot/logging";
 import type { Job } from "graphile-worker";
 import type { Pool } from "pg";
 

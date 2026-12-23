@@ -8,9 +8,9 @@ import {
   tint,
 } from "@expo/ui/swift-ui/modifiers";
 import { useLingui } from "@lingui/react/macro";
-import { useNow } from "@rakazo/chat-ui/hooks";
-import { resolvePersonaColorDef } from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+import { useNow } from "@g-bot/chat-ui/hooks";
+import { resolvePersonaColorDef } from "@g-bot/core";
+import { typeScale } from "@g-bot/ui-tokens";
 import { useKeepAwake } from "expo-keep-awake";
 import { useRouter } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
@@ -224,7 +224,7 @@ function expand() {
 
 function CallView({ call }: { call: CallState }) {
   const top = threadHeaderClearance(useHeaderHeight()).padding;
-  useKeepAwake("rakazo-call");
+  useKeepAwake("gbot-call");
   const { t } = useLingui();
   const colors = useMobileTokens();
   const insets = useSafeAreaInsets();

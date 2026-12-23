@@ -1,7 +1,7 @@
-import { ChatMarkdown, LinkifiedText } from "@rakazo/chat-ui/native";
-import { UserMarkdownContext } from "@rakazo/chat-ui/user-markdown";
-import { splitMentionText } from "@rakazo/core";
-import type { ColorTokens, ResolvedAppearance } from "@rakazo/ui-tokens";
+import { ChatMarkdown, LinkifiedText } from "@g-bot/chat-ui/native";
+import { UserMarkdownContext } from "@g-bot/chat-ui/user-markdown";
+import { splitMentionText } from "@g-bot/core";
+import type { ColorTokens, ResolvedAppearance } from "@g-bot/ui-tokens";
 import { useContext } from "react";
 import type { MobileMessage } from "../../lib/api/mobile-types";
 import {

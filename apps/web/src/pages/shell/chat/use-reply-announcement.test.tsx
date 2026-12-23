@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { ThreadMessage } from "@rakazo/contracts";
-import { reduceThreadSnapshot } from "@rakazo/core";
+import type { ThreadMessage } from "@g-bot/contracts";
+import { reduceThreadSnapshot } from "@g-bot/core";
 import { act } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";

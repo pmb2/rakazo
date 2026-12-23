@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
-import type { Bot, Routine } from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
-import { toast } from "@rakazo/ui-web";
+import type { Bot, Routine } from "@g-bot/contracts";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
+import { toast } from "@g-bot/ui-web";
 import { act } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";

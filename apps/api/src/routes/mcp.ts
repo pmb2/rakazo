@@ -1,16 +1,16 @@
 import { ORPCError } from "@orpc/server";
-import type { McpServerHealthUpdate, McpServerProbe } from "@rakazo/adapters";
+import type { McpServerHealthUpdate, McpServerProbe } from "@g-bot/adapters";
 import {
   McpOAuthClientRequiredError,
   persistPreparedSecret,
   recordMcpServerHealth,
   wakeRun,
   writeMcpServerHealth,
-} from "@rakazo/adapters";
-import type { Actor, McpServerConfigInput, RpcInput } from "@rakazo/contracts";
-import { MCP_OAUTH_REDIRECT_MISMATCH } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor, McpServerConfigInput, RpcInput } from "@g-bot/contracts";
+import { MCP_OAUTH_REDIRECT_MISMATCH } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -39,8 +39,8 @@ import {
   serverSecretOwner,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withMcpApprovalTransaction,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { assignMcpServer } from "../integrations/assign-mcp-server.js";
 import {
   checkMcpSignInCard,

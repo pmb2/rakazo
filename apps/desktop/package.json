@@ -1,9 +1,9 @@
 {
-  "name": "@rakazo/desktop",
-  "productName": "Rakazo",
+  "name": "@g-bot/desktop",
+  "productName": "GBot",
   "version": "0.41.0",
   "author": {
-    "name": "Rakazo"
+    "name": "GBot"
   },
   "license": "Apache-2.0",
   "type": "module",
@@ -11,12 +11,12 @@
   "scripts": {
     "dev": "pnpm build && electron .",
     "build": "node scripts/build.mjs && node scripts/copy-static.mjs && node scripts/build-helpers.mjs",
-    "pack": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --mac --win --linux",
-    "pack:dir": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --dir",
+    "pack": "pnpm --filter @g-bot/web build && pnpm build && electron-builder --mac --win --linux",
+    "pack:dir": "pnpm --filter @g-bot/web build && pnpm build && electron-builder --dir",
     "check": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p tsconfig.jsdom.json && tsrs --noEmit -p e2e/tsconfig.json && tsrs --noEmit -p scripts/tsconfig.json",
     "test": "vitest run --root ../.. apps/desktop/src",
     "test:e2e": "pnpm build && playwright test --config e2e/playwright.config.ts",
-    "release": "pnpm --filter @rakazo/web build && pnpm build && electron-builder --publish never"
+    "release": "pnpm --filter @g-bot/web build && pnpm build && electron-builder --publish never"
   },
   "dependencies": {
     "@sentry/electron": "8.5.0",
@@ -25,11 +25,11 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
-    "@rakazo/adapters": "workspace:*",
-    "@rakazo/contracts": "workspace:*",
-    "@rakazo/core": "workspace:*",
-    "@rakazo/logging": "workspace:*",
-    "@rakazo/ui-tokens": "workspace:*",
+    "@g-bot/adapters": "workspace:*",
+    "@g-bot/contracts": "workspace:*",
+    "@g-bot/core": "workspace:*",
+    "@g-bot/logging": "workspace:*",
+    "@g-bot/ui-tokens": "workspace:*",
     "electron": "45.7.0",
     "electron-builder": "26.18.1",
     "esbuild": "0.28.2",
@@ -38,13 +38,13 @@
     "yaml": "2.9.1"
   },
   "build": {
-    "appId": "dev.rakazo.desktop",
+    "appId": "dev.gbot.desktop",
     "afterPack": "./scripts/verify-mac-helpers.cjs",
     "protocols": [
       {
-        "name": "Rakazo",
+        "name": "GBot",
         "schemes": [
-          "rakazo"
+          "gbot"
         ]
       }
     ],
@@ -75,39 +75,39 @@
       }
     ],
     "extraMetadata": {
-      "name": "rakazo",
+      "name": "gbot",
       "main": "dist/launch.js"
     },
     "mac": {
-      "icon": "../../packages/ui-tokens/assets/Rakazo.icon",
+      "icon": "../../packages/ui-tokens/assets/G-Bot.icon",
       "category": "public.app-category.productivity",
       "x64ArchFiles": "{**/node_modules/@koromix/koffi-darwin-*/darwin_*/koffi.node,**/node_modules/@oxc-parser/binding-darwin-*/parser.darwin-*.node}",
       "entitlements": "assets/entitlements.mac.plist",
       "entitlementsInherit": "assets/entitlements.mac.plist",
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Rakazo uses the microphone for dictation and voice calls with your bots.",
-        "NSSpeechRecognitionUsageDescription": "Rakazo turns what you say into text for dictation and voice calls with your bots.",
-        "NSCalendarsFullAccessUsageDescription": "Allow Rakazo to read and add events in calendars you choose for your bots.",
-        "NSCalendarsUsageDescription": "Allow Rakazo to read and add events in calendars you choose for your bots.",
-        "NSRemindersFullAccessUsageDescription": "Allow Rakazo to read, add and complete reminders in lists you choose for your bots.",
-        "NSRemindersUsageDescription": "Allow Rakazo to read, add and complete reminders in lists you choose for your bots.",
-        "NSContactsUsageDescription": "Allow Rakazo to look up people in your contacts for your bots.",
-        "NSAppleEventsUsageDescription": "Allow Rakazo to use your Mac's apps for your bots when you confirm each request.",
-        "NSLocationUsageDescription": "Allow Rakazo to share your location with your bots when you approve it.",
-        "NSLocationWhenInUseUsageDescription": "Allow Rakazo to share your location with your bots when you approve it."
+        "NSMicrophoneUsageDescription": "GBot uses the microphone for dictation and voice calls with your bots.",
+        "NSSpeechRecognitionUsageDescription": "GBot turns what you say into text for dictation and voice calls with your bots.",
+        "NSCalendarsFullAccessUsageDescription": "Allow GBot to read and add events in calendars you choose for your bots.",
+        "NSCalendarsUsageDescription": "Allow GBot to read and add events in calendars you choose for your bots.",
+        "NSRemindersFullAccessUsageDescription": "Allow GBot to read, add and complete reminders in lists you choose for your bots.",
+        "NSRemindersUsageDescription": "Allow GBot to read, add and complete reminders in lists you choose for your bots.",
+        "NSContactsUsageDescription": "Allow GBot to look up people in your contacts for your bots.",
+        "NSAppleEventsUsageDescription": "Allow GBot to use your Mac's apps for your bots when you confirm each request.",
+        "NSLocationUsageDescription": "Allow GBot to share your location with your bots when you approve it.",
+        "NSLocationWhenInUseUsageDescription": "Allow GBot to share your location with your bots when you approve it."
       },
       "extraResources": [
         {
-          "from": "build/speech/rakazo-speech",
-          "to": "speech/rakazo-speech"
+          "from": "build/speech/gbot-speech",
+          "to": "speech/gbot-speech"
         },
         {
-          "from": "build/mac-apps/rakazo-mac-apps",
-          "to": "mac-apps/rakazo-mac-apps"
+          "from": "build/mac-apps/gbot-mac-apps",
+          "to": "mac-apps/gbot-mac-apps"
         },
         {
-          "from": "build/point/rakazo-point",
-          "to": "point/rakazo-point"
+          "from": "build/point/gbot-point",
+          "to": "point/gbot-point"
         },
         {
           "from": "assets/es.lproj",
@@ -166,7 +166,7 @@
       "verifyUpdateCodeSignature": true
     },
     "linux": {
-      "executableName": "rakazo",
+      "executableName": "gbot",
       "extraResources": [
         {
           "from": "native/point/point-linux.py",
@@ -185,7 +185,7 @@
         "confinement": "strict",
         "grade": "stable",
         "summary": "Your team of AI bots",
-        "description": "Rakazo gives you AI bots that each do a job for you. Use the model you choose, or connect to your own server.",
+        "description": "GBot gives you AI bots that each do a job for you. Use the model you choose, or connect to your own server.",
         "plugs": [
           "home",
           "network",
@@ -196,7 +196,7 @@
           "browser-support"
         ],
         "environment": {
-          "RAKAZO_DISABLE_AUTO_UPDATE": "1"
+          "GBOT_DISABLE_AUTO_UPDATE": "1"
         }
       }
     },
@@ -204,7 +204,7 @@
       {
         "provider": "github",
         "owner": "elie222",
-        "repo": "rakazo"
+        "repo": "gbot"
       }
     ]
   }

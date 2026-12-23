@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { LiveThreadMessage } from "@rakazo/core/live-thread";
+import type { MessageBlock } from "@g-bot/contracts";
+import type { LiveThreadMessage } from "@g-bot/core/live-thread";
 import {
   appConnectedInput,
   appConnectRequest,
@@ -9,7 +9,7 @@ import {
   OutgoingDraftValues,
   outgoingDraftAnswer,
   takeoverComputerSettledState,
-} from "@rakazo/core/thread-cards";
+} from "@g-bot/core/thread-cards";
 import type { Store } from "../../app.contract.d.ts";
 import { ApiError, KEPT, Refusal, rethrowBake, rpc } from "../api/client.ts";
 import { mcpSignInRequest, mcpSignInUrl } from "../apps/mcp-sign-in.ts";

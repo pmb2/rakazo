@@ -10,7 +10,7 @@ import {
 } from "./second-instance.js";
 import { commitServerWindow } from "./server-windows.js";
 
-function fakeWindow(overrides: Partial<BrowserWindow> = {}, currentUrl = "https://rakazo.example") {
+function fakeWindow(overrides: Partial<BrowserWindow> = {}, currentUrl = "https://gbot.example") {
   const loadURL = vi.fn(() => Promise.resolve());
   return {
     isDestroyed: vi.fn(() => false),
@@ -83,7 +83,7 @@ describe("desktop deep-link events", () => {
       isOpening,
       reopen,
       onClosedPageServer,
-      launch: (...argv: string[]) => app.emit("second-instance", {}, ["Rakazo", ...argv]),
+      launch: (...argv: string[]) => app.emit("second-instance", {}, ["GBot", ...argv]),
       openUrl: (url: string) => {
         const preventDefault = vi.fn();
         app.emit("open-url", { preventDefault }, url);
@@ -102,21 +102,21 @@ describe("desktop deep-link events", () => {
     const events = listen();
     const win = fakeWindow();
     desktop.mainWindow = win;
-    expect(events.openUrl("rakazo://billing")).toHaveBeenCalled();
-    events.launch("rakazo://billing/");
+    expect(events.openUrl("gbot://billing")).toHaveBeenCalled();
+    events.launch("gbot://billing/");
     expect(win.focus).toHaveBeenCalledTimes(2);
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
   });
 
   it("reopens a closed window on checkout return without racing startup or an existing open", () => {
     const events = listen();
-    events.openUrl("rakazo://billing");
+    events.openUrl("gbot://billing");
     expect(events.reopen).not.toHaveBeenCalled();
     events.finishStartup();
-    events.openUrl("rakazo://billing");
+    events.openUrl("gbot://billing");
     expect(events.reopen).toHaveBeenCalledOnce();
     events.isOpening.mockReturnValue(true);
-    events.openUrl("rakazo://billing/");
+    events.openUrl("gbot://billing/");
     expect(events.reopen).toHaveBeenCalledOnce();
   });
 
@@ -158,19 +158,19 @@ describe("desktop deep-link events", () => {
     events.finishStartup();
     const win = fakeWindow({ isMinimized: () => true });
     desktop.mainWindow = win;
-    desktop.currentTargetUrl = "https://rakazo.example:8443";
+    desktop.currentTargetUrl = "https://gbot.example:8443";
 
-    events.launch("rakazo://app/bot-99?m=abc");
+    events.launch("gbot://app/bot-99?m=abc");
 
     expect(win.restore).toHaveBeenCalledOnce();
     expect(win.focus).toHaveBeenCalledOnce();
     expect(win.webContents.loadURL).toHaveBeenCalledExactlyOnceWith(
-      "https://rakazo.example:8443/app/bot-99?m=abc",
+      "https://gbot.example:8443/app/bot-99?m=abc",
     );
   });
 
   it("defers Point and Ask until startup, then activates without reopening the app", () => {
-    const events = listen(["Rakazo", "--point-ask"]);
+    const events = listen(["GBot", "--point-ask"]);
     const activate = vi.fn();
     events.launch("--point-ask");
     events.finishStartup(activate);
@@ -181,17 +181,17 @@ describe("desktop deep-link events", () => {
   });
 
   it("opens a cold-start argument once startup finishes", () => {
-    const events = listen(["Rakazo", "rakazo://app/cold"]);
+    const events = listen(["GBot", "gbot://app/cold"]);
     const win = fakeWindow();
     desktop.mainWindow = win;
-    desktop.currentTargetUrl = "https://rakazo.example";
+    desktop.currentTargetUrl = "https://gbot.example";
 
     events.applyPending();
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
     events.finishStartup();
     events.applyPending();
     expect(win.webContents.loadURL).toHaveBeenCalledExactlyOnceWith(
-      "https://rakazo.example/app/cold",
+      "https://gbot.example/app/cold",
     );
   });
 
@@ -204,38 +204,38 @@ describe("desktop deep-link events", () => {
     desktop.setupWindow = setup;
     desktop.currentTargetUrl = "https://previous.example";
 
-    events.launch("rakazo://app/first");
+    events.launch("gbot://app/first");
     expect(setup.focus).toHaveBeenCalledOnce();
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
 
     desktop.setupWindow = null;
     events.isOpening.mockReturnValue(true);
-    events.launch("rakazo://app/latest");
+    events.launch("gbot://app/latest");
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
 
-    desktop.currentTargetUrl = "https://rakazo.example";
+    desktop.currentTargetUrl = "https://gbot.example";
     events.isOpening.mockReturnValue(false);
     events.applyPending();
     expect(win.webContents.loadURL).toHaveBeenCalledExactlyOnceWith(
-      "https://rakazo.example/app/latest",
+      "https://gbot.example/app/latest",
     );
   });
 
   it("waits for startup before reopening a closed app for a macOS URL", () => {
     const events = listen();
-    expect(events.openUrl("rakazo://app/early")).toHaveBeenCalledOnce();
+    expect(events.openUrl("gbot://app/early")).toHaveBeenCalledOnce();
     expect(events.reopen).not.toHaveBeenCalled();
     events.finishStartup();
 
-    events.openUrl("rakazo://app/reopen");
+    events.openUrl("gbot://app/reopen");
     expect(events.reopen).toHaveBeenCalledOnce();
 
     const win = fakeWindow();
     desktop.mainWindow = win;
-    desktop.currentTargetUrl = "https://rakazo.example";
+    desktop.currentTargetUrl = "https://gbot.example";
     events.applyPending();
     expect(win.webContents.loadURL).toHaveBeenCalledExactlyOnceWith(
-      "https://rakazo.example/app/reopen",
+      "https://gbot.example/app/reopen",
     );
   });
 
@@ -246,7 +246,7 @@ describe("desktop deep-link events", () => {
     desktop.mainWindow = win;
 
     events.launch("--regular-launch");
-    expect(events.openUrl("rakazo://billing/unknown")).not.toHaveBeenCalled();
+    expect(events.openUrl("gbot://billing/unknown")).not.toHaveBeenCalled();
     expect(win.focus).toHaveBeenCalledOnce();
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
   });
@@ -263,14 +263,14 @@ describe("desktop deep-link events", () => {
     });
     const win = fakeWindow({ isMinimized: () => true });
     desktop.mainWindow = win;
-    const query = "?nonce=6f1c&returnTo=https%3A%2F%2Frakazo.example%2Fapp&code=code_1";
+    const query = "?nonce=6f1c&returnTo=https%3A%2F%2Fgbot.example%2Fapp&code=code_1";
 
-    app.emit("open-url", { preventDefault: vi.fn() }, `rakazo://sso${query}`);
-    app.emit("second-instance", {}, ["Rakazo.exe", `rakazo://sso/${query}`]);
+    app.emit("open-url", { preventDefault: vi.fn() }, `gbot://sso${query}`);
+    app.emit("second-instance", {}, ["GBot.exe", `gbot://sso/${query}`]);
     expect(onSsoLink).toHaveBeenCalledTimes(2);
     expect(onSsoLink).toHaveBeenLastCalledWith({
       nonce: "6f1c",
-      returnTo: "https://rakazo.example/app",
+      returnTo: "https://gbot.example/app",
       error: null,
       code: "code_1",
     });
@@ -279,7 +279,7 @@ describe("desktop deep-link events", () => {
     expect(win.webContents.loadURL).not.toHaveBeenCalled();
 
     onSsoLink.mockClear();
-    app.emit("open-url", { preventDefault: vi.fn() }, "rakazo://app/bot-1");
+    app.emit("open-url", { preventDefault: vi.fn() }, "gbot://app/bot-1");
     expect(onSsoLink).not.toHaveBeenCalled();
   });
 });

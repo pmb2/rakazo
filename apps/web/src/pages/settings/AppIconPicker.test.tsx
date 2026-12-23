@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { act } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { RakazoDesktop } from "../../lib/platform/desktop";
+import type { GBotDesktop } from "../../lib/platform/desktop";
 import { createQueryRoot } from "../../lib/query/query-root.test-support";
 
 const toastError = vi.hoisted(() => vi.fn());
-vi.mock("@rakazo/ui-web", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@rakazo/ui-web")>()),
+vi.mock("@g-bot/ui-web", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@g-bot/ui-web")>()),
   toast: { error: toastError },
 }));
-vi.mock("@rakazo/i18n/app-icon", () => ({ appIconLabel: (icon: string) => icon }));
+vi.mock("@g-bot/i18n/app-icon", () => ({ appIconLabel: (icon: string) => icon }));
 vi.mock("../../lib/query/rpc", () => ({
   rpc: {},
   rpcForSpace: () => ({}),
@@ -32,7 +32,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
-  delete window.rakazoDesktop;
+  delete window.gbotDesktop;
   vi.unstubAllGlobals();
 });
 
@@ -42,9 +42,9 @@ function pressed() {
 
 it("goes back to the current icon when the desktop app refuses the change", async () => {
   const set = vi.fn(async () => false);
-  window.rakazoDesktop = {
+  window.gbotDesktop = {
     appIcon: { get: async () => "default", set },
-  } as unknown as RakazoDesktop;
+  } as unknown as GBotDesktop;
   await act(async () => root.render(<AppIconPicker />));
   await vi.waitFor(() => expect(pressed()).toBe("default"));
 
@@ -59,9 +59,9 @@ it("keeps the saved icon when an older refresh finishes late", async () => {
   const refresh = deferred<"default">();
   const key = ["desktop", "appIcon"];
   root.queryClient.setQueryData(key, "default");
-  window.rakazoDesktop = {
+  window.gbotDesktop = {
     appIcon: { get: () => refresh.promise, set: async () => true },
-  } as unknown as RakazoDesktop;
+  } as unknown as GBotDesktop;
   await act(async () => root.render(<AppIconPicker />));
   await act(async () => container.querySelector<HTMLButtonElement>("[aria-label=cap]")?.click());
   await vi.waitFor(() => expect(root.queryClient.getQueryData(key)).toBe("cap"));
@@ -74,9 +74,9 @@ it("keeps the saved icon when an older refresh finishes late", async () => {
 it("updates a reopened picker when the previous save succeeds", async () => {
   const result = deferred<boolean>();
   root.queryClient.setDefaultOptions({ queries: { staleTime: 30_000, refetchOnMount: "always" } });
-  window.rakazoDesktop = {
+  window.gbotDesktop = {
     appIcon: { get: async () => "default", set: () => result.promise },
-  } as unknown as RakazoDesktop;
+  } as unknown as GBotDesktop;
   await act(async () => root.render(<AppIconPicker />));
   await vi.waitFor(() => expect(pressed()).toBe("default"));
   await act(async () => container.querySelector<HTMLButtonElement>("[aria-label=cap]")?.click());

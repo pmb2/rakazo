@@ -1,5 +1,5 @@
-import type { LoginFieldInput, RpcInput } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { LoginFieldInput, RpcInput } from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { MobileMessage } from "../api/mobile-types";
 import { hapticSuccess } from "../native/haptics";
 

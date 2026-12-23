@@ -1,6 +1,6 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { APP_USAGE_TODAY, disabledBuiltinToolSet } from "@rakazo/contracts";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
+import { APP_USAGE_TODAY, disabledBuiltinToolSet } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   chatAppConnectNote,
@@ -13,14 +13,14 @@ import {
   messagingChannelPrivacyBlock,
   messagingDmSurfaceNote,
   nonOwnerChatPrivacyBlock,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   mayBeChannelMessage,
   mayCreateBots,
   PrivateChatComputerOffError,
   parseComputerMode,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { createApprovedEffectReplayQueue } from "../../approvals/approval-effect.js";
 import { appendOutsideText, taskPromptIsOutside } from "../../approvals/review-target-sources.js";
 import { loadGroupContext } from "../../bots/group-handoff.js";

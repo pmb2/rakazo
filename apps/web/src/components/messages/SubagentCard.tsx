@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, LinkifiedText } from "@rakazo/chat-ui/web";
-import type { ThreadMessage } from "@rakazo/contracts";
-import { helperCardState } from "@rakazo/core";
-import { Button, Spinner } from "@rakazo/ui-web";
+import { ChatMarkdown, LinkifiedText } from "@g-bot/chat-ui/web";
+import type { ThreadMessage } from "@g-bot/contracts";
+import { helperCardState } from "@g-bot/core";
+import { Button, Spinner } from "@g-bot/ui-web";
 import { ChevronRight, GitBranch, Square } from "lucide-react";
 import { createContext, use, useState } from "react";
 import { toolActivityPreference } from "../../lib/chat/tool-activity-preference";

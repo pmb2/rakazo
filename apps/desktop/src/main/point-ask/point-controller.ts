@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import type {
   LiveConsent,
-  RakazoDesktopPointAskState,
-  RakazoDesktopPointBot,
-  RakazoDesktopPointSource,
-} from "@rakazo/contracts";
-import { abortableDelay, deadlineSignal } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+  GBotDesktopPointAskState,
+  GBotDesktopPointBot,
+  GBotDesktopPointSource,
+} from "@g-bot/contracts";
+import { abortableDelay, deadlineSignal } from "@g-bot/core";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { BrowserWindow } from "electron";
 import { t } from "../i18n.js";
 import type { LiveWindowTarget, ScreenPermissionApi } from "../this-computer/host-screen.js";
@@ -89,7 +89,7 @@ export type PointHost = {
   takePanel(): PanelWindow | null;
   panelFor(url: string, spare: boolean): PanelWindow;
   panelUrl(win: PanelWindow): string | undefined;
-  send(state: RakazoDesktopPointAskState): void;
+  send(state: GBotDesktopPointAskState): void;
   shoot(display: PointDisplay, size: ShotSize, signal: AbortSignal): Promise<Shot[]>;
   icon(file: string): Promise<string | undefined>;
   bot(value: unknown): { id: string; name: string } | undefined;
@@ -101,7 +101,7 @@ export type PointHost = {
 function refusalMessage(reason: Refusal, platform: NodeJS.Platform): string | null {
   switch (reason) {
     case "own":
-      return t("Point and Ask works in other apps. Move Rakazo out of the way.");
+      return t("Point and Ask works in other apps. Move GBot out of the way.");
     case "protected":
       return t("Password fields can't be picked.");
     case "private":
@@ -115,7 +115,7 @@ function refusalMessage(reason: Refusal, platform: NodeJS.Platform): string | nu
       return t("Can't read this part of the screen.");
     case "denied":
       return platform === "darwin"
-        ? t("To pick, allow Rakazo in System Settings > Privacy & Security > Accessibility.")
+        ? t("To pick, allow GBot in System Settings > Privacy & Security > Accessibility.")
         : t("Turn on accessibility support to pick.");
     case "unsupported":
       return t("Picking isn't available on this desktop. Press Enter to ask without picking.");
@@ -145,11 +145,11 @@ export function createPointController(host: PointHost) {
   let typed = "";
   let composeNext = false;
   let owner: string | null = null;
-  let phase: RakazoDesktopPointAskState["phase"] | null = null;
+  let phase: GBotDesktopPointAskState["phase"] | null = null;
   let notice: string | null = null;
   let firstUseHint = false;
   let noticeTimer: NodeJS.Timeout | undefined;
-  let bots: RakazoDesktopPointBot[] = [];
+  let bots: GBotDesktopPointBot[] = [];
   let botId: string | null = null;
   let composerAbove = false;
   let anchor: { rect: Rect; display: PointDisplay } | null = null;
@@ -237,7 +237,7 @@ export function createPointController(host: PointHost) {
     return undefined;
   }
 
-  function state(): RakazoDesktopPointAskState | null {
+  function state(): GBotDesktopPointAskState | null {
     if (phase === null) return null;
     return {
       session: sessionId,
@@ -248,7 +248,7 @@ export function createPointController(host: PointHost) {
       sources:
         phase !== "picking" && owner && (liveLaunch || botId)
           ? picks.map(
-              (pick): RakazoDesktopPointSource => ({
+              (pick): GBotDesktopPointSource => ({
                 key: pick.key,
                 source: pick.source,
                 icon: iconFor(pick),
@@ -380,7 +380,7 @@ export function createPointController(host: PointHost) {
         hover: live((outcome) => {
           if (launch !== "pointer") onHover(outcome);
           else if (outcome && outcome.kind !== "target") {
-            // Start listening without reading Rakazo or guessing which window is underneath.
+            // Start listening without reading GBot or guessing which window is underneath.
             if (outcome.kind === "none" || outcome.reason === "own") return session?.compose();
             showNotice(refusalMessage(outcome.reason, platform));
             noticeTimer = setTimeout(
@@ -676,7 +676,7 @@ export function createPointController(host: PointHost) {
       showNotice(
         result.reason === "screen"
           ? t(
-              "To pick a region, allow Rakazo in System Settings > Privacy & Security > Screen Recording.",
+              "To pick a region, allow GBot in System Settings > Privacy & Security > Screen Recording.",
             )
           : refusalMessage(result.reason, platform),
         4_000,
@@ -901,7 +901,7 @@ export function createPointController(host: PointHost) {
       const wanted = typeof current === "string" ? current : botId;
       const chosen = list.findIndex((bot) => bot?.id === wanted);
       const shown = chosen < MAX_BOTS ? list : [list[chosen], ...list];
-      bots = shown.slice(0, MAX_BOTS).flatMap((bot): RakazoDesktopPointBot[] => {
+      bots = shown.slice(0, MAX_BOTS).flatMap((bot): GBotDesktopPointBot[] => {
         const identity = host.bot(bot);
         if (!identity) return [];
         const { color } = bot;

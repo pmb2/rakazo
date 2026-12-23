@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown, MarkdownLongPressContext, withBlockMentions } from "@rakazo/chat-ui/native";
-import type { LoginFieldInput, MessageBlock } from "@rakazo/contracts";
-import { isAttachmentAudioMimeType } from "@rakazo/contracts";
-import type { ChildBotBlock, PeerExchange } from "@rakazo/core";
+import { ChatMarkdown, MarkdownLongPressContext, withBlockMentions } from "@g-bot/chat-ui/native";
+import type { LoginFieldInput, MessageBlock } from "@g-bot/contracts";
+import { isAttachmentAudioMimeType } from "@g-bot/contracts";
+import type { ChildBotBlock, PeerExchange } from "@g-bot/core";
 import {
   askDetailIsMarkdown,
   emailApprovalContent,
@@ -12,8 +12,8 @@ import {
   personColors,
   productOffset,
   userMentionTargets,
-} from "@rakazo/core";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { fontWeight, typeScale } from "@g-bot/ui-tokens";
 import type { ComponentProps, ReactNode } from "react";
 import { memo, useMemo, useState } from "react";
 import type { PressableProps, TextProps } from "react-native";

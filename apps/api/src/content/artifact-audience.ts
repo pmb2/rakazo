@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { isPrivateBot } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { isPrivateBot } from "@g-bot/db";
 
 type ArtifactOwner = Pick<Actor, "spaceId" | "userId">;
 

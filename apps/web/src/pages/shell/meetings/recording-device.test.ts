@@ -1,5 +1,5 @@
-import { LocalRecording, newRecording } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { LocalRecording, newRecording } from "@g-bot/core";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { expect, it, vi } from "vitest";
 import { browserMeetingDevice } from "./recording-device";
 

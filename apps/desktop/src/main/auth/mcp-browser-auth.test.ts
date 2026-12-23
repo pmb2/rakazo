@@ -40,12 +40,12 @@ describe("createMcpBrowserAuthHandlers", () => {
     await handlers.open(
       event,
       "srv_1",
-      "https://provider.example.com/authorize?redirect_uri=https%3A%2F%2Fapp.rakazo.com%2Fmcp%2Foauth%2Fcallback&state=desktop-sess1",
+      "https://provider.example.com/authorize?redirect_uri=https%3A%2F%2Fapp.gbot.backus.agency%2Fmcp%2Foauth%2Fcallback&state=desktop-sess1",
       "desktop-sess1",
     );
 
     expect(openExternal).toHaveBeenCalledWith(
-      "https://provider.example.com/authorize?redirect_uri=https%3A%2F%2Fapp.rakazo.com%2Fmcp%2Foauth%2Fcallback&state=desktop-sess1",
+      "https://provider.example.com/authorize?redirect_uri=https%3A%2F%2Fapp.gbot.backus.agency%2Fmcp%2Foauth%2Fcallback&state=desktop-sess1",
     );
 
     handlers.complete({ state: "desktop-sess1", code: "code-1" });
@@ -176,7 +176,7 @@ describe("createMcpBrowserAuthHandlers", () => {
       const authorizationUrl = `https://provider.example.com/authorize?redirect_uri=${encodeURIComponent(callbackUrl)}&state=desktop-busy`;
       const openExternal = vi.fn(async () => undefined);
       const handlers = createMcpBrowserAuthHandlers(openExternal);
-      const { event } = makeEvent("https://app.rakazo.com/app");
+      const { event } = makeEvent("https://app.gbot.backus.agency/app");
 
       await expect(handlers.open(event, "srv_1", authorizationUrl, "desktop-busy")).rejects.toThrow(
         "Could not open browser sign-in. Close other sign-in attempts and retry. (EADDRINUSE)",

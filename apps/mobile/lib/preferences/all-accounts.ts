@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { createDeviceBooleanPreference } from "../composer/device-boolean-preference";
 
-export const allAccounts = createDeviceBooleanPreference("rakazo.inbox.all-accounts", false);
+export const allAccounts = createDeviceBooleanPreference("gbot.inbox.all-accounts", false);
 
 export function useAllAccounts() {
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { CartItem } from "@rakazo/contracts";
-import { chatThreadKey, composerDraftKey } from "@rakazo/core";
-import { Button } from "@rakazo/ui-web";
+import type { CartItem } from "@g-bot/contracts";
+import { chatThreadKey, composerDraftKey } from "@g-bot/core";
+import { Button } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ShoppingCart } from "lucide-react";
 import type { ReactNode, RefObject } from "react";

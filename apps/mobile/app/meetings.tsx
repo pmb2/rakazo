@@ -1,19 +1,19 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MeetingBot } from "@rakazo/chat-ui/in-person-meeting";
-import { canLeaveMeeting } from "@rakazo/contracts";
+import type { MeetingBot } from "@g-bot/chat-ui/in-person-meeting";
+import { canLeaveMeeting } from "@g-bot/contracts";
 import {
   meetingDestination,
   refreshQueriesAfterInFlight,
   showCalendarStatusRetry,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   meetingLinkNotice,
   meetingPlatformLabel,
   meetingSetup,
   meetingStatusLabel,
   meetingTime,
-} from "@rakazo/i18n/meeting";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/i18n/meeting";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, Text } from "react-native";

@@ -1,5 +1,5 @@
-import type { ConnectedCalendarOperation, ConnectedConnector } from "@rakazo/adapter-kit";
-import { createAdapterContext } from "@rakazo/adapter-kit";
+import type { ConnectedCalendarOperation, ConnectedConnector } from "@g-bot/adapter-kit";
+import { createAdapterContext } from "@g-bot/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import { connectedCalendarProvider, executeConnectedCalendar } from "./calendar.js";
 

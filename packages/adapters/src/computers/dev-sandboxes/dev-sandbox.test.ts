@@ -1,7 +1,7 @@
-import type { AdapterContext, BackgroundJob, JobPublisher } from "@rakazo/adapter-kit";
-import { DEV_SANDBOX_IDLE_TTL_SECONDS, devSandboxTemplateDeleteJobKey } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext, BackgroundJob, JobPublisher } from "@g-bot/adapter-kit";
+import { DEV_SANDBOX_IDLE_TTL_SECONDS, devSandboxTemplateDeleteJobKey } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { BoatSandboxProvider } from "../../providers/computer/boat/boat-sandbox.js";
 import { FakeBoatApi } from "../../providers/computer/boat/boat-sandbox.test-support.js";

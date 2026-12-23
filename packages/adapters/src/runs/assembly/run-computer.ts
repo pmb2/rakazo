@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { ComputerRef } from "@rakazo/adapter-kit";
+import type { ComputerRef } from "@g-bot/adapter-kit";
 import {
   COMPUTER_DAMAGED_ERROR,
   COMPUTER_OWN_ACCOUNT_ERROR,
@@ -9,11 +9,11 @@ import {
   COMPUTER_START_FAILED_ERROR,
   COMPUTER_UNRESPONSIVE_ERROR,
   isComputerAllowanceUsed,
-} from "@rakazo/contracts";
-import { deadlineSignal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { hasActiveComputerControl } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { deadlineSignal } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { hasActiveComputerControl } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { computerIdleSleepEnabled, providerKeepsHome } from "../../computers/computer-idle.js";
 import {
   ComputerRecoveryRequiredError,

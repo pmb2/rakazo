@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import type { AppIcon } from "@rakazo/contracts";
-import { DEFAULT_APP_ICON, isAppIcon } from "@rakazo/contracts";
+import type { AppIcon } from "@g-bot/contracts";
+import { DEFAULT_APP_ICON, isAppIcon } from "@g-bot/contracts";
 import { readPrivateFile, writePrivateFile } from "../setup/setup-store.js";
 
 const APP_ICON_FILE_NAME = "app-icon.txt";

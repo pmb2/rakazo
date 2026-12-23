@@ -1,5 +1,5 @@
-import type { LogEvent } from "@rakazo/logging";
-import { createLogger, installLogger } from "@rakazo/logging";
+import type { LogEvent } from "@g-bot/logging";
+import { createLogger, installLogger } from "@g-bot/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createMcpHttpConnection, DEFAULT_MCP_CLIENT_INFO } from "./mcp-request-mode.js";
 import { callRemoteMcpTool, listRemoteMcpTools, RemoteMcpSessionCache } from "./remote-mcp.js";
@@ -18,7 +18,7 @@ const hangingFetch = ((_input: unknown, init?: RequestInit) =>
 describe("request mode discovery", () => {
   afterEach(() => {
     vi.useRealTimers();
-    installLogger(createLogger({ service: "rakazo", level: "off", sinks: [] }));
+    installLogger(createLogger({ service: "gbot", level: "off", sinks: [] }));
   });
 
   it("falls back to the legacy mode when the probe times out, leaving the caller's signal alone", async () => {
@@ -48,7 +48,7 @@ describe("request mode discovery", () => {
   it("logs the mode without the endpoint or the user", async () => {
     const events: LogEvent[] = [];
     const logger = createLogger({
-      service: "rakazo",
+      service: "gbot",
       level: "info",
       sinks: [{ write: (event) => void events.push(event) }],
     });

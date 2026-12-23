@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerStatus } from "@rakazo/contracts";
+import type { ComputerStatus } from "@g-bot/contracts";
 import {
   Button,
   DropdownMenu,
@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { Ellipsis } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSave } from "../../lib/query/query";

@@ -1,11 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { ProviderCatalogItem } from "@rakazo/contracts";
-import { ProviderCatalogItem as CatalogItemSchema, ProviderConnectionId } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { HeldLease, PrismaClient } from "@rakazo/db";
-import { assertLeaseHeld } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { ProviderCatalogItem } from "@g-bot/contracts";
+import { ProviderCatalogItem as CatalogItemSchema, ProviderConnectionId } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { HeldLease, PrismaClient } from "@g-bot/db";
+import { assertLeaseHeld } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import { decodeBase64Url } from "./external-credentials.js";
 

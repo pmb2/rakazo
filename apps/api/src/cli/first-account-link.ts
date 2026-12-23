@@ -1,5 +1,5 @@
-import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { createDb } from "@rakazo/db";
+import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@g-bot/adapters";
+import { createDb } from "@g-bot/db";
 import { issueFirstAccountLink } from "../auth/first-account-link.js";
 import { loadEnv } from "../env.js";
 

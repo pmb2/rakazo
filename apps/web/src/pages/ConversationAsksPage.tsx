@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import type { LoginFieldInput, MessageBlock, ThreadMessage } from "@rakazo/contracts";
-import { PAGE_WEB_APP_SPACE_PARAM } from "@rakazo/contracts";
-import { followStream } from "@rakazo/core";
-import { buttonVariants } from "@rakazo/ui-web";
+import type { LoginFieldInput, MessageBlock, ThreadMessage } from "@g-bot/contracts";
+import { PAGE_WEB_APP_SPACE_PARAM } from "@g-bot/contracts";
+import { followStream } from "@g-bot/core";
+import { buttonVariants } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
 import { useEffect } from "react";

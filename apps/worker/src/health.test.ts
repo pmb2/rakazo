@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   JOBS_DOWN_LIMIT_MS,
@@ -28,7 +28,7 @@ describe("worker health", () => {
     const previous = getLogger();
     onTestFinished(() => installLogger(previous));
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-worker", sinks: [sink], level: "info" }));
+    installLogger(createLogger({ service: "gbot-worker", sinks: [sink], level: "info" }));
     const shutdown = new AbortController();
     let used = 10;
     const stop = watchWorkerMemory(

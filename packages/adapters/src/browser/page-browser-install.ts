@@ -15,7 +15,7 @@ export function computerFile(name: string): string {
     // Source, tests and the bundled server all sit somewhere below the repository root.
     for (let dir = path.dirname(fileURLToPath(import.meta.url)); ; dir = path.dirname(dir)) {
       const candidate = path.join(dir, COMPUTER_DIR);
-      if (existsSync(path.join(candidate, "rakazo-page-browser"))) {
+      if (existsSync(path.join(candidate, "gbot-page-browser"))) {
         computerDir = candidate;
         break;
       }
@@ -45,7 +45,7 @@ export function installAgentBrowserCommand(): string {
  * so a hosted computer always runs the helper its API was released with.
  */
 export function installPageBrowserFilesCommand(): string {
-  const wrapper = computerFile("rakazo-page-browser");
+  const wrapper = computerFile("gbot-page-browser");
   const secrets = computerFile("page_secrets.py");
   const hydrate = computerFile("session_hydrate.py");
   const version = createHash("sha256")
@@ -58,7 +58,7 @@ export function installPageBrowserFilesCommand(): string {
   // One archive, so all helper files change together.
   const archive = gzipSync(
     JSON.stringify({
-      "rakazo-page-browser": wrapper,
+      "gbot-page-browser": wrapper,
       "page_secrets.py": secrets,
       "session_hydrate.py": hydrate,
     }),
@@ -67,19 +67,19 @@ export function installPageBrowserFilesCommand(): string {
   const unpack = [
     "import gzip, json, os, sys",
     "files = json.loads(gzip.decompress(sys.stdin.buffer.read()))",
-    "os.makedirs('/usr/local/lib/rakazo', exist_ok=True)",
-    "for name, mode, target in (('page_secrets.py', 0o644, '/usr/local/lib/rakazo/page_secrets.py'),",
-    "                           ('session_hydrate.py', 0o644, '/usr/local/lib/rakazo/session_hydrate.py'),",
-    "                           ('rakazo-page-browser', 0o755, '/usr/local/bin/rakazo-page-browser')):",
+    "os.makedirs('/usr/local/lib/gbot', exist_ok=True)",
+    "for name, mode, target in (('page_secrets.py', 0o644, '/usr/local/lib/gbot/page_secrets.py'),",
+    "                           ('session_hydrate.py', 0o644, '/usr/local/lib/gbot/session_hydrate.py'),",
+    "                           ('gbot-page-browser', 0o755, '/usr/local/bin/gbot-page-browser')):",
     "    with open(target + '.new', 'w', encoding='utf-8') as file:",
     "        file.write(files[name])",
     "    os.chmod(target + '.new', mode)",
     "    os.replace(target + '.new', target)",
-    `open('/usr/local/lib/rakazo/page-browser.version', 'w').write(${JSON.stringify(version)})`,
+    `open('/usr/local/lib/gbot/page-browser.version', 'w').write(${JSON.stringify(version)})`,
   ].join("\n");
   return [
     "set -eu",
-    `if [ "$(cat /usr/local/lib/rakazo/page-browser.version 2>/dev/null)" = ${version} ]; then exit 0; fi`,
+    `if [ "$(cat /usr/local/lib/gbot/page-browser.version 2>/dev/null)" = ${version} ]; then exit 0; fi`,
     asRoot,
     `printf '%s' ${shellQuote(archive)} | base64 -d | $root python3 -I -c ${shellQuote(unpack)}`,
   ].join("\n");
@@ -97,7 +97,7 @@ export function installPageBrowserCommand(): string {
  * a folder only the computer user can read, and the command removes it before the helper starts.
  */
 export function privatePageInput() {
-  const directory = `/tmp/rakazo-page-input-${randomUUID()}`;
+  const directory = `/tmp/gbot-page-input-${randomUUID()}`;
   const file = `${directory}/request`;
   return {
     file,

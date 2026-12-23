@@ -1,4 +1,4 @@
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { resolveRunMediaSources } from "../../media/media-sources.js";
 import { hostedMediaWithinAllowance } from "../../media/media-usage.js";
 import { isMeetingChat, recentChatMeetings } from "../../meetings/meeting-chat.js";

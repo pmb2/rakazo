@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { Bot, Routine, ThinkingLevel, ThreadSnapshot } from "@rakazo/contracts";
-import { isIdentityConfirmationRequired } from "@rakazo/contracts";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { Bot, Routine, ThinkingLevel, ThreadSnapshot } from "@g-bot/contracts";
+import { isIdentityConfirmationRequired } from "@g-bot/contracts";
 import {
   cronFromPreset,
   localTimezone,
@@ -12,10 +12,10 @@ import {
   routineEndUpdate,
   routinePreferenceUpdate,
   zonedDateTime,
-} from "@rakazo/core";
-import type { BotChatConnection } from "@rakazo/core/messaging-providers";
-import { botChatApps, routineMessagingApp } from "@rakazo/core/messaging-providers";
-import { toast } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import type { BotChatConnection } from "@g-bot/core/messaging-providers";
+import { botChatApps, routineMessagingApp } from "@g-bot/core/messaging-providers";
+import { toast } from "@g-bot/ui-web";
 import type { ComponentProps, Dispatch, RefObject, SetStateAction } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { REVEAL_MS } from "../../components/vault/VaultItemDetail";

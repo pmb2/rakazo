@@ -7,7 +7,7 @@ import { z } from "zod";
 export const LOCAL_PROVIDER_ID = "local";
 
 /** `off` declares that the local server does not cache prompts. */
-export const LOCAL_PROMPT_CACHE_ENV = "RAKAZO_LOCAL_PROMPT_CACHE";
+export const LOCAL_PROMPT_CACHE_ENV = "GBOT_LOCAL_PROMPT_CACHE";
 
 /** Whether the operator declared that the server behind `providerId` does not cache prompts. */
 export function promptCacheDeclaredOff(
@@ -25,7 +25,7 @@ const namedModels = z.array(
 
 /** Preserve list order because the first model can serve automatic reviews. */
 export function localModelEntries(env: NodeJS.ProcessEnv = process.env) {
-  const raw = env.RAKAZO_LOCAL_MODELS?.trim() ?? "";
+  const raw = env.GBOT_LOCAL_MODELS?.trim() ?? "";
   if (!raw.startsWith("[")) {
     return raw
       .split(",")
@@ -37,7 +37,7 @@ export function localModelEntries(env: NodeJS.ProcessEnv = process.env) {
     return namedModels.parse(JSON.parse(raw)).map(({ id, name }) => ({ id, name: name || id }));
   } catch {
     throw new Error(
-      "RAKAZO_LOCAL_MODELS expects a JSON array of models with an id and optional name",
+      "GBOT_LOCAL_MODELS expects a JSON array of models with an id and optional name",
     );
   }
 }
@@ -48,5 +48,5 @@ export function localModelIds(env: NodeJS.ProcessEnv = process.env): string[] {
 
 /** Bearer key for a local server that requires one; unset sends the placeholder `local`. */
 export function localModelsApiKey(env: NodeJS.ProcessEnv = process.env): string | undefined {
-  return env.RAKAZO_LOCAL_MODELS_API_KEY?.trim() || undefined;
+  return env.GBOT_LOCAL_MODELS_API_KEY?.trim() || undefined;
 }

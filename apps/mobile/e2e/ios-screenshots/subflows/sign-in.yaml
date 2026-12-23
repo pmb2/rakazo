@@ -1,19 +1,19 @@
-appId: com.rakazo.app
+appId: com.gbot.app
 ---
 - runFlow: launch-app.yaml
 - runFlow:
     when:
-      visible: "Sign up for Rakazo"
+      visible: "Sign up for GBot"
     commands:
       - tapOn: "Sign in"
 - extendedWaitUntil:
-    visible: "Sign in to Rakazo"
+    visible: "Sign in to GBot"
     timeout: 15000
 - tapOn: "Email"
-- inputText: ${RAKAZO_ACTIVE_EMAIL}
-- tapOn: "Sign in to Rakazo"
+- inputText: ${GBOT_ACTIVE_EMAIL}
+- tapOn: "Sign in to GBot"
 - tapOn: "Password"
-- inputText: ${RAKAZO_SCREENSHOT_PASSWORD}
+- inputText: ${GBOT_SCREENSHOT_PASSWORD}
 - pressKey: Enter
 - tapOn:
     text: "Not Now"

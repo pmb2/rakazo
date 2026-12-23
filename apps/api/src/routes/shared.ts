@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { SavedDeploymentModel } from "@rakazo/adapters";
+import type { SavedDeploymentModel } from "@g-bot/adapters";
 import {
   adminDeploymentModel,
   deploymentModelRole,
@@ -10,8 +10,8 @@ import {
   resolveMemberMainModel,
   sandboxKindCapabilities,
   selectConfiguredModel,
-} from "@rakazo/adapters";
-import type { Actor, Me } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, Me } from "@g-bot/contracts";
 import {
   AccountChatPreferencesSchema,
   attachmentMaxBytes,
@@ -21,15 +21,15 @@ import {
   modelCreditsUsd,
   resolveBotAvatarSet,
   resolveLabs,
-} from "@rakazo/contracts";
-import { abortableDelay, HIDDEN_PRODUCT_CHANGELOG_IDS } from "@rakazo/core";
-import type { ThreadEvents } from "@rakazo/db";
-import { chatPreferencesSelect } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { abortableDelay, HIDDEN_PRODUCT_CHANGELOG_IDS } from "@g-bot/core";
+import type { ThreadEvents } from "@g-bot/db";
+import { chatPreferencesSelect } from "@g-bot/db";
 import { adminSelect, hasServerAdmin, isVerifiedAdmin, serverAdminSetup } from "../auth/admins.js";
 import { effectiveSandboxProvider } from "../computers/computer-provider-config.js";
 import type { RouterDeps } from "../router.js";
 
-export { createAdapterContext as computerContext } from "@rakazo/adapter-kit";
+export { createAdapterContext as computerContext } from "@g-bot/adapter-kit";
 
 function hostCredentials(active: boolean, provider: string) {
   return active

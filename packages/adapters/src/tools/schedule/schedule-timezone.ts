@@ -1,16 +1,16 @@
-import { routineWakeupJob } from "@rakazo/adapter-kit";
-import type { ChatPreferencesPatch } from "@rakazo/contracts";
-import { TimeZoneSchema } from "@rakazo/contracts";
+import { routineWakeupJob } from "@g-bot/adapter-kit";
+import type { ChatPreferencesPatch } from "@g-bot/contracts";
+import { TimeZoneSchema } from "@g-bot/contracts";
 import {
   isOneShotRoutineCrons,
   nextCronDateAcross,
   unevenInterval,
   wallClock,
   zonedDateTime,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { runAsSystemInTransaction } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
+import { runAsSystemInTransaction } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { routineEnded, routineEndInZone } from "../../routines/routine-end.js";
 import { resolveScheduleTiming } from "../schedule-timing.js";
 import type { ScheduleToolDeps } from "../schedule-tools.js";

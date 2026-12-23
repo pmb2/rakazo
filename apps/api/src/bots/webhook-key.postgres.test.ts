@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { createRouterClient } from "@orpc/server";
-import type { Actor } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, bootstrapUserSpace, createDb } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
+import { asSystem, bootstrapUserSpace, createDb } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -42,7 +42,7 @@ describe.skipIf(!enabled)("making a bot's webhook key (PostgreSQL)", () => {
     db = createDb(process.env.DATABASE_URL!);
     prisma = db.prisma;
     system = asSystem(prisma);
-    const email = `${userId}@rakazo.test`;
+    const email = `${userId}@gbot.test`;
     await system.user.create({ data: { id: userId, name: userId, email, emailVerified: false } });
     const { spaceId } = await bootstrapUserSpace(system, { id: userId });
     actor = { userId, spaceId, email, isDeploymentOwner: false };

@@ -5,16 +5,16 @@ import type {
   BillingSubscriptionStatus,
   StoreBillingProvider,
   StorePurchase,
-} from "@rakazo/adapter-kit";
-import { BILLING_REQUEST_TIMEOUT_MS } from "@rakazo/adapter-kit";
-import type { ByokInterval } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import { BILLING_REQUEST_TIMEOUT_MS } from "@g-bot/adapter-kit";
+import type { ByokInterval } from "@g-bot/contracts";
 import {
   APP_STORE_TOKEN_PREFIX,
   byokTierPriceCents,
   GOOGLE_PLAY_OWN_KEY,
   googlePlaySubscriptionsUrl,
-} from "@rakazo/contracts";
-import { readBoundedJsonResponse } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { readBoundedJsonResponse } from "@g-bot/core";
 import { z } from "zod";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";

@@ -3,12 +3,12 @@ import type {
   RpcInput,
   RpcOutput,
   ActionApprovalRule as StoredActionApprovalRule,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   APPROVAL_RULES_CHANGED,
   BUILTIN_TOOL_NAMES,
   parseConnectionToolRuleValue,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { humanizeToolName } from "../../messages/events.js";
 import { errorCode } from "../../primitives/user-error.js";
 import type { ActionApprovalRule, ApprovalMode } from "../action-approval.js";

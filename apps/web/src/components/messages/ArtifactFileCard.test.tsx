@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import type { Messages } from "@lingui/core";
 import { i18n } from "@lingui/core";
-import { deferred } from "@rakazo/core/test-async";
-import { messages as frenchMessages } from "@rakazo/i18n/locales/fr/messages.po";
+import { deferred } from "@g-bot/core/test-async";
+import { messages as frenchMessages } from "@g-bot/i18n/locales/fr/messages.po";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -22,7 +22,7 @@ vi.mock("../../lib/pages/artifact-open", () => ({
   downloadArtifactBytes: vi.fn(),
 }));
 vi.mock("./PdfViewer", () => ({ PdfViewer: () => null }));
-vi.mock("@rakazo/chat-ui/web", () => ({
+vi.mock("@g-bot/chat-ui/web", () => ({
   ChatMarkdown: ({ children }: { children: ReactNode }) => <p>{children}</p>,
 }));
 
@@ -542,7 +542,7 @@ it("closes the HTML preview dialog when Escape comes from the sandboxed viewer",
     window.dispatchEvent(
       new MessageEvent("message", {
         source: iframe?.contentWindow ?? null,
-        data: { type: "rakazo-page:escape" },
+        data: { type: "gbot-page:escape" },
       }),
     );
   });

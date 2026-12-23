@@ -1,5 +1,5 @@
-import { SpaceChangeKind } from "@rakazo/contracts";
-import { flush } from "@rakazo/core/test-async";
+import { SpaceChangeKind } from "@g-bot/contracts";
+import { flush } from "@g-bot/core/test-async";
 import { describe, expect, it } from "vitest";
 import { followSpaceChanges } from "../spaces/space-changes.js";
 import { createBoardEvents } from "./board-live.js";

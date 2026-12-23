@@ -1,6 +1,6 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { writeEmailCopyDir } from "@rakazo/auth/test-email-copy";
-import { deferred } from "@rakazo/core/test-async";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { writeEmailCopyDir } from "@g-bot/auth/test-email-copy";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startPeriodicSweep } from "../http/periodic-sweep.js";
 import { unsubscribeUrl } from "./marketing-email.js";

@@ -1,18 +1,18 @@
 import { createHash, createHmac, randomUUID } from "node:crypto";
-import type { BackgroundJob } from "@rakazo/adapter-kit";
+import type { BackgroundJob } from "@g-bot/adapter-kit";
 import {
   MeetingCalendarConnectRejected,
   MeetingCalendarConnectUnavailable,
-} from "@rakazo/adapter-kit";
-import type { Actor, MeetingCalendarAccount } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { Actor, MeetingCalendarAccount } from "@g-bot/contracts";
 import {
   DESKTOP_MEETING_CALENDAR_LAUNCH_PATH,
   MEETING_CALENDAR_CALLBACK_PATH,
-} from "@rakazo/contracts";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { assertLeaseHeld, runAsSystem, runAsTenant, withLease } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { ClientError, deadlineSignal } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
+import { assertLeaseHeld, runAsSystem, runAsTenant, withLease } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { MeetingCalendarOptions } from "./calendar-service.js";
 
 const OAUTH_SESSION_MS = 10 * 60_000;
@@ -231,7 +231,7 @@ export class CalendarAuthorization {
             ) {
               throw new ClientError(
                 "SERVICE_UNAVAILABLE",
-                "Calendar sign-in could not be confirmed. Check the connection in Rakazo.",
+                "Calendar sign-in could not be confirmed. Check the connection in GBot.",
                 undefined,
                 { cause: error },
               );

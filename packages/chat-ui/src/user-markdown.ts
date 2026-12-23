@@ -1,11 +1,11 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { UserPart } from "@rakazo/core/user-markdown";
-import { userMarkdown } from "@rakazo/core/user-markdown";
+import type { MessageBlock } from "@g-bot/contracts";
+import type { UserPart } from "@g-bot/core/user-markdown";
+import { userMarkdown } from "@g-bot/core/user-markdown";
 
 import type { ReactNode } from "react";
 import { createContext, useMemo, useState } from "react";
 
-export type { UserPart } from "@rakazo/core/user-markdown";
+export type { UserPart } from "@g-bot/core/user-markdown";
 
 export type LinkifiedTextProps = {
   children: string;

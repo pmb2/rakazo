@@ -1,6 +1,6 @@
 import type { MenuAction } from "@expo/ui/community/menu";
 import { ph, t } from "@lingui/core/macro";
-import { MAX_SIGNED_IN_ACCOUNTS } from "@rakazo/contracts";
+import { MAX_SIGNED_IN_ACCOUNTS } from "@g-bot/contracts";
 import { defaultApiBase, displaySavedServer, usesCustomApiBase } from "./endpoint";
 import type { SavedServer } from "./saved-servers";
 import type { ParkedAccount, SignedInAccount } from "./server-sessions";
@@ -86,7 +86,7 @@ type InboxAccount = Pick<ParkedAccount, "apiBase" | "email">;
 
 export function inboxAccountTitle(account: InboxAccount, accounts: readonly InboxAccount[]) {
   const server =
-    account.apiBase === defaultServer.apiBase ? "Rakazo" : displaySavedServer(account.apiBase);
+    account.apiBase === defaultServer.apiBase ? "GBot" : displaySavedServer(account.apiBase);
   const email =
     account.email &&
     accounts.some((other) => other.apiBase === account.apiBase && other.email !== account.email)

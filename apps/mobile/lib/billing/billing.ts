@@ -1,10 +1,10 @@
-import type { BillingStatus } from "@rakazo/contracts";
+import type { BillingStatus } from "@g-bot/contracts";
 import {
   APP_STORE_SUBSCRIPTIONS_URL,
   GOOGLE_PLAY_SUBSCRIPTIONS_URL,
   MOBILE_BILLING_CALLBACK_URL,
-} from "@rakazo/contracts";
-import { subscriptionLive } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { subscriptionLive } from "@g-bot/core";
 import { Linking } from "react-native";
 import type { SaveSend } from "../query/query";
 

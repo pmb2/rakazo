@@ -1,5 +1,5 @@
-import { meetingTranscriptMessage } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+import { meetingTranscriptMessage } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { pickReplyQuotes, verifiedQuote } from "./reply-quotes.js";
 

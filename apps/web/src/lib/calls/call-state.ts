@@ -1,5 +1,5 @@
-import type { BotAvatarSet, MessageBlock } from "@rakazo/contracts";
-import type { CallExchange } from "@rakazo/core";
+import type { BotAvatarSet, MessageBlock } from "@g-bot/contracts";
+import type { CallExchange } from "@g-bot/core";
 
 /** `ringing` until the call picks up; the rest describe the conversation. */
 type CallPhase = "ringing" | "listening" | "thinking" | "speaking";

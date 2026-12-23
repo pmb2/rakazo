@@ -1,5 +1,5 @@
-import { ROUTINE_NAME_MAX_LENGTH } from "@rakazo/contracts";
-import { sliceWellFormed } from "@rakazo/core";
+import { ROUTINE_NAME_MAX_LENGTH } from "@g-bot/contracts";
+import { sliceWellFormed } from "@g-bot/core";
 import { endsWholeCharacter, fitTextPage, SERIALIZED_PAGE_LIMIT } from "./text-page.js";
 
 const PROMPT_PREVIEW_CHARS = 200;

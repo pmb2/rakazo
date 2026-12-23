@@ -1,5 +1,5 @@
-import { ClientError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { ClientError } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import type { RouterDeps } from "../router.js";
 import { HEARTBEAT_MS } from "../routes/shared.js";
 

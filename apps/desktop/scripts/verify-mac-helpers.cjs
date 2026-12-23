@@ -9,7 +9,7 @@ module.exports = async ({ electronPlatformName, appOutDir, packager }) => {
   const contents = path.join(appOutDir, `${name}.app`, "Contents");
   // A local build without Swift omits the helpers. Release CI separately requires all three.
   const binaries = ["speech", "point", "mac-apps"]
-    .map((helper) => path.join(contents, "Resources", helper, `rakazo-${helper}`))
+    .map((helper) => path.join(contents, "Resources", helper, `gbot-${helper}`))
     .filter(existsSync);
   if (!binaries.length) return;
   const architectures = execFileSync("lipo", ["-archs", path.join(contents, "MacOS", name)], {

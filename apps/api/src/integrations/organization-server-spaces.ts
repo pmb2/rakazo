@@ -1,6 +1,6 @@
-import type { Actor, SpaceAvailability } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor, SpaceAvailability } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   lockManagedOrganization,
@@ -8,7 +8,7 @@ import {
   OrganizationAdminRequiredError,
   organizationServerIn,
   runAsSystemInTransaction,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 class InvalidServerSpaceError extends ClientError {
   constructor() {

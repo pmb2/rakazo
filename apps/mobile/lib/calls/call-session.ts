@@ -17,8 +17,8 @@ import {
   spokenMemory,
   WAITING_ON_USER_RUN_STATUSES,
   withBotSpeech,
-} from "@rakazo/core";
-import { callFailureSpeech } from "@rakazo/i18n/voice";
+} from "@g-bot/core";
+import { callFailureSpeech } from "@g-bot/i18n/voice";
 import { useSyncExternalStore } from "react";
 import { configureSessionEndHangUp } from "../api/api-server";
 import type { MobileMessage, MobileSnapshot } from "../api/mobile-types";

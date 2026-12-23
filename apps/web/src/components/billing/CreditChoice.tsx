@@ -1,15 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ORPCError } from "@orpc/client";
-import type { BillingStatus, ByokInterval, ByokTier } from "@rakazo/contracts";
+import type { BillingStatus, ByokInterval, ByokTier } from "@g-bot/contracts";
 import {
   billingPortalOffered,
   DEFAULT_MONTHLY_CREDIT_AMOUNT,
   ModelCreditAmountSchema,
   offeredCreditAmounts,
   SELF_HOST_URL,
-} from "@rakazo/contracts";
-import { formatBillingAmount, formatMonthlyPrice } from "@rakazo/i18n/billing";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { formatBillingAmount, formatMonthlyPrice } from "@g-bot/i18n/billing";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import {
   Button,
   Card,
@@ -18,7 +18,7 @@ import {
   CardHeader,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -218,12 +218,12 @@ export function CreditChoice({
       )}
       <div className="flex flex-col gap-2">
         <h1 className="text-heading1 font-medium">
-          <Trans>Choose how to use Rakazo</Trans>
+          <Trans>Choose how to use GBot</Trans>
         </h1>
         {status.freePeriodEnded ? (
           <p className="text-body text-muted-foreground">
             <Trans>
-              Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's
+              Thanks for being an early user. Running GBot in the cloud has real costs, so it's
               now paid. It's still free if you{" "}
               <a
                 className="whitespace-nowrap underline underline-offset-4 hover:text-foreground"

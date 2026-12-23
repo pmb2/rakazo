@@ -1,5 +1,5 @@
-import type { AiConsentStatus, AiRecipient, LiveConsent, SettingsScope } from "@rakazo/contracts";
-import { ensureAiDataConsent } from "@rakazo/core";
+import type { AiConsentStatus, AiRecipient, LiveConsent, SettingsScope } from "@g-bot/contracts";
+import { ensureAiDataConsent } from "@g-bot/core";
 import { createSpaceRpc } from "../query/rpc";
 
 export type VoiceConsentRequest = {

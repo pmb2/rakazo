@@ -54,7 +54,7 @@ it("loads the archive across spaces using each space's request context", async (
       options: { requestContext: { headers: Record<string, string> } },
     ) => {
       if (procedure === "spaces/list") return { spaces: [{ id: "a" }, { id: "b" }] };
-      const spaceId = options.requestContext.headers["x-rakazo-space-id"];
+      const spaceId = options.requestContext.headers["x-gbot-space-id"];
       if (procedure === "bots/listArchived") return spaceId === "b" ? [{ id: "bot-b" }] : [];
       return spaceId === "a" ? [{ id: "group-a" }] : [];
     },
@@ -68,7 +68,7 @@ it("loads the archive across spaces using each space's request context", async (
 it("keeps accessible archived chats when another Space is paused", async () => {
   rpc.mockImplementation(async (procedure, _body, options) => {
     if (procedure === "spaces/list") return { spaces: [{ id: "a" }, { id: "b" }] };
-    if (options.requestContext.headers["x-rakazo-space-id"] === "b") throw new Error("paused");
+    if (options.requestContext.headers["x-gbot-space-id"] === "b") throw new Error("paused");
     return [{ id: "available" }];
   });
   const loaded = await loadArchivedChatsBySpace();
@@ -85,7 +85,7 @@ it("only requests archives belonging to the filtered organization", async () => 
           { id: "b", inboxOrganization: { id: "work" } },
         ],
       };
-    return [{ id: options.requestContext.headers["x-rakazo-space-id"] }];
+    return [{ id: options.requestContext.headers["x-gbot-space-id"] }];
   });
   const loaded = await loadArchivedChatsBySpace(undefined, "work");
   expect(loaded.spaces).toMatchObject([{ spaceId: "b", bots: [{ id: "b" }] }]);
@@ -111,7 +111,7 @@ it("keeps the active organization's archive after unified inbox is disabled else
         activeOrganizationId: "home",
         organizations: [{ id: "home", spaceIds: ["a", "guest"] }],
       };
-    return [{ id: options.requestContext.headers["x-rakazo-space-id"] }];
+    return [{ id: options.requestContext.headers["x-gbot-space-id"] }];
   });
   const before = await loadArchivedChatsBySpace(undefined, "home");
   expect(before.spaces?.map((space) => space.spaceId)).toEqual(["a"]);

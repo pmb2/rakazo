@@ -1,9 +1,9 @@
-import type { ModelSettings, ThinkingLevel } from "@rakazo/contracts";
-import { connectedModelLabel } from "@rakazo/contracts/model-backups";
+import type { ModelSettings, ThinkingLevel } from "@g-bot/contracts";
+import { connectedModelLabel } from "@g-bot/contracts/model-backups";
 import {
   MAX_MODEL_CONTEXT_WINDOW,
   MAX_MODEL_MAX_TOKENS,
-} from "@rakazo/contracts/model-connections";
+} from "@g-bot/contracts/model-connections";
 import {
   catalogEntryFor,
   connectionServesModel,
@@ -15,7 +15,7 @@ import {
   modelSettingsFields,
   modelSettingsRequest,
   modelSettingsThinkingLevels,
-} from "@rakazo/core/model-settings-form";
+} from "@g-bot/core/model-settings-form";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { Refusal, reply, rpc } from "../api/client.ts";
 import { THINKING_LABELS } from "../bots/bot-model.ts";

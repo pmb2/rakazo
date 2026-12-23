@@ -4,8 +4,8 @@ import type {
   MediaModelRole,
   MediaModelsView,
   SettingsScope,
-} from "@rakazo/contracts";
-import { withConnectionName } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { withConnectionName } from "@g-bot/contracts";
 import type { DataTag, QueryKey } from "@tanstack/react-query";
 import { View } from "react-native";
 import { errorText } from "../../lib/api/user-error";

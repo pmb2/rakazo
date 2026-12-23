@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import type { LabFeature } from "@rakazo/contracts";
-import { labCopy } from "@rakazo/i18n/workspace-apps";
+import { useListSearch } from "@g-bot/chat-ui/hooks";
+import type { LabFeature } from "@g-bot/contracts";
+import { labCopy } from "@g-bot/i18n/workspace-apps";
 import { useEffect, useRef, useState } from "react";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { useEventListener } from "../../lib/use-event-listener";

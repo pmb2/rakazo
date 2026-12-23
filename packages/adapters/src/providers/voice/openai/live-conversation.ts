@@ -1,4 +1,4 @@
-import type { RealtimeVoiceSessionRequest } from "@rakazo/adapter-kit";
+import type { RealtimeVoiceSessionRequest } from "@g-bot/adapter-kit";
 import { isLoud } from "../../../voice/pcm-loudness.js";
 import { hasWords, LiveTranscript } from "./live-transcript.js";
 

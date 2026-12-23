@@ -1,4 +1,4 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 import { isRunWorking } from "../runs/run-state.js";
 import { speechFromBlocks } from "./speech-text.js";
 

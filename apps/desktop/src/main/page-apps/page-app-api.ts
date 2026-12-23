@@ -8,7 +8,7 @@ import type {
   PageState,
   ReadPageCollectionInput,
   WritePageCollectionInput,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   knownPageAbilities,
   PAGE_APP_API_PATH,
@@ -18,19 +18,19 @@ import {
   PageIconColorSchema,
   PageImageSourceSchema,
   PageSourceTickSchema,
-} from "@rakazo/contracts";
-import { deadlineSignal, PAGE_RUNTIME_PATH } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { deadlineSignal, PAGE_RUNTIME_PATH } from "@g-bot/core";
 
 const REVOKE_DEADLINE_MS = 15_000;
 const CHANGES_SILENCE_MS = 60_000;
 
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { bestEffort, getLogger } from "@g-bot/logging";
 
 const strings = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
 
 /**
- * The view as this app reads it. An app is a copy of the Rakazo that made it and can trail the
+ * The view as this app reads it. An app is a copy of the GBot that made it and can trail the
  * server, so what a newer server adds (a field, an ability, an icon color) is left out, not refused.
  */
 export function readPageAppView(value: unknown): PageAppView {

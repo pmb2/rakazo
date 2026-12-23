@@ -1,4 +1,4 @@
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { recheckSessionOnUnauthorized, withSpaceHeaders } from "../query/rpc";
 
 // A stalled upload fails rather than holding its send open; the deadline grows with the file, so
@@ -38,7 +38,7 @@ export async function uploadArtifactFile(
       headers: withSpaceHeaders(
         {
           "content-type": "application/octet-stream",
-          "x-rakazo-file-name": encodeURIComponent(name),
+          "x-gbot-file-name": encodeURIComponent(name),
         },
         spaceId,
       ),

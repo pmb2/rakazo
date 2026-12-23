@@ -1,16 +1,16 @@
 import { t } from "@lingui/core/macro";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { Artifact, Bot } from "@rakazo/contracts";
-import { ARTIFACT_REMOVE_MANY_MAX, artifactPreviewKind } from "@rakazo/contracts";
-import type { ArtifactDateFilter } from "@rakazo/core";
+import { ChatMarkdown } from "@g-bot/chat-ui/web";
+import type { Artifact, Bot } from "@g-bot/contracts";
+import { ARTIFACT_REMOVE_MANY_MAX, artifactPreviewKind } from "@g-bot/contracts";
+import type { ArtifactDateFilter } from "@g-bot/core";
 import {
   firstDayOfWeek,
   localCalendarDay,
   matchesArtifactDateFilter,
   matchesArtifactQuery,
-} from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+} from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
 import {
   BotAvatar,
   Button,
@@ -34,7 +34,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { skipToken, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
@@ -84,7 +84,7 @@ import type { ArtifactSummary, ViewMode } from "./artifact-list";
 import { BrowsingPane, IndexPane, LoadMoreButton } from "./artifact-list";
 
 const viewModePreference = createStoredPreference<ViewMode>({
-  key: "rakazo:artifacts-view-mode",
+  key: "gbot:artifacts-view-mode",
   parse: (raw) => (raw === "list" ? "list" : "grid"),
   serialize: (mode) => mode,
 });

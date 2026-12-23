@@ -1,6 +1,6 @@
-import type { PcmFormat } from "@rakazo/core";
+import type { PcmFormat } from "@g-bot/core";
 
-export { pcmToWav } from "@rakazo/core";
+export { pcmToWav } from "@g-bot/core";
 
 /** The sample rate and channel count a provider names in an `audio/pcm;rate=…;channels=…` type. */
 export function parsePcmContentType(contentType: string | null): PcmFormat | undefined {

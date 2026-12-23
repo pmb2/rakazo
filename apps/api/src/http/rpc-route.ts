@@ -1,8 +1,8 @@
 import { getRouter, isProcedure, ORPCError, onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import { NATIVE_DEVICE_HEADER } from "@rakazo/contracts";
-import { databaseOutage } from "@rakazo/db";
-import { enrichLogContext } from "@rakazo/logging";
+import { NATIVE_DEVICE_HEADER } from "@g-bot/contracts";
+import { databaseOutage } from "@g-bot/db";
+import { enrichLogContext } from "@g-bot/logging";
 import type { Hono } from "hono";
 import type { requestSessions } from "../auth/request-session.js";
 import { isTrustedOrigin } from "../auth/trusted-origins.js";
@@ -76,7 +76,7 @@ export function mountRpcRoute(
     if (actor) {
       enrichLogContext({ "user.id": actor.userId, "space.id": actor.spaceId });
     }
-    const requestedSpaceHeader = c.req.header("x-rakazo-space-id") ?? "";
+    const requestedSpaceHeader = c.req.header("x-gbot-space-id") ?? "";
     const recheckKey =
       actor && session?.sessionId
         ? `${session.sessionId}:${requestedSpaceHeader}:${actor.spaceId}:${session.spacePaused}`
@@ -144,7 +144,7 @@ export function cookieAuthenticated(request: Request): boolean {
  */
 export function nativeDeviceRequest(request: Request): boolean {
   const bearer = request.headers.get("authorization")?.startsWith("Bearer ") === true;
-  return bearer ? request.headers.get("origin") === "rakazo://" : desktopDeviceRequest(request);
+  return bearer ? request.headers.get("origin") === "gbot://" : desktopDeviceRequest(request);
 }
 
 function desktopDeviceRequest(request: Request) {

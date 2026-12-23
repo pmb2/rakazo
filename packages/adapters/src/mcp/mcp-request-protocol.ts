@@ -1,6 +1,6 @@
 import type { ClientCapabilities, Implementation } from "@modelcontextprotocol/sdk/types.js";
-import { ResponseBodyTooLargeError, readBoundedJsonResponse, withAbort } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { ResponseBodyTooLargeError, readBoundedJsonResponse, withAbort } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { EventSourceParserStream } from "eventsource-parser/stream";
 import * as z from "zod";
 

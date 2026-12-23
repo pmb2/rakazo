@@ -10,12 +10,12 @@ import type {
   Space,
   SpaceBot,
   ThreadSnapshot,
-} from "@rakazo/contracts";
-import { WORKSPACE_APPS } from "@rakazo/contracts";
-import { reorderBotTo } from "@rakazo/core";
-import type { RosterDropTarget } from "@rakazo/core/bot-sections";
-import { resolveRosterDrop } from "@rakazo/core/bot-sections";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { WORKSPACE_APPS } from "@g-bot/contracts";
+import { reorderBotTo } from "@g-bot/core";
+import type { RosterDropTarget } from "@g-bot/core/bot-sections";
+import { resolveRosterDrop } from "@g-bot/core/bot-sections";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { replaceEqualDeep } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";

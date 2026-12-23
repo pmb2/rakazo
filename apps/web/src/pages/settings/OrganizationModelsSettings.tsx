@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import type { OrganizationModelConnectInput } from "@rakazo/contracts";
+import type { OrganizationModelConnectInput } from "@g-bot/contracts";
 import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   ORGANIZATION_MODEL_API_KEY_MIN_LENGTH,
-} from "@rakazo/contracts";
-import { organizationProviderChoices } from "@rakazo/i18n/model-provider";
+} from "@g-bot/contracts";
+import { organizationProviderChoices } from "@g-bot/i18n/model-provider";
 import {
   Button,
   DropdownMenu,
@@ -17,7 +17,7 @@ import {
   FormActions,
   Input,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal, Plus } from "lucide-react";
 import { useId, useState } from "react";

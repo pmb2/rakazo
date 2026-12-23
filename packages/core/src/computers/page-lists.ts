@@ -3,11 +3,11 @@ import type {
   PageCollectionWrite,
   ReadPageCollectionInput,
   WritePageCollectionInput,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   PageAppCollectionReadBodySchema,
   PageAppCollectionWriteBodySchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { followStream } from "../primitives/follow-stream.js";
 import { userErrorMessage } from "../primitives/user-error.js";
 
@@ -16,13 +16,13 @@ type Write = Omit<WritePageCollectionInput, "pageId">;
 type PageListRequest = { id: string } & ({ read: Read } | { change: Write });
 
 /** Tells a page its lists may have changed, so it reads them again. */
-export const PAGE_LISTS_CHANGED = { type: "rakazo-page:lists-changed" };
+export const PAGE_LISTS_CHANGED = { type: "gbot-page:lists-changed" };
 
 /** What a page asked of one of its lists; null when it is not such a request. */
 function pageListRequest(data: unknown): PageListRequest | null {
   if (!data || typeof data !== "object") return null;
   const { type, id, source, read, change } = data as Record<string, unknown>;
-  if (type !== "rakazo-page:list" || typeof id !== "string" || !id || id.length > 64) return null;
+  if (type !== "gbot-page:list" || typeof id !== "string" || !id || id.length > 64) return null;
   if (read && typeof read === "object") {
     const parsed = PageAppCollectionReadBodySchema.safeParse({ ...read, sourceId: source });
     return parsed.success ? { id, read: parsed.data } : null;
@@ -32,7 +32,7 @@ function pageListRequest(data: unknown): PageListRequest | null {
 }
 
 const answerTo = (id: string, result: { result: unknown } | { error: string }) => ({
-  type: "rakazo-page:list-answer",
+  type: "gbot-page:list-answer",
   id,
   ok: "result" in result,
   ...result,

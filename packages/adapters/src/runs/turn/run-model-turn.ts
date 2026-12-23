@@ -1,20 +1,20 @@
 import { createHash } from "node:crypto";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { isModelImageBlock, modelRoleConnectionId } from "@rakazo/contracts";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { isModelImageBlock, modelRoleConnectionId } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   containsMeetingTranscript,
   isAppConnectionFollowUp,
   redactSecrets,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   codeModeRecorder,
   isDatabaseUnavailable,
   loadRunTurnCheckpoint,
   recordUsage,
   saveRunTurnCheckpoint,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { buildAgentMemoryPrompt } from "../../memory/memory-context.prompt.js";
 import { prepareRoutineScript } from "../../routines/routine-script.js";
 import { isStrategicInitiativeRun } from "../../routines/strategic-initiative.js";

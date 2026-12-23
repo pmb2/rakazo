@@ -1,4 +1,4 @@
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const updates = vi.hoisted(() => ({
@@ -38,7 +38,7 @@ vi.mock("expo-updates", () => updates);
 vi.mock("react-native", () => rn);
 vi.mock("./api", () => ({ configureClientBuild: vi.fn() }));
 
-import { ANDROID_APK_URL, ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
+import { ANDROID_APK_URL, ANDROID_APP_STORE_URL, IOS_APP_STORE_URL } from "@g-bot/contracts";
 import {
   applyAvailableUpdate,
   applyRequiredUpdate,
@@ -79,15 +79,15 @@ describe("mobile client build", () => {
   it("names the running bundle by when its update was created", () => {
     expect(mobileClientBuild()).toBe("20261022093015");
     expect(clientBuildHeaders()).toEqual({
-      "x-rakazo-client-build": "mobile/20261022093015",
-      "x-rakazo-mobile-app": "ios",
+      "x-gbot-client-build": "mobile/20261022093015",
+      "x-gbot-mobile-app": "ios",
     });
   });
 
   it("names no build where expo-updates is off", () => {
     updates.isEnabled = false;
-    expect(clientBuildHeaders()).toEqual({ "x-rakazo-mobile-app": "ios" });
-    expect(clientBuildHeaders("1.2.3")).toEqual({ "x-rakazo-mobile-app": "ios/1.2.3" });
+    expect(clientBuildHeaders()).toEqual({ "x-gbot-mobile-app": "ios" });
+    expect(clientBuildHeaders("1.2.3")).toEqual({ "x-gbot-mobile-app": "ios/1.2.3" });
     updates.isEnabled = true;
     updates.createdAt = null;
     expect(mobileClientBuild()).toBeNull();

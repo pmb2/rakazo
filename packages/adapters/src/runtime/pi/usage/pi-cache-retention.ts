@@ -1,6 +1,6 @@
 import type { Api, Model, SimpleStreamOptions } from "@earendil-works/pi-ai";
-import type { CacheCapabilities } from "@rakazo/adapter-kit";
-import { isRecord } from "@rakazo/core";
+import type { CacheCapabilities } from "@g-bot/adapter-kit";
+import { isRecord } from "@g-bot/core";
 import {
   compatibleEndpointPreset,
   OPENAI_COMPATIBLE_PROVIDER_ID,

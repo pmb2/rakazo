@@ -5,10 +5,10 @@ export {
 } from "./app-connect-account.js";
 export { usePageRoutineConfirmation } from "./page-routine-action.js";
 
-import type { AnalyticsSurface, StarterCreditRecoveryInput } from "@rakazo/contracts";
-import type { LatestGate, ListSearchOptions, VoiceChatGroup } from "@rakazo/core";
-import { createLatestGate, listSearch, nextChatWake, voiceChatDuration } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { AnalyticsSurface, StarterCreditRecoveryInput } from "@g-bot/contracts";
+import type { LatestGate, ListSearchOptions, VoiceChatGroup } from "@g-bot/core";
+import { createLatestGate, listSearch, nextChatWake, voiceChatDuration } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import {
   useCallback,
   useEffect,

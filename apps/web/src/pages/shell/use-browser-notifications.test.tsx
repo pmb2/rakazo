@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import type { Bot, ChatAlert } from "@rakazo/contracts";
-import { TAKEOVER_COMPUTER_PENDING_STATE } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Bot, ChatAlert } from "@g-bot/contracts";
+import { TAKEOVER_COMPUTER_PENDING_STATE } from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { act } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
@@ -186,14 +186,14 @@ afterEach(() => {
 
 describe("useBrowserNotifications chat alerts", () => {
   it("keeps desktop alerts silent by default", async () => {
-    vi.stubGlobal("rakazoDesktop", {});
+    vi.stubGlobal("gbotDesktop", {});
     await open({ botId: "bot-a" });
     await send({ kind: "help" });
     expect(FakeNotification.shown[0]?.options.silent).toBe(true);
   });
 
   it("plays only desktop attention alerts after the preference changes", async () => {
-    vi.stubGlobal("rakazoDesktop", {});
+    vi.stubGlobal("gbotDesktop", {});
     await open({ botId: "bot-a" });
     await open({ botId: "bot-a", notificationSounds: true });
     await send({ kind: "completion" });
@@ -203,7 +203,7 @@ describe("useBrowserNotifications chat alerts", () => {
   });
 
   it("lets the server alert sound for a backgrounded desktop's open chat", async () => {
-    vi.stubGlobal("rakazoDesktop", {});
+    vi.stubGlobal("gbotDesktop", {});
     visible = false;
     await open({ botId: "bot-b", notificationSounds: true });
     await send({ kind: "failure" });
@@ -211,7 +211,7 @@ describe("useBrowserNotifications chat alerts", () => {
   });
 
   it("leaves alerts to the main window inside Point and Ask", async () => {
-    vi.stubGlobal("rakazoDesktop", { pointAsk: {} });
+    vi.stubGlobal("gbotDesktop", { pointAsk: {} });
     await open({ botId: "bot-a" });
     await send({ kind: "takeover" });
     expect(FakeNotification.shown).toEqual([]);
@@ -538,7 +538,7 @@ describe("useBrowserNotifications chat alerts", () => {
 describe("useBrowserNotifications desktop push", () => {
   it("registers the desktop app's token and opens the chat a notification launched it for", async () => {
     registerDesktopPush.mockClear();
-    vi.stubGlobal("rakazoDesktop", {
+    vi.stubGlobal("gbotDesktop", {
       push: {
         token: async () => "d".repeat(64),
         takeOpened: async () => ({ botId: "bot-b", threadId: "thread-b", spaceId: "space-2" }),
@@ -558,7 +558,7 @@ describe("useBrowserNotifications desktop push", () => {
   it("opens a launch click once when the shell remounts during the read", async () => {
     const click = deferred<{ botId: string; threadId: string; spaceId: string }>();
     const takeOpened = vi.fn(() => click.promise);
-    vi.stubGlobal("rakazoDesktop", { push: { token: async () => null, takeOpened } });
+    vi.stubGlobal("gbotDesktop", { push: { token: async () => null, takeOpened } });
     await open({ botId: "bot-a" });
     act(() => root.unmount());
     root = createRoot(document.createElement("div"));
@@ -571,7 +571,7 @@ describe("useBrowserNotifications desktop push", () => {
 
   it("registers nothing for a desktop build without push", async () => {
     registerDesktopPush.mockClear();
-    vi.stubGlobal("rakazoDesktop", {
+    vi.stubGlobal("gbotDesktop", {
       push: { token: async () => null, takeOpened: async () => null },
     });
     await open({ botId: "bot-a" });
@@ -585,7 +585,7 @@ describe("useBrowserNotifications desktop push", () => {
     registerDesktopPush
       .mockRejectedValueOnce(Object.assign(new Error("unavailable"), { status: 503 }))
       .mockResolvedValue({ ok: true });
-    vi.stubGlobal("rakazoDesktop", {
+    vi.stubGlobal("gbotDesktop", {
       push: { token: async () => "d".repeat(64), takeOpened: async () => null },
     });
     await open({ botId: "bot-a" });

@@ -1,8 +1,8 @@
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { usableMcpServerIn } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { usableMcpServerIn } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { mcpToolFields } from "../integrations/mcp-tool-metadata.js";
 
 export function organizationToolAllowed(server: { organizationTools: unknown }, tool: string) {

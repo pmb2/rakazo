@@ -28,9 +28,9 @@ import type {
   HomeExportOptions,
   PortableFile,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { SandboxFileTooLargeError } from "@g-bot/adapter-kit";
+import { bestEffort } from "@g-bot/logging";
 import {
   fileHandlePath,
   InvalidHomeFileError,
@@ -42,7 +42,7 @@ import {
   shouldSkipPortableWorkspaceFile,
 } from "./workspace-save-policy.js";
 
-const STAGING_PREFIX = "rakazo-workspace-";
+const STAGING_PREFIX = "gbot-workspace-";
 /** Staging directories in use are touched this often, so other processes can tell them apart. */
 const STAGING_HEARTBEAT_MS = 30_000;
 /** A staging directory untouched this long belongs to a process that died. */

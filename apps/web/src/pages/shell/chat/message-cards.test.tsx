@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -228,7 +228,7 @@ it("cancels once the popup is closed and the app has focus again", async () => {
   await vi.advanceTimersByTimeAsync(500);
   expect(window.open).toHaveBeenCalledWith(
     "https://identity.example.test/authorize",
-    "rakazo-mcp-oauth:session",
+    "gbot-mcp-oauth:session",
     "popup,width=560,height=720",
   );
   await expect(flow).resolves.toBe("cancelled");
@@ -670,7 +670,7 @@ it.each(["Connect", "Edit OAuth client"])("%s opens OAuth setup", async (action)
       oauthStatus: "disconnected",
       oauthClientId: null,
       oauthAuthorizationServer: "https://accounts.google.com",
-      oauthRedirectUri: "https://rakazo.example.test/settings/mcp/oauth/callback",
+      oauthRedirectUri: "https://gbot.example.test/settings/mcp/oauth/callback",
       accountOfId: null,
       enabled: true,
       verbatimResults: false,
@@ -827,7 +827,7 @@ it("links OAuth failures in chat to the shared recovery guide without approving 
     );
     await act(async () => host.querySelector("button")?.click());
     expect(host.querySelector('[role="alert"] a')?.getAttribute("href")).toBe(
-      "https://rakazo.com/docs/troubleshooting/#mcp-oauth-redirect-mismatch",
+      "https://gbot.backus.agency/docs/troubleshooting/#mcp-oauth-redirect-mismatch",
     );
     expect(calls.approve.mock.calls).toHaveLength(approvalsBefore);
     expect(host.querySelector("button")?.disabled).toBe(false);

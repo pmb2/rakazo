@@ -3,19 +3,19 @@ import type {
   JobPublisher,
   ProductAnalytics,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { routineWakeupJob } from "@rakazo/adapter-kit";
-import type { RoutineWatch } from "@rakazo/contracts";
-import { RoutineWatchSchema, TimeZoneSchema } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import { routineWakeupJob } from "@g-bot/adapter-kit";
+import type { RoutineWatch } from "@g-bot/contracts";
+import { RoutineWatchSchema, TimeZoneSchema } from "@g-bot/contracts";
 import {
   ClientError,
   isOneShotRoutineCron,
   isOneShotRoutineCrons,
   ONCE_ROUTINE_CRON,
   offsetDateTime,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { assertCanChangeBot, IsolationError, runAsSystem } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
+import { assertCanChangeBot, IsolationError, runAsSystem } from "@g-bot/db";
 import type { McpEventClient } from "../mcp/events/event-client.js";
 import { mcpEventToolError, validateMcpRoutineEvent } from "../mcp/events/event-client.js";
 import { newRoutineEnd, routineEndInZone } from "../routines/routine-end.js";

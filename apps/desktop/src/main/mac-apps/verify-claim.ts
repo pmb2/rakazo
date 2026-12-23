@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
-import { MAC_DEVICE_PREFIX, NativeCalendarRequest } from "@rakazo/contracts";
+import { MAC_DEVICE_PREFIX, NativeCalendarRequest } from "@g-bot/contracts";
 
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
+import { secureHttpOrigin } from "@g-bot/contracts/network-host";
 
 export async function verifyMacClaim(
   frameUrl: string,
@@ -29,7 +29,7 @@ export async function verifyMacClaim(
     redirect: "error",
     headers: {
       "content-type": "application/json",
-      ...(typeof spaceId === "string" && spaceId ? { "x-rakazo-space-id": spaceId } : {}),
+      ...(typeof spaceId === "string" && spaceId ? { "x-gbot-space-id": spaceId } : {}),
     },
     signal,
     body: JSON.stringify({

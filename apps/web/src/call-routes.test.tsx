@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
-import type { IncomingBotCall } from "@rakazo/contracts";
-import type * as CoreModule from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { IncomingBotCall } from "@g-bot/contracts";
+import type * as CoreModule from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act, useLayoutEffect } from "react";
@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => ({
   selectedSpaceId: null as string | null,
 }));
 
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@g-bot/ui-web", () => ({
   BotAvatar: () => null,
   cn: (...classes: unknown[]) => classes.filter(Boolean).join(" "),
   defaultBotAvatarValue: () => "",
@@ -31,7 +31,7 @@ vi.mock("@rakazo/ui-web", () => ({
     <button {...props}>{children}</button>
   ),
 }));
-vi.mock("@rakazo/core", async (importOriginal) => ({
+vi.mock("@g-bot/core", async (importOriginal) => ({
   ...(await importOriginal<typeof CoreModule>()),
   runThreadSubscription: vi.fn(async () => undefined),
 }));

@@ -5,16 +5,16 @@ import type {
   RealtimeVoiceEvent,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import type { Actor, MessageBlock } from "@rakazo/contracts";
-import type { LiveVoiceServerMessage } from "@rakazo/contracts/voice-live";
-import { callClientNonce, callRequestClientNonce, modelFallbackFailure } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import type { Actor, MessageBlock } from "@g-bot/contracts";
+import type { LiveVoiceServerMessage } from "@g-bot/contracts/voice-live";
+import { callClientNonce, callRequestClientNonce, modelFallbackFailure } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   createThreadEvents,
   createThreadMessageInTransaction,
   storedMessageBlocks,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { WebSocket } from "ws";
 import { InMemoryRealtimeFanout } from "../notifications/realtime.js";

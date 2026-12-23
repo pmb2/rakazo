@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import * as Clipboard from "expo-clipboard";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";
@@ -83,12 +83,12 @@ vi.mock("../api/session", () => ({
 }));
 vi.mock("./page-runtime", () => ({ loadPageRuntime: async () => "" }));
 vi.mock("../api/api", () => ({
-  currentApiBase: () => "https://rakazo.example",
+  currentApiBase: () => "https://gbot.example",
   selectedSpaceId: () => "space-1",
   captureApiRequestContext: async () => ({
-    apiBase: "https://rakazo.example",
+    apiBase: "https://gbot.example",
     sessionGeneration: 0,
-    headers: { "x-rakazo-space-id": "space-1" },
+    headers: { "x-gbot-space-id": "space-1" },
   }),
   rpc: vi.fn(async (proc: string, input: { visibility?: "private" | "link"; link?: true }) => {
     if (proc === "pages/get") {
@@ -103,7 +103,7 @@ vi.mock("../api/api", () => ({
       host.server = {
         visibility: input.visibility!,
         shareUrl:
-          input.visibility === "link" ? `https://rakazo.example/p/${host.sent.length}` : null,
+          input.visibility === "link" ? `https://gbot.example/p/${host.sent.length}` : null,
       };
       if (host.loseAnswer) throw new TypeError("Network request failed");
       return { ...host.server };
@@ -176,7 +176,7 @@ it("shows what the server has after a lost answer, unknown if it can't say, and 
 });
 
 it("says a page that could not be read in the user's words, and Try again reads it again", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/1" };
+  host.server = { visibility: "link", shareUrl: "https://gbot.example/p/1" };
   host.readFails = true;
   const { root, row, press, checked, text } = await sheet();
   expect(text()).toBe("Could not reach the serverTry again");
@@ -188,7 +188,7 @@ it("says a page that could not be read in the user's words, and Try again reads 
 });
 
 it("shows a retry when a refresh fails after sharing controls loaded", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/1" };
+  host.server = { visibility: "link", shareUrl: "https://gbot.example/p/1" };
   const { root, row, press, checked, text } = await sheet();
   try {
     expect(row("Copy link")).not.toBeNull();
@@ -244,7 +244,7 @@ it("clears a reviewer load error when the owner leaves Specific people", async (
 });
 
 it("drops the copied mark once the link is turned off, since turning it on issues a new one", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/1" };
+  host.server = { visibility: "link", shareUrl: "https://gbot.example/p/1" };
   const { root, row, press } = await sheet();
   const mark = () => row("Copy link")?.querySelector("i")?.getAttribute("data-symbol");
   expect(mark()).toBe("doc.on.doc");
@@ -257,11 +257,11 @@ it("drops the copied mark once the link is turned off, since turning it on issue
 });
 
 it("resets copy feedback when a refresh supplies a different link", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/a" };
+  host.server = { visibility: "link", shareUrl: "https://gbot.example/p/a" };
   const { root, row, press } = await sheet();
   try {
     await press("Copy link");
-    host.server.shareUrl = "https://rakazo.example/p/b";
+    host.server.shareUrl = "https://gbot.example/p/b";
     await act(async () => {
       await queryClient.refetchQueries({
         queryKey: rpcQuery("pages/get", { pageId: "page-1", link: true }).queryKey,
@@ -275,7 +275,7 @@ it("resets copy feedback when a refresh supplies a different link", async () => 
 });
 
 it("clears the copied mark when the next clipboard write fails", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/a" };
+  host.server = { visibility: "link", shareUrl: "https://gbot.example/p/a" };
   const { root, row, press, text } = await sheet();
   try {
     await press("Copy link");
@@ -289,7 +289,7 @@ it("clears the copied mark when the next clipboard write fails", async () => {
 });
 
 it("ignores a late clipboard failure after a successful retry", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/a" };
+  host.server = { visibility: "link", shareUrl: "https://gbot.example/p/a" };
   const { root, press, text } = await sheet();
   try {
     const first = deferred<boolean>();
@@ -304,7 +304,7 @@ it("ignores a late clipboard failure after a successful retry", async () => {
 });
 
 it("shows a save failure even after a copy failure", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/a" };
+  host.server = { visibility: "link", shareUrl: "https://gbot.example/p/a" };
   const { root, press, text } = await sheet();
   try {
     vi.mocked(Clipboard.setStringAsync).mockRejectedValueOnce(new Error("Unavailable"));
@@ -321,7 +321,7 @@ it("shows a save failure even after a copy failure", async () => {
 });
 
 it("discards a late clipboard result during read recovery", async () => {
-  host.server = { visibility: "link", shareUrl: "https://rakazo.example/p/a" };
+  host.server = { visibility: "link", shareUrl: "https://gbot.example/p/a" };
   const { root, row, press } = await sheet();
   try {
     const write = deferred<boolean>();
@@ -337,7 +337,7 @@ it("discards a late clipboard result during read recovery", async () => {
     expect(row("Copy link")).toBeNull();
     await act(async () => write.resolve(true));
     host.readFails = false;
-    host.server.shareUrl = "https://rakazo.example/p/b";
+    host.server.shareUrl = "https://gbot.example/p/b";
     await press("Try again");
     expect(row("Copy link")?.querySelector("i")?.dataset.symbol).toBe("doc.on.doc");
   } finally {

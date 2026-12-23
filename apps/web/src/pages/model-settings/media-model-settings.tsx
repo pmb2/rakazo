@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MediaModelOption, MediaModelRole, SettingsScope } from "@rakazo/contracts";
+import type { MediaModelOption, MediaModelRole, SettingsScope } from "@g-bot/contracts";
 import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal } from "lucide-react";
 import { SettingsGroup } from "../../components/settings/SettingsRows";

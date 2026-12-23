@@ -1,18 +1,18 @@
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import type { ContractRouterClient } from "@orpc/contract";
-import type { AppContract, ProductEvent } from "@rakazo/contracts";
-import { displayIdentityEvent, displayIdentityResult } from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
-import { clientCorrelationHeaders, responseCorrelation } from "@rakazo/logging/monitoring";
+import type { AppContract, ProductEvent } from "@g-bot/contracts";
+import { displayIdentityEvent, displayIdentityResult } from "@g-bot/core";
+import { identityLabels } from "@g-bot/i18n/identity-display";
+import { clientCorrelationHeaders, responseCorrelation } from "@g-bot/logging/monitoring";
 import { authClient } from "../auth/auth";
 import { i18n } from "../locale/i18n";
 import { CLIENT_BUILD_HEADERS } from "../platform/client-build";
 import { reportClientError } from "../platform/monitoring";
 
-const SPACE_STORAGE_KEY = "rakazo:space-id";
-export const ORGANIZATION_SPACES_STORAGE_KEY = "rakazo:org-spaces";
-export const LAST_CHAT_STORAGE_KEY = "rakazo:last-chat";
+const SPACE_STORAGE_KEY = "gbot:space-id";
+export const ORGANIZATION_SPACES_STORAGE_KEY = "gbot:org-spaces";
+export const LAST_CHAT_STORAGE_KEY = "gbot:last-chat";
 
 type RpcClientContext = {
   expectedUserId?: string;
@@ -31,7 +31,7 @@ export function selectedSpaceId(): string | null {
 }
 
 /** Fired after the selected Space changes, so per-organization state (billing) can reload. */
-export const SPACE_SELECTED_EVENT = "rakazo:space-selected";
+export const SPACE_SELECTED_EVENT = "gbot:space-selected";
 
 export function selectSpace(id: string): boolean {
   let selected: boolean;
@@ -60,16 +60,16 @@ export function clearSpaceSelection(): void {
   }
 }
 
-/** Adds `x-rakazo-space-id` when a space is selected. */
+/** Adds `x-gbot-space-id` when a space is selected. */
 export function withSpaceHeaders(
   init?: HeadersInit,
   spaceId: string | null = selectedSpaceId(),
   expectedUserId?: string,
 ): Headers {
   const headers = new Headers(init);
-  if (expectedUserId !== undefined) headers.set("x-rakazo-expected-user-id", expectedUserId);
-  if (spaceId) headers.set("x-rakazo-space-id", spaceId);
-  else headers.delete("x-rakazo-space-id");
+  if (expectedUserId !== undefined) headers.set("x-gbot-expected-user-id", expectedUserId);
+  if (spaceId) headers.set("x-gbot-space-id", spaceId);
+  else headers.delete("x-gbot-space-id");
   return headers;
 }
 

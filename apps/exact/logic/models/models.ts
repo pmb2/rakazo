@@ -9,8 +9,8 @@ import type {
   ModelRoleView,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import type { ConnectedBackupOption } from "@rakazo/contracts/model-backups";
+} from "@g-bot/contracts";
+import type { ConnectedBackupOption } from "@g-bot/contracts/model-backups";
 import {
   canAddModelRoleChoice,
   connectedBackupOptions,
@@ -19,9 +19,9 @@ import {
   roleConnectionNames,
   roleModelLabel,
   withConnectionName,
-} from "@rakazo/contracts/model-backups";
-import { MAX_MODEL_BACKUPS, MAX_MODEL_CONNECTION_LABEL } from "@rakazo/contracts/model-connections";
-import { connectionForModelChoice } from "@rakazo/core/model-providers";
+} from "@g-bot/contracts/model-backups";
+import { MAX_MODEL_BACKUPS, MAX_MODEL_CONNECTION_LABEL } from "@g-bot/contracts/model-connections";
+import { connectionForModelChoice } from "@g-bot/core/model-providers";
 import {
   isFirstModelConnection,
   modelRoleListPatch,
@@ -29,13 +29,13 @@ import {
   organizationChoiceKey,
   organizationModelRoleState,
   sameModelRoleChoice,
-} from "@rakazo/core/model-role-settings";
+} from "@g-bot/core/model-role-settings";
 import {
   catalogEntryFor,
   modelSettingsEditable,
   modelThinkingLevels,
-} from "@rakazo/core/model-settings-form";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core/model-settings-form";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { ApiError, KEPT, Refusal, reply, rethrowBake, rpc, serverBase } from "../api/client.ts";
 import { THINKING_LABELS } from "../bots/bot-model.ts";
@@ -49,7 +49,7 @@ import {
 type RoleList = Result<"models">["roles"][number];
 type MediaPick = Result<"models">["media"][number];
 
-const CREDITS = "Rakazo credits";
+const CREDITS = "GBot credits";
 const DEFAULT_KEY = "default";
 
 const ROLES: { role: ModelRole; title: string }[] = [

@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
+import { secureHttpOrigin } from "@g-bot/contracts/network-host";
 import {
   combineTranscript,
   isAbortError,
@@ -7,7 +7,7 @@ import {
   recognitionLocaleTag,
   speechLocaleTag,
   VOICE_RESPONSE_TIMEOUT_MS,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { getActiveUiLocale } from "../locale/i18n.js";
 import { desktopBridge } from "../platform/desktop.js";
 import { selectedSpaceId } from "../query/rpc.js";
@@ -66,8 +66,8 @@ export function webSpeechAvailable(): boolean {
  */
 function electronSpeechHost(): boolean {
   if (typeof window !== "undefined") {
-    const host = window as Window & { rakazoDesktop?: unknown };
-    if (host.rakazoDesktop) return true;
+    const host = window as Window & { gbotDesktop?: unknown };
+    if (host.gbotDesktop) return true;
   }
   if (typeof navigator === "undefined") return false;
   const agent = navigator.userAgent;
@@ -492,7 +492,7 @@ export class Dictation {
       transcript: hold ? prefix : "",
       permissionDenied: true,
       error: desktopBridge()?.speech
-        ? t`Allow Rakazo to use Speech Recognition and the microphone in System Settings.`
+        ? t`Allow GBot to use Speech Recognition and the microphone in System Settings.`
         : t`Allow microphone access in your device or browser settings.`,
     });
     if (!hold && prefix) onFinal?.(prefix);

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/native";
-import type { PeerConversation } from "@rakazo/core";
+import { ChatMarkdown } from "@g-bot/chat-ui/native";
+import type { PeerConversation } from "@g-bot/core";
 import {
   botNameColor,
   displayName,
@@ -8,8 +8,8 @@ import {
   newestPageCards,
   peerConversations,
   productTextLines,
-} from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { typeScale } from "@g-bot/ui-tokens";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useRef } from "react";
 import type { ScrollViewInstance } from "react-native";

@@ -63,16 +63,16 @@ describe("referral", () => {
   it("never sends a malformed code, which would make billing status fail", async () => {
     status.mockResolvedValue({} as Awaited<ReturnType<typeof rpc.billing.status>>);
     captureReferral(`?ref=${"x".repeat(65)}`);
-    storage.set("rakazo:referral", "bad code!");
+    storage.set("gbot:referral", "bad code!");
 
     await loadBillingStatus(rpc);
 
     expect(status).toHaveBeenCalledWith(undefined);
-    expect(storage.has("rakazo:referral")).toBe(false);
+    expect(storage.has("gbot:referral")).toBe(false);
   });
 
   it("ignores malformed codes even when storage refuses removal", async () => {
-    storage.set("rakazo:referral", "bad code!");
+    storage.set("gbot:referral", "bad code!");
     vi.spyOn(window.localStorage, "removeItem").mockImplementation(() => {
       throw new Error("unavailable");
     });

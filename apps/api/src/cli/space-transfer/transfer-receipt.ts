@@ -1,5 +1,5 @@
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import type { PoolClient } from "@rakazo/db";
+import type { ObjectStorage } from "@g-bot/adapter-kit";
+import type { PoolClient } from "@g-bot/db";
 import type { TransferFiles } from "./transfer-files.js";
 import type { Catalog, SelectedBatch, TransferScope } from "./transfer-selection.js";
 import { quote, SelectionDigest, selectRows } from "./transfer-selection.js";

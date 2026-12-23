@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import type { AvatarEyes, AvatarMotionMode, LogoAvatarActivity } from "@rakazo/core";
+import type { BotAvatarSet } from "@g-bot/contracts";
+import type { AvatarEyes, AvatarMotionMode, LogoAvatarActivity } from "@g-bot/core";
 import {
   AVATAR_LID_CLOSE,
   AVATAR_MOTION_UNITS,
@@ -25,8 +25,8 @@ import {
   SHIPPED_BOT_AVATAR_EYES,
   SHIPPED_BOT_AVATAR_VIEWBOX,
   usesLogoAvatar,
-} from "@rakazo/core";
-import { illustratedAvatar } from "@rakazo/core/illustrated-avatar";
+} from "@g-bot/core";
+import { illustratedAvatar } from "@g-bot/core/illustrated-avatar";
 import { memo, useSyncExternalStore } from "react";
 import { Image, Pressable, View } from "react-native";
 import Animated, {
@@ -152,12 +152,12 @@ export const BotAvatar = memo(function BotAvatar(props: BotAvatarProps) {
     );
   }
   if (usesLogoAvatar(props)) {
-    return <RakazoBotAvatar {...props} />;
+    return <GBotBotAvatar {...props} />;
   }
   return <LegacyBotAvatar {...props} />;
 });
 
-function RakazoBotAvatar({
+function GBotBotAvatar({
   color,
   identity,
   size = 54,
@@ -174,7 +174,7 @@ function RakazoBotAvatar({
     (): LogoAvatarActivity => "idle",
   );
   const resolved = botAvatarActivity(
-    { color, avatarSet: "rakazo" },
+    { color, avatarSet: "gbot" },
     activity ??
       (composing && (liveActivity === "working" || liveActivity === "idle")
         ? "writing"

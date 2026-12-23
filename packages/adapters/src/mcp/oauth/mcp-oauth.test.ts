@@ -1,9 +1,9 @@
 import { auth } from "@modelcontextprotocol/sdk/client/auth.js";
-import { MCP_OAUTH_CLIENT_REQUIRED, MOBILE_MCP_OAUTH_STATE_PREFIX } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
-import { getLogger } from "@rakazo/logging";
+import { MCP_OAUTH_CLIENT_REQUIRED, MOBILE_MCP_OAUTH_STATE_PREFIX } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
+import { getLogger } from "@g-bot/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { needsMcpOAuthClient, recordMcpServerHealth } from "../mcp-server-health.js";
 import { MAX_AUTHORIZATION_URL_LENGTH, McpSession } from "../mcp-transport.js";
@@ -1985,7 +1985,7 @@ describe("MCP OAuth", () => {
       if (started.status !== "authorization_required") throw new Error("OAuth was not requested");
       const authorizationUrl = new URL(started.authorizationUrl);
 
-      expect(registration).toMatchObject({ client_name: "Rakazo", application_type: "native" });
+      expect(registration).toMatchObject({ client_name: "GBot", application_type: "native" });
       expect(authorizationUrl.origin).toBe("https://auth.example.test");
       expect(authorizationUrl.searchParams.get("client_id")).toBe("registered-client-id");
       expect(authorizationUrl.searchParams.get("code_challenge_method")).toBe("S256");
@@ -2146,7 +2146,7 @@ describe("MCP OAuth", () => {
       ephemeral: true,
     });
 
-    expect(registration).toMatchObject({ client_name: "Rakazo" });
+    expect(registration).toMatchObject({ client_name: "GBot" });
     expect(registration).not.toHaveProperty("token_endpoint_auth_method");
     expect(new URL(started.authorizationUrl).searchParams.get("client_id")).toBe(
       "confidential-client-id",

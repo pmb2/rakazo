@@ -2,8 +2,8 @@ import {
   BOT_AVATAR_VALUE_MAX_LENGTH,
   isBotAvatarFileUrl,
   isBotAvatarValue,
-} from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Result, Sources, Storage, Store } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rethrowBake, serverBase, serverRequest } from "../api/client.ts";
 import { keepMadeBytes, toBase64 } from "../thread/attachments.ts";

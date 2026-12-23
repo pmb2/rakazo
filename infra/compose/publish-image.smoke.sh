@@ -58,7 +58,7 @@ export PATH="$scratch/bin:$PATH"
 export IMAGE=registry.example.test/project/app
 export DIGESTS_DIRECTORY="$scratch/digests"
 export GITHUB_REF=refs/heads/main
-export GITHUB_REPOSITORY=example/rakazo
+export GITHUB_REPOSITORY=example/gbot
 export GITHUB_EVENT_NAME=workflow_dispatch GITHUB_RUN_ATTEMPT=1
 export GITHUB_SHA=1111111111111111111111111111111111111111
 export EDGE_REV=0000000000000000000000000000000000000000

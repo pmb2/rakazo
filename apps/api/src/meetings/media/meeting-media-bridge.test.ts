@@ -1,6 +1,6 @@
-import { MEETING_MEDIA_PATH } from "@rakazo/adapters/meeting-media";
-import { deferred } from "@rakazo/core/test-async";
-import { getLogger } from "@rakazo/logging";
+import { MEETING_MEDIA_PATH } from "@g-bot/adapters/meeting-media";
+import { deferred } from "@g-bot/core/test-async";
+import { getLogger } from "@g-bot/logging";
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import { MAX_MEETING_AUDIO_BYTES, MEETING_SAMPLE_RATE } from "./meeting-audio.js";
@@ -11,7 +11,7 @@ import {
 } from "./meeting-media.test-support.js";
 
 function fixture() {
-  const emulator = createMeetingMediaEmulator("https://rakazo.example.test");
+  const emulator = createMeetingMediaEmulator("https://gbot.example.test");
   const app = new Hono();
   emulator.bridge.mount(app);
   const token = new URL(emulator.url()).hash.slice(1);
@@ -34,7 +34,7 @@ describe("meeting media bridge", () => {
     expect(page.headers.get("referrer-policy")).toBe("no-referrer");
     // Recall delivers meeting audio to getUserMedia through a blob: worker.
     expect(page.headers.get("content-security-policy")).toContain("worker-src 'self' blob:;");
-    expect(await page.text()).toContain('alt="Rakazo"');
+    expect(await page.text()).toContain('alt="GBot"');
     expect(await (await session()).json()).toEqual({ botName: "Atlas", voice: true });
 
     const response = await turn();
@@ -105,7 +105,7 @@ describe("meeting media bridge", () => {
         },
         { highWaterMark: 0 },
       );
-      const request = new Request(`https://rakazo.example.test${MEETING_MEDIA_PATH}/turn`, {
+      const request = new Request(`https://gbot.example.test${MEETING_MEDIA_PATH}/turn`, {
         method: "POST",
         headers,
         body,
@@ -140,7 +140,7 @@ describe("meeting media bridge", () => {
       },
       { highWaterMark: 0 },
     );
-    const request = new Request(`https://rakazo.example.test${MEETING_MEDIA_PATH}/turn`, {
+    const request = new Request(`https://gbot.example.test${MEETING_MEDIA_PATH}/turn`, {
       method: "POST",
       headers,
       body,

@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError, VoiceAccountError } from "@rakazo/adapter-kit";
+import type { AdapterContext, SecretStore } from "@g-bot/adapter-kit";
+import { SecretStoreUnavailableError, VoiceAccountError } from "@g-bot/adapter-kit";
 import {
   createVoiceProvider,
   isModelConnectionVoiceSecret,
@@ -18,15 +18,15 @@ import {
   voiceCallModelProvider,
   voiceCatalogEntry,
   voiceConnectionName,
-} from "@rakazo/adapters";
-import type { Actor, SettingsScope, VoiceCredential, VoiceStatus } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, SettingsScope, VoiceCredential, VoiceStatus } from "@g-bot/contracts";
 import {
   ConnectionSetupError,
   MIN_VOICE_API_KEY_LENGTH,
   SettingsScopeSchema,
-} from "@rakazo/contracts";
-import { ClientError, isTimeoutError, speakable, toUtterances } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ClientError, isTimeoutError, speakable, toUtterances } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   deleteUnreferencedCredentialSecret,
   findDefaultVoiceCredential,
@@ -42,9 +42,9 @@ import {
   selectVoicePreference,
   voicePreferenceTarget,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
+import { markExpectedFailure } from "@g-bot/logging/hono";
 import type { Context, Hono } from "hono";
 import type { isTrustedOrigin } from "../auth/trusted-origins.js";
 import { readBoundedBody } from "../http/http-body.js";

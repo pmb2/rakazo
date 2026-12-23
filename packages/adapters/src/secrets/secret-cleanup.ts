@@ -8,12 +8,12 @@ import type {
   SecretCleanupKind,
   SecretPutOptions,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { SecretNotFoundError } from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { Prisma, runAsSystem } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { SecretNotFoundError } from "@g-bot/adapter-kit";
+import { deadlineSignal } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { Prisma, runAsSystem } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { credentialDigest } from "./credential-digest.js";
 import holderColumns from "./secret-holder-columns.json" with { type: "json" };
 

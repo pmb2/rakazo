@@ -8,7 +8,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 

@@ -1,4 +1,4 @@
-const bridge = window.rakazoPointOverlay;
+const bridge = window.gbotPointOverlay;
 const isMac = navigator.userAgent.includes("Mac OS X");
 const DRAG_START = 6;
 const LABEL_WORDS = 4;

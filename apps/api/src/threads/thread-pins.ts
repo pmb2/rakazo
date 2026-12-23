@@ -1,13 +1,13 @@
-import type { PinnedMessage } from "@rakazo/contracts";
-import { MessageBlock, MessageRole } from "@rakazo/contracts";
-import { ClientError, canPinMessage } from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { PinnedMessage } from "@g-bot/contracts";
+import { MessageBlock, MessageRole } from "@g-bot/contracts";
+import { ClientError, canPinMessage } from "@g-bot/core";
+import { messageReplyPreview } from "@g-bot/core/message-quote";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   readMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withoutPeerRunMessages,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 const maxPins = 20;
 const pinSelection = {

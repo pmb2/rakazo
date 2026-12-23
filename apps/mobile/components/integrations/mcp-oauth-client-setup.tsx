@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useOAuthClientSignIn, useTimeout } from "@rakazo/chat-ui/hooks";
-import type { McpServer, RpcInput } from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_GUIDE_URL, mcpOAuthIssuerHint } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { useOAuthClientSignIn, useTimeout } from "@g-bot/chat-ui/hooks";
+import type { McpServer, RpcInput } from "@g-bot/contracts";
+import { MCP_OAUTH_CLIENT_GUIDE_URL, mcpOAuthIssuerHint } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { QueryKey } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";

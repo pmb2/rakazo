@@ -10,8 +10,8 @@ import type {
   MessagingSurface,
   SecretStore,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import type { LabFeature } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { LabFeature } from "@g-bot/contracts";
 import {
   attachmentCountFromEnv,
   availableChatApps,
@@ -21,9 +21,9 @@ import {
   phoneCallSettings,
   searchIntegrationCatalog,
   uploadSizeFromEnv,
-} from "@rakazo/core";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import { resolveEncryptionKey } from "@g-bot/core/node/secrets-guard";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   chatHistoryRetentionDays,
   createChatHistoryPruner,
@@ -31,7 +31,7 @@ import {
   createSecurityEventPruner,
   pruneRoutineItems,
   securityEventRetentionDays,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { cliModelRuntime } from "../../cli-models/runtime.js";
 import { reconcileCloudAgents } from "../../cloud-agents/cloud-agent-service.js";
 import { browserEgressRouteIssuer } from "../../computers/browser-egress-run.js";

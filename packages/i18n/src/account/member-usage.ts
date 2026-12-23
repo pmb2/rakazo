@@ -1,8 +1,8 @@
 import { i18n } from "@lingui/core";
 import { t } from "@lingui/core/macro";
-import type { OrganizationMember, OrganizationMembers } from "@rakazo/contracts";
-import type { MemberFilter } from "@rakazo/core";
-import { accountDisplay, filterOrganizationMembers } from "@rakazo/core";
+import type { OrganizationMember, OrganizationMembers } from "@g-bot/contracts";
+import type { MemberFilter } from "@g-bot/core";
+import { accountDisplay, filterOrganizationMembers } from "@g-bot/core";
 
 function memberUsageSummary(usage: NonNullable<OrganizationMember["monthlyUsage"]>) {
   const money = new Intl.NumberFormat(i18n.locale || "en", {

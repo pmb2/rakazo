@@ -6,9 +6,9 @@ import {
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { OAuthError } from "@modelcontextprotocol/sdk/server/auth/errors.js";
-import { isLocalhostOrLoopbackIp } from "@rakazo/contracts";
-import { mcpOAuthIssuerHint } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { isLocalhostOrLoopbackIp } from "@g-bot/contracts";
+import { mcpOAuthIssuerHint } from "@g-bot/core";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { combineSignals, sanitizeConnectorError } from "../../integrations/connector-safety.js";
 import { isUnreachableHost } from "../../integrations/connector-source.js";
 import { closeMcpResource } from "../mcp-close.js";
@@ -233,7 +233,7 @@ export async function startRemoteAuthorization(
     authProvider: provider,
     fetch: provider.wrapFetch(network.fetch),
   });
-  const client = new Client({ name: "rakazo-oauth", version: "0.1.0" });
+  const client = new Client({ name: "gbot-oauth", version: "0.1.0" });
   const signal = AbortSignal.timeout(15_000);
   try {
     await client.connect(transport, { signal, timeout: 15_000 });

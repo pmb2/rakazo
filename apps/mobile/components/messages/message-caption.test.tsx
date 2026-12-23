@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { UserMarkdownContext, useUserMarkdown } from "@rakazo/chat-ui/user-markdown";
-import { lightTokens } from "@rakazo/ui-tokens";
+import { UserMarkdownContext, useUserMarkdown } from "@g-bot/chat-ui/user-markdown";
+import { lightTokens } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";
 import type { Root } from "react-dom/client";

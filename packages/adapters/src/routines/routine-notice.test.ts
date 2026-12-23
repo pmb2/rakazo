@@ -1,12 +1,12 @@
-import { blocksToAgentHistoryText } from "@rakazo/core";
+import { blocksToAgentHistoryText } from "@g-bot/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => ({
   createThreadMessageInTransaction: vi.fn(),
   appendEventInTransaction: vi.fn(),
 }));
-vi.mock("@rakazo/db", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@rakazo/db")>()),
+vi.mock("@g-bot/db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@g-bot/db")>()),
   ...db,
 }));
 

@@ -1,4 +1,4 @@
-import { withAbort } from "@rakazo/core";
+import { withAbort } from "@g-bot/core";
 export const RPC_TIMEOUT_MS = 8000;
 export let clientBuild: { headers: () => Record<string, string>; onUpdateRequired: () => void } = {
   headers: () => ({}),
@@ -31,7 +31,7 @@ export async function requestAsSession<T>(
         credentials: "omit",
         headers: {
           "content-type": "application/json",
-          origin: "rakazo://",
+          origin: "gbot://",
           authorization: `Bearer ${record.token}`,
           ...clientBuild.headers(),
           ...record.headers,

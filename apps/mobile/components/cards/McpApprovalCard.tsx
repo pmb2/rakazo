@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { mcpApprovalSetup } from "@rakazo/chat-ui/hooks";
-import type { McpServer, MessageBlock } from "@rakazo/contracts";
-import { mcpAppLogo, mcpPresetLogo, mcpPresetSite } from "@rakazo/core";
-import { typeScale } from "@rakazo/ui-tokens";
+import { mcpApprovalSetup } from "@g-bot/chat-ui/hooks";
+import type { McpServer, MessageBlock } from "@g-bot/contracts";
+import { mcpAppLogo, mcpPresetLogo, mcpPresetSite } from "@g-bot/core";
+import { typeScale } from "@g-bot/ui-tokens";
 import { useEffect, useRef, useState } from "react";
 import type { ViewProps } from "react-native";
 import { Alert, StyleSheet, Text, View } from "react-native";

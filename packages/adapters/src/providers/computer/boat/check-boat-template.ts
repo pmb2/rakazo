@@ -1,7 +1,7 @@
 /** Paid, opt-in check. Only uses disposable guests and synthetic dependencies. */
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
-import type { DevSandboxRef } from "@rakazo/adapter-kit";
+import type { DevSandboxRef } from "@g-bot/adapter-kit";
 import { createBoatClient } from "./boat-client.js";
 import { BoatApiError } from "./boat-errors.js";
 import { BoatSandboxProvider } from "./boat-sandbox.js";
@@ -47,7 +47,7 @@ async function checkGuest(botId: string, from?: string) {
 printf '%s\\n' 'def answer(): return 42' > "${dependency}/sample_dependency.py"`;
     const command = `set -eu
 ${setup}
-test "$RAKAZO_BOT_ID" = "${botId}"
+test "$GBOT_BOT_ID" = "${botId}"
 PYTHONPATH="${dependency}" python3 -c 'import sample_dependency as dep; assert dep.answer() == 42'`;
     const sandboxId = ref.providerRef;
     const remaining = async () => {

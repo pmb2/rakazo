@@ -1,5 +1,5 @@
-import type { ModelApiProtocol, ModelHeaderRow, ThinkingLevel } from "@rakazo/contracts";
-import type { ConnectionFormFields } from "@rakazo/core";
+import type { ModelApiProtocol, ModelHeaderRow, ThinkingLevel } from "@g-bot/contracts";
+import type { ConnectionFormFields } from "@g-bot/core";
 import { useCallback, useState } from "react";
 
 /** Hydrate the provider's saved fields separately from keys and custom headers,

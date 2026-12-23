@@ -1,5 +1,5 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { meetingSummaryInstruction, recordedSpeech } from "@rakazo/contracts";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { meetingSummaryInstruction, recordedSpeech } from "@g-bot/contracts";
 import {
   expandSkillReferencesInPrompt,
   formatSkillRunPrompt,
@@ -9,9 +9,9 @@ import {
   promptInvokesSkill,
   redactSecrets,
   renderBotDirectory,
-} from "@rakazo/core";
-import { readRoutineItems } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import { readRoutineItems } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { loadBotGroupDirectory } from "../../bots/group-handoff.js";
 import { parsePlaybook } from "../../bots/teaching-session.js";
 import type { RunMediaSources } from "../../media/media-sources.js";

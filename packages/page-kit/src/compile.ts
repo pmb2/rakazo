@@ -1,4 +1,4 @@
-import type { PageCollectionBinding, PageLiveBinding, PageWidgetLayout } from "@rakazo/contracts";
+import type { PageCollectionBinding, PageLiveBinding, PageWidgetLayout } from "@g-bot/contracts";
 import {
   PAGE_COLLECTIONS_MAX,
   PAGE_LIVE_ARGS_MAX_BYTES,
@@ -7,7 +7,7 @@ import {
   PageCollectionBindingSchema,
   PageLiveBindingSchema,
   WidgetLayoutSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { transform } from "sucrase";
 
 export { widgetValues } from "./widget.js";
@@ -162,7 +162,7 @@ export function declaredSources(source: string): string {
       return [id, { ...rest, live: { refreshSeconds: live.refreshSeconds } }];
     }),
   );
-  return `globalThis.__rakazoPageSources=${JSON.stringify(visible)};`;
+  return `globalThis.__gbotPageSources=${JSON.stringify(visible)};`;
 }
 
 /**

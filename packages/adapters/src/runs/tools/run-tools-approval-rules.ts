@@ -1,9 +1,9 @@
-import type { ActionApprovalRule } from "@rakazo/contracts";
+import type { ActionApprovalRule } from "@g-bot/contracts";
 import {
   APPROVAL_RULES_CHANGED,
   BUILTIN_TOOL_NAMES,
   EffectiveApprovalTargetSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   approvalModeFromPreference,
   approvalRuleApplies,
@@ -14,8 +14,8 @@ import {
   ClientError,
   connectorToolApprovalIdentity,
   redactSecrets,
-} from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+} from "@g-bot/core";
+import { urlSite } from "@g-bot/core/egress";
 import {
   ApprovalRulesChangedError,
   accountPreferencesChangesScope,
@@ -29,7 +29,7 @@ import {
   readEffectiveApprovalRules,
   removeApprovalRule,
   saveApprovalRule,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { z } from "zod";
 import type { FleetCardSummary } from "../../approvals/approval-ask.js";
 import { isLazyCatalogControlRoute } from "../../tools/lazy-tool-catalog.js";

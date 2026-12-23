@@ -3,8 +3,8 @@ import {
   DESKTOP_MEETING_CALENDAR_DENIED,
   DESKTOP_MEETING_CALENDAR_FAILED,
   DESKTOP_MEETING_CALENDAR_UNAVAILABLE,
-} from "@rakazo/contracts";
-import { deadlineSignal, withAbort } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { deadlineSignal, withAbort } from "@g-bot/core";
 import { desktopBridge } from "../platform/desktop";
 import type { RpcClient } from "../query/rpc";
 
@@ -18,7 +18,7 @@ export async function connectMeetingCalendar(rpc: RpcClient, botId: string, sign
 
   const oauth = desktop.oauth;
   if (!oauth?.open)
-    throw new Error(t`Update Rakazo to connect your calendar from the desktop app.`);
+    throw new Error(t`Update GBot to connect your calendar from the desktop app.`);
   const value = crypto.getRandomValues(new Uint16Array(1))[0]!;
   const loopbackPort = 49_152 + (value % 16_384);
   const started = await rpc.meetingCalendar.begin({ botId, client: "desktop", loopbackPort });

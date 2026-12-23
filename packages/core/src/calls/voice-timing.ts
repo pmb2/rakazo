@@ -1,4 +1,4 @@
-import type { VoiceTiming } from "@rakazo/contracts";
+import type { VoiceTiming } from "@g-bot/contracts";
 
 type Milestone = Exclude<keyof VoiceTiming, "mode" | "provider" | "outcome" | "elapsedMs">;
 

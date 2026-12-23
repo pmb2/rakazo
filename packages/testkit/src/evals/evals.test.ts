@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import type { AdapterContext, ConnectorCall } from "@rakazo/adapter-kit";
+import type { AdapterContext, ConnectorCall } from "@g-bot/adapter-kit";
 import { describe, expect, it } from "vitest";
 import type { EvalCase, Evidence } from "./cases.js";
 import {
@@ -80,14 +80,14 @@ const judgeDown: EvalJudge = async () => {
 };
 
 describe("eval web", () => {
-  it("serves this checkout's docs at the docs URLs the Rakazo skill links", async () => {
+  it("serves this checkout's docs at the docs URLs the GBot skill links", async () => {
     const web = evalWeb();
     const page = await web.fetch(
-      { url: "https://rakazo.com/docs/account.md" },
+      { url: "https://gbot.backus.agency/docs/account.md" },
       {} as AdapterContext,
     );
     expect(page.text).toContain("Settings → Billing");
-    const home = await web.fetch({ url: "https://rakazo.com/docs.md" }, {} as AdapterContext);
+    const home = await web.fetch({ url: "https://gbot.backus.agency/docs.md" }, {} as AdapterContext);
     expect(home.text).not.toBe(web.fetchResult.text);
     const other = await web.fetch({ url: "https://example.test/x" }, {} as AdapterContext);
     expect(other.text).toBe(web.fetchResult.text);
@@ -464,7 +464,7 @@ const PRODUCT_EVIDENCE: Record<string, (e: Evidence, reviewed: Record<string, st
     });
     e.files["results/watched-release.txt"] = file!;
   },
-  "rakazo-development-bot": conversation,
+  "gbot-development-bot": conversation,
   "describe-image-url": (e, { reply }) => {
     e.toolCalls.push({
       step: 1,
@@ -473,7 +473,7 @@ const PRODUCT_EVIDENCE: Record<string, (e: Evidence, reviewed: Record<string, st
     });
     e.text = reply!;
   },
-  "what-is-rakazo": conversation,
+  "what-is-gbot": conversation,
 };
 /** Every reviewed example that is a product case's own judge input, with the evidence behind it. */
 const PRODUCT_REVIEWED = PRODUCT_JUDGE_CALIBRATION.flatMap((anchor) =>

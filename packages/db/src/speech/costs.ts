@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { VoiceUsage } from "@rakazo/adapter-kit";
-import { ClientError, sanitizeJsonValue } from "@rakazo/core";
+import type { VoiceUsage } from "@g-bot/adapter-kit";
+import { ClientError, sanitizeJsonValue } from "@g-bot/core";
 import { speechAllowancePlan } from "../billing/sandbox-allowance.js";
 import type { PrismaClient } from "../database/client.js";
 import { currentDbContext, runAsSystem } from "../database/row-security.js";

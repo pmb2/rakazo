@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Bot, Group } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { Bot, Group } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { act, Suspense, startTransition, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
@@ -56,7 +56,7 @@ it("keeps callbacks and the saved chat on the visible one while a group switch s
     expect(attempted).toBe(true);
     expect(host.textContent).toBe("cached");
     expect(read()).toEqual(["cached", undefined]);
-    expect(localStorage.getItem("rakazo:last-chat")).toBeNull();
+    expect(localStorage.getItem("gbot:last-chat")).toBeNull();
     await act(async () =>
       root.render(
         <Suspense>
@@ -66,7 +66,7 @@ it("keeps callbacks and the saved chat on the visible one while a group switch s
     );
     expect(host.textContent).toBe("room");
     expect(read()).toEqual([undefined, "room"]);
-    expect(localStorage.getItem("rakazo:last-chat")).toContain("/app/g/room");
+    expect(localStorage.getItem("gbot:last-chat")).toContain("/app/g/room");
   } finally {
     await act(async () => root.unmount());
     vi.unstubAllGlobals();

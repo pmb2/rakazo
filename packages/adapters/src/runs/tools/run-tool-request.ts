@@ -1,12 +1,12 @@
-import type { ConnectorCall, ConnectorTool } from "@rakazo/adapter-kit";
-import { BOT_INSTRUCTIONS_MAX_LENGTH, BotSecretAuth, OneTimeCodeTarget } from "@rakazo/contracts";
+import type { ConnectorCall, ConnectorTool } from "@g-bot/adapter-kit";
+import { BOT_INSTRUCTIONS_MAX_LENGTH, BotSecretAuth, OneTimeCodeTarget } from "@g-bot/contracts";
 import {
   approvalCardExpires,
   extractForcedSkillName,
   redactSecrets,
   textEditsGiven,
-} from "@rakazo/core";
-import { runLoginKind } from "@rakazo/db";
+} from "@g-bot/core";
+import { runLoginKind } from "@g-bot/db";
 import type { FleetCardSummary } from "../../approvals/approval-ask.js";
 import type { TerminatingToolResult } from "../../approvals/approval-effect.js";
 import {

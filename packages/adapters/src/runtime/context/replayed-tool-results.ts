@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Context, Message } from "@earendil-works/pi-ai";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
 import { isVerbatimMcpResult, toolCallIdentity } from "../../mcp/verbatim-mcp-result.js";
 import { withoutThinkingFrom } from "../thinking-signatures.js";
 import type { ToolResultRecovery } from "./tool-result-recovery.js";
@@ -44,10 +44,10 @@ export function projectReplayedToolResults(
   let first = context.messages.length;
   const messages = [...context.messages];
   for (let index = messages.length - 1; index >= 0; index--) {
-    const message = messages[index]! as Message & { rakazoHistory?: boolean };
+    const message = messages[index]! as Message & { gbotHistory?: boolean };
     if (
       message.role !== "toolResult" ||
-      !message.rakazoHistory ||
+      !message.gbotHistory ||
       message.isError ||
       message.content.length !== 1 ||
       UNSHORTENED_TOOL_RESULTS.has(message.toolName) ||

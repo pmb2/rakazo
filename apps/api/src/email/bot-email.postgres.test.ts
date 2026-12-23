@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import type { InboundEmail } from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
+import type { InboundEmail } from "@g-bot/adapters";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   bootstrapUserSpace,
@@ -9,7 +9,7 @@ import {
   LocalKeyProvider,
   masterKeysFromEnv,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   assertEmailTrigger,

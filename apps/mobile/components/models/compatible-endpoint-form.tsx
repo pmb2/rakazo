@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import type { useListSearch } from "@rakazo/chat-ui/hooks";
-import type { ModelApiProtocol, ModelHeaderRow } from "@rakazo/contracts";
+import type { useListSearch } from "@g-bot/chat-ui/hooks";
+import type { ModelApiProtocol, ModelHeaderRow } from "@g-bot/contracts";
 import {
   compatibleModelLabel,
   isUnlistedCompatibleModel,
   offersFoundModels,
   sameCompatibleModelEndpoint,
   toggleEnabledModelId,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";

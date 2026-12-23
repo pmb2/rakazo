@@ -1,16 +1,16 @@
-import type { Actor, MessageAuthor, ReplyPreview } from "@rakazo/contracts";
+import type { Actor, MessageAuthor, ReplyPreview } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   ClientError,
   MODEL_REQUIRED_SEND_ERROR,
   WORKING_RUN_STATUSES,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
   touchGroupUpdatedAt,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { buildUserMessageBlocks } from "../content/artifacts.js";
 import type { sendThreadMessage } from "./thread-dispatch.js";
 import type { ThreadTarget } from "./thread-target.js";

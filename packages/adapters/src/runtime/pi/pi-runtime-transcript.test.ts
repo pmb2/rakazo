@@ -1,6 +1,6 @@
 import type { Message } from "@earendil-works/pi-ai";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { describe, expect, it, vi } from "vitest";
 import { internalAgentToolResult } from "../../approvals/approval-effect.js";
 import {
@@ -382,7 +382,7 @@ describe("Pi turn transcript", () => {
         ...(role === "assistant" && { turn: { kind: "progress" as const, runId: "unrelated" } }),
       });
       const messages = replay(interrupted);
-      expect(messages.map((m) => m.rakazoMessageId)).toEqual([
+      expect(messages.map((m) => m.gbotMessageId)).toEqual([
         "ask-0",
         "ask-1",
         "other",
@@ -832,7 +832,7 @@ describe("Pi turn transcript", () => {
     );
     expect(JSON.stringify(replayed)).not.toContain("<current_time>");
     // The prompt is listed under the person's message, not the reply.
-    expect(whole[0]).toMatchObject({ role: "user", rakazoMessageId: "ask-0" });
+    expect(whole[0]).toMatchObject({ role: "user", gbotMessageId: "ask-0" });
     expect(replayed.at(-1)).toMatchObject({ role: "assistant", content: [{ text: "Saved a." }] });
   });
 });
@@ -1090,7 +1090,7 @@ it("falls back to compact history instead of retaining generated or requested sc
       ],
     };
     expect(captureTurnTranscript([prompt, call], reply, [])).toBeUndefined();
-    const previous = { ...prompt, rakazoMessageId: "previous" };
+    const previous = { ...prompt, gbotMessageId: "previous" };
     const digest = "1".repeat(64);
     const prefix = "2".repeat(64);
     const record = captureTurnTranscript([previous, prompt, call], reply, ["current"], "current", {

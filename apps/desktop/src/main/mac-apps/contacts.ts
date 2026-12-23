@@ -1,4 +1,4 @@
-import { CONTACTS_SEARCH_LIMIT, ContactInfo, ContactsOperation } from "@rakazo/contracts";
+import { CONTACTS_SEARCH_LIMIT, ContactInfo, ContactsOperation } from "@g-bot/contracts";
 import { t } from "../i18n.js";
 import type { MacAppHandler } from "./mac-apps.js";
 import { helperFailure, previewField, UNAVAILABLE } from "./mac-apps.js";

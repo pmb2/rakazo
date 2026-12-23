@@ -1,7 +1,7 @@
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import { SandboxDamagedError, SandboxRateLimitError } from "@rakazo/adapter-kit";
-import type * as Adapters from "@rakazo/adapters";
+import { SandboxDamagedError, SandboxRateLimitError } from "@g-bot/adapter-kit";
+import type * as Adapters from "@g-bot/adapters";
 import {
   ComputerBusyError,
   ComputerRecoveryRequiredError,
@@ -9,11 +9,11 @@ import {
   RemoteDiskAgentHomeStore,
   SandboxPausedError,
   screenLeaseIdForRun,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { computerLeaseTopic, PRIVATE_CHAT_COMPUTER_OFF, Prisma } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
+import { computerLeaseTopic, PRIVATE_CHAT_COMPUTER_OFF, Prisma } from "@g-bot/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -27,7 +27,7 @@ const lifecycle = vi.hoisted(() => ({
   releaseComputerExecutionLease: vi.fn(),
 }));
 
-vi.mock("@rakazo/adapters", async (original) => {
+vi.mock("@g-bot/adapters", async (original) => {
   const adapters = await original<typeof Adapters>();
   lifecycle.realAcquire = adapters.acquireComputerExecutionLease;
   return {
@@ -60,7 +60,7 @@ function routerDeps(prisma: PrismaClient, publishSpaceChange: PublishSpaceChange
       screenProxySecret: "fake-test-secret",
       sandboxProvider: "fake",
     },
-    dataDir: "/tmp/rakazo-router-test",
+    dataDir: "/tmp/gbot-router-test",
   } as unknown as RouterDeps;
 }
 
@@ -208,7 +208,7 @@ describe("computer boot", () => {
       $executeRaw: end,
     } as unknown as PrismaClient);
     const home = new RemoteDiskAgentHomeStore(
-      "/tmp/rakazo-router-test",
+      "/tmp/gbot-router-test",
       { describe: () => ({ id: "test" }) } as never,
       { load: async () => ({ provider: "test", mountTokenId: "active" }) } as never,
     );

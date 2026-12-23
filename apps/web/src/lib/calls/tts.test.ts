@@ -1,6 +1,6 @@
-import { MAX_VOICE_AUDIO_BYTES, VOICE_RESPONSE_TIMEOUT_MS } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import { MAX_VOICE_AUDIO_BYTES, VOICE_RESPONSE_TIMEOUT_MS } from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { canUseDeviceOutput, localVoice } from "./device-voice.js";
 import { speechRate } from "./speech-rate-preference.js";
@@ -19,7 +19,7 @@ afterEach(() => {
 });
 
 function stubSelectedSpace(id: string) {
-  const store = new Map<string, string>([["rakazo:space-id", id]]);
+  const store = new Map<string, string>([["gbot:space-id", id]]);
   const localStorage = {
     getItem: (key: string) => store.get(key) ?? null,
     setItem: (key: string, value: string) => {
@@ -31,7 +31,7 @@ function stubSelectedSpace(id: string) {
   };
   vi.stubGlobal("window", { localStorage });
   vi.stubGlobal("localStorage", localStorage);
-  return (next: string) => store.set("rakazo:space-id", next);
+  return (next: string) => store.set("gbot:space-id", next);
 }
 
 function stubAudio(play: (audio: { onended: (() => void) | null }) => Promise<void>) {
@@ -574,7 +574,7 @@ describe("Speaker", () => {
       expect.objectContaining({ credentials: "include" }),
     );
     const headers = new Headers(fetchMock.mock.calls[0]?.[1]?.headers);
-    expect(headers.get("x-rakazo-space-id")).toBe(expectedSpaceId);
+    expect(headers.get("x-gbot-space-id")).toBe(expectedSpaceId);
     expect(headers.get("content-type")).toBe("application/json");
     expect(prepare.mock.calls[0]?.[3]).toBe(expectedSpaceId);
   });

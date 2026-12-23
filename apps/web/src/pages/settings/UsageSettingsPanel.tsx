@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { UsageBreakdownBot, UsageDateRange } from "@rakazo/contracts";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
+import type { UsageBreakdownBot, UsageDateRange } from "@g-bot/contracts";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@g-bot/contracts";
 import {
   customUsageNames,
   usageBotLabel,
@@ -9,8 +9,8 @@ import {
   usageModelCatalog,
   usageModelKey,
   usageModelLabels,
-} from "@rakazo/core/usage-model-labels";
-import { customUsageNote } from "@rakazo/i18n/billing";
+} from "@g-bot/core/usage-model-labels";
+import { customUsageNote } from "@g-bot/i18n/billing";
 import {
   Field,
   FieldLabel,
@@ -22,7 +22,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import {
   Table,
   TableBody,
@@ -30,7 +30,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@rakazo/ui-web/components/ui/table";
+} from "@g-bot/ui-web/components/ui/table";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import { useEffect, useMemo, useState } from "react";

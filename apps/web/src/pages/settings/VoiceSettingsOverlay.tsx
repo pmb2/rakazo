@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useVoiceChoices, useVoiceDraft } from "@rakazo/chat-ui/voice-settings";
+import { useVoiceChoices, useVoiceDraft } from "@g-bot/chat-ui/voice-settings";
 import type {
   SettingsScope,
   VoiceCatalogEntry,
@@ -8,7 +8,7 @@ import type {
   VoiceInfo,
   VoiceModelInfo,
   VoiceStatus,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
@@ -22,10 +22,10 @@ import {
   voiceConnectionInput,
   voiceProviderSelection,
   voiceUsesServerEndpoint,
-} from "@rakazo/contracts";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
-import { includedVoiceOption } from "@rakazo/i18n/voice";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { fetchFresh, writeSaved } from "@g-bot/core/query";
+import { includedVoiceOption } from "@g-bot/i18n/voice";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import {
   Button,
   Disclosure,
@@ -36,7 +36,7 @@ import {
   OptionSelect,
   Spinner,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { isCancelledError, useQueryClient } from "@tanstack/react-query";
 import { Play } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";

@@ -1,12 +1,12 @@
-import type { Bot, ComputerStatus, Routine } from "@rakazo/contracts";
+import type { Bot, ComputerStatus, Routine } from "@g-bot/contracts";
 import {
   foldPeerReplies,
   jumpTargetId,
   openThreadWindow,
   searchHitThreadTarget,
-} from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { fetchFresh } from "@g-bot/core/query";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { SetURLSearchParams } from "react-router-dom";

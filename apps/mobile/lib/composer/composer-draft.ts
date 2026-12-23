@@ -1,10 +1,10 @@
-import type { ComposerMentionBinding } from "@rakazo/core";
+import type { ComposerMentionBinding } from "@g-bot/core";
 import {
   chatThreadKey,
   composerDraftKey,
   legacyBotDraftKey,
   validateComposerMentionBindings,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { Directory, File, Paths } from "expo-file-system";
 import { currentApiBase } from "../api/api";
 

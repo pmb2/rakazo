@@ -1,6 +1,6 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { readJsonColumn, storedMessageBlocks } from "@rakazo/db";
+import type { MessageBlock } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { readJsonColumn, storedMessageBlocks } from "@g-bot/db";
 import { z } from "zod";
 import { isNoResponseReply } from "../../runs/assembly/silent-reply.js";
 

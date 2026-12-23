@@ -67,7 +67,7 @@ export const pageBrowserRequestSchema = z.discriminatedUnion("command", [
           z.object({
             kind: z.literal("click"),
             ref: z.string().min(1).max(200),
-            // The user approved a purchase click on this site (see rakazo-page-browser).
+            // The user approved a purchase click on this site (see gbot-page-browser).
             approved: z.boolean().optional(),
             // Empty for a page without a host (about:blank, data:, file:).
             site: z.string().max(253).optional(),

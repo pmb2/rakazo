@@ -1,7 +1,7 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { APP_CONNECTION_FOLLOW_UP_NONCE_PREFIX } from "@rakazo/core";
-import { personalOrManagedOrganizationItemIn } from "@rakazo/db";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
+import { APP_CONNECTION_FOLLOW_UP_NONCE_PREFIX } from "@g-bot/core";
+import { personalOrManagedOrganizationItemIn } from "@g-bot/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { toHistory } from "../../runtime/pi/pi-runtime-history.js";
 import { createRunExecutor } from "./executor.js";
@@ -291,7 +291,7 @@ describe("message authors in the prompt", () => {
     expect(toHistory(request.history, request.prompt, request.sourceMessageId)).toContainEqual(
       expect.objectContaining({
         role: "user",
-        rakazoMessageId: "current",
+        gbotMessageId: "current",
         content: "Book the table",
       }),
     );

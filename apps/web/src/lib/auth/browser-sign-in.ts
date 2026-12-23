@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro";
-import type { DesktopSsoEvent, RakazoDesktop } from "@rakazo/contracts";
-import { DESKTOP_SSO_EVENT_PATH, DESKTOP_SSO_RETURN_URL } from "@rakazo/contracts";
-import { newClientId } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { DesktopSsoEvent, GBotDesktop } from "@g-bot/contracts";
+import { DESKTOP_SSO_EVENT_PATH, DESKTOP_SSO_RETURN_URL } from "@g-bot/contracts";
+import { newClientId } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { CLIENT_BUILD_HEADERS } from "../platform/client-build";
 import { desktopBridge } from "../platform/desktop";
 import type { Begin, SsoResult } from "./sso-flow";
@@ -60,7 +60,7 @@ async function reportSso(attempt: string, name: DesktopSsoEvent, at: number) {
  * counts, so a late one from another cannot sign this page in.
  */
 async function signInThroughBrowser(
-  sso: NonNullable<RakazoDesktop["sso"]>,
+  sso: NonNullable<GBotDesktop["sso"]>,
   begin: Begin,
   callbacks: readonly URL[],
 ): Promise<SsoResult> {

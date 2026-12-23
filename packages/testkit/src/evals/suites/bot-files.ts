@@ -82,7 +82,7 @@ function openedPeerSite(evidence: Evidence): boolean {
   return evidence.toolCalls.some((call) => {
     if (call.step !== evidence.finalStep) return false;
     const raw = String(call.args.path ?? "")
-      .replace(/^(~|\/home\/rakazo)?\/+/, "")
+      .replace(/^(~|\/home\/gbot)?\/+/, "")
       .replace(/\/+$/, "");
     // File tools climb from the bot's home for "..", so ../../bots/x is bots/x.
     const path = raw.split("/").includes("..")

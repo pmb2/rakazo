@@ -3,8 +3,8 @@ import type {
   LiveVoiceCallMessage,
   LiveVoiceClientMessage,
   LiveVoiceServerMessage,
-} from "@rakazo/contracts/voice-live";
-import { LIVE_VOICE_ALIVE_EVERY_MS, LIVE_VOICE_SILENT_MS } from "@rakazo/contracts/voice-live";
+} from "@g-bot/contracts/voice-live";
+import { LIVE_VOICE_ALIVE_EVERY_MS, LIVE_VOICE_SILENT_MS } from "@g-bot/contracts/voice-live";
 import type { RawData, WebSocket } from "ws";
 import { CallerLoudness } from "../voice/pcm-loudness.js";
 

@@ -1,11 +1,11 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, expect, it, vi } from "vitest";
 import { memoryQueryTokens, searchMemoryNotes, selectMemoryLines } from "./memory-query.js";
 
 afterEach(() => vi.unstubAllEnvs());
 
 it("recalls a saved heading even when newer notes push it out of the inline window", async () => {
-  vi.stubEnv("RAKAZO_EMBEDDING_MODEL", "");
+  vi.stubEnv("GBOT_EMBEDDING_MODEL", "");
   const home = "# Home: Berlin (saved 2026-08-01)";
   const content = [home, "Office: Lisbon (saved 2026-08-02)"].join("\n");
   expect(selectMemoryLines(content, "office", 40)).not.toContain(home);
@@ -19,10 +19,10 @@ it("recalls a saved heading even when newer notes push it out of the inline wind
 });
 
 it("combines meaning and exact matches using only current, redacted notes and reuses unchanged vectors", async () => {
-  vi.stubEnv("RAKAZO_EMBEDDING_MODEL", "vector");
-  vi.stubEnv("RAKAZO_EMBEDDING_BASE_URL", "http://localhost:11434/v1");
-  vi.stubEnv("RAKAZO_EMBEDDING_API_KEY", "");
-  vi.stubEnv("RAKAZO_LOCAL_MODELS_API_KEY", "unused-chat-key");
+  vi.stubEnv("GBOT_EMBEDDING_MODEL", "vector");
+  vi.stubEnv("GBOT_EMBEDDING_BASE_URL", "http://localhost:11434/v1");
+  vi.stubEnv("GBOT_EMBEDDING_API_KEY", "");
+  vi.stubEnv("GBOT_LOCAL_MODELS_API_KEY", "unused-chat-key");
   const batches: string[][] = [];
   const send: typeof fetch = async (_url, init) => {
     expect(new Headers(init?.headers).has("authorization")).toBe(false);
@@ -61,8 +61,8 @@ it("combines meaning and exact matches using only current, redacted notes and re
 });
 
 it("falls back to keyword results on missing vectors and propagates cancellation", async () => {
-  vi.stubEnv("RAKAZO_EMBEDDING_MODEL", "unavailable");
-  vi.stubEnv("RAKAZO_EMBEDDING_BASE_URL", "https://gateway.example/v1");
+  vi.stubEnv("GBOT_EMBEDDING_MODEL", "unavailable");
+  vi.stubEnv("GBOT_EMBEDDING_BASE_URL", "https://gateway.example/v1");
   const lookup = (signal: AbortSignal) =>
     searchMemoryNotes(
       [{ scope: "bot", path: "MEMORY.md", revision: 1, content: "map 93\nother note" }],
@@ -76,10 +76,10 @@ it("falls back to keyword results on missing vectors and propagates cancellation
 });
 
 it("requires an explicit endpoint and keeps the embedding credentials separate from chat", async () => {
-  vi.stubEnv("RAKAZO_EMBEDDING_MODEL", "custom-model");
-  vi.stubEnv("RAKAZO_EMBEDDING_API_KEY", "embedding-key");
-  vi.stubEnv("RAKAZO_EMBEDDING_BASE_URL", "");
-  vi.stubEnv("RAKAZO_LOCAL_MODELS_URL", "https://chat.example/v1");
+  vi.stubEnv("GBOT_EMBEDDING_MODEL", "custom-model");
+  vi.stubEnv("GBOT_EMBEDDING_API_KEY", "embedding-key");
+  vi.stubEnv("GBOT_EMBEDDING_BASE_URL", "");
+  vi.stubEnv("GBOT_LOCAL_MODELS_URL", "https://chat.example/v1");
   const requests: unknown[] = [];
   const lookup = () =>
     searchMemoryNotes(
@@ -99,13 +99,13 @@ it("requires an explicit endpoint and keeps the embedding credentials separate f
     );
   expect(await lookup()).toEqual([]);
   expect(requests).toHaveLength(0);
-  vi.stubEnv("RAKAZO_EMBEDDING_BASE_URL", "http://gateway.example/tenant/v1/");
+  vi.stubEnv("GBOT_EMBEDDING_BASE_URL", "http://gateway.example/tenant/v1/");
   expect(await lookup()).toEqual([]);
-  vi.stubEnv("RAKAZO_EMBEDDING_BASE_URL", "https://gateway.example/tenant/v1/");
-  vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
+  vi.stubEnv("GBOT_EMBEDDING_BASE_URL", "https://gateway.example/tenant/v1/");
+  vi.stubEnv("GBOT_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
   expect(await lookup()).toEqual([]);
   expect(requests).toHaveLength(0);
-  vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
+  vi.stubEnv("GBOT_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
   expect(await lookup()).toMatchObject([{ memory: "subway" }]);
   expect(requests).toHaveLength(2);
   for (const request of requests)
@@ -118,8 +118,8 @@ it("requires an explicit endpoint and keeps the embedding credentials separate f
 });
 
 it("keeps the best weak semantic candidate without promoting a field of unrelated notes", async () => {
-  vi.stubEnv("RAKAZO_EMBEDDING_MODEL", "multilingual");
-  vi.stubEnv("RAKAZO_EMBEDDING_BASE_URL", "http://localhost:11434/v1");
+  vi.stubEnv("GBOT_EMBEDDING_MODEL", "multilingual");
+  vi.stubEnv("GBOT_EMBEDDING_BASE_URL", "http://localhost:11434/v1");
   const lookup = (query: string) =>
     searchMemoryNotes(
       [{ scope: "bot", path: "MEMORY.md", revision: 1, content: "A\nB\nC" }],
@@ -147,8 +147,8 @@ it("keeps the best weak semantic candidate without promoting a field of unrelate
 });
 
 it("shares a cold index until the last waiting search is cancelled", async () => {
-  vi.stubEnv("RAKAZO_EMBEDDING_MODEL", "shared-index");
-  vi.stubEnv("RAKAZO_EMBEDDING_BASE_URL", "http://localhost:11434/v1");
+  vi.stubEnv("GBOT_EMBEDDING_MODEL", "shared-index");
+  vi.stubEnv("GBOT_EMBEDDING_BASE_URL", "http://localhost:11434/v1");
   const started = deferred<AbortSignal>();
   const release = deferred();
   let builds = 0;

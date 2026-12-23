@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { PageAccessLevel, PageDetail, PageVisibility } from "@rakazo/contracts";
-import { accountDisplay } from "@rakazo/core";
+import type { PageAccessLevel, PageDetail, PageVisibility } from "@g-bot/contracts";
+import { accountDisplay } from "@g-bot/core";
 import {
   Button,
   Input,
@@ -11,7 +11,7 @@ import {
   PopoverTrigger,
   RadioGroup,
   RadioGroupItem,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ArrowUpRight, Building2, Check, Globe, Lock, Share, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId } from "react";

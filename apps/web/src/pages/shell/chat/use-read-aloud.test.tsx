@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Bot, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { Bot, ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { act, useRef } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
@@ -26,7 +26,7 @@ vi.mock("../../../lib/calls/tts", () => ({
 }));
 const toastError = vi.hoisted(() => vi.fn());
 const toastDismiss = vi.hoisted(() => vi.fn());
-vi.mock("@rakazo/ui-web", () => ({ toast: { error: toastError, dismiss: toastDismiss } }));
+vi.mock("@g-bot/ui-web", () => ({ toast: { error: toastError, dismiss: toastDismiss } }));
 
 const speaking: Bot = { id: "bot-b", autoSpeak: true } as unknown as Bot;
 

@@ -121,7 +121,7 @@ export function registerDeepLinkHandlers(
     }
   });
   app.on("open-url", (event, url) => {
-    if (url === "rakazo://billing" || url === "rakazo://billing/") {
+    if (url === "gbot://billing" || url === "gbot://billing/") {
       event.preventDefault();
       receive(null);
       return;

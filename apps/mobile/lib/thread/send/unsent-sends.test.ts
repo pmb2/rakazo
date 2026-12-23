@@ -1,5 +1,5 @@
-import { MODEL_REQUIRED_SEND_ERROR } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { MODEL_REQUIRED_SEND_ERROR } from "@g-bot/core";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { router } from "expo-router";
 import { Alert } from "react-native";
 import { beforeEach, describe, expect, it, vi } from "vitest";

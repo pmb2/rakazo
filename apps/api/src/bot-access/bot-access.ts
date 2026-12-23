@@ -1,19 +1,19 @@
 import { randomUUID } from "node:crypto";
 import { createRouterClient, ORPCError, onError } from "@orpc/server";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { taskCallbackJob } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { taskCallbackJob } from "@g-bot/adapter-kit";
 import {
   apiKeyStillGrants,
   assertCallbackUrl,
   readPublicTask,
   taskCallbackSecret,
-} from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { McpOAuthGrant } from "@rakazo/auth/mcp-oauth";
-import type { Actor, PublicBot, PublicTask } from "@rakazo/contracts";
-import { taskSettled } from "@rakazo/contracts";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Auth } from "@g-bot/auth";
+import type { McpOAuthGrant } from "@g-bot/auth/mcp-oauth";
+import type { Actor, PublicBot, PublicTask } from "@g-bot/contracts";
+import { taskSettled } from "@g-bot/contracts";
+import { ClientError, deadlineSignal } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   assertSpaceNotPaused,
   isOwnerRole,
@@ -22,7 +22,7 @@ import {
   SpacePausedError,
   spacePaused,
   visibleBotWhere,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { listedBotAvatar } from "../bots/bot-avatar-file.js";
 import { clientErrorStatus } from "../client-error-status.js";
 import type { createRouter } from "../router.js";

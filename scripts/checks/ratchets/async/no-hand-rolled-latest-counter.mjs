@@ -1,5 +1,5 @@
 export const message =
-  "Do not hand-write a ref counter to discard stale async results. Use useLatestGate() from @rakazo/chat-ui/hooks or createLatestGate() from @rakazo/core.";
+  "Do not hand-write a ref counter to discard stale async results. Use useLatestGate() from @g-bot/chat-ui/hooks or createLatestGate() from @g-bot/core.";
 
 export const include = ["{apps/{web,mobile},packages/{chat-ui,page-kit}}/**/*.{ts,tsx}"];
 

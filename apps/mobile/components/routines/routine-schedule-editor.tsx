@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { CronFreq, CronPreset, CronUnit } from "@rakazo/core";
+import type { CronFreq, CronPreset, CronUnit } from "@g-bot/core";
 import {
   CRON_FREQS,
   clampIntervalAmount,
@@ -7,7 +7,7 @@ import {
   cronIntervalAmounts,
   localizedClock,
   routineScheduleTimes,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useUiLocale } from "../../lib/i18n/i18n";
 import { SettingsGroup, SettingsInputRow } from "../settings/settings-group";
 import { MenuPicker } from "../ui/menu-picker";

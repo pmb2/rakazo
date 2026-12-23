@@ -1,6 +1,6 @@
-import type { MeetingCalendarEvent, MeetingCalendarProvider } from "@rakazo/adapter-kit";
-import type { HeldLease, Prisma, PrismaClient } from "@rakazo/db";
-import { assertLeaseHeld } from "@rakazo/db";
+import type { MeetingCalendarEvent, MeetingCalendarProvider } from "@g-bot/adapter-kit";
+import type { HeldLease, Prisma, PrismaClient } from "@g-bot/db";
+import { assertLeaseHeld } from "@g-bot/db";
 import { meetingUtcDayStart } from "../meeting-service.js";
 import { releaseSessionBooking } from "./calendar-release.js";
 import type { CalendarRule } from "./calendar-rules.js";

@@ -1,5 +1,5 @@
-import { AiConsentBlocked } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { AiConsentBlocked } from "@g-bot/core";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { NativeLiveAudioModule } from "./live-voice-client";
 import { liveVoiceWsUrl, startMobileLiveVoiceSession } from "./live-voice-client";
@@ -60,14 +60,14 @@ describe("mobile live voice client", () => {
   it("builds a wss URL with space and language params", () => {
     expect(
       liveVoiceWsUrl({
-        apiBase: "https://app.rakazo.com/",
+        apiBase: "https://app.gbot.backus.agency/",
         botId: "bot-1",
         callId: "call-1",
         spaceId: "space-1",
         language: "en-US",
       }),
     ).toBe(
-      "wss://app.rakazo.com/api/voice/live?botId=bot-1&callId=call-1&spaceId=space-1&language=en-US",
+      "wss://app.gbot.backus.agency/api/voice/live?botId=bot-1&callId=call-1&spaceId=space-1&language=en-US",
     );
   });
 
@@ -87,10 +87,10 @@ describe("mobile live voice client", () => {
         botId: "bot-1",
         callId: "call-1",
         requestContext: {
-          apiBase: "https://app.rakazo.com",
+          apiBase: "https://app.gbot.backus.agency",
           headers: {
             authorization: "Bearer tok-123",
-            "x-rakazo-space-id": "space-1",
+            "x-gbot-space-id": "space-1",
           },
         },
         isActive: () => true,
@@ -118,9 +118,9 @@ describe("mobile live voice client", () => {
 
     await vi.waitFor(() => expect(capturedHeaders).toBeDefined());
     expect(capturedHeaders).toMatchObject({
-      origin: "rakazo://",
+      origin: "gbot://",
       authorization: "Bearer tok-123",
-      "x-rakazo-space-id": "space-1",
+      "x-gbot-space-id": "space-1",
     });
 
     fakeWs.socket.onmessage?.({
@@ -202,7 +202,7 @@ describe("mobile live voice client", () => {
       {
         botId: "bot-1",
         callId: "call-1",
-        requestContext: { apiBase: "https://app.rakazo.com", headers: {} },
+        requestContext: { apiBase: "https://app.gbot.backus.agency", headers: {} },
         isActive: () => true,
         isMuted: () => false,
         onUpdate: vi.fn(),
@@ -481,7 +481,7 @@ describe("mobile live voice client", () => {
       {
         botId: "bot-1",
         callId: "call-1",
-        requestContext: { apiBase: "https://app.rakazo.com", headers: {} },
+        requestContext: { apiBase: "https://app.gbot.backus.agency", headers: {} },
         isActive: () => true,
         isMuted: () => false,
         onUpdate: vi.fn(),
@@ -510,7 +510,7 @@ describe("mobile live voice client", () => {
       {
         botId: "bot-1",
         callId: "call-2",
-        requestContext: { apiBase: "https://app.rakazo.com", headers: {} },
+        requestContext: { apiBase: "https://app.gbot.backus.agency", headers: {} },
         isActive: () => true,
         isMuted: () => false,
         onUpdate: vi.fn(),
@@ -554,7 +554,7 @@ describe("mobile live voice client", () => {
         {
           botId: "bot-1",
           callId: "call-1",
-          requestContext: { apiBase: "https://app.rakazo.com", headers: {} },
+          requestContext: { apiBase: "https://app.gbot.backus.agency", headers: {} },
           isActive: () => true,
           isMuted: () => false,
           onUpdate: (patch) => updates.push(patch),

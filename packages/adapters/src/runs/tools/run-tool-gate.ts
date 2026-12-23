@@ -1,4 +1,4 @@
-import type { AgentToolExecutionObserver, ConnectorCall } from "@rakazo/adapter-kit";
+import type { AgentToolExecutionObserver, ConnectorCall } from "@g-bot/adapter-kit";
 import {
   approvalEffectStatusSources,
   approvalModeFromPreference,
@@ -24,11 +24,11 @@ import {
   toolRequiresApproval,
   toolRequiresExplicitApproval,
   writesRoutinePrompt,
-} from "@rakazo/core";
-import { normalizedHttpUrl, urlSite } from "@rakazo/core/egress";
-import { approvalEffectKey, toolEffectIdempotencyKey } from "@rakazo/core/node/approval-effect-key";
-import type { Prisma } from "@rakazo/db";
-import { organizationPolicyForSpace, readJsonColumn, runSecretKind } from "@rakazo/db";
+} from "@g-bot/core";
+import { normalizedHttpUrl, urlSite } from "@g-bot/core/egress";
+import { approvalEffectKey, toolEffectIdempotencyKey } from "@g-bot/core/node/approval-effect-key";
+import type { Prisma } from "@g-bot/db";
+import { organizationPolicyForSpace, readJsonColumn, runSecretKind } from "@g-bot/db";
 import { z } from "zod";
 import type { ApprovalCardOptions } from "../../approvals/approval-ask.js";
 import {
@@ -62,7 +62,7 @@ import { recoverNativeWrite } from "../../personal-calendar/recover-native-write
 import { asksRoutineEvents } from "../../routines/routine-triggers.js";
 import { resolveCompletedSecretLeftover } from "../../secrets/run-secret.js";
 import { scheduleRunSecretsExpiry } from "../../secrets/run-secrets-expiry.js";
-import { RAKAZO_DOCS_URLS } from "../../tools/builtin-skills.prompt.js";
+import { GBOT_DOCS_URLS } from "../../tools/builtin-skills.prompt.js";
 import { watchFromTool } from "../../tools/schedule-tools.js";
 import type { RunContext } from "../assembly/run-context.js";
 import {
@@ -238,7 +238,7 @@ export async function gateToolCall(
           site: fetchSite,
           trusted:
             ctx.trust.searchResultUrls.has(fetchUrl) ||
-            (name === "web_fetch" && RAKAZO_DOCS_URLS.includes(fetchUrl)) ||
+            (name === "web_fetch" && GBOT_DOCS_URLS.includes(fetchUrl)) ||
             (await ctx.trust.loadTrustedSites()).has(fetchSite),
           rules: await ctx.trust.loadApprovalRules(),
           toolName: name,

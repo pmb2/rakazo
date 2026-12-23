@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MeetingBot, MeetingMessage } from "@rakazo/chat-ui/in-person-meeting";
-import { sendMeetingTranscript, useInPersonMeeting } from "@rakazo/chat-ui/in-person-meeting";
+import type { MeetingBot, MeetingMessage } from "@g-bot/chat-ui/in-person-meeting";
+import { sendMeetingTranscript, useInPersonMeeting } from "@g-bot/chat-ui/in-person-meeting";
 
 import {
   meetingTime,
   recordingConsent,
   recordingStatus,
   transcriptionPaused,
-} from "@rakazo/i18n/meeting";
+} from "@g-bot/i18n/meeting";
 import { useIsFocused, usePreventRemove, useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { Alert, Text } from "react-native";

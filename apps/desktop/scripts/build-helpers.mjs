@@ -11,9 +11,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Electron 45's own minimum.
 const MACOS_TARGET = "12";
 const HELPERS = [
-  { folder: "point", binary: "rakazo-point" },
-  { folder: "speech", binary: "rakazo-speech" },
-  { folder: "mac-apps", binary: "rakazo-mac-apps" },
+  { folder: "point", binary: "gbot-point" },
+  { folder: "speech", binary: "gbot-speech" },
+  { folder: "mac-apps", binary: "gbot-mac-apps" },
 ];
 
 if (process.platform !== "darwin") process.exit(0);

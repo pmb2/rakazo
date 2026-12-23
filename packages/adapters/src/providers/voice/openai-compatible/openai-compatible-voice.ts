@@ -8,14 +8,14 @@ import type {
   VoiceSynthesizeRequest,
   VoiceTranscribeRequest,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   ConnectionSetupError,
   DEFAULT_COMPATIBLE_STT_MODEL,
   DEFAULT_COMPATIBLE_TTS_MODEL,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import { deadlineSignal, isAbortError, isTimeoutError, redactSecrets } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { deadlineSignal, isAbortError, isTimeoutError, redactSecrets } from "@g-bot/core";
 import {
   assertAllowedOpenAiCompatibleRequestUrl,
   assertAllowedOpenAiCompatibleUrl,

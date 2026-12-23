@@ -1,13 +1,13 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { majorityDirection } from "@rakazo/chat-ui/text-direction";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { AskReceipt, LoginFieldInput, ThreadMessage } from "@rakazo/contracts";
+import { majorityDirection } from "@g-bot/chat-ui/text-direction";
+import { ChatMarkdown } from "@g-bot/chat-ui/web";
+import type { AskReceipt, LoginFieldInput, ThreadMessage } from "@g-bot/contracts";
 import {
   AGENT_IMPORT_ASK_ACTION_ID,
   ALLOW_ANY_SITE_ANSWER,
   BOT_INSTRUCTIONS_MAX_LENGTH,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   approvalMenuAnswers,
   askDetailIsMarkdown,
@@ -23,9 +23,9 @@ import {
   resolveAskChoice,
   selectedAskActionLabel,
   settledApprovalTitle,
-} from "@rakazo/core";
-import { allowEverySiteLabel, alwaysAllowActionLabel } from "@rakazo/i18n/approval-action";
-import { routineApprovalActionLabel } from "@rakazo/i18n/routine-approval";
+} from "@g-bot/core";
+import { allowEverySiteLabel, alwaysAllowActionLabel } from "@g-bot/i18n/approval-action";
+import { routineApprovalActionLabel } from "@g-bot/i18n/routine-approval";
 import {
   Button,
   Collapsible,
@@ -39,7 +39,7 @@ import {
   Input,
   Spinner,
   Textarea,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ArrowUp, Check, ChevronRight, MoreHorizontal, X } from "lucide-react";
 import { Suspense, useState } from "react";
 import { lazyComponent } from "../../lib/platform/preload-recovery";

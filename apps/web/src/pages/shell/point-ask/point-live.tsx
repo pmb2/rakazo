@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import type { LiveConsent } from "@rakazo/contracts";
-import type { ScreenApproval } from "@rakazo/contracts/voice-live";
-import { newClientId } from "@rakazo/core";
-import { Button, Input } from "@rakazo/ui-web";
+import type { LiveConsent } from "@g-bot/contracts";
+import type { ScreenApproval } from "@g-bot/contracts/voice-live";
+import { newClientId } from "@g-bot/core";
+import { Button, Input } from "@g-bot/ui-web";
 import { AudioLines, Keyboard, Mic, MicOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { LiveVoiceClient } from "../../../lib/calls/live-voice-client";

@@ -1,5 +1,5 @@
-import type { ToolSearchRequest, ToolSearchResult } from "@rakazo/adapter-kit";
-import { organizationPolicyForSpace } from "@rakazo/db";
+import type { ToolSearchRequest, ToolSearchResult } from "@g-bot/adapter-kit";
+import { organizationPolicyForSpace } from "@g-bot/db";
 import { mcpPresetCatalogItems } from "../../integrations/connect-app.js";
 import { connectableApps, withAllowedConnections } from "../../integrations/connection-context.js";
 import { PAID_SERVICE_SEARCH_LIMIT } from "../../payments/paid-service-tools.js";

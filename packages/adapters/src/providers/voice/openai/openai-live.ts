@@ -2,10 +2,10 @@ import type {
   AdapterContext,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { ClientError, newClientId } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { VoiceAccountError } from "@g-bot/adapter-kit";
+import { ClientError, newClientId } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { OPENAI_LIVE_VOICES, openAIVoice } from "../../../voice/openai-voices.js";
 import type { RealtimeSocketHandle } from "../../../voice/realtime-ws.js";
 import {

@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
+import { MemoryRevisionConflictError } from "@g-bot/adapter-kit";
 import {
   buildAgentMemoryPrompt,
   isScratchpadStatus,
@@ -9,11 +9,11 @@ import {
   memoryProviderDescriptors,
   readAgentMemory,
   reviewMemorySuggestion,
-} from "@rakazo/adapters";
-import type { Actor, SettingsScope } from "@rakazo/contracts";
-import { isDeletableMemoryDocument, MEMORY_INDEX_PATH } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor, SettingsScope } from "@g-bot/contracts";
+import { isDeletableMemoryDocument, MEMORY_INDEX_PATH } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   accountPreferencesChangesScope,
   assertCanChangeBot,
@@ -27,7 +27,7 @@ import {
   lockBotForSettings,
   safeIsSpaceOwner,
   visibleBotWhere,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import {
   disconnectMemoryProvider,
   persistMemoryProviderConfig,

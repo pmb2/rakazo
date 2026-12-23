@@ -3,7 +3,7 @@ import {
   canCreateAvatarDesigner,
   isBotAvatarValue,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   avatarEyeRects,
   avatarIdentitySeed,
@@ -31,10 +31,10 @@ import {
   seededLogoAvatarColor,
   shippedBotAvatarShapePath,
   wardrobeChoices,
-} from "@rakazo/core/avatar-art";
-import { newClientId } from "@rakazo/core/call-client";
-import { avatarMessage } from "@rakazo/i18n/avatar-messages";
-import { avatarSetRequest } from "@rakazo/i18n/avatar-set-request";
+} from "@g-bot/core/avatar-art";
+import { newClientId } from "@g-bot/core/call-client";
+import { avatarMessage } from "@g-bot/i18n/avatar-messages";
+import { avatarSetRequest } from "@g-bot/i18n/avatar-set-request";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { KEPT, reply, rpc, serverBase } from "../api/client.ts";
 import { keepNewBotDraft } from "../thread/drafts.ts";
@@ -45,7 +45,7 @@ type BotAvatar = Result<"newBotLook">["avatar"];
 /** The same still avatar in a bot's profile, chats and groups. */
 export function botAvatar(id: string, value: string, avatarSet?: string): BotAvatar {
   const parsed = parseBotAvatarValue(value);
-  if (avatarSet === "rakazo" && parsed.kind !== "shape" && parsed.kind !== "image") {
+  if (avatarSet === "gbot" && parsed.kind !== "shape" && parsed.kind !== "image") {
     const color = resolvePersonaColorDef(
       id,
       parsed.kind === "color" ? parsed.color : seededLogoAvatarColor(id),

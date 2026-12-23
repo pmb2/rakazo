@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { useModelSignIn } from "@rakazo/chat-ui/model-sign-in";
-import type { ModelOAuthBegin, ThinkingLevel } from "@rakazo/contracts";
-import { clampCatalogThinkingLevel } from "@rakazo/core";
+import { useModelSignIn } from "@g-bot/chat-ui/model-sign-in";
+import type { ModelOAuthBegin, ThinkingLevel } from "@g-bot/contracts";
+import { clampCatalogThinkingLevel } from "@g-bot/core";
 import * as Clipboard from "expo-clipboard";
 import type { RefObject } from "react";
 import { useCallback, useRef, useState } from "react";
@@ -51,7 +51,7 @@ export function useSubscriptionSignIn({
 }: SubscriptionSignInOptions) {
   const { t } = useLingui();
   const openingLoginIdRef = useRef<string | null>(null);
-  // The sign-in whose page is open in a sheet below Rakazo; copying its code must not reopen it.
+  // The sign-in whose page is open in a sheet below GBot; copying its code must not reopen it.
   const [sheetLoginId, setSheetLoginId] = useState<string | null>(null);
   const sheetLoginIdRef = useRef<string | null>(null);
   const showSheet = (loginId: string | null) => {
@@ -104,7 +104,7 @@ export function useSubscriptionSignIn({
     clearFeedback();
     let error = t`Could not copy the code. Try again.`;
     try {
-      // Finish copying while Rakazo is still in the foreground, before switching apps.
+      // Finish copying while GBot is still in the foreground, before switching apps.
       if (login.mode === "device-code") {
         const copied = await Clipboard.setStringAsync(login.userCode);
         if (!isCurrent(loginId)) return;

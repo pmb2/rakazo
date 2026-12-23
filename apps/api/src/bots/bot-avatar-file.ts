@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
-import { notificationIdentity } from "@rakazo/adapters";
+import { notificationIdentity } from "@g-bot/adapters";
 import {
   BOT_AVATAR_FILE_PATH,
   botAvatarFileUrl,
   isBotAvatarValue,
   SMALL_BOT_AVATAR,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { isSpaceOwner, runAsTenant, visibleBotWhere } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { isSpaceOwner, runAsTenant, visibleBotWhere } from "@g-bot/db";
 import type { Hono } from "hono";
 import { matchesIfNoneMatch } from "../http/conditional-request.js";
 
@@ -88,7 +88,7 @@ export function mountBotAvatarFiles(
     if (!userId)
       return c.body(null, 401, {
         "cache-control": "no-store",
-        "www-authenticate": 'Bearer realm="rakazo"',
+        "www-authenticate": 'Bearer realm="gbot"',
       });
     const bot = await avatarBot(prisma, userId, spaceId, botId, "session");
     const headers = {

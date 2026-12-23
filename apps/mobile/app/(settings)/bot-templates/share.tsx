@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { BotTemplateSharing } from "@rakazo/contracts";
-import { errorCode } from "@rakazo/core";
+import type { BotTemplateSharing } from "@g-bot/contracts";
+import { errorCode } from "@g-bot/core";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { StyleSheet, Text, TextInput } from "react-native";

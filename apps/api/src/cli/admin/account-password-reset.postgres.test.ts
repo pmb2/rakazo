@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { verifyPassword } from "@rakazo/auth";
-import { asSystem, bootstrapUserSpace, createDb } from "@rakazo/db";
+import { verifyPassword } from "@g-bot/auth";
+import { asSystem, bootstrapUserSpace, createDb } from "@g-bot/db";
 import { describe, expect, it } from "vitest";
 
 const databaseUrl = process.env.VERIFY_DATABASE === "1" ? process.env.DATABASE_URL : undefined;

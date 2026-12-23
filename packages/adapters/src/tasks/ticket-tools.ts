@@ -1,4 +1,4 @@
-import type { TicketStatus } from "@rakazo/contracts";
+import type { TicketStatus } from "@g-bot/contracts";
 import {
   CommentTicketInput,
   CreateTicketInput,
@@ -6,9 +6,9 @@ import {
   TICKET_TITLE_MAX_LENGTH,
   TicketStatusSchema,
   UpdateTicketInput,
-} from "@rakazo/contracts";
-import { sliceWellFormed } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { sliceWellFormed } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   allocateTicketNumber,
   ensureBoard,
@@ -16,7 +16,7 @@ import {
   listTicketComments,
   toTicketCommentDto,
   toTicketDto,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { TOOL_RESULT_TEXT_LIMIT } from "../runtime/pi/pi-runtime-limits.js";
 import type { TicketChangeNotifier } from "./ticket-changes.js";
 

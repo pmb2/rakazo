@@ -1,5 +1,5 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import { avatarSharedTimeMs, LOGO_AVATAR_LOOP_MS } from "@rakazo/core";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import { avatarSharedTimeMs, LOGO_AVATAR_LOOP_MS } from "@g-bot/core";
 import { useEffect, useState } from "react";
 import {
   cancelAnimation,

@@ -5,16 +5,16 @@ import type {
   PageCollectionRead,
   PageCollectionWrite,
   PageRecord,
-} from "@rakazo/contracts";
-import { PAGE_COLLECTION_RECORDS_MAX } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { PAGE_COLLECTION_RECORDS_MAX } from "@g-bot/contracts";
 import { useCallback, useSyncExternalStore } from "react";
 import { hostMessage } from "./host-messages.js";
 import type { Words } from "./labels.js";
 import { useWords } from "./labels.js";
 
-const LIST_MESSAGE = "rakazo-page:list";
-const ANSWER_MESSAGE = "rakazo-page:list-answer";
-const CHANGED_MESSAGE = "rakazo-page:lists-changed";
+const LIST_MESSAGE = "gbot-page:list";
+const ANSWER_MESSAGE = "gbot-page:list-answer";
+const CHANGED_MESSAGE = "gbot-page:lists-changed";
 
 type Values = Record<string, unknown>;
 type Status = "loading" | "ready" | "error" | "unavailable";
@@ -132,8 +132,8 @@ async function load(store: Store): Promise<void> {
 function storeOf(id: string): Store {
   const known = stores.get(id);
   if (known) return known;
-  const declared = (globalThis as { __rakazoPageSources?: Record<string, unknown> })
-    .__rakazoPageSources;
+  const declared = (globalThis as { __gbotPageSources?: Record<string, unknown> })
+    .__gbotPageSources;
   const entry = declared && Object.hasOwn(declared, id) ? declared[id] : undefined;
   if (!entry || (entry as { collection?: unknown }).collection !== true)
     throw new Error(`useCollection("${id}"): this page declares no list with that id.`);

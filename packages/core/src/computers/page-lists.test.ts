@@ -3,7 +3,7 @@ import { ClientError } from "../primitives/client-error.js";
 import { createPageLists } from "./page-lists.js";
 
 const ask = (id: string, action: object) => ({
-  type: "rakazo-page:list",
+  type: "gbot-page:list",
   id,
   source: "deals",
   ...action,
@@ -44,7 +44,7 @@ describe("page lists", () => {
 
   it("ignores other messages and requests that name anything but a source", () => {
     const { read, send } = setup();
-    expect(send({ type: "rakazo-page:copy", id: "1", text: "x" })).toBe(false);
+    expect(send({ type: "gbot-page:copy", id: "1", text: "x" })).toBe(false);
     expect(send(ask("1", { read: { pageId: "other" } }))).toBe(false);
     expect(read).not.toHaveBeenCalled();
   });
@@ -84,7 +84,7 @@ describe("page lists", () => {
       },
     });
     send(ask("1", { read: {} }));
-    const changed = { type: "rakazo-page:lists-changed" };
+    const changed = { type: "gbot-page:lists-changed" };
     await vi.waitFor(() => expect(answers).toContainEqual(changed));
     show(false);
     expect(signals[0]?.aborted).toBe(true);

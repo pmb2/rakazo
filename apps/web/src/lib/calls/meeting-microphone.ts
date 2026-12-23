@@ -1,6 +1,6 @@
-import { ClientError, requestDeadline } from "@rakazo/core";
+import { ClientError, requestDeadline } from "@g-bot/core";
 
-const name = "rakazo-meeting-microphone";
+const name = "gbot-meeting-microphone";
 
 // Calls can coexist across tabs, but a meeting must have exclusive access.
 export function claimMeetingMicrophone(signal: AbortSignal, interrupt: () => void) {

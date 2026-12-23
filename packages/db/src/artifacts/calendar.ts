@@ -1,12 +1,12 @@
-import type { CalendarRangeQuery, CalendarSource } from "@rakazo/adapter-kit";
+import type { CalendarRangeQuery, CalendarSource } from "@g-bot/adapter-kit";
 import type {
   CalendarEntry,
   CalendarEntryStatus,
   CreateCalendarEntryInput,
   UpdateCalendarEntryInput,
-} from "@rakazo/contracts";
-import { CalendarEntryStatusSchema } from "@rakazo/contracts";
-import { calendarOccurrences, ClientError } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { CalendarEntryStatusSchema } from "@g-bot/contracts";
+import { calendarOccurrences, ClientError } from "@g-bot/core";
 import { safeIsSpaceOwner, visibleBotWhere } from "../bots/bot-access.js";
 import { routineActorVisibleWhere } from "../bots/member-threads.js";
 import type { Prisma, PrismaClient } from "../generated/prisma/client.js";

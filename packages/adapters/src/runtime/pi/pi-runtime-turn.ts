@@ -1,8 +1,8 @@
 import type { Agent, AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { JsonValue, Message } from "@earendil-works/pi-ai";
 import { validateToolArguments } from "@earendil-works/pi-ai";
-import type { AgentSteeringMessage } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { AgentSteeringMessage } from "@g-bot/adapter-kit";
+import { getLogger } from "@g-bot/logging";
 import {
   isTerminatingReplyResult,
   terminatingReplyText,
@@ -96,7 +96,7 @@ export async function preparePiTurn(
     restored
       ? (restored.historyMessageIds ??
           history.flatMap((message) => {
-            const id = (message as Message & { rakazoMessageId?: string }).rakazoMessageId;
+            const id = (message as Message & { gbotMessageId?: string }).gbotMessageId;
             return id ? [id] : [];
           }))
       : [
@@ -406,7 +406,7 @@ export async function preparePiTurn(
     // then popping trailing historical replies leaves an already
     // answered older user message as the final turn; the model then
     // re-answers that stale message instead of the card choice
-    // (elie222/rakazo#8232). Put that pre-checkpoint history before
+    // (elie222/gbot#8232). Put that pre-checkpoint history before
     // the restored pause turn. Checkpoints that already represented
     // the thread history keep the append path for intervening turns.
     const historyPredatesCheckpoint =
@@ -440,7 +440,7 @@ export async function preparePiTurn(
       agent.state.messages.pop();
       last = agent.state.messages.at(-1);
     }
-    // Alternative rakazo#8232 trigger: a regular card whose checkpoint already
+    // Alternative gbot#8232 trigger: a regular card whose checkpoint already
     // represented the earlier history replays turns that arrived while the card
     // waited. After popping trailing historical replies, an intervening user
     // message can be left as the final turn, so the model answers that newer

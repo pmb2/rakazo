@@ -1,10 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   OutgoingDraftValues,
   outgoingDraftAnswer,
   outgoingDraftPresentation,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   Button,
   buttonVariants,
@@ -13,7 +13,7 @@ import {
   Textarea,
   toast,
   writeClipboard,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ArrowUpRight, Copy, Globe, Mail, MessageSquare } from "lucide-react";
 import { useId, useState } from "react";
 import { useSave } from "../../lib/query/query";

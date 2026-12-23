@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { BOT_COLOR_LIST, signInProviders } from "@rakazo/contracts";
-import type { AuthMode } from "@rakazo/core";
+import { BOT_COLOR_LIST, signInProviders } from "@g-bot/contracts";
+import type { AuthMode } from "@g-bot/core";
 import {
   authCapabilities,
   authFlow,
@@ -10,8 +10,8 @@ import {
   MIN_PASSWORD_LENGTH,
   signupRequiresEmailVerification,
   suggestEmailCorrection,
-} from "@rakazo/core";
-import { Button, Field, FieldGroup, FieldLabel, Input, Label, LogoAvatar } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { Button, Field, FieldGroup, FieldLabel, Input, Label, LogoAvatar } from "@g-bot/ui-web";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -147,7 +147,7 @@ export function AuthPage({
     ) : presented && mode === "in" ? (
       <Trans>Welcome back</Trans>
     ) : mode === "in" ? (
-      <Trans>Sign in to Rakazo</Trans>
+      <Trans>Sign in to GBot</Trans>
     ) : mode === "up" ? (
       <Trans>Create your account</Trans>
     ) : (
@@ -454,7 +454,7 @@ export function AuthPage({
       </p>
     ) : null;
     return (
-      <AuthFrame title={<Trans>Set up Rakazo</Trans>} onSubmit={submit}>
+      <AuthFrame title={<Trans>Set up GBot</Trans>} onSubmit={submit}>
         {setupToken ? (
           <>
             <FieldGroup>
@@ -503,7 +503,7 @@ export function AuthPage({
             )}
             <a
               className="text-body text-muted-foreground underline"
-              href="https://github.com/elie222/rakazo/blob/main/docs/self-host-accounts.md#first-account-setup-link"
+              href="https://github.com/elie222/gbot/blob/main/docs/self-host-accounts.md#first-account-setup-link"
             >
               <Trans>Get a setup link</Trans>
             </a>
@@ -913,7 +913,7 @@ export function AuthFrame({
   return (
     <div
       className="flex min-h-full flex-col bg-background text-foreground"
-      data-rakazo-surface="auth"
+      data-gbot-surface="auth"
     >
       {hasWindowChrome ? (
         <div className="app-drag flex items-center gap-2 px-5 py-[18px]">

@@ -15,7 +15,7 @@ import { expect, it } from "vitest";
 import { fileHandlePath, mkdirInDirectory, renameIntoDirectory } from "./file-handle-path.js";
 
 it("resolves the held file after its original pathname is replaced", async () => {
-  const root = await mkdtemp(path.join(tmpdir(), "rakazo-fd-path-"));
+  const root = await mkdtemp(path.join(tmpdir(), "gbot-fd-path-"));
   try {
     const parent = path.join(root, "parent");
     const outside = path.join(root, "outside");
@@ -49,7 +49,7 @@ it("resolves the held file after its original pathname is replaced", async () =>
 });
 
 it("installs a staged file in the held directory after a parent rename", async () => {
-  const root = await mkdtemp(path.join(tmpdir(), "rakazo-install-"));
+  const root = await mkdtemp(path.join(tmpdir(), "gbot-install-"));
   try {
     const parent = path.join(root, "parent");
     const moved = path.join(root, "moved");

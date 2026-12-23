@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
-import { getLogger } from "@rakazo/logging";
-import { requestLogging } from "@rakazo/logging/hono";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
+import { getLogger } from "@g-bot/logging";
+import { requestLogging } from "@g-bot/logging/hono";
 import type Docker from "dockerode";
 import type { Context } from "hono";
 import { Hono } from "hono";
@@ -66,7 +66,7 @@ import {
   ComputerIdentityError,
   countSpaceContainers,
   findBotContainer,
-  isRakazoContainer,
+  isGBotContainer,
   managedContainer,
 } from "./identity.js";
 import { withBotLifecycleLock, withSpaceComputerLock } from "./locks.js";
@@ -129,10 +129,10 @@ app.use("*", requestLogging());
 /** The bot, Space, and screen a request acts for, as the API sends them. */
 function identityHeaders(c: Context) {
   return {
-    botId: c.req.header("x-rakazo-bot-id"),
-    spaceId: c.req.header("x-rakazo-space-id"),
-    screenId: c.req.header("x-rakazo-screen-id"),
-    screenLeaseId: c.req.header("x-rakazo-screen-lease-id"),
+    botId: c.req.header("x-gbot-bot-id"),
+    spaceId: c.req.header("x-gbot-space-id"),
+    screenId: c.req.header("x-gbot-screen-id"),
+    screenLeaseId: c.req.header("x-gbot-screen-lease-id"),
   };
 }
 
@@ -350,7 +350,7 @@ app.post("/computers", async (c) => {
           removeOwnedComputer(
             docker.getContainer(name),
             (id) => docker.getContainer(id).remove({ force: true }),
-            (info) => isRakazoContainer(info, body.botId, body.spaceId),
+            (info) => isGBotContainer(info, body.botId, body.spaceId),
             forgetRemovedComputerScreens,
           );
         try {
@@ -493,7 +493,7 @@ app.post("/computers/:id/exec", async (c) => {
             container,
             body.argv.length ? body.argv : ["/bin/echo", "ready"],
             {
-              workingDir: body.cwd ?? "/home/rakazo",
+              workingDir: body.cwd ?? "/home/gbot",
               env: [
                 ...computerCommandEnv(layout),
                 ...Object.entries(body.env ?? {}).map(([k, v]) => `${k}=${v}`),
@@ -560,23 +560,23 @@ app.post("/computers/:id/browser", async (c) => {
       // also keep the argv copy so a computer still on an older image keeps working until it is
       // replaced.
       [
-        "/usr/local/bin/rakazo-page-browser",
+        "/usr/local/bin/gbot-page-browser",
         body.command,
         ...(carriesSavedLogin ? [] : [JSON.stringify(body)]),
       ],
       {
         env: [
           `DISPLAY=${layout.display}`,
-          `RAKAZO_CDP_PORT=${layout.debugPort}`,
+          `GBOT_CDP_PORT=${layout.debugPort}`,
           ...(body.command === "hydrate_session" && browserProfile
-            ? [`RAKAZO_BROWSER_PROFILE=${browserProfile}`]
+            ? [`GBOT_BROWSER_PROFILE=${browserProfile}`]
             : []),
-          "HOME=/home/rakazo",
+          "HOME=/home/gbot",
           "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-          "RAKAZO_BROWSER_WATCH_STDIN=1",
-          "RAKAZO_BROWSER_ARGS_STDIN=1",
-          ...(process.env.RAKAZO_BROWSER_UPLOAD_MAX_BYTES !== undefined
-            ? [`RAKAZO_BROWSER_UPLOAD_MAX_BYTES=${process.env.RAKAZO_BROWSER_UPLOAD_MAX_BYTES}`]
+          "GBOT_BROWSER_WATCH_STDIN=1",
+          "GBOT_BROWSER_ARGS_STDIN=1",
+          ...(process.env.GBOT_BROWSER_UPLOAD_MAX_BYTES !== undefined
+            ? [`GBOT_BROWSER_UPLOAD_MAX_BYTES=${process.env.GBOT_BROWSER_UPLOAD_MAX_BYTES}`]
             : []),
         ],
         timeoutMs: 25_000,
@@ -981,8 +981,8 @@ app.delete("/computers/:id/screen", async (c) => {
     const { container } = await managedContainer(id, headers.botId, headers.spaceId);
     containerFound = true;
     const screenId = headers.screenId || headers.botId || id;
-    const cancelRunWork = c.req.header("x-rakazo-cancel-run-work") === "1";
-    const keepScreenWarm = c.req.header("x-rakazo-preserve-screen") === "1" && !cancelRunWork;
+    const cancelRunWork = c.req.header("x-gbot-cancel-run-work") === "1";
+    const keepScreenWarm = c.req.header("x-gbot-preserve-screen") === "1" && !cancelRunWork;
     const screenLeaseId = headers.screenLeaseId;
     await withComputerScreenLock(id, async () => {
       const info = await container.inspect();
@@ -1081,7 +1081,7 @@ async function stopOrKill(container: Docker.Container): Promise<void> {
 app.post("/computers/:id/stop", async (c) => {
   const id = c.req.param("id");
   const { botId, spaceId } = identityHeaders(c);
-  const discard = c.req.header("x-rakazo-discard-unsaved") === "1";
+  const discard = c.req.header("x-gbot-discard-unsaved") === "1";
   const stop = async () => {
     if (discard && c.req.raw.signal.aborted) return c.json({ error: "stop cancelled" }, 409);
     const { container, info } = await managedContainer(id, botId, spaceId);

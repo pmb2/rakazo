@@ -12,7 +12,7 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `spaces-delete-${stamp}@rakazo.test`, "password12", "Space Owner");
+  await signup(page, `spaces-delete-${stamp}@gbot.test`, "password12", "Space Owner");
   await completeOnboarding(page);
 
   const sidebar = page.locator("aside").first();
@@ -50,7 +50,7 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   );
   const typo = spaces.find((space) => space.name === "Typo space")!;
   const scout = await page.request.post("/rpc/bots/create", {
-    headers: { "x-rakazo-space-id": typo.id },
+    headers: { "x-gbot-space-id": typo.id },
     data: { json: { name: "Scout", description: "", notifyOnFinish: true, computerMode: "team" } },
   });
   expect(scout.ok()).toBe(true);
@@ -146,7 +146,7 @@ test("deleting the last bot in a space stays in the app after first use", {
   tag: "@nightly",
 }, async ({ page }) => {
   const stamp = Date.now();
-  await signup(page, `spaces-empty-${stamp}@rakazo.test`, "password12", "Space Owner");
+  await signup(page, `spaces-empty-${stamp}@gbot.test`, "password12", "Space Owner");
   await completeOnboarding(page);
   const [chief] = await rpc<Array<{ id: string }>>(page, "bots/list", {});
   expect(chief).toBeTruthy();
@@ -171,7 +171,7 @@ test("deleting the last bot in a space stays in the app after first use", {
   );
   const side = spaces.find((space) => space.name === "Side")!;
   const made = await page.request.post("/rpc/bots/create", {
-    headers: { "x-rakazo-space-id": side.id },
+    headers: { "x-gbot-space-id": side.id },
     data: { json: { name: "Scout", description: "", notifyOnFinish: true, computerMode: "team" } },
   });
   expect(made.ok()).toBe(true);
@@ -206,7 +206,7 @@ test("deleting the last bot in a space stays in the app after first use", {
 });
 
 test("deleting every bot leaves an empty space instead of a new Chief", async ({ page }) => {
-  await signup(page, `spaces-cleared-${Date.now()}@rakazo.test`, "password12", "Space Owner");
+  await signup(page, `spaces-cleared-${Date.now()}@gbot.test`, "password12", "Space Owner");
   await completeOnboarding(page);
   const [chief] = await rpc<Array<{ id: string }>>(page, "bots/list", {});
   expect(chief).toBeTruthy();
@@ -225,7 +225,7 @@ test("deleting every bot leaves an empty space instead of a new Chief", async ({
 test("collapsing a Space hides every section and chat in its sidebar group", async ({
   page,
 }, testInfo) => {
-  await signup(page, `spaces-collapse-${Date.now()}@rakazo.test`, "password12", "Space Owner");
+  await signup(page, `spaces-collapse-${Date.now()}@gbot.test`, "password12", "Space Owner");
   await completeOnboarding(page);
   const [chief] = await rpc<Array<{ id: string }>>(page, "bots/list", {});
   await rpc(page, "botSections/create", { botId: chief!.id, name: "Projects" });
@@ -264,7 +264,7 @@ test("collapsing a Space hides every section and chat in its sidebar group", asy
 test("the space Calendar shows Spanish weekdays and all-day entry details", async ({
   page,
 }, testInfo) => {
-  await signup(page, `calendar-es-${Date.now()}@rakazo.test`, "password12", "Calendar Tester");
+  await signup(page, `calendar-es-${Date.now()}@gbot.test`, "password12", "Calendar Tester");
   await completeOnboarding(page);
 
   const settings = await openUserSettings(page);

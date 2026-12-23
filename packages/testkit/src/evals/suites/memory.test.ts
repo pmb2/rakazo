@@ -1,4 +1,4 @@
-import { botMemoryBudget } from "@rakazo/core/node/bot-memory-limit";
+import { botMemoryBudget } from "@g-bot/core/node/bot-memory-limit";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Evidence } from "../cases.js";
 import { EMPTY_SETTINGS } from "../cases.js";
@@ -50,7 +50,7 @@ const failed = (id: string, e: Evidence) =>
 describe("memory outcome grading", () => {
   // The fixed seeds exercise refusal and consolidation at the original storage limit.
   beforeEach(() => {
-    vi.stubEnv("RAKAZO_BOT_MEMORY_MAX_KB", "4");
+    vi.stubEnv("GBOT_BOT_MEMORY_MAX_KB", "4");
   });
 
   const firstSave = remember(1, "Lives in London.");

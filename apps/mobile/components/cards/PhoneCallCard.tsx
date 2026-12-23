@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import { useSecondsSince } from "@rakazo/chat-ui/hooks";
-import { PHONE_CALL_SAY_MAX_CHARS } from "@rakazo/contracts";
-import { displayPhoneNumber } from "@rakazo/core";
-import type { PhoneCallBlock } from "@rakazo/i18n/phone-call";
-import { phoneCallLive, phoneCallSpeaker, phoneCallStatusLine } from "@rakazo/i18n/phone-call";
-import { typeScale } from "@rakazo/ui-tokens";
+import { useSecondsSince } from "@g-bot/chat-ui/hooks";
+import { PHONE_CALL_SAY_MAX_CHARS } from "@g-bot/contracts";
+import { displayPhoneNumber } from "@g-bot/core";
+import type { PhoneCallBlock } from "@g-bot/i18n/phone-call";
+import { phoneCallLive, phoneCallSpeaker, phoneCallStatusLine } from "@g-bot/i18n/phone-call";
+import { typeScale } from "@g-bot/ui-tokens";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,

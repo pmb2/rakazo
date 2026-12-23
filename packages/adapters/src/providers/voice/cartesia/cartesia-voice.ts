@@ -7,8 +7,8 @@ import type {
   VoiceProvider,
   VoiceSynthesizeRequest,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { deadlineSignal } from "@g-bot/core";
 import {
   readVoiceAudio,
   readVoiceJson,

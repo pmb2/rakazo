@@ -1,5 +1,5 @@
-import type { RpcInput, RpcOutput } from "@rakazo/contracts";
-import { MCP_SIGNIN_WINDOW_PREFIX } from "@rakazo/contracts";
+import type { RpcInput, RpcOutput } from "@g-bot/contracts";
+import { MCP_SIGNIN_WINDOW_PREFIX } from "@g-bot/contracts";
 import { MCP_OAUTH_CALLBACK_PATH } from "../auth/sign-in-next";
 import { desktopBridge } from "../platform/desktop";
 import type { RpcClient } from "../query/rpc";
@@ -36,7 +36,7 @@ function capturesLoopback(): true | undefined {
   return desktop?.mcpBrowser && desktop.oauth ? true : undefined;
 }
 
-/** Desktop apps whose OS delivers `rakazo://` links sign in through the user's regular browser. */
+/** Desktop apps whose OS delivers `gbot://` links sign in through the user's regular browser. */
 function desktopBrowserClient(): "desktop" | undefined {
   return desktopBridge()?.mcpBrowser?.open ? "desktop" : undefined;
 }

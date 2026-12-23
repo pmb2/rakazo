@@ -20,7 +20,7 @@ it("waits for the replacement document even if the previous height arrives late"
       window.dispatchEvent(
         new MessageEvent("message", {
           source,
-          data: { type: "rakazo-page:height", height: 300 },
+          data: { type: "gbot-page:height", height: 300 },
         }),
       );
     });

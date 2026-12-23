@@ -1,11 +1,11 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { AGENT_IMPORT_ASK_ACTION_ID } from "@rakazo/contracts";
-import { isRetiredImportSetup, isToolActivityBlock } from "@rakazo/core";
+import type { MessageBlock } from "@g-bot/contracts";
+import { AGENT_IMPORT_ASK_ACTION_ID } from "@g-bot/contracts";
+import { isRetiredImportSetup, isToolActivityBlock } from "@g-bot/core";
 import {
   MAX_QUOTABLE_SOURCE_LENGTH,
   visibleTextFromMarkdown,
   visibleUserText,
-} from "@rakazo/core/message-quote";
+} from "@g-bot/core/message-quote";
 
 export function isCenteredAgentEvent(blocks: readonly MessageBlock[]): boolean {
   return blocks.some(

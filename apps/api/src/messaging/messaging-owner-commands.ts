@@ -1,13 +1,13 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
+import type { MessagingInboundMessage } from "@g-bot/adapter-kit";
 import {
   cancelThreadRuns,
   finishThreadStop,
   linkedChatThread,
   ownerStopKey,
   STOPPED_BY_MESSAGE_NOTE,
-} from "@rakazo/adapters";
-import type { MessagingCommand } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { MessagingCommand } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   accountPreferencesChangesScope,
   crossSpaceCommunicationAllowed,
@@ -15,7 +15,7 @@ import {
   redeemMessagingLinkCode,
   sharedBotMessagingIdentity,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { IdentityRow, MessagingInboundDeps } from "./messaging-inbound.js";
 import { senderName } from "./messaging-routine-wakes.js";
 

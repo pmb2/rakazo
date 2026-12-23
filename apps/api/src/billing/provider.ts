@@ -1,6 +1,6 @@
-import type { BillingProvider } from "@rakazo/adapter-kit";
-import { BillingEmulator, configuredBillingProviders } from "@rakazo/adapters";
-import { isLocalhostOrLoopbackIp } from "@rakazo/contracts";
+import type { BillingProvider } from "@g-bot/adapter-kit";
+import { BillingEmulator, configuredBillingProviders } from "@g-bot/adapters";
+import { isLocalhostOrLoopbackIp } from "@g-bot/contracts";
 import type { AppEnv } from "../env.js";
 
 function localBillingProvider(env: AppEnv) {

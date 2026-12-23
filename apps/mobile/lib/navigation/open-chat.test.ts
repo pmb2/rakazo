@@ -65,7 +65,7 @@ async function launch(initial: Routes) {
 }
 
 beforeEach(() => {
-  void deleteItemAsync("rakazo.open_chat");
+  void deleteItemAsync("gbot.open_chat");
   space.id = "space-a";
 });
 

@@ -1,4 +1,4 @@
-import { computerControlExpireJobKey } from "@rakazo/adapter-kit";
+import { computerControlExpireJobKey } from "@g-bot/adapter-kit";
 import {
   assertComputerStartAllowance,
   ComputerBusyError,
@@ -11,23 +11,23 @@ import {
   rateLimitEnds,
   scheduleComputerSleep,
   toComputerRef,
-} from "@rakazo/adapters";
-import type { Actor, ComputerStatus } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, ComputerStatus } from "@g-bot/contracts";
 import {
   ClientError,
   controlAfterPause,
   deadlineSignal,
   stoppedComputer,
   withAbort,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   computerServesBot,
   expireComputerExecutionLeases,
   IsolationError,
   recordComputerRunEnd,
   runsOnComputer,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";
 import {

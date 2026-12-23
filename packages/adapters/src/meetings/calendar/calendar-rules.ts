@@ -1,16 +1,16 @@
 import { createHash } from "node:crypto";
-import type { MeetingCalendarEvent, MeetingCalendarProvider } from "@rakazo/adapter-kit";
-import type { MeetingCalendarAction } from "@rakazo/core";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import type { HeldLease, Prisma, PrismaClient } from "@rakazo/db";
+import type { MeetingCalendarEvent, MeetingCalendarProvider } from "@g-bot/adapter-kit";
+import type { MeetingCalendarAction } from "@g-bot/core";
+import { ClientError, deadlineSignal } from "@g-bot/core";
+import type { HeldLease, Prisma, PrismaClient } from "@g-bot/db";
 import {
   assertLeaseHeld,
   runAsSystem,
   runAsSystemInTransaction,
   safeIsSpaceOwner,
   visibleBotWhere,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { parseMeetingUrl } from "../meeting-link.js";
 
 // An empty digest keeps the provider cancellation retryable even after a session closes.

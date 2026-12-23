@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import type { CSSProperties, ReactNode, Ref } from "react";
 import { act, createElement, useEffect, useImperativeHandle } from "react";
@@ -151,7 +151,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = "space-fixture") => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-gbot-space-id": spaceId } : {},
   }),
   selectedSpaceId: () => "space-fixture",
   rpc: async (procedure: string, input?: unknown, options?: { signal?: AbortSignal }) => {
@@ -1125,7 +1125,7 @@ describe("provider connection screen", () => {
       editField("API key", "fixture-key");
       await act(async () => buttonWithText("Connect API key")!.click());
       expect(container.textContent).toContain("Key refused");
-      const fallback = buttonWithText("Try with Rakazo credits");
+      const fallback = buttonWithText("Try with GBot credits");
       expect(Boolean(fallback)).toBe(starterCredits);
       if (fallback) {
         await act(async () => fallback.click());
@@ -1180,7 +1180,7 @@ describe("provider connection screen", () => {
     mocks.openBrowser.mockClear();
     mocks.openBrowser.mockRejectedValueOnce(new Error("Browser unavailable"));
     await act(async () => buttonWithText("2. Get a sign-in code")!.click());
-    expect(container.textContent).toContain("paste this code when asked. Then return to Rakazo.");
+    expect(container.textContent).toContain("paste this code when asked. Then return to GBot.");
 
     await act(async () => buttonWithText("Copy code and open")!.click());
     expect(mocks.copyCode).toHaveBeenCalledOnce();

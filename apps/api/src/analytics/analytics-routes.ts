@@ -1,5 +1,5 @@
-import { trackStarterCreditRecovery } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { trackStarterCreditRecovery } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { recordSignInStep } from "../models/model-connect-analytics.js";
 import type { RouterContext } from "../routes/context.js";
 

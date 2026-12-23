@@ -1,6 +1,6 @@
-import type { PageCollectionField, PageRecord } from "@rakazo/contracts";
-import { PAGE_COLLECTION_RECORDS_MAX } from "@rakazo/contracts";
-import { createLatestGate } from "@rakazo/core";
+import type { PageCollectionField, PageRecord } from "@g-bot/contracts";
+import { PAGE_COLLECTION_RECORDS_MAX } from "@g-bot/contracts";
+import { createLatestGate } from "@g-bot/core";
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";
 import type { PageCollection } from "./collection.js";

@@ -105,7 +105,7 @@ jobs:
           fi
           views=$(python3 .github/scripts/pr-screenshots.py replay "$GITHUB_REPOSITORY" "$base" "$HEAD_SHA" || true)
           if [[ $views =~ ^[0-9]+$ ]]; then echo "views=$views" >> "$GITHUB_OUTPUT"; fi
-          preview_url="https://${APP_PREFIX:-rakazo-pr}-$pr.fly.dev"
+          preview_url="https://${APP_PREFIX:-gbot-pr}-$pr.fly.dev"
           jq --arg url "$preview_url" --rawfile evidence "$dir/evidence.txt" --rawfile files "$dir/files.txt" \
               '{title, head_sha: .head.sha, body: (.body // ""), changed_files: ($files | split("\n") | map(select(. != ""))), preview_url: $url, existing_e2e_screenshots: $evidence}' \
               "$dir/current.json" > "$dir/pr.json"
@@ -145,13 +145,13 @@ jobs:
         with:
           context: .
           file: infra/compose/Dockerfile
-          tags: rakazo-server:base
+          tags: gbot-server:base
           build-args: GIT_SHA=${{ needs.screenshot-context.outputs.base }}
           cache-from: type=gha,scope=app-amd64
           load: true
       - run: |
-          docker build --build-arg SERVER_IMAGE=rakazo-server:base -t rakazo-preview:base infra/preview
-          docker save rakazo-preview:base | zstd -T0 -3 -q -o "$RUNNER_TEMP/base.tar.zst"
+          docker build --build-arg SERVER_IMAGE=gbot-server:base -t gbot-preview:base infra/preview
+          docker save gbot-preview:base | zstd -T0 -3 -q -o "$RUNNER_TEMP/base.tar.zst"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: baseline-${{ inputs.pull_request }}-${{ github.run_attempt }}
@@ -228,7 +228,7 @@ jobs:
           set -euo pipefail
           zstd -dc "$RUNNER_TEMP/base.tar.zst" | docker load
           docker run -d --name baseline -p 127.0.0.1:8080:8080 \
-            -e PREVIEW_HOST=localhost:8080 -e PREVIEW_SCHEME=http rakazo-preview:base
+            -e PREVIEW_HOST=localhost:8080 -e PREVIEW_SCHEME=http gbot-preview:base
           curl -fsS --retry 25 --retry-delay 3 --retry-all-errors http://localhost:8080/ -o /dev/null
           echo "Baseline preview: http://localhost:8080/" >> "$RUNNER_TEMP/screenshot-context/context.txt"
       - name: Fetch candidate comparisons

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { TicketListScope, TicketStatus } from "@rakazo/contracts";
-import { TICKET_LIST_SCOPES, ticketInScope } from "@rakazo/contracts";
+import type { TicketListScope, TicketStatus } from "@g-bot/contracts";
+import { TICKET_LIST_SCOPES, ticketInScope } from "@g-bot/contracts";
 import { useIsFocused } from "expo-router";
 import { useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";

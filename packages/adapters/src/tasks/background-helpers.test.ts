@@ -1,7 +1,7 @@
-import { runContinueJob } from "@rakazo/adapter-kit";
-import { settleRunSubagents } from "@rakazo/core";
-import type * as Db from "@rakazo/db";
-import { appendEventInTransaction, createThreadMessageInTransaction } from "@rakazo/db";
+import { runContinueJob } from "@g-bot/adapter-kit";
+import { settleRunSubagents } from "@g-bot/core";
+import type * as Db from "@g-bot/db";
+import { appendEventInTransaction, createThreadMessageInTransaction } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { aiRecipient } from "../models/ai-consent.js";
 import type { RunContext } from "../runs/assembly/run-context.js";
@@ -11,7 +11,7 @@ import { fleetTools } from "../tools/builtin-fleet.tool-definition.js";
 import { returnHelperOutcome, startBackgroundHelper } from "./background-helpers.js";
 import { HELPER_MODEL_DECLINED, startedNote } from "./background-helpers.prompt.js";
 
-vi.mock("@rakazo/db", async (original) => ({
+vi.mock("@g-bot/db", async (original) => ({
   ...(await original<typeof Db>()),
   assertRunCanWriteHistory: vi.fn(async () => undefined),
   createThreadMessageInTransaction: vi.fn(async () => ({ id: "card" })),
@@ -173,8 +173,8 @@ describe("starting a background helper", () => {
     ["-1", 4],
     ["2.5", 4],
     ["lots", 4],
-  ])("with RAKAZO_MAX_PARALLEL_SUBAGENTS=%j allows %i working helpers", async (value, limit) => {
-    vi.stubEnv("RAKAZO_MAX_PARALLEL_SUBAGENTS", value);
+  ])("with GBOT_MAX_PARALLEL_SUBAGENTS=%j allows %i working helpers", async (value, limit) => {
+    vi.stubEnv("GBOT_MAX_PARALLEL_SUBAGENTS", value);
     const full = harness({ helperStatuses: Array(limit).fill("running") });
     await expect(startBackgroundHelper(full.ctx, START)).resolves.toEqual({
       error: expect.stringContaining(`${limit} subagents are already working`),

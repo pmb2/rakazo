@@ -1,5 +1,5 @@
-import type { ThreadMessage } from "@rakazo/contracts";
-import { canMarkMessageUnread, isDeliveryMessage, isPeerReceiptBlocks } from "@rakazo/core";
+import type { ThreadMessage } from "@g-bot/contracts";
+import { canMarkMessageUnread, isDeliveryMessage, isPeerReceiptBlocks } from "@g-bot/core";
 
 type Point = { pageX: number; pageY: number };
 const REPLY_DISTANCE = 56;

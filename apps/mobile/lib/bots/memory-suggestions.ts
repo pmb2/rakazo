@@ -1,5 +1,5 @@
-import { isServerUnreachable } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+import { isServerUnreachable } from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
 import { queryClient, rpcQuery, useSave } from "../query/query";
 import { useScreenQuery } from "../query/screen-query";
 

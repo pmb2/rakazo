@@ -1,4 +1,4 @@
-import { renameRoutineSkillMentions, renameRoutineSkills } from "@rakazo/core";
+import { renameRoutineSkillMentions, renameRoutineSkills } from "@g-bot/core";
 import { expect, it } from "vitest";
 import { importedSkillNames } from "./agent-import-skill-names.js";
 

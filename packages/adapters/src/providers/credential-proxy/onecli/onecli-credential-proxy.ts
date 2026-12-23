@@ -3,13 +3,13 @@ import type {
   CredentialProxyProvider,
   CredentialProxySession,
   CredentialProxySignUp,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   CredentialProxyPaused,
   CredentialProxyRefused,
   CredentialProxySignUpEnded,
   CredentialProxyWrongKind,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 
 /** OneCLI caps an agent session's name at this many UTF-16 code units. */
 const SESSION_NAME_MAX_LENGTH = 64;
@@ -79,7 +79,7 @@ export class OneCliCredentialProxy implements CredentialProxyProvider {
     // The run may end while the SDK loads: no request is sent after.
     context.signal.throwIfAborted();
     const started = await OneCLI.requestSession(
-      { name: sessionName(request.name), kind: "rakazo" },
+      { name: sessionName(request.name), kind: "gbot" },
       { url: this.options.baseUrl },
     );
     const expiresAt = new Date(started.expiresAt);

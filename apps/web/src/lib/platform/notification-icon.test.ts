@@ -1,4 +1,4 @@
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { notificationIcon, prepareNotificationIcons, trayIcon } from "./notification-icon.js";
 
@@ -47,7 +47,7 @@ describe("notificationIcon", () => {
     expect(loads[0]).toMatch(/^data:image\/svg\+xml,/);
     expect(context?.drawImage).toHaveBeenCalledWith(expect.any(FakeImage), 0, 0, 96, 96);
 
-    const edited = { ...bot, avatarSet: "rakazo" };
+    const edited = { ...bot, avatarSet: "gbot" };
     expect(notificationIcon(edited)).toBeUndefined();
     prepareNotificationIcons([edited]);
     await flush();

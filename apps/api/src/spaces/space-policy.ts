@@ -4,11 +4,11 @@ import type {
   SpacePolicy,
   SpacePolicyView,
   SpaceToolKind,
-} from "@rakazo/contracts";
-import { canonicalPiProviderId, spaceToolKey } from "@rakazo/contracts";
-import { ClientError, installedPluginParts } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { isSpaceOwner, readSpacePolicy, runAsSystem, sharingOrganizationId } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { canonicalPiProviderId, spaceToolKey } from "@g-bot/contracts";
+import { ClientError, installedPluginParts } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { isSpaceOwner, readSpacePolicy, runAsSystem, sharingOrganizationId } from "@g-bot/db";
 import { installConfig } from "../integrations/plugin-installs.js";
 
 type Scope = Pick<Actor, "spaceId" | "userId">;

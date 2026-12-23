@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { PrismaClient } from "@rakazo/db";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   bootstrapUserSpace,
@@ -8,7 +8,7 @@ import {
   reserveBotEmailSend,
   runAsTenant,
   updateBotRecipients,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { BotMailProvider, resolveInboundThread } from "./index.js";
 

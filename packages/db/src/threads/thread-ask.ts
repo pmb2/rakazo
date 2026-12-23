@@ -1,10 +1,10 @@
-import type { RealtimeFanout } from "@rakazo/adapter-kit";
+import type { RealtimeFanout } from "@g-bot/adapter-kit";
 import type {
   BotSecretDestination,
   LoginFieldInput,
   MessageBlock,
   OneTimeCodeTarget,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ALLOW_ANY_SITE_ANSWER,
   BOT_INSTRUCTIONS_MAX_LENGTH,
@@ -12,7 +12,7 @@ import {
   encodeLoginSecret,
   loginAnswerValue,
   normalizeOneTimeCode,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   approvalEffectStatusSources,
@@ -27,8 +27,8 @@ import {
   resolveAskChoice,
   standingApprovalSite,
   toolAllowsStandingApproval,
-} from "@rakazo/core";
-import { approvalEffectKey } from "@rakazo/core/node/approval-effect-key";
+} from "@g-bot/core";
+import { approvalEffectKey } from "@g-bot/core/node/approval-effect-key";
 import { recordSecurityEvent } from "../account/security-events.js";
 import {
   currentBatchStandingApproval,

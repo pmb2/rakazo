@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import type { ComputerStatus, ComputerUpdate } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { ComputerStatus, ComputerUpdate } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import type { ComponentProps } from "react";
 import { act } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";

@@ -1,6 +1,6 @@
-import type { AdapterContext, ConnectorTool } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { allowedCapabilityInstallWhere, availableInSpace } from "@rakazo/db";
+import type { AdapterContext, ConnectorTool } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { allowedCapabilityInstallWhere, availableInSpace } from "@g-bot/db";
 import {
   catalogEntries,
   DIRECT_TOOL_LIMIT,

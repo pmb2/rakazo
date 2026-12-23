@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import type { ProductEvent, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
+import type { ProductEvent, ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
 import {
   CALL_ECHO_GUARD_MS,
   callClientNonce,
@@ -27,9 +27,9 @@ import {
   speechFromBlocks,
   spokenMemory,
   withBotSpeech,
-} from "@rakazo/core";
-import { callFailureSpeech } from "@rakazo/i18n/voice";
-import { toast } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { callFailureSpeech } from "@g-bot/i18n/voice";
+import { toast } from "@g-bot/ui-web";
 import { useSyncExternalStore } from "react";
 import {
   newLogoAvatarActivitySource,

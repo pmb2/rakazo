@@ -15,8 +15,8 @@ import { verifyMacClaim } from "./verify-claim.js";
 /** macOS only: installed builds ship the helper as an extra resource; `pnpm build` compiles it. */
 export function macAppsHelperPath() {
   return app.isPackaged
-    ? path.join(process.resourcesPath, "mac-apps", "rakazo-mac-apps")
-    : path.join(app.getAppPath(), "build", "mac-apps", "rakazo-mac-apps");
+    ? path.join(process.resourcesPath, "mac-apps", "gbot-mac-apps")
+    : path.join(app.getAppPath(), "build", "mac-apps", "gbot-mac-apps");
 }
 
 export function registerMacApps() {

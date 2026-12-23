@@ -7,7 +7,7 @@ import {
   projectMessageReactions,
   shouldShowBotSenderName,
   threadWindowMessages,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useMemo, useRef, useState } from "react";
 import type { MobileMessage } from "../api/mobile-types";
 import {

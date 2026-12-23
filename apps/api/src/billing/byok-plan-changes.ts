@@ -1,10 +1,10 @@
-import type { BillingByokPlan, BillingProvider, SandboxProvider } from "@rakazo/adapter-kit";
-import { sandboxAllowance } from "@rakazo/adapters";
-import type { Actor, ByokPlanQuote } from "@rakazo/contracts";
-import { BYOK_TIERS } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { billingAccountForOrganization, MICROS_PER_DOLLAR } from "@rakazo/db";
+import type { BillingByokPlan, BillingProvider, SandboxProvider } from "@g-bot/adapter-kit";
+import { sandboxAllowance } from "@g-bot/adapters";
+import type { Actor, ByokPlanQuote } from "@g-bot/contracts";
+import { BYOK_TIERS } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { billingAccountForOrganization, MICROS_PER_DOLLAR } from "@g-bot/db";
 import { subscribedByokPrice } from "./byok-terms.js";
 import { withCheckoutLease } from "./checkout-lease.js";
 

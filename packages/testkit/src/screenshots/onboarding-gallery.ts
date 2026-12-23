@@ -18,10 +18,10 @@ import {
   listPiCatalog,
   MessagingTeamChatEmulator,
   ThirdPartyConnectorEmulator,
-} from "@rakazo/adapters";
-import { EXPERIMENTS } from "@rakazo/contracts";
-import { createDb } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import { EXPERIMENTS } from "@g-bot/contracts";
+import { createDb } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { disposableDatabaseEnv } from "../cli/postgres.js";
 import { runProcess } from "../cli/process.js";
 import { createModelConnectionFixtureFetch } from "../model-connection-fixture.js";
@@ -32,11 +32,11 @@ import { renderOnboardingGallery } from "./render-onboarding-gallery.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 const CATALOG_DIR = path.join(ROOT, "apps", "mobile", "e2e", "ios-screenshots");
-const APP_ID = "com.rakazo.app";
+const APP_ID = "com.gbot.app";
 const API_PORT = 3112;
 const WEB_PORT = 5182;
 const DEFAULT_METRO_PORT = 8081;
-const DATABASE = "rakazo_onboarding_gallery";
+const DATABASE = "gbot_onboarding_gallery";
 const PASSWORD = "onboarding-capture-password-1234";
 
 type Surface = "mobile" | "web";
@@ -52,7 +52,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const serverUrl =
-    process.env.DATABASE_URL?.trim() || "postgres://rakazo:rakazo@127.0.0.1:54318/postgres";
+    process.env.DATABASE_URL?.trim() || "postgres://gbot:gbot@127.0.0.1:54318/postgres";
   const outDir = path.resolve(args.out || path.join(ROOT, "test-report", "onboarding-gallery"));
   await mkdir(outDir, { recursive: true });
   const existingManifestPath = path.join(outDir, "manifest.json");
@@ -172,7 +172,7 @@ async function startOnboardingBackend(input: {
     SANDBOX_PROVIDER: "fake",
     AGENT_RUNTIME: "pi",
     CLOUD_AGENT_PROVIDER: "emulator",
-    RAKAZO_LIVE_MODEL_CATALOG: "off",
+    GBOT_LIVE_MODEL_CATALOG: "off",
     COMPOSIO_API_KEY: "",
     POSTHOG_API_KEY: "",
     POSTHOG_HOST: "",
@@ -194,7 +194,7 @@ async function startOnboardingBackend(input: {
 
   execFileSync("pnpm", ["db:migrate"], { cwd: input.root, env: process.env, stdio: "inherit" });
 
-  const { createApp } = await import("@rakazo/api/app");
+  const { createApp } = await import("@g-bot/api/app");
   const thirdParties = new ThirdPartyConnectorEmulator();
   const marketplace = new PluginMarketplaceFixture(thirdParties.fetch);
   const billing = new BillingEmulator({ modelCredits: true });
@@ -316,7 +316,7 @@ async function captureWebWalkthroughVariant(input: {
         await page.getByRole("button", { name: "Get started", exact: true }).click();
 
         await page
-          .getByRole("heading", { name: "How will you use Rakazo?" })
+          .getByRole("heading", { name: "How will you use GBot?" })
           .waitFor({ timeout: 10_000 });
         await snap(page, "06-survey-use");
         await page.getByRole("button", { name: "Work", exact: true }).click();
@@ -332,13 +332,13 @@ async function captureWebWalkthroughVariant(input: {
         await page.getByRole("button", { name: "Continue", exact: true }).click();
 
         await page
-          .getByLabel("What do you most want Rakazo to help with?")
+          .getByLabel("What do you most want GBot to help with?")
           .waitFor({ timeout: 10_000 });
         await snap(page, "09-survey-reason");
         await page.getByRole("button", { name: "Continue", exact: true }).click();
       } else {
         await page
-          .getByRole("heading", { name: /Welcome to Rakazo/i })
+          .getByRole("heading", { name: /Welcome to GBot/i })
           .waitFor({ timeout: 20_000 });
         await snap(page, "03-classic-survey");
         await page.getByRole("button", { name: "Continue", exact: true }).click();
@@ -414,9 +414,9 @@ async function captureIosOnboarding(input: {
         "--test-output-dir",
         path.join(workPre, "out"),
         "-e",
-        `RAKAZO_ONBOARDING_EMAIL=${email}`,
+        `GBOT_ONBOARDING_EMAIL=${email}`,
         "-e",
-        `RAKAZO_ONBOARDING_PASSWORD=${PASSWORD}`,
+        `GBOT_ONBOARDING_PASSWORD=${PASSWORD}`,
         path.join(CATALOG_DIR, "flows", "onboarding-pre-checkout.yaml"),
       ],
       process.env,
@@ -664,13 +664,13 @@ async function waitForHealth(url: string, timeoutMs = 30_000) {
 function startWebServer(apiUrl: string, outDir: string) {
   return startServer({
     name: "Web dev server",
-    args: ["--filter", "@rakazo/web", "exec", "vite"],
+    args: ["--filter", "@g-bot/web", "exec", "vite"],
     port: WEB_PORT,
     log: path.join(outDir, "web.log"),
     env: {
       API_PROXY_TARGET: apiUrl,
       WEB_PORT: String(WEB_PORT),
-      RAKAZO_DEV_HOST: "127.0.0.1",
+      GBOT_DEV_HOST: "127.0.0.1",
       SCREEN_PROXY_SECRET: process.env.SCREEN_PROXY_SECRET ?? "",
       BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET ?? "",
     },
@@ -687,7 +687,7 @@ function startMetro(apiUrl: string, outDir: string, port: number) {
     name: "Metro",
     args: [
       "--filter",
-      "@rakazo/mobile",
+      "@g-bot/mobile",
       "exec",
       "expo",
       "start",
@@ -742,7 +742,7 @@ async function simulatorUdid() {
   if (booted.length === 1 && booted[0]) return booted[0].udid;
   throw new Error(
     booted.length === 0
-      ? "Boot an iPhone simulator with Rakazo installed, or set SIM_UDID."
+      ? "Boot an iPhone simulator with GBot installed, or set SIM_UDID."
       : `Several simulators are booted; set SIM_UDID to one of: ${booted.map((d) => `${d.name} ${d.udid}`).join(", ")}`,
   );
 }

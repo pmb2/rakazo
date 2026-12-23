@@ -1,13 +1,13 @@
 import { createHmac, randomUUID } from "node:crypto";
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
+import type { ProductAnalytics } from "@g-bot/adapter-kit";
 import {
   AnalyticsAppVersion,
   AnalyticsEvent,
   AnalyticsOS,
   AnalyticsPersonProperties,
   AnalyticsVisitorId,
-} from "@rakazo/contracts";
-import { getLogContext, getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { getLogContext, getLogger } from "@g-bot/logging";
 
 function clientProperties() {
   const context = getLogContext();

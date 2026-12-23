@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 
-import type { Bot, Me, RakazoDesktopPointAskState } from "@rakazo/contracts";
+import type { Bot, Me, GBotDesktopPointAskState } from "@g-bot/contracts";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
 import { loadPointAskUi } from "./point-ask-lazy";
 import { usePointAsk } from "./use-point-ask";
 
-const chunk = await vi.hoisted(async () => (await import("@rakazo/core/test-async")).deferred());
+const chunk = await vi.hoisted(async () => (await import("@g-bot/core/test-async")).deferred());
 vi.mock("./point-ask-chunk", async (original) => {
   await chunk.promise;
   return original();
@@ -15,13 +15,13 @@ vi.mock("./point-ask-chunk", async (original) => {
 
 it("gives the desktop its owner and bots before the panel chunk loads, then catches up with a missed pick", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  let current: RakazoDesktopPointAskState | null = null;
-  const listeners = new Set<(state: RakazoDesktopPointAskState) => void>();
+  let current: GBotDesktopPointAskState | null = null;
+  const listeners = new Set<(state: GBotDesktopPointAskState) => void>();
   const setBots = vi.fn(async () => {});
-  vi.stubGlobal("rakazoDesktop", {
+  vi.stubGlobal("gbotDesktop", {
     pointAsk: {
       state: async () => current,
-      onState: (listener: (state: RakazoDesktopPointAskState) => void) => {
+      onState: (listener: (state: GBotDesktopPointAskState) => void) => {
         listeners.add(listener);
         return () => listeners.delete(listener);
       },
@@ -29,7 +29,7 @@ it("gives the desktop its owner and bots before the panel chunk loads, then catc
       close: vi.fn(async () => {}),
     },
   });
-  window.rakazoDesktop = (globalThis as { rakazoDesktop?: Window["rakazoDesktop"] }).rakazoDesktop;
+  window.gbotDesktop = (globalThis as { gbotDesktop?: Window["gbotDesktop"] }).gbotDesktop;
   const bots = [
     { id: "a", name: "A", color: "#123456", conversationMode: "private", updatedAt: "2026-12-01" },
   ] as unknown as Bot[];
@@ -45,7 +45,7 @@ it("gives the desktop its owner and bots before the panel chunk loads, then catc
   }
   const host = document.body.appendChild(document.createElement("div"));
   const root = createRoot(host);
-  const push = (state: RakazoDesktopPointAskState) =>
+  const push = (state: GBotDesktopPointAskState) =>
     act(async () => {
       for (const listener of listeners) listener(state);
     });

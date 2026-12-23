@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Bot, BotSection, Group, Space, SpaceBot, SpaceGroup } from "@rakazo/contracts";
-import { chatSnoozed, chatWoke } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { ContextMenu, toast } from "@rakazo/ui-web";
+import type { Bot, BotSection, Group, Space, SpaceBot, SpaceGroup } from "@g-bot/contracts";
+import { chatSnoozed, chatWoke } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
+import { ContextMenu, toast } from "@g-bot/ui-web";
 import type { ComponentProps, Dispatch, ReactNode, SetStateAction } from "react";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { lazyOverlay } from "../../../components/ErrorBoundary";

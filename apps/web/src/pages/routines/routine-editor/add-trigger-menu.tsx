@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CronFreq, CronPreset } from "@rakazo/core";
-import { CRON_FREQS, cronFromPreset, defaultCronPreset } from "@rakazo/core";
-import { routineMessageTriggerLabel } from "@rakazo/i18n/routine-event";
+import type { CronFreq, CronPreset } from "@g-bot/core";
+import { CRON_FREQS, cronFromPreset, defaultCronPreset } from "@g-bot/core";
+import { routineMessageTriggerLabel } from "@g-bot/i18n/routine-event";
 import {
   Button,
   DropdownMenu,
@@ -11,7 +11,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { Clock, Eye, GitBranch, Globe, Mail, MessageSquare, Plus } from "lucide-react";
 import { cronFreqLabel } from "../../../lib/routines/cron";
 import type { RoutineDraftState } from "../../../lib/routines/routine-draft";

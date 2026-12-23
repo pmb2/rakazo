@@ -1,13 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { SignupSurvey as SignupSurveyAnswers, SignupWalkthroughStep } from "@rakazo/contracts";
+import type { SignupSurvey as SignupSurveyAnswers, SignupWalkthroughStep } from "@g-bot/contracts";
 import {
   SIGNUP_SURVEY_TEAM_SIZE_CHOICES,
   signupSurveyAnswers,
   signupSurveyAsksTeamSize,
   signupWalkthrough,
-} from "@rakazo/contracts";
-import { signupUseChoices } from "@rakazo/i18n/signup-survey";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { signupUseChoices } from "@g-bot/i18n/signup-survey";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import {
   Button,
   Field,
@@ -18,7 +18,7 @@ import {
   Textarea,
   ToggleGroup,
   ToggleGroupItem,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -70,10 +70,10 @@ function ClassicSignupSurvey({ onDone }: { onDone: () => void }) {
       }}
     >
       <h1 className="text-display font-medium text-foreground">
-        <Trans>Welcome to Rakazo</Trans>
+        <Trans>Welcome to GBot</Trans>
       </h1>
       <p id={`${fieldId}-use`} className="mt-8 text-body font-medium text-foreground">
-        <Trans>How will you use Rakazo?</Trans>
+        <Trans>How will you use GBot?</Trans>
       </p>
       <ToggleGroup
         aria-labelledby={`${fieldId}-use`}
@@ -123,7 +123,7 @@ function ClassicSignupSurvey({ onDone }: { onDone: () => void }) {
         htmlFor={`${fieldId}-reason`}
         className="mt-6 block text-body font-medium text-foreground"
       >
-        <Trans>What do you most want Rakazo to help with?</Trans>
+        <Trans>What do you most want GBot to help with?</Trans>
       </label>
       <Textarea
         id={`${fieldId}-reason`}
@@ -269,7 +269,7 @@ function WalkthroughSignupSurvey({ onDone }: { onDone: () => void }) {
         {currentStep === "use" ? (
           <div>
             <SectionHeading as="h2" className="text-heading1 font-semibold">
-              <Trans>How will you use Rakazo?</Trans>
+              <Trans>How will you use GBot?</Trans>
             </SectionHeading>
             <div className="mt-7 grid gap-3">
               {uses.map((choice) => {
@@ -359,7 +359,7 @@ function WalkthroughSignupSurvey({ onDone }: { onDone: () => void }) {
         {currentStep === "reason" ? (
           <Field>
             <FieldLabel htmlFor={`${fieldId}-reason`} className="text-heading1 font-semibold">
-              <Trans>What do you most want Rakazo to help with?</Trans>
+              <Trans>What do you most want GBot to help with?</Trans>
             </FieldLabel>
             <Textarea
               id={`${fieldId}-reason`}

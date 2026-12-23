@@ -5,9 +5,9 @@ import type {
   BackgroundJobAttempt,
   JobPublisher,
   MessagingSurface,
-} from "@rakazo/adapter-kit";
-import { messagingSendJob, messagingSendJobKey, RetryJobLaterError } from "@rakazo/adapter-kit";
-import type { DatabaseOutage, Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { messagingSendJob, messagingSendJobKey, RetryJobLaterError } from "@g-bot/adapter-kit";
+import type { DatabaseOutage, Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   accountDeactivated,
   crossSpaceCommunicationAllowed,
@@ -16,8 +16,8 @@ import {
   isDatabaseUnavailable,
   runAsSystem,
   spacePaused,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { isLinkedChat } from "../threads/linked-chat-thread.js";
 import { MessagingSendError, providerOfThreadId } from "./chat-sdk-surface.js";
 import {
@@ -37,7 +37,7 @@ export const MESSAGING_DM_OUTBOUND_CAP = 140;
 
 /**
  * How long one send may take, file upload included. Providers that take the abort signal stop
- * there; the vendor clients Rakazo configures (Slack, Sendblue) already give up well before it.
+ * there; the vendor clients GBot configures (Slack, Sendblue) already give up well before it.
  */
 export const MESSAGING_SEND_TIMEOUT_MS = 60_000;
 
@@ -674,7 +674,7 @@ export class MessagingOutboundQueue {
         return { kind: "failed" };
       const platform = await this.resolvePlatform(identity.provider);
       // Reply-only platforms keep unsolicited notices (connection invites, peer confirmations)
-      // in Rakazo, even when an older release or external caller queued one.
+      // in GBot, even when an older release or external caller queued one.
       if (platform?.capabilities.replyOnly && isUnsolicitedDirectKey(row.idempotencyKey)) {
         return { kind: "failed" };
       }
@@ -703,7 +703,7 @@ export class MessagingOutboundQueue {
         });
         if (!allowed) return { kind: "failed" };
       }
-      // Enforce customer service window at send time (including retries); answers stay in Rakazo.
+      // Enforce customer service window at send time (including retries); answers stay in GBot.
       if (platform?.outbound?.windowMs !== undefined) {
         const lastInbound = identity.lastInboundAt?.getTime();
         if (lastInbound === undefined || Date.now() - lastInbound >= platform.outbound.windowMs) {
@@ -983,7 +983,7 @@ function connectInvitePair(
   return { requesterBotId: match[1]!, targetBotId: match[2]! };
 }
 
-/** Outbox keys for unsolicited DMs that reply-only platforms keep inside Rakazo. */
+/** Outbox keys for unsolicited DMs that reply-only platforms keep inside GBot. */
 function isUnsolicitedDirectKey(idempotencyKey: string): boolean {
   return (
     idempotencyKey.startsWith("routine:") ||

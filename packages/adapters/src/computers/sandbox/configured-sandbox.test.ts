@@ -1,7 +1,7 @@
-import type { ComputerRef, SandboxProvider } from "@rakazo/adapter-kit";
-import { SandboxProviderAccountError } from "@rakazo/adapter-kit";
-import { COMPUTER_OWN_ACCOUNT_ERROR } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { ComputerRef, SandboxProvider } from "@g-bot/adapter-kit";
+import { SandboxProviderAccountError } from "@g-bot/adapter-kit";
+import { COMPUTER_OWN_ACCOUNT_ERROR } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { FakeSandboxProvider } from "../../providers/computer/fake/fake-sandbox.js";
 import type { ComputerProviderSelection, StoredComputerSettings } from "./configured-sandbox.js";
@@ -277,7 +277,7 @@ describe("ConfiguredSandbox", () => {
     expect(deleteMachine).toHaveBeenCalledWith(machine, signal);
     // No connection for this kind: the default provider would report a machine it never had as gone.
     await expect(
-      sandbox.deleteMachine({ provider: "incus", machineId: "rakazo-1" }, signal),
+      sandbox.deleteMachine({ provider: "incus", machineId: "gbot-1" }, signal),
     ).rejects.toThrow("No configured computer provider");
     expect(primary.deleteMachine).not.toHaveBeenCalled();
   });

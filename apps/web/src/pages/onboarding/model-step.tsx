@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { isUnlistedCompatibleModel, modelMark } from "@rakazo/core";
+import { isUnlistedCompatibleModel, modelMark } from "@g-bot/core";
 import {
   Button,
   Disclosure,
@@ -11,7 +11,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { SparklesIcon } from "lucide-react";
 import { useState } from "react";
 import { CreditAmountSelect } from "../../components/billing/PlanControls";
@@ -25,7 +25,7 @@ import { CompatibleKeyField } from "../model-settings/compatible-key-field";
 import { ModelApiKeyAdvice } from "../model-settings/ModelApiKeyAdvice";
 import type { OnboardingModel } from "./use-onboarding-model";
 
-const CUSTOM_MODEL_OPTION = "__rakazo_custom_model__";
+const CUSTOM_MODEL_OPTION = "__gbot_custom_model__";
 
 export function ModelStep({
   model,
@@ -99,7 +99,7 @@ export function ModelStep({
       {starterCredits ? (
         <p className="mt-3 text-body text-muted-foreground">
           <Trans>
-            Use your own AI account or API key. You can also try Rakazo with free starter credits,
+            Use your own AI account or API key. You can also try GBot with free starter credits,
             then connect your AI or buy more credits.
           </Trans>
         </p>
@@ -117,7 +117,7 @@ export function ModelStep({
           <div className="grid grid-cols-2 gap-2.5">
             {providerOptions.main.map((option) => {
               const active = providerValue === option.value;
-              const isCredits = option.value === "__rakazo_credits__";
+              const isCredits = option.value === "__gbot_credits__";
               const baseProvider = option.value.split(":")[0] ?? option.value;
               const mark = isCredits ? undefined : modelMark({ provider: baseProvider });
               return (
@@ -317,7 +317,7 @@ export function ModelStep({
         <div className="mt-6 space-y-3">
           <p className="text-body text-muted-foreground">
             <Trans>
-              Your plan requires your own AI. Rakazo credits are billed immediately and your current
+              Your plan requires your own AI. GBot credits are billed immediately and your current
               plan won’t renew.
             </Trans>
           </p>

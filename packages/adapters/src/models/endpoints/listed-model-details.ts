@@ -1,4 +1,4 @@
-import { ModelSettingsSchema, modelOutputLeavesInputRoom } from "@rakazo/contracts";
+import { ModelSettingsSchema, modelOutputLeavesInputRoom } from "@g-bot/contracts";
 import * as z from "zod";
 
 const modelName = z

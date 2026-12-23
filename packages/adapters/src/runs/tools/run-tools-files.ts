@@ -1,18 +1,18 @@
 import path from "node:path";
-import type { ComputerFile, MediaSourceImage } from "@rakazo/adapter-kit";
+import type { ComputerFile, MediaSourceImage } from "@g-bot/adapter-kit";
 import {
   isSandboxProviderOutage,
   SandboxFileTooLargeError,
   SandboxProviderAccountError,
   SecretStoreUnavailableError,
-} from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   ATTACHMENT_MAX_BYTES,
   isAttachmentImageMimeType,
   ProductItemSchema,
   ProductsInputSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   attachmentComputerPath,
   BACKGROUND_HELPER_TRIGGER,
@@ -27,11 +27,11 @@ import {
   redactSecrets,
   selectableMessageText,
   stripDirectionalControls,
-} from "@rakazo/core";
-import { messageReplyPreview } from "@rakazo/core/message-quote";
-import type { Artifact, Prisma } from "@rakazo/db";
-import { loadRunSourceAttachmentMessages, storedMessageBlocks } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { messageReplyPreview } from "@g-bot/core/message-quote";
+import type { Artifact, Prisma } from "@g-bot/db";
+import { loadRunSourceAttachmentMessages, storedMessageBlocks } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import {
   resolveDuplicateEffectGate,

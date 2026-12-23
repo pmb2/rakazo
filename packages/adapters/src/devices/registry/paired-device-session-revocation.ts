@@ -1,5 +1,5 @@
-import type { PrismaClient } from "@rakazo/db";
-import { recordSecurityEvent, runAsSystem } from "@rakazo/db";
+import type { PrismaClient } from "@g-bot/db";
+import { recordSecurityEvent, runAsSystem } from "@g-bot/db";
 
 /** Sessions among these that were deleted or have expired. */
 async function endedSessions(prisma: PrismaClient, sessionIds: string[]): Promise<Set<string>> {

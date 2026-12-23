@@ -1,12 +1,12 @@
 import { ORPCError } from "@orpc/server";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { AgentImportSettings, ImportedMcpServer } from "@rakazo/adapters";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { AgentImportSettings, ImportedMcpServer } from "@g-bot/adapters";
 import {
   BUILTIN_AGENT_SKILLS,
   isCatalogModelChoice,
   readAgentImportSettings,
   readBotExportImportSettings,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   AgentImportErrorReason,
@@ -25,7 +25,7 @@ import type {
   Group,
   McpServerConfigInput,
   MessageBlock,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   AgentImportCreateInput,
   BOT_DESCRIPTION_MAX_LENGTH,
@@ -33,8 +33,8 @@ import {
   CreateRoutineInput,
   isValidTimeZone,
   MEMORY_INDEX_PATH,
-} from "@rakazo/contracts";
-import type { RoutineTriggersAvailable, SkillFiles } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { RoutineTriggersAvailable, SkillFiles } from "@g-bot/core";
 import {
   agentImportLeftoverMessages,
   agentImportSelection,
@@ -54,8 +54,8 @@ import {
   renameRoutineSkillMentions,
   renameRoutineSkills,
   resolveAgentImportNames,
-} from "@rakazo/core";
-import type { McpServer as McpServerRow, Prisma, PrismaClient, Routine } from "@rakazo/db";
+} from "@g-bot/core";
+import type { McpServer as McpServerRow, Prisma, PrismaClient, Routine } from "@g-bot/db";
 import {
   allowConnectedTool,
   appendEventInTransaction,
@@ -67,8 +67,8 @@ import {
   mayCreateBots,
   mcpServerToolKeys,
   organizationPolicyForSpace,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import {
   importedServerNeedsOAuth,
   isManagedPresetCandidate,
@@ -227,7 +227,7 @@ async function buildPlan(
   const mcpConfigs = new Map<string, ImportedMcpServer & { slug: string }>();
   const connectedKeyIds = new Set<string>();
   let settings: Built["settings"];
-  if (base.source === "grok_bot" || base.source === "rakazo") {
+  if (base.source === "grok_bot" || base.source === "gbot") {
     // parsePlan has checked that this file holds exactly one bot's export.
     settings = readBotExportImportSettings(files[0]!, services.routineTriggers);
   } else {
@@ -316,7 +316,7 @@ async function buildPlan(
       active: false,
     });
     if (!parsed.success) {
-      const file = ["grok_bot", "rakazo"].includes(base.source) ? "routines" : "cron/jobs.json";
+      const file = ["grok_bot", "gbot"].includes(base.source) ? "routines" : "cron/jobs.json";
       skipped.push({ path: `${file}: ${routine.title}`, reason: "unsupported" });
       return [];
     }

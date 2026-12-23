@@ -1,10 +1,10 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { ThinkingLevel } from "@rakazo/contracts";
-import { ConnectionSetupError, parseThinkingLevels } from "@rakazo/contracts";
-import { abortableDelay, deadlineSignal } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { ThinkingLevel } from "@g-bot/contracts";
+import { ConnectionSetupError, parseThinkingLevels } from "@g-bot/contracts";
+import { abortableDelay, deadlineSignal } from "@g-bot/core";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { cliEnv } from "../../cli-models/cli-process.js";
 import type { AcpAgentDescriptor } from "./acp-agent.js";
 import { AcpRequestError, startAcpAgent } from "./acp-connection.js";
@@ -28,8 +28,8 @@ export async function probeAcpAgent(
   descriptor: AcpAgentDescriptor,
   options: { signal?: AbortSignal } = {},
 ): Promise<ProbedCliModels> {
-  const cwd = await mkdtemp(join(tmpdir(), "rakazo-acp-probe-"));
-  const files = await mkdtemp(join(tmpdir(), "rakazo-acp-probe-files-"));
+  const cwd = await mkdtemp(join(tmpdir(), "gbot-acp-probe-"));
+  const files = await mkdtemp(join(tmpdir(), "gbot-acp-probe-files-"));
   const signal = deadlineSignal(PROBE_TIMEOUT_MS, options.signal);
   const abortError = () =>
     new ConnectionSetupError(

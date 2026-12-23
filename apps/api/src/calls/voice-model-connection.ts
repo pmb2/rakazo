@@ -7,15 +7,15 @@ import {
   openAiCompatibleVoiceServer,
   parseModelConnectionVoiceSecret,
   voiceCatalogEntry,
-} from "@rakazo/adapters";
-import type { Actor, VoiceCatalogEntry } from "@rakazo/contracts";
-import { connectionDisplayName } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, VoiceCatalogEntry } from "@g-bot/contracts";
+import { connectionDisplayName } from "@g-bot/contracts";
 import {
   newestModelCredentialOrder,
   organizationPolicyForSpace,
   personalModelIn,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { VoiceDeps } from "./voice.js";
 
 /**

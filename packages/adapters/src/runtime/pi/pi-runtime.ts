@@ -7,10 +7,10 @@ import type {
   AgentRuntimeEvent,
   AgentUsage,
   ModelCallObserver,
-} from "@rakazo/adapter-kit";
-import { ModelAccountError, ModelOutputError, TransientModelError } from "@rakazo/adapter-kit";
-import { MODEL_IMAGE_INPUT_ERROR, normalizeRunError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { ModelAccountError, ModelOutputError, TransientModelError } from "@g-bot/adapter-kit";
+import { MODEL_IMAGE_INPUT_ERROR, normalizeRunError } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { deliverFinishedShells } from "../../computers/sandbox/shell-command-stream.js";
 import { withAutomatedLabels } from "../../messaging/automated-messages.js";
 import { withCloudflareAuth } from "../../models/endpoints/cloudflare-ai-gateway.js";
@@ -78,7 +78,7 @@ const running = new Map<string, { controller: AbortController; work: Promise<voi
 // Shown as a failed-run error, not an assistant message. Asking the user to
 // continue stores that sentence as the reply, and the next "continue" runs
 // tools and misses a final answer again.
-export { MISSING_TOOL_FINAL_RESPONSE_ERROR } from "@rakazo/core";
+export { MISSING_TOOL_FINAL_RESPONSE_ERROR } from "@g-bot/core";
 
 export interface PiAgentRuntimeOptions {
   /** Directory where Pi JSONL sessions are written. Omit to disable recording. */
@@ -307,7 +307,7 @@ export class PiAgentRuntime implements AgentRuntime {
             toolResultRecoveryNotice: host.toolResultRecovery?.notice,
           });
         let contextPolicy = contextPolicyFor(host.activeModel, saved?.cacheProof);
-        const replayBudget = Number(process.env.RAKAZO_REPLAYED_TOOL_TEXT_BUDGET_BYTES ?? 0);
+        const replayBudget = Number(process.env.GBOT_REPLAYED_TOOL_TEXT_BUDGET_BYTES ?? 0);
         const wireContext = (prepared: Context) =>
           withLeadingUser(
             host.toolResultRecovery && Number.isSafeInteger(replayBudget) && replayBudget > 0

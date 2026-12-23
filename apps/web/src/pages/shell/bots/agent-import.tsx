@@ -1,19 +1,19 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
+import type { Bot } from "@g-bot/contracts";
 import {
   BOT_COLOR_LIST,
   BOT_DESCRIPTION_MAX_LENGTH,
   GROK_BOT_EXPORT_PATH,
-  RAKAZO_BOT_EXPORT_PATH,
-} from "@rakazo/contracts";
-import type { AgentImportAssistant } from "@rakazo/core";
+  GBOT_BOT_EXPORT_PATH,
+} from "@g-bot/contracts";
+import type { AgentImportAssistant } from "@g-bot/core";
 import {
   AGENT_IMPORT_ASSISTANTS,
   AGENT_IMPORT_PROMPT,
   agentImportSelection,
   GROK_BOT_EXPORT_PROMPT,
   grokBotExportJson,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Button,
   CopyTextFallback,
@@ -21,7 +21,7 @@ import {
   Spinner,
   Textarea,
   useCopyText,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ArrowLeft, Check, Copy, MessagesSquare, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useCallback, useId, useMemo, useState } from "react";
@@ -33,10 +33,10 @@ import { hasRemainingImports } from "./remaining-imports";
 import { useAgentImportSource } from "./use-agent-import-source";
 
 /**
- * What the import comes from: a named assistant, a bot's Export from another Rakazo server or
+ * What the import comes from: a named assistant, a bot's Export from another GBot server or
  * account, or any other assistant that can answer a prompt.
  */
-type Origin = AgentImportAssistant["id"] | "rakazo" | "another";
+type Origin = AgentImportAssistant["id"] | "gbot" | "another";
 
 /** One of the bot colours per card, so each origin is told apart at a glance. */
 const ORIGIN_COLORS = ["orange", "violet", "cyan", "green", "blue"].map(
@@ -249,8 +249,8 @@ export function AgentImportForm({
     previewGrokReply,
     previewExport,
     pickGrokFiles,
-    rakazoBots,
-    pickRakazoFiles,
+    gbotBots,
+    pickGBotFiles,
     exportBatch,
     setExportBatch,
     exportKeys,
@@ -260,7 +260,7 @@ export function AgentImportForm({
     ready,
   } = source;
   const [archiveInput, setArchiveInput] = useState<HTMLInputElement | null>(null);
-  const [rakazoInput, setRakazoInput] = useState<HTMLInputElement | null>(null);
+  const [gbotInput, setGBotInput] = useState<HTMLInputElement | null>(null);
   useEventListener(folderInput, "cancel", stopReading);
   useEventListener(archiveInput, "cancel", stopReading);
   const grokRows = useMemo(
@@ -284,7 +284,7 @@ export function AgentImportForm({
   const [reply, setReply] = useState("");
   const [grokReply, setGrokReply] = useState("");
   const [creating, setCreatingState] = useState(false);
-  // The Rakazo export row a review was opened from.
+  // The GBot export row a review was opened from.
   const [reviewed, setReviewed] = useState<string | null>(null);
   function setCreating(next: boolean) {
     if (next) setError(null);
@@ -311,7 +311,7 @@ export function AgentImportForm({
         selection: agentImportSelection(plan, { unchecked, destinations, modelUsable }),
       });
       // Keep the list visible while it has any outstanding imports, groups, or refusals.
-      const batchRows = origin === "rakazo" ? rakazoBots : origin === "grok_bot" ? grokRows : [];
+      const batchRows = origin === "gbot" ? gbotBots : origin === "grok_bot" ? grokRows : [];
       const keepOpen = hasRemainingImports(
         batchRows,
         reviewed,
@@ -362,9 +362,9 @@ export function AgentImportForm({
             />
           ))}
           <OriginCard
-            name={t`Rakazo`}
+            name={t`GBot`}
             color={ORIGIN_COLORS[AGENT_IMPORT_ASSISTANTS.length]!}
-            onClick={() => setOrigin("rakazo")}
+            onClick={() => setOrigin("gbot")}
           />
           <OriginCard
             name={t`Another assistant`}
@@ -414,42 +414,42 @@ export function AgentImportForm({
         </section>
       );
     }
-    if (origin === "rakazo")
+    if (origin === "gbot")
       return (
-        <section data-testid="agent-import-rakazo">
+        <section data-testid="agent-import-gbot">
           <input
-            ref={setRakazoInput}
+            ref={setGBotInput}
             type="file"
             multiple
             accept=".json,.zip,application/json,application/zip"
-            data-testid="agent-import-rakazo-file"
+            data-testid="agent-import-gbot-file"
             className="hidden"
             onChange={(event) => {
-              void pickRakazoFiles(event.target.files);
+              void pickGBotFiles(event.target.files);
               event.target.value = "";
             }}
           />
           <div className="flex items-center gap-2">
             <Button
-              variant={rakazoBots.length ? "outline" : "default"}
+              variant={gbotBots.length ? "outline" : "default"}
               disabled={busy || creating}
-              onClick={() => rakazoInput?.click()}
+              onClick={() => gbotInput?.click()}
             >
               <Trans>Choose bot exports</Trans>
             </Button>
             {busy ? <Reading /> : null}
           </div>
-          {rakazoBots.length > 0 ? (
+          {gbotBots.length > 0 ? (
             <BotExportPicker
-              bots={rakazoBots}
-              path={RAKAZO_BOT_EXPORT_PATH}
+              bots={gbotBots}
+              path={GBOT_BOT_EXPORT_PATH}
               batch={exportBatch}
               setBatch={setExportBatch}
               keys={exportKeys}
               busy={busy}
               onReview={(bot) => {
                 setReviewed(bot.id);
-                void previewExport(bot, RAKAZO_BOT_EXPORT_PATH);
+                void previewExport(bot, GBOT_BOT_EXPORT_PATH);
               }}
               onCreatingChange={setCreating}
               onImported={onCreated}
@@ -536,8 +536,8 @@ export function AgentImportForm({
         <SectionHeading as="h2" variant="title" className="min-w-0 flex-1 truncate">
           {origin === "another" ? (
             <Trans>Another assistant</Trans>
-          ) : origin === "rakazo" ? (
-            <Trans>Rakazo</Trans>
+          ) : origin === "gbot" ? (
+            <Trans>GBot</Trans>
           ) : (
             (assistantName ?? <Trans>Import an agent</Trans>)
           )}

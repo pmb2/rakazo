@@ -1,4 +1,4 @@
-import { DESKTOP_MCP_OAUTH_STATE_PREFIX } from "@rakazo/contracts";
+import { DESKTOP_MCP_OAUTH_STATE_PREFIX } from "@g-bot/contracts";
 import type { WebContents } from "electron";
 import { t } from "../i18n.js";
 import type { IpcHandler } from "../ipc/ipc.js";
@@ -52,7 +52,7 @@ function needsLoopbackListener(url: URL, appOrigins: ReadonlySet<string>): boole
 
 /**
  * The `desktop.mcpBrowser.open` and `desktop.mcpBrowser.cancel` handlers, plus the return
- * handler for `rakazo://mcp-oauth` deep links. Loopback-only providers reuse `openBrowserAuth`
+ * handler for `gbot://mcp-oauth` deep links. Loopback-only providers reuse `openBrowserAuth`
  * so both callback styles run in the user's regular browser.
  */
 export function createMcpBrowserAuthHandlers(

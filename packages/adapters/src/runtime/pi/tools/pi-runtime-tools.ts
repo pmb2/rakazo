@@ -8,9 +8,9 @@ import type {
   AgentToolExecutionResult,
   ConnectorTool,
   ModelCallObserver,
-} from "@rakazo/adapter-kit";
-import { FLEET_TOOL_NAMES } from "@rakazo/contracts";
-import { redactSecrets } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { FLEET_TOOL_NAMES } from "@g-bot/contracts";
+import { redactSecrets } from "@g-bot/core";
 import { MAX_APPROVAL_DETAIL_LENGTH } from "../../../approvals/approval-ask.js";
 import {
   isInternalAgentToolResult,

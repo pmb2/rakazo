@@ -1,9 +1,9 @@
-import type { Actor, Connection } from "@rakazo/contracts";
-import { ORGANIZATION_CONNECTION_NAME_TAKEN } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { connectionIn, isUniqueViolation, managedOrganizationId, runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { Actor, Connection } from "@g-bot/contracts";
+import { ORGANIZATION_CONNECTION_NAME_TAKEN } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
+import { connectionIn, isUniqueViolation, managedOrganizationId, runAsSystem } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { RouterDeps } from "../router.js";
 
 type ConnectionRow = Prisma.ConnectionGetPayload<Record<string, never>>;

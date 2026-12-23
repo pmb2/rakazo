@@ -1,7 +1,7 @@
-import type { Bot, ChatAlert, ProductEvent } from "@rakazo/contracts";
-import { botAvatarPhoto, chatAlertNeedsAttention } from "@rakazo/contracts";
-import { chatSnoozed, followStream, retry, signalSpaceAvailabilityChange } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { Bot, ChatAlert, ProductEvent } from "@g-bot/contracts";
+import { botAvatarPhoto, chatAlertNeedsAttention } from "@g-bot/contracts";
+import { chatSnoozed, followStream, retry, signalSpaceAvailabilityChange } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { RefObject } from "react";
 import { useCallback, useEffect, useRef } from "react";
 import { computerUpdates } from "../../lib/computers/computer-updates";
@@ -10,7 +10,7 @@ import {
   deliverBrowserNotification as deliverNativeBrowserNotification,
   shouldNotifyBrowser,
 } from "../../lib/platform/browser-notifications";
-import type { RakazoDesktop } from "../../lib/platform/desktop";
+import type { GBotDesktop } from "../../lib/platform/desktop";
 import { desktopBridge } from "../../lib/platform/desktop";
 import { macAppsSignalled } from "../../lib/platform/desktop-mac-apps";
 import type { RpcClient } from "../../lib/query/rpc";
@@ -26,7 +26,7 @@ import {
 } from "../../lib/spaces/organizations";
 
 // The main process hands out a launch click once. A remount must join the pending read.
-type DesktopPush = NonNullable<RakazoDesktop["push"]>;
+type DesktopPush = NonNullable<GBotDesktop["push"]>;
 const opening = new WeakMap<DesktopPush, ReturnType<DesktopPush["takeOpened"]>>();
 
 function takeOpened(push: DesktopPush) {

@@ -1,4 +1,4 @@
-import type { MeetingCalendarOccurrence, MeetingStatus } from "@rakazo/contracts";
+import type { MeetingCalendarOccurrence, MeetingStatus } from "@g-bot/contracts";
 
 export const meetingStatusMessages = {
   scheduled: /* i18n */ { id: "Scheduled", message: "Scheduled" },

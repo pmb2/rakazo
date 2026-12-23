@@ -1,6 +1,6 @@
-import { isMessagingEmail } from "@rakazo/core";
-import { accountPreferencesChangesScope, recordSecurityEvent, spaceChangesTopic } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { isMessagingEmail } from "@g-bot/core";
+import { accountPreferencesChangesScope, recordSecurityEvent, spaceChangesTopic } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { isAdmin } from "../../auth/admins.js";
 import { adminAccountTarget, findAdminAccountByTarget } from "./account-target.js";
 import type { AdminCommand } from "./admin-command.js";
@@ -54,7 +54,7 @@ function accessCommand(path: string[], field: "canManageMessaging" | "serverAdmi
             text: grant
               ? "Server admin access granted. Reload Settings."
               : admin
-                ? "Grant removed. Remove the address from RAKAZO_ADMIN_EMAILS to revoke server admin access."
+                ? "Grant removed. Remove the address from GBOT_ADMIN_EMAILS to revoke server admin access."
                 : "Server admin access revoked.",
             json: { userId: user.id, granted: grant, admin },
           };

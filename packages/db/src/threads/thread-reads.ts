@@ -91,7 +91,7 @@ export async function clearThreadReads(tx: Prisma.TransactionClient, threadId: s
  * a message cannot land between reading the latest seq and writing it.
  *
  * `displayedSeq` caps the advance so a cached transcript behind the server cannot
- * acknowledge messages the user has not seen yet (rakazo#8449). When the cap is
+ * acknowledge messages the user has not seen yet (gbot#8449). When the cap is
  * behind a visible message the unread flag is retained.
  */
 export function markThreadReadFor(

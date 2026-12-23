@@ -1,14 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
-import { useCompatibleModelDiscovery } from "@rakazo/chat-ui/model-discovery";
-import { useModelConnectionFields } from "@rakazo/chat-ui/model-fields";
-import type { ModelApiProtocol, ModelCredential } from "@rakazo/contracts";
+import { useCompatibleModelDiscovery } from "@g-bot/chat-ui/model-discovery";
+import { useModelConnectionFields } from "@g-bot/chat-ui/model-fields";
+import type { ModelApiProtocol, ModelCredential } from "@g-bot/contracts";
 import {
   compatibleEndpointPresets,
   matchCompatibleEndpointPreset,
   modelRoutingForm,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import type { ConnectionFormFields } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ConnectionFormFields } from "@g-bot/core";
 import {
   deadlineSignal,
   modelConnectionFormSecrets,
@@ -16,7 +16,7 @@ import {
   sameCompatibleModelEndpoint,
   sanitizeModelConnectionError,
   savedCompatibleModelIds,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ModelCatalogEntry } from "../../lib/models/model-auth";
 import type { RpcClient } from "../../lib/query/rpc";

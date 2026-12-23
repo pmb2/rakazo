@@ -12,9 +12,9 @@ import {
   prepareGraphqlInstall,
   previewPluginInstall,
   verifyMcpInstall,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ConnectionSetupError, spaceToolKey } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { ConnectionSetupError, spaceToolKey } from "@g-bot/contracts";
 import {
   ClientError,
   CURATED_SKILL_PACKS,
@@ -23,8 +23,8 @@ import {
   mapConcurrent,
   matchesPluginQuery,
   mcpSourcePresetsFor,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -36,7 +36,7 @@ import {
   personalOrOrganizationItemIn,
   spaceAvailability,
   withMcpApprovalTransaction,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { requireAdmin } from "../auth/admins.js";
 import {
   PUBLIC_INTEGRATION_CATALOG_URL,

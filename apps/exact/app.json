@@ -8,7 +8,7 @@
         "src": "assets/splash.png",
         "width": 200
       },
-      "urlSchemes": ["rakazo-exact"]
+      "urlSchemes": ["gbot-exact"]
     },
     "macos": {
       "minimumOS": "14.0",
@@ -18,7 +18,7 @@
         "minWidth": 760,
         "minHeight": 520
       },
-      "urlSchemes": ["rakazo-exact"]
+      "urlSchemes": ["gbot-exact"]
     }
   },
   "deploy": {
@@ -29,10 +29,10 @@
     }
   },
   "$schema": ".exact/checkout/scripts/app.schema.json",
-  "name": "Rakazo Exact",
+  "name": "GBot Exact",
   "data": ["op-ignore", "lpignore", "bwignore", "form-type"],
-  "short_name": "Rakazo Exact",
-  "id": "com.rakazo.exact",
+  "short_name": "GBot Exact",
+  "id": "com.gbot.exact",
   "start_url": "/",
   "display": "standalone",
   "share_target": {
@@ -89,8 +89,8 @@
     "background_color": "#141414"
   },
   "app": {
-    "id": "com.rakazo.exact",
-    "name": "Rakazo Exact"
+    "id": "com.gbot.exact",
+    "name": "GBot Exact"
   },
-  "env": ["RAKAZO_API_URL"]
+  "env": ["GBOT_API_URL"]
 }

@@ -3,9 +3,9 @@ import type {
   ModelCredential,
   ModelOAuthBegin,
   ModelSignInCancelReason,
-} from "@rakazo/contracts";
-import { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTimeout } from "./hooks.js";
 

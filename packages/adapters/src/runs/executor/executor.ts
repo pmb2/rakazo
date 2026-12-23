@@ -1,7 +1,7 @@
-import { DEFAULT_CONTEXT_STRATEGY } from "@rakazo/adapter-kit";
-import type { ThreadEvents } from "@rakazo/db";
-import { retryWhileDatabaseUnavailable } from "@rakazo/db";
-import { bestEffort, enrichLogContext, runWithLogContext } from "@rakazo/logging";
+import { DEFAULT_CONTEXT_STRATEGY } from "@g-bot/adapter-kit";
+import type { ThreadEvents } from "@g-bot/db";
+import { retryWhileDatabaseUnavailable } from "@g-bot/db";
+import { bestEffort, enrichLogContext, runWithLogContext } from "@g-bot/logging";
 import { createBrowserProvider } from "../../browser/browser-provider-factory.js";
 import { createCredentialProxyProvider } from "../../credential-proxy/credential-proxy-factory.js";
 import { createMediaGenerationProvider } from "../../media/media-generation-factory.js";

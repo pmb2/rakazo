@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ReadBoundary } from "@rakazo/core";
-import { settleReadBoundary } from "@rakazo/core";
+import type { ReadBoundary } from "@g-bot/core";
+import { settleReadBoundary } from "@g-bot/core";
 import { useNavigation } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, AppState } from "react-native";
@@ -138,7 +138,7 @@ export function useThreadRead({
     // readiness effect below retries once the snapshot (and its cap) is available.
     if (!snapshotReadyRef.current) return;
     // Cap the ack at the frontier actually rendered. A cached snapshot behind the
-    // server must not acknowledge unseen messages (rakazo#8449).
+    // server must not acknowledge unseen messages (gbot#8449).
     const cap = displayedSeqRef.current;
     // The same visit re-acks only when the rendered frontier advanced.
     if (readVisibleTarget.current === target && readAck.current?.cap === cap) return;

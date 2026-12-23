@@ -1,5 +1,5 @@
-import type { MessageBlock, ThreadMessage } from "@rakazo/contracts";
-import { isOwnMessage } from "@rakazo/core";
+import type { MessageBlock, ThreadMessage } from "@g-bot/contracts";
+import { isOwnMessage } from "@g-bot/core";
 
 type Framed = Pick<ThreadMessage, "blocks" | "role" | "author">;
 

@@ -1,6 +1,6 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
+import type { AgentSkillCatalogEntry } from "@g-bot/contracts";
 import {
   activeThreadRuns,
   buildComposerMentionOptions,
@@ -18,13 +18,13 @@ import {
   displayName as safeDisplayName,
   shownBotThreadId,
   workingRoutineName,
-} from "@rakazo/core";
-import { cronLabels } from "@rakazo/i18n/cron";
-import { imageSkipFailedLabel } from "@rakazo/i18n/image-skip";
-import { replyPageDescription } from "@rakazo/i18n/page-review";
-import { modelRetryLabel } from "@rakazo/i18n/run-error";
-import { workingFallback } from "@rakazo/i18n/working-label";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { cronLabels } from "@g-bot/i18n/cron";
+import { imageSkipFailedLabel } from "@g-bot/i18n/image-skip";
+import { replyPageDescription } from "@g-bot/i18n/page-review";
+import { modelRetryLabel } from "@g-bot/i18n/run-error";
+import { workingFallback } from "@g-bot/i18n/working-label";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { Stack, useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import {

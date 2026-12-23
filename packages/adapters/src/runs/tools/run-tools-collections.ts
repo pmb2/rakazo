@@ -8,7 +8,7 @@ import {
   Id,
   IsoDate,
   UpdateCollectionInput,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   archiveCollectionRecord,
   createCollection,
@@ -22,7 +22,7 @@ import {
   summarizeCollection,
   updateCollection,
   updateWorkspaceCalendarEntry,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import * as z from "zod";
 import type { RunContext } from "../assembly/run-context.js";
 import type { ToolHandlers } from "./run-tool-gate.js";

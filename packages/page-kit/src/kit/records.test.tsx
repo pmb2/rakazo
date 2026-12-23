@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { PageCollectionField, PageRecord } from "@rakazo/contracts";
+import type { PageCollectionField, PageRecord } from "@g-bot/contracts";
 import type { ReactElement } from "react";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -46,8 +46,8 @@ let counter = 0;
 /** A source id of its own per test, since a page's lists live as long as its document. */
 function declare(): string {
   const id = `list${++counter}`;
-  const globals = globalThis as { __rakazoPageSources?: Record<string, unknown> };
-  globals.__rakazoPageSources = { ...globals.__rakazoPageSources, [id]: { collection: true } };
+  const globals = globalThis as { __gbotPageSources?: Record<string, unknown> };
+  globals.__gbotPageSources = { ...globals.__gbotPageSources, [id]: { collection: true } };
   return id;
 }
 function render(element: ReactElement) {
@@ -62,7 +62,7 @@ async function send(data: object) {
 }
 const answer = (request: Request | undefined, result: object | { error: string }) =>
   send({
-    type: "rakazo-page:list-answer",
+    type: "gbot-page:list-answer",
     id: request?.id,
     ...("error" in result ? { ok: false, ...result } : { ok: true, result }),
   });
@@ -100,7 +100,7 @@ beforeEach(() => {
   document.documentElement.setAttribute("data-lists", "");
   posted = [];
   vi.spyOn(window, "postMessage").mockImplementation((message: unknown) => {
-    if ((message as Request).type === "rakazo-page:list") posted.push(message as Request);
+    if ((message as Request).type === "gbot-page:list") posted.push(message as Request);
   });
 });
 afterEach(() => {
@@ -130,7 +130,7 @@ describe("useCollection", () => {
     await answer(last(), page([record("b", { name: "Globex" })]));
     expect(host.textContent).toContain("ready: Acme, Globex");
 
-    await send({ type: "rakazo-page:lists-changed" });
+    await send({ type: "gbot-page:lists-changed" });
     await answer(last(), page([record("b", { name: "Globex Inc" })]));
     expect(host.textContent).toContain("ready: Globex Inc");
   });
@@ -144,7 +144,7 @@ describe("useCollection", () => {
     }
     render(<Probe />);
     await answer(last(), page([record("a", { name: "Old" })]));
-    await send({ type: "rakazo-page:lists-changed" });
+    await send({ type: "gbot-page:lists-changed" });
     const stale = last();
     const saving = list?.update("a", { name: "New" });
     await answer(last(), { record: record("a", { name: "New" }) });
@@ -162,7 +162,7 @@ describe("useCollection", () => {
     await answer(last(), page([record("a", { name: "Old" })]));
     unmount?.();
     posted = [];
-    await send({ type: "rakazo-page:lists-changed" });
+    await send({ type: "gbot-page:lists-changed" });
     expect(posted).toHaveLength(0);
     render(<Names id={id} />);
     await answer(
@@ -198,7 +198,7 @@ describe("useCollection", () => {
     }
     render(<Shown />);
     expect(posted).toEqual([]);
-    expect(host.textContent).toContain("Open this page in Rakazo to see this list.");
+    expect(host.textContent).toContain("Open this page in GBot to see this list.");
   });
 });
 
@@ -383,7 +383,7 @@ describe("record components", () => {
     await act(async () => host.querySelector<HTMLInputElement>("tbody input")!.click());
     await answer(last(), { error: "failed" });
     expect(host.querySelector("tbody [role=alert]")).not.toBeNull();
-    await send({ type: "rakazo-page:lists-changed" });
+    await send({ type: "gbot-page:lists-changed" });
     await answer(last(), page([record("b", { name: "Second" }), first], { fields }));
     expect(host.querySelector("tbody tr:first-child [role=alert]")).toBeNull();
   });

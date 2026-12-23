@@ -165,7 +165,7 @@ it("does not mount an editable chat for an archived widget pick in the selected 
 
 it("rechecks a repeated tap on the same widget when the focused chat was archived", async () => {
   const tap = async () => {
-    const path = "rakazo://thread?spaceId=space-1&botId=planner&widget=1";
+    const path = "gbot://thread?spaceId=space-1&botId=planner&widget=1";
     state.params = Object.fromEntries(
       new URL(redirectSystemPath({ path, initial: false })).searchParams,
     );

@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
-import type { VoiceStatus } from "@rakazo/contracts";
-import { INCLUDED_VOICE } from "@rakazo/contracts";
-import { modelBillingFailure } from "@rakazo/core";
+import type { VoiceStatus } from "@g-bot/contracts";
+import { INCLUDED_VOICE } from "@g-bot/contracts";
+import { modelBillingFailure } from "@g-bot/core";
 
 /** Never send raw provider diagnostics to speech synthesis. */
 export function callFailureSpeech(error: string | null | undefined) {

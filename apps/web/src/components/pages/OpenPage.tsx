@@ -1,15 +1,15 @@
 import { useLingui } from "@lingui/react/macro";
-import type { PageAccessLevel, PageSectionAnchor, PageVisibility } from "@rakazo/contracts";
-import { pageOffersRoutine, pageReviewPath } from "@rakazo/contracts";
-import type { PageSelection } from "@rakazo/core";
-import { pageReviewContent } from "@rakazo/core";
+import type { PageAccessLevel, PageSectionAnchor, PageVisibility } from "@g-bot/contracts";
+import { pageOffersRoutine, pageReviewPath } from "@g-bot/contracts";
+import type { PageSelection } from "@g-bot/core";
+import { pageReviewContent } from "@g-bot/core";
 import {
   Button,
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pin } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";

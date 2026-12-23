@@ -1,4 +1,4 @@
-import type { ToolQuestion, ToolQuestionAnswer } from "@rakazo/contracts";
+import type { ToolQuestion, ToolQuestionAnswer } from "@g-bot/contracts";
 
 export interface AdapterContext {
   /** A running check made to use the machine may extend its provider deadline. */

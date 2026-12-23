@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { SpanAttributes, TelemetryContext, TelemetrySpan } from "@earendil-works/pi-telemetry";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { REDACTED_MARKER, redactSecrets } from "@rakazo/core";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { REDACTED_MARKER, redactSecrets } from "@g-bot/core";
 
 const current = new AsyncLocalStorage<{
   span: TelemetryContext;
@@ -44,11 +44,11 @@ export async function withPiTelemetry<T>(
   const omitContent = omitRunContent(request);
   return telemetry.startSpan(
     {
-      name: "rakazo.agent.run",
+      name: "gbot.agent.run",
       attributes: {
-        "rakazo.bot.id": request.botId,
-        "rakazo.run.id": request.runId,
-        "rakazo.routine.id": request.routineId ?? undefined,
+        "gbot.bot.id": request.botId,
+        "gbot.run.id": request.runId,
+        "gbot.routine.id": request.routineId ?? undefined,
       },
     },
     (span) => current.run({ span, omitContent, secrets: request.secrets ?? [] }, () => work(span)),

@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro";
-import type { MeetingBot, MeetingDevice } from "@rakazo/chat-ui/in-person-meeting";
-import { VOICE_LIVE_SAMPLE_RATE } from "@rakazo/contracts/voice-live";
-import type { RecordingStore } from "@rakazo/core";
-import { bytesToBase64, ClientError } from "@rakazo/core";
+import type { MeetingBot, MeetingDevice } from "@g-bot/chat-ui/in-person-meeting";
+import { VOICE_LIVE_SAMPLE_RATE } from "@g-bot/contracts/voice-live";
+import type { RecordingStore } from "@g-bot/core";
+import { bytesToBase64, ClientError } from "@g-bot/core";
 import { Directory, File, FileMode, Paths } from "expo-file-system";
 import { useSyncExternalStore } from "react";
 import { Platform } from "react-native";
@@ -118,13 +118,13 @@ export function mobileMeetingDevice(spaceId?: MeetingBot["spaceId"]): MeetingDev
       );
       if (Platform.OS === "ios") {
         const { requireNativeModule } = await import("expo-modules-core");
-        await requireNativeModule<MeetingAudio>("RakazoLiveAudio").prepareMeetingStorage();
+        await requireNativeModule<MeetingAudio>("GBotLiveAudio").prepareMeetingStorage();
       }
       return files(root);
     },
     async capture(signal, recording, interrupted) {
       const { requireOptionalNativeModule } = await import("expo-modules-core");
-      const audio = requireOptionalNativeModule<MeetingAudio>("RakazoLiveAudio");
+      const audio = requireOptionalNativeModule<MeetingAudio>("GBotLiveAudio");
       if (!audio?.startMeeting || !(await microphonePermission(signal)).granted)
         throw new Error("Microphone unavailable");
       if (signal.aborted) return;

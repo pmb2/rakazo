@@ -1,5 +1,5 @@
-import type { CollectionField } from "@rakazo/contracts";
-import { localDayOfIso } from "@rakazo/core";
+import type { CollectionField } from "@g-bot/contracts";
+import { localDayOfIso } from "@g-bot/core";
 import { isValidCalendarDay } from "../calendar/calendar-event-draft";
 
 type RecordDraft = {

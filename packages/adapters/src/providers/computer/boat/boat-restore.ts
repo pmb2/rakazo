@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { promisify } from "node:util";
 import { gzip } from "node:zlib";
-import { SandboxRateLimitError, SandboxUnresponsiveError } from "@rakazo/adapter-kit";
-import { retry } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { SandboxRateLimitError, SandboxUnresponsiveError } from "@g-bot/adapter-kit";
+import { retry } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { shellQuote } from "../../../computers/screens/computer-support.js";
 
 const compress = promisify(gzip);
@@ -119,7 +119,7 @@ def read(n, header=True):
     if header:
         verified.update(out)
     return out
-with tempfile.TemporaryDirectory(dir=home.parent, prefix='.rakazo-restore-') as tmp:
+with tempfile.TemporaryDirectory(dir=home.parent, prefix='.gbot-restore-') as tmp:
     stage = Path(tmp) / 'new'
     stage.mkdir()
     phase = 'decode'
@@ -189,7 +189,7 @@ with tempfile.TemporaryDirectory(dir=home.parent, prefix='.rakazo-restore-') as 
             # The boot claim excludes other starts and restorePending prevents
             # saving a partial install. Keep the backup outside automatic cleanup
             # so even a failed rollback cannot delete the previous workspace.
-            old = Path(tempfile.mkdtemp(dir=home.parent, prefix='.rakazo-previous-'))
+            old = Path(tempfile.mkdtemp(dir=home.parent, prefix='.gbot-previous-'))
             try:
                 home.replace(old)
             except BaseException:

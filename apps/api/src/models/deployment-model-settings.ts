@@ -1,4 +1,4 @@
-import type { SecretCleanup } from "@rakazo/adapters";
+import type { SecretCleanup } from "@g-bot/adapters";
 import {
   adminDeploymentModel,
   assertModelProviderAllowed,
@@ -13,16 +13,16 @@ import {
   savedSecretIn,
   verifyCatalogProviderApiKey,
   verifyOpenAiCompatibleApiKey,
-} from "@rakazo/adapters";
-import type { Actor, DeploymentModelSettings, DeploymentModelUpdate } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, DeploymentModelSettings, DeploymentModelUpdate } from "@g-bot/contracts";
 import {
   assertHeaderSafeApiKey,
   canonicalPiProviderId,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { Prisma, recordSecurityEvent, runAsSystem, withTransactionRetry } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { Prisma, recordSecurityEvent, runAsSystem, withTransactionRetry } from "@g-bot/db";
 import { requireAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 import { modelConnectionRefusal } from "./model-credentials.js";

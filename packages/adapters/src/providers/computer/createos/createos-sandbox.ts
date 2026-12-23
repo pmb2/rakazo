@@ -15,15 +15,15 @@ import type {
   ScreenRequest,
   ScreenSession,
   UnreferencedMachine,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError, SandboxUnavailableError } from "@rakazo/adapter-kit";
-import { ResponseTooLargeError } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { SandboxFileTooLargeError, SandboxUnavailableError } from "@g-bot/adapter-kit";
+import { ResponseTooLargeError } from "@g-bot/core";
 import {
   browserProfilePathForScreen,
   DEFAULT_DESKTOP_ENV,
   quiesceBrowserProfilesCommand,
-} from "@rakazo/core/node/desktop-runtime";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+} from "@g-bot/core/node/desktop-runtime";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
 import { computerIdleSleepEnabled, sandboxIdleMs } from "../../../computers/computer-idle.js";
 import {
   deleteUnreferencedMachine,
@@ -823,7 +823,7 @@ function isTimeoutAbort(error: unknown): boolean {
 }
 
 function shouldSkipCreateOSWorkspaceFile(relative: string, isDirectory = false): boolean {
-  if (relative === ".rakazo" || relative.startsWith(".rakazo/")) return true;
+  if (relative === ".gbot" || relative.startsWith(".gbot/")) return true;
   return shouldSkipPortableWorkspaceFile(relative, isDirectory);
 }
 

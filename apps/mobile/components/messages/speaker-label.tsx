@@ -1,6 +1,6 @@
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { accountDisplay, botNameColor, personColors } from "@rakazo/core";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+import type { BotAvatarSet } from "@g-bot/contracts";
+import { accountDisplay, botNameColor, personColors } from "@g-bot/core";
+import { fontWeight, typeScale } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import type { MobileMessage } from "../../lib/api/mobile-types";

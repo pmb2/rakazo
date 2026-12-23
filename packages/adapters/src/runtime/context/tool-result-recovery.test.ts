@@ -56,7 +56,7 @@ it("bounds replayed JSON while leaving live results and stored history intact", 
       content: [{ type: "text", text: value }],
       timestamp: 0,
       isError: false,
-      rakazoHistory: history,
+      gbotHistory: history,
     }) as Context["messages"][number];
   const old = result("old", source, true);
   const recent = result("recent", "Short result", true);

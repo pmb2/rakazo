@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { PageDetail } from "@rakazo/contracts";
+import type { PageDetail } from "@g-bot/contracts";
 import { requireOptionalNativeModule } from "expo-modules-core";
 import { Alert, Platform } from "react-native";
 import { currentApiBase, selectedSpaceId } from "../api/api";
@@ -9,7 +9,7 @@ import type { WidgetStore } from "./widget-installation";
 import { replaceWidget } from "./widget-installation";
 
 const native =
-  Platform.OS === "ios" ? requireOptionalNativeModule<WidgetStore>("RakazoNotifications") : null;
+  Platform.OS === "ios" ? requireOptionalNativeModule<WidgetStore>("GBotNotifications") : null;
 
 export function clearPageWidgets() {
   native?.clearPageWidgets?.();
@@ -36,7 +36,7 @@ export function usePageWidgetAction(page: PageDetail) {
   const instructions = () =>
     Alert.alert(
       t`Add a widget`,
-      t`On your Home Screen, touch and hold, then choose Edit → Add Widget → Rakazo → Page. Edit the widget to select this page.`,
+      t`On your Home Screen, touch and hold, then choose Edit → Add Widget → GBot → Page. Edit the widget to select this page.`,
     );
   const save = useSave({
     target: page.viewerSpaceId ? { scope: "space", spaceId: page.viewerSpaceId } : undefined,

@@ -1,19 +1,19 @@
-import type { AdapterContext, JobPublisher } from "@rakazo/adapter-kit";
+import type { AdapterContext, JobPublisher } from "@g-bot/adapter-kit";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   CreateRoutineInput,
   FLEET_WRITE_TOOL_NAMES,
   ThinkingLevelSchema,
   TimeZoneSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ClientError,
   messagingProviderNamed,
   ONCE_ROUTINE_CRON,
   offsetDateTime,
   redactSecrets,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   assertCanChangeLockedBot,
   commitBotUpdate,
@@ -22,8 +22,8 @@ import {
   ModelLockedError,
   readSpacePolicy,
   storedMessageBlocks,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { FleetCardSummary } from "../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../approvals/approval-ask.js";
 import {

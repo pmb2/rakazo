@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DesktopSandboxProvider } from "../../providers/computer/desktop/desktop-sandbox.js";
 import type { HostComputerFrame } from "../host/host-computer-protocol.js";
@@ -15,7 +15,7 @@ const observation = { app: "TextEdit", tree: "- [0] AXWindow" };
 describe("host screen requests", () => {
   let root: string;
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), "rakazo-screen-test-"));
+    root = await mkdtemp(path.join(tmpdir(), "gbot-screen-test-"));
   });
   afterEach(async () => {
     await rm(root, { recursive: true, force: true });
@@ -120,7 +120,7 @@ describe("host screen requests", () => {
 describe("host computer refusals", () => {
   let root: string;
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), "rakazo-host-refusal-test-"));
+    root = await mkdtemp(path.join(tmpdir(), "gbot-host-refusal-test-"));
   });
   afterEach(async () => {
     vi.restoreAllMocks();

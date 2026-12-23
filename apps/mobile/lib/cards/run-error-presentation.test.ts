@@ -1,6 +1,6 @@
-import type { BillingStatus } from "@rakazo/contracts";
-import { computerHoursOut } from "@rakazo/contracts";
-import { MODEL_SIGN_IN_EXPIRED_ERROR, normalizeRunError } from "@rakazo/core";
+import type { BillingStatus } from "@g-bot/contracts";
+import { computerHoursOut } from "@g-bot/contracts";
+import { MODEL_SIGN_IN_EXPIRED_ERROR, normalizeRunError } from "@g-bot/core";
 import { describe, expect, it } from "vitest";
 import {
   computerHoursOutCopy,

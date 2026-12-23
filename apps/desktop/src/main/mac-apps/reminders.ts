@@ -1,4 +1,4 @@
-import { CalendarOperation, CalendarResults, isReminderOperation } from "@rakazo/contracts";
+import { CalendarOperation, CalendarResults, isReminderOperation } from "@g-bot/contracts";
 import { desktopLocale, t } from "../i18n.js";
 import type { MacAppHandler } from "./mac-apps.js";
 import {

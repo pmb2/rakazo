@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ModelCredential, ModelSettings } from "@rakazo/contracts";
-import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@rakazo/contracts";
-import type { ModelSettingsFields as Fields } from "@rakazo/core";
+import type { ModelCredential, ModelSettings } from "@g-bot/contracts";
+import { MAX_MODEL_CONTEXT_WINDOW, MAX_MODEL_MAX_TOKENS } from "@g-bot/contracts";
+import type { ModelSettingsFields as Fields } from "@g-bot/core";
 import {
   credentialModelSettings,
   modelCapabilitiesConfigurable,
@@ -11,10 +11,10 @@ import {
   modelSettingsFields,
   modelSettingsRequest,
   modelSettingsThinkingLevels,
-} from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
-import { Button, FormActions, ModelSettingsFields, toast } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
+import { thinkingLevelLabel } from "@g-bot/i18n/thinking-level";
+import { Button, FormActions, ModelSettingsFields, toast } from "@g-bot/ui-web";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Notice } from "../../components/Notice";

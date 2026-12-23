@@ -1,9 +1,9 @@
 import { lookup } from "node:dns/promises";
 import { once } from "node:events";
 import { connect } from "node:net";
-import { BrowserEgressHost } from "@rakazo/contracts";
-import { isDocumentationAddress } from "@rakazo/contracts/network-host";
-import { ClientError, deadlineSignal, withAbort } from "@rakazo/core";
+import { BrowserEgressHost } from "@g-bot/contracts";
+import { isDocumentationAddress } from "@g-bot/contracts/network-host";
+import { ClientError, deadlineSignal, withAbort } from "@g-bot/core";
 import { allowsPublicAddresses } from "../../network/public-addresses.js";
 
 const DNS_DEADLINE_MS = 3_000;

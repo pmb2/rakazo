@@ -142,7 +142,7 @@ final class WatchCall: WatchCallLinkHost {
     var request = URLRequest(url: components.url ?? URL(filePath: "/"), timeoutInterval: 15)
     request.networkServiceType = .avStreaming
     for (name, value) in opened?.headers ?? [:] { request.setValue(value, forHTTPHeaderField: name) }
-    request.setValue("rakazo://", forHTTPHeaderField: "origin")
+    request.setValue("gbot://", forHTTPHeaderField: "origin")
     request.setValue("Bearer \(opened?.credential ?? "")", forHTTPHeaderField: "authorization")
     return WatchCallURLSocket(request)
   }

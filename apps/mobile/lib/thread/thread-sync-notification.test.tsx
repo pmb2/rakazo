@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { ThreadScrollState } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
+import type { ThreadScrollState } from "@g-bot/core";
+import { deferred } from "@g-bot/core/test-async";
 import { act, createElement, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

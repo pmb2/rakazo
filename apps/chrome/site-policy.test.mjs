@@ -103,8 +103,8 @@ test("only literal loopback hosts may use cleartext HTTP", () => {
   assert.equal(isLoopbackHost("10.example.com"), false);
   assert.equal(isLoopbackHost("192.168.attacker.com"), false);
   assert.equal(isLoopbackHost("10.256.0.1"), false);
-  assert.equal(isLoopbackHost("rakazo.local"), false);
-  assert.equal(isLoopbackHost("rakazo.internal"), false);
+  assert.equal(isLoopbackHost("gbot.local"), false);
+  assert.equal(isLoopbackHost("gbot.internal"), false);
 });
 
 test("decodes rks1 connection codes and rejects cleartext public HTTP or malformed inputs", () => {
@@ -131,13 +131,13 @@ test("decodes rks1 connection codes and rejects cleartext public HTTP or malform
   assert.equal(decodeConnectionCode(`rks1_${spoofedHttp}`), null);
   const publicHttps = Buffer.from(
     JSON.stringify({
-      apiUrl: "https://rakazo.example.com/",
+      apiUrl: "https://gbot.example.com/",
       token: "rks_test_token_1234567890",
     }),
     "utf8",
   ).toString("base64url");
   assert.deepEqual(decodeConnectionCode(`rks1_${publicHttps}`), {
-    apiUrl: "https://rakazo.example.com",
+    apiUrl: "https://gbot.example.com",
     token: "rks_test_token_1234567890",
     spaceName: "",
   });

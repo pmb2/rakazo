@@ -9,7 +9,7 @@ import {
   listCollections,
   saveCollectionRecord,
   updateCollection,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { requireSpaceMembership } from "../content/space-membership.js";
 import type { RouterContext } from "./context.js";
 

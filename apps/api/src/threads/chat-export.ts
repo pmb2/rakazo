@@ -1,5 +1,5 @@
-import type { ThreadMessage } from "@rakazo/contracts";
-import { AGENT_IMPORT_ASK_ACTION_ID, MessageBlock } from "@rakazo/contracts";
+import type { ThreadMessage } from "@g-bot/contracts";
+import { AGENT_IMPORT_ASK_ACTION_ID, MessageBlock } from "@g-bot/contracts";
 import {
   askOptionLetter,
   ClientError,
@@ -11,9 +11,9 @@ import {
   MAX_RPC_RESPONSE_BYTES,
   productTextLines,
   resolveAskChoice,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { historyMessageText } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { historyMessageText } from "@g-bot/db";
 import { FOCUS_DISMISSED_ANSWER_ID } from "../account/onboarding.js";
 import { exportBudget } from "../http/export-budget.js";
 import { exportMessagePages } from "./thread-message-pages.js";

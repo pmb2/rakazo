@@ -1,6 +1,6 @@
-import { isRecord } from "@rakazo/core";
-import { registrableDomain } from "@rakazo/core/egress";
-import { bestEffort } from "@rakazo/logging";
+import { isRecord } from "@g-bot/core";
+import { registrableDomain } from "@g-bot/core/egress";
+import { bestEffort } from "@g-bot/logging";
 import type { ResolveHostname } from "../network/network-address.js";
 import { fetchSafeHttpRequest, fetchSafeWebText } from "../web/web-ssrf.js";
 
@@ -99,7 +99,7 @@ async function readServer(
         params: {
           protocolVersion: "2025-06-18",
           capabilities: {},
-          clientInfo: { name: "Rakazo", version: "1" },
+          clientInfo: { name: "GBot", version: "1" },
         },
       }),
     },

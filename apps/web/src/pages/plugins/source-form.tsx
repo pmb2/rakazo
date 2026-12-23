@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { IntegrationCatalogSurface, McpSourcePreset } from "@rakazo/contracts";
-import { presetAuth } from "@rakazo/core";
+import type { IntegrationCatalogSurface, McpSourcePreset } from "@g-bot/contracts";
+import { presetAuth } from "@g-bot/core";
 import {
   Button,
   Field,
@@ -9,7 +9,7 @@ import {
   Input,
   OptionSelect,
   SectionHeading,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { PluginLogo } from "../../components/integrations/plugin-marketplace";
@@ -212,7 +212,7 @@ export function SourceFormView({
             ) : null}
             {unreviewed ? (
               <FieldDescription>
-                <Trans>Not reviewed by Rakazo. Only add it if you trust this address.</Trans>
+                <Trans>Not reviewed by GBot. Only add it if you trust this address.</Trans>
               </FieldDescription>
             ) : null}
           </Field>

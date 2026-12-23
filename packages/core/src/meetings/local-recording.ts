@@ -1,6 +1,6 @@
-import type { Bot } from "@rakazo/contracts";
-import { AI_CONSENT_REQUIRED } from "@rakazo/contracts";
-import { VOICE_LIVE_SAMPLE_RATE } from "@rakazo/contracts/voice-live";
+import type { Bot } from "@g-bot/contracts";
+import { AI_CONSENT_REQUIRED } from "@g-bot/contracts";
+import { VOICE_LIVE_SAMPLE_RATE } from "@g-bot/contracts/voice-live";
 import { AiConsentBlocked } from "../account/ai-consent.js";
 import { wavHeader } from "../calls/pcm-wav.js";
 import { VOICE_RESPONSE_TIMEOUT_MS } from "../calls/voice-response.js";

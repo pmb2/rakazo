@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
-import { fetchGitHubRepo } from "@rakazo/adapters";
-import type { PluginSubmissionReview } from "@rakazo/contracts";
-import { PluginSubmissionReviewSchema } from "@rakazo/contracts";
+import { fetchGitHubRepo } from "@g-bot/adapters";
+import type { PluginSubmissionReview } from "@g-bot/contracts";
+import { PluginSubmissionReviewSchema } from "@g-bot/contracts";
 import { configuredEmailProvider } from "../../email/email.js";
 import {
   refreshApprovedPluginActions,

@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { AuditEventFilter } from "@rakazo/contracts";
-import { AUDIT_OUTCOMES } from "@rakazo/contracts";
-import type { AuditFilterDraft } from "@rakazo/core";
-import { auditFilter } from "@rakazo/core";
-import { Button, Field, FieldLabel, Input, OptionSelect } from "@rakazo/ui-web";
+import type { AuditEventFilter } from "@g-bot/contracts";
+import { AUDIT_OUTCOMES } from "@g-bot/contracts";
+import type { AuditFilterDraft } from "@g-bot/core";
+import { auditFilter } from "@g-bot/core";
+import { Button, Field, FieldLabel, Input, OptionSelect } from "@g-bot/ui-web";
 import { useState } from "react";
 
 export function AuditFilters({ onApply }: { onApply: (filter: AuditEventFilter) => void }) {

@@ -153,8 +153,8 @@ export const BillingClientSchema = z.enum(["mobile", "exact", "desktop"]).option
 export type BillingClient = z.infer<typeof BillingClientSchema>;
 
 /** The deep links the API uses to return checkout to each native app. */
-export const MOBILE_BILLING_CALLBACK_URL = "rakazo://billing";
-export const EXACT_BILLING_CALLBACK_URL = "rakazo-exact://billing-checkout";
+export const MOBILE_BILLING_CALLBACK_URL = "gbot://billing";
+export const EXACT_BILLING_CALLBACK_URL = "gbot-exact://billing-checkout";
 
 export const BILLING_CANCELLATION_REASONS = [
   "too_expensive",
@@ -168,7 +168,7 @@ export const BILLING_CANCELLATION_REASONS = [
 ] as const;
 export type BillingCancellationReason = (typeof BILLING_CANCELLATION_REASONS)[number];
 
-export const SELF_HOST_URL = "https://rakazo.com/docs/self-host";
+export const SELF_HOST_URL = "https://gbot.backus.agency/docs/self-host";
 
 export const BillingStatusSchema = z.object({
   funding: z.enum(["byok", "credits"]).nullable().optional(),

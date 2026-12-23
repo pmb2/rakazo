@@ -1,8 +1,8 @@
 import {
   OrganizationModelConnectInputSchema,
   organizationModelProviders,
-} from "@rakazo/contracts/model-connections";
-import { sanitizeModelConnectionError } from "@rakazo/core/model-connection-error";
+} from "@g-bot/contracts/model-connections";
+import { sanitizeModelConnectionError } from "@g-bot/core/model-connection-error";
 import type { Sources } from "../../app.contract.d.ts";
 import { ApiError, Refusal, reply, rpc } from "../api/client.ts";
 import { connectableProviders } from "../models/providers.ts";

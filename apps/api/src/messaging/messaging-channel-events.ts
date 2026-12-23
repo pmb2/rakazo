@@ -1,16 +1,16 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import type { OutboundLane } from "@rakazo/adapters";
-import { isLinkedChat, linkedChatThread, wakeRun } from "@rakazo/adapters";
-import type { MessageBlock } from "@rakazo/contracts";
-import { displayName, sanitizeMessagingLabel } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { MessagingInboundMessage } from "@g-bot/adapter-kit";
+import type { OutboundLane } from "@g-bot/adapters";
+import { isLinkedChat, linkedChatThread, wakeRun } from "@g-bot/adapters";
+import type { MessageBlock } from "@g-bot/contracts";
+import { displayName, sanitizeMessagingLabel } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   accountDeactivated,
   createThreadMessage,
   isSharedBotIdentity,
   SendClaimLostError,
   spacePaused,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { allowsDirectSignup, droppedWhileDeleting } from "./intake/direct-intake.js";
 import type { IdentityRow, MessagingInboundDeps } from "./messaging-inbound.js";
 import { wakeMessageRoutines } from "./messaging-routine-wakes.js";
@@ -198,8 +198,8 @@ export async function handleChannelEvent(
           kind: "intro",
           threadId: channel.threadId,
           body: allowsDirectSignup(deps, event)
-            ? "Hi. This line hosts Rakazo personal agents. Some people in this group haven't messaged it yet; send any message to this line first if you want your own agent here."
-            : "To bring your agent into this group, open Settings → Messaging in Rakazo and follow the steps to link your account.",
+            ? "Hi. This line hosts GBot personal agents. Some people in this group haven't messaged it yet; send any message to this line first if you want your own agent here."
+            : "To bring your agent into this group, open Settings → Messaging in GBot and follow the steps to link your account.",
         },
       ]);
       await tx.messagingChannel.update({
@@ -305,7 +305,7 @@ async function queueInvite(
     idempotencyKey,
     kind: "dm",
     identityId: identity.id,
-    body: `"${name}" was linked to your Rakazo agent. Reply YES to let your agent join the conversation there, or NO to stay out.`,
+    body: `"${name}" was linked to your GBot agent. Reply YES to let your agent join the conversation there, or NO to stay out.`,
   });
   return true;
 }

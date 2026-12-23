@@ -4,16 +4,16 @@ import type {
   BillingSubscriptionStatus,
   StoreBillingProvider,
   StorePurchase,
-} from "@rakazo/adapter-kit";
-import { BILLING_REQUEST_TIMEOUT_MS } from "@rakazo/adapter-kit";
-import type { ByokInterval } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import { BILLING_REQUEST_TIMEOUT_MS } from "@g-bot/adapter-kit";
+import type { ByokInterval } from "@g-bot/contracts";
 import {
   APP_STORE_OWN_KEY,
   APP_STORE_SUBSCRIPTIONS_URL,
   APP_STORE_TOKEN_PREFIX,
   byokTierPriceCents,
-} from "@rakazo/contracts";
-import { readBoundedJsonResponse } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { readBoundedJsonResponse } from "@g-bot/core";
 import { z } from "zod";
 
 const PRODUCTION_API = "https://api.storekit.apple.com";

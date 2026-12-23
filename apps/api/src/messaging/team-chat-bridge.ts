@@ -2,9 +2,9 @@ import type {
   JobPublisher,
   MessagingInboundAttachment,
   TeamChatInboundMessage,
-} from "@rakazo/adapter-kit";
-import { teamChatEngageJob } from "@rakazo/adapter-kit";
-import type { TeamChat, TranscriptFiles } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import { teamChatEngageJob } from "@g-bot/adapter-kit";
+import type { TeamChat, TranscriptFiles } from "@g-bot/adapters";
 import {
   mentionEditFileKey,
   TEAM_CHAT_ENGAGE_BACKUP_MS,
@@ -13,12 +13,12 @@ import {
   teamChatMirrorLeaseKey,
   updateUnderLease,
   voiceTranscriptsFor,
-} from "@rakazo/adapters";
-import { ATTACHMENT_MAX_COUNT, isAttachmentAudioMimeType } from "@rakazo/contracts";
-import { deadlineSignal, withAbort } from "@rakazo/core";
-import type { HeldLease, Prisma, PrismaClient } from "@rakazo/db";
-import { isUniqueViolation, LeaseHeldError, spacePaused, withLease } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import { ATTACHMENT_MAX_COUNT, isAttachmentAudioMimeType } from "@g-bot/contracts";
+import { deadlineSignal, withAbort } from "@g-bot/core";
+import type { HeldLease, Prisma, PrismaClient } from "@g-bot/db";
+import { isUniqueViolation, LeaseHeldError, spacePaused, withLease } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { InboundAttachmentStore, InboundVoiceTranscriber } from "./inbound-attachments.js";
 import {
   storeInboundAttachments,
@@ -87,7 +87,7 @@ export type TeamChatInboundTarget = {
 
 /**
  * One workspace's team chat for one bot, as seen by the API process its webhooks reach. Each
- * message is recorded with the job that backs it up, mirrored into the bot's Rakazo thread, and
+ * message is recorded with the job that backs it up, mirrored into the bot's GBot thread, and
  * answered at once: a direct message or mention starts its agent run here, an ambient one waits
  * for its conversation's scheduled decision, and a deferred one goes to routine routing first.
  */
@@ -601,7 +601,7 @@ export class TeamChatBridge {
       conversation.spaceId !== target.spaceId ||
       !conversation.thread
     ) {
-      throw new Error("Team chat conversation belongs to a different Rakazo target");
+      throw new Error("Team chat conversation belongs to a different GBot target");
     }
     return { ...conversation, thread: conversation.thread };
   }

@@ -6,9 +6,9 @@ import type {
   LabFeature,
   Me,
   RpcInput,
-} from "@rakazo/contracts";
-import { canonicalTimeZone, sameTimeZone } from "@rakazo/core/device-timezone";
-import { APP_LOCALE_LABELS } from "@rakazo/core/ui-locale";
+} from "@g-bot/contracts";
+import { canonicalTimeZone, sameTimeZone } from "@g-bot/core/device-timezone";
+import { APP_LOCALE_LABELS } from "@g-bot/core/ui-locale";
 import type { Result, Sources, Store } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rethrowBake, rpc } from "../api/client.ts";
 import { profileOf } from "../auth/session.ts";
@@ -77,7 +77,7 @@ const AI_SUMMARY: Record<AiDataUse, string> = {
 const OPTIONAL_SUMMARY =
   "Messages, files, bot instructions, memories and connected-app content are sent when a helper or backup model uses it. Not now: bots in this Space won't use it.";
 
-const RAKAZO_PRIVACY = "https://rakazo.com/privacy/";
+const GBOT_PRIVACY = "https://gbot.backus.agency/privacy/";
 
 /** A web address to open, or null: a link opens only an http or https page. */
 function webAddress(url: string | undefined): string | null {
@@ -208,7 +208,7 @@ export const generalSources: Pick<
         const url = webAddress(recipient.privacyUrl);
         if (url) links.set(`${recipient.name}\n${url}`, { name: recipient.name, url });
       }
-      links.set("Rakazo", { name: "Rakazo", url: webAddress(status.privacyUrl) ?? RAKAZO_PRIVACY });
+      links.set("GBot", { name: "GBot", url: webAddress(status.privacyUrl) ?? GBOT_PRIVACY });
       return {
         loaded: true,
         scope: status.scope,

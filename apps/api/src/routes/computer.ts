@@ -5,8 +5,8 @@ import type {
   AgentHomeStore,
   ComputerRef,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { computerControlExpireJobKey, SandboxFileTooLargeError } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { computerControlExpireJobKey, SandboxFileTooLargeError } from "@g-bot/adapter-kit";
 import {
   applyTeachingDesktopInput,
   ComputerBusyError,
@@ -37,15 +37,15 @@ import {
   unwrapObjectAgentHomeStore,
   WorkspacePathError,
   wakeableComputerRef,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
 import {
   attachmentMaxBytes,
   attachmentSizeLabel,
   ComputerCommandSchema,
   foldComputerCommands,
-} from "@rakazo/contracts";
-import { COMPUTER_SCREEN_PATH } from "@rakazo/contracts/content-security-policy";
+} from "@g-bot/contracts";
+import { COMPUTER_SCREEN_PATH } from "@g-bot/contracts/content-security-policy";
 import {
   ClientError,
   controlAfterPause,
@@ -53,9 +53,9 @@ import {
   scrollDirection,
   stoppedComputer,
   withAbort,
-} from "@rakazo/core";
-import { addScreenProxyCapability } from "@rakazo/core/node/screen-capability";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import { addScreenProxyCapability } from "@g-bot/core/node/screen-capability";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   expireComputerExecutionLeases,
   IsolationError,
@@ -65,8 +65,8 @@ import {
   parseComputerMode,
   recordComputerRunEnd,
   visibleBotWhere,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import {
   acquireBootLease,
   answerComputerRequest,

@@ -1,9 +1,9 @@
 import { i18n } from "@lingui/core";
 import { plural, t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot, BotSection, Group, Me, Space, ThreadSnapshot } from "@rakazo/contracts";
-import { formatShortHistoryDate, inboxFilterPicker } from "@rakazo/core";
-import type { RosterDropAction, RosterDropTarget } from "@rakazo/core/bot-sections";
+import type { Bot, BotSection, Group, Me, Space, ThreadSnapshot } from "@g-bot/contracts";
+import { formatShortHistoryDate, inboxFilterPicker } from "@g-bot/core";
+import type { RosterDropAction, RosterDropTarget } from "@g-bot/core/bot-sections";
 import {
   BotAvatar,
   Button,
@@ -19,7 +19,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ChevronDown, CircleAlert, Globe, Pencil, Settings, Trash2 } from "lucide-react";
 import { IconTooltip } from "../../../components/IconTooltip";
 import { useChatPreload } from "../../../lib/chat/preload-chats";

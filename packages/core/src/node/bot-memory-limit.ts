@@ -3,7 +3,7 @@ import { byteLength } from "../primitives/utf8.js";
 /** Honor existing deployments' explicit byte limits. Otherwise count Unicode
  * code points so an entry's allowance doesn't depend on its UTF-8 encoding. */
 export function botMemoryBudget(maxBytes?: number) {
-  const kb = Number(process.env.RAKAZO_BOT_MEMORY_MAX_KB);
+  const kb = Number(process.env.GBOT_BOT_MEMORY_MAX_KB);
   const bytes = maxBytes ?? (Number.isSafeInteger(kb) && kb >= 1 ? kb * 1024 : undefined);
   if (bytes !== undefined) {
     return { limit: bytes, inline: bytes, unit: "byte", measure: byteLength } as const;

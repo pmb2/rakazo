@@ -1,9 +1,9 @@
-import type { RunActivityRow } from "@rakazo/contracts";
-import { ACTIVITY_STATUSES, filterActivityRuns } from "@rakazo/core/activity-filters";
-import { activitySections } from "@rakazo/core/activity-sections";
-import { chatSnoozed } from "@rakazo/core/chat-snooze";
-import { activityPreviewText } from "@rakazo/i18n/activity-preview";
-import { runStatusMessages } from "@rakazo/i18n/run-status";
+import type { RunActivityRow } from "@g-bot/contracts";
+import { ACTIVITY_STATUSES, filterActivityRuns } from "@g-bot/core/activity-filters";
+import { activitySections } from "@g-bot/core/activity-sections";
+import { chatSnoozed } from "@g-bot/core/chat-snooze";
+import { activityPreviewText } from "@g-bot/i18n/activity-preview";
+import { runStatusMessages } from "@g-bot/i18n/run-status";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { rpc } from "../api/client.ts";
 

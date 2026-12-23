@@ -1,7 +1,7 @@
 import { MenuView } from "@expo/ui/community/menu";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { BillingStatus, HeldCreditAmount } from "@rakazo/contracts";
+import type { BillingStatus, HeldCreditAmount } from "@g-bot/contracts";
 import {
   ByokIntervalSchema,
   byokTierChangeOffered,
@@ -13,21 +13,21 @@ import {
   isCancelledTrial,
   ModelCreditAmountSchema,
   offeredCreditAmounts,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   formatComputerHoursLeft,
   ownKeySubscriptionCents,
   subscribedTier,
   tierPriceCents,
-} from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+} from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
 import {
   formatBillingAmount,
   formatBillingDate,
   formatMonthlyPrice,
   planUsageLabel,
-} from "@rakazo/i18n/billing";
-import { computerUsageDetails, tierComputerDescription } from "@rakazo/i18n/computer-usage";
+} from "@g-bot/i18n/billing";
+import { computerUsageDetails, tierComputerDescription } from "@g-bot/i18n/computer-usage";
 import { useIsFocused, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Alert, ScrollView, Share, StyleSheet } from "react-native";
@@ -217,7 +217,7 @@ export default function BillingScreen() {
                 : plan === "credits"
                   ? status.planUsage
                     ? t`AI included`
-                    : t`Rakazo credits`
+                    : t`GBot credits`
                   : t`None`
           }
         />
@@ -494,7 +494,7 @@ export default function BillingScreen() {
           ) : null}
           {status.canManage && status.funding === "byok" && (status.balanceUsd ?? 0) > 0 ? (
             <SettingsRow
-              title={t`Use Rakazo credits`}
+              title={t`Use GBot credits`}
               disabled={pending || !status.creditPurchasesEnabled}
               onPress={() =>
                 action(async (send) => {

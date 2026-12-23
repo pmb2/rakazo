@@ -1,7 +1,7 @@
-import type { RealtimeFanout } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import type { LiveScreenTarget, ScreenApproval } from "@rakazo/contracts/voice-live";
-import type { ActionApprovalRule } from "@rakazo/core";
+import type { RealtimeFanout } from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
+import type { LiveScreenTarget, ScreenApproval } from "@g-bot/contracts/voice-live";
+import type { ActionApprovalRule } from "@g-bot/core";
 import {
   ClientError,
   deadlineSignal,
@@ -9,16 +9,16 @@ import {
   requestDeadline,
   resolveActionApprovalForTools,
   withAbort,
-} from "@rakazo/core";
-import { looksLikeCredential } from "@rakazo/core/credentials";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import { looksLikeCredential } from "@g-bot/core/credentials";
+import type { PrismaClient } from "@g-bot/db";
 import {
   accountPreferencesChangesScope,
   listApprovalRules,
   runAsTenant,
   spaceChangesTopic,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import type { HostComputerRequest } from "../computers/host/host-computer-protocol.js";
 import {

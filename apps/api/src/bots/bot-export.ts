@@ -1,25 +1,25 @@
-import type { AgentHomeStore } from "@rakazo/adapter-kit";
-import { resolveBotWorkspacePath } from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { Actor, ExportManifest } from "@rakazo/contracts";
+import type { AgentHomeStore } from "@g-bot/adapter-kit";
+import { resolveBotWorkspacePath } from "@g-bot/adapters";
+import type { Auth } from "@g-bot/auth";
+import type { Actor, ExportManifest } from "@g-bot/contracts";
 import {
   AGENT_IMPORT_MAX_FILES,
   GROK_BOT_EXPORT_MAX_LENGTH,
   Id,
-  RAKAZO_EXPORT_MAX_BYTES,
-  RakazoBotImportSchema,
+  GBOT_EXPORT_MAX_BYTES,
+  GBotBotImportSchema,
   resolveBotAvatarSet,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   AGENT_IMPORT_ARCHIVE_LIMITS,
   ClientError,
   GrokBotExportError,
-  RAKAZO_BOTS_EXPORT_MAX,
-  rakazoBotExportPaths,
-  readRakazoBotExport,
-} from "@rakazo/core";
-import { restoredAvatarColor } from "@rakazo/core/illustrated-avatar";
-import type { PrismaClient } from "@rakazo/db";
+  GBOT_BOTS_EXPORT_MAX,
+  gbotBotExportPaths,
+  readGBotBotExport,
+} from "@g-bot/core";
+import { restoredAvatarColor } from "@g-bot/core/illustrated-avatar";
+import type { PrismaClient } from "@g-bot/db";
 import {
   accountDeactivated,
   createRepos,
@@ -31,7 +31,7 @@ import {
   routineActorVisibleWhere,
   runAsTenant,
   runGeneratorAsTenant,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { Hono } from "hono";
 import * as z from "zod";
 import { zipStream } from "../account/account-export.js";
@@ -69,7 +69,7 @@ export async function exportBotManifest(
   deps: ExportDeps,
   actor: Actor,
   bot: ExportedBot,
-  { signal, maxBytes = RAKAZO_EXPORT_MAX_BYTES }: { signal?: AbortSignal; maxBytes?: number } = {},
+  { signal, maxBytes = GBOT_EXPORT_MAX_BYTES }: { signal?: AbortSignal; maxBytes?: number } = {},
 ): Promise<ExportManifest> {
   return (await buildBotExport(deps, actor, bot, signal, maxBytes)).manifest;
 }
@@ -139,7 +139,7 @@ async function buildBotExport(
     routines,
   };
   // The import sends only these fields. Files and history can only add leftOut markers.
-  const projection = RakazoBotImportSchema.safeParse({ ...setup, leftOut: [] });
+  const projection = GBotBotImportSchema.safeParse({ ...setup, leftOut: [] });
   if (!projection.success || JSON.stringify(projection.data).length > GROK_BOT_EXPORT_MAX_LENGTH) {
     throw new BotExportTooLargeError();
   }
@@ -228,7 +228,7 @@ function exportFile(path: string, content: Uint8Array): ExportManifest["files"][
 const encoder = new TextEncoder();
 const BOT_ID_MAX_LENGTH = 64;
 const ExportBotsInput = z.object({
-  botIds: z.array(Id.max(BOT_ID_MAX_LENGTH)).min(1).max(RAKAZO_BOTS_EXPORT_MAX),
+  botIds: z.array(Id.max(BOT_ID_MAX_LENGTH)).min(1).max(GBOT_BOTS_EXPORT_MAX),
 });
 const ExportGrant = ExportBotsInput.extend({ userId: Id, spaceId: Id });
 /** A zip's own headers and directory, per entry, besides its name. */
@@ -240,9 +240,9 @@ function exportJson(manifest: ExportManifest): Uint8Array {
 
 /** Whether Import an agent takes this export as a bot rather than refusing it as too large. */
 function importable(json: Uint8Array): boolean {
-  if (json.length > RAKAZO_EXPORT_MAX_BYTES) return false;
+  if (json.length > GBOT_EXPORT_MAX_BYTES) return false;
   try {
-    const sent = JSON.stringify(readRakazoBotExport(new TextDecoder().decode(json)));
+    const sent = JSON.stringify(readGBotBotExport(new TextDecoder().decode(json)));
     return sent.length <= GROK_BOT_EXPORT_MAX_LENGTH;
   } catch (error) {
     if (error instanceof GrokBotExportError) return false;
@@ -281,7 +281,7 @@ async function* botExports(
   bots: readonly ExportedBot[],
   signal: AbortSignal,
 ): AsyncGenerator<{ bot: ExportedBot; path: string; data: Uint8Array | BotExportTooLargeError }> {
-  const paths = rakazoBotExportPaths(bots.map((bot) => bot.name));
+  const paths = gbotBotExportPaths(bots.map((bot) => bot.name));
   let room = AGENT_IMPORT_ARCHIVE_LIMITS.archiveBytes;
   for (const [index, bot] of bots.entries()) {
     const path = paths[index]!;
@@ -293,7 +293,7 @@ async function* botExports(
         actor,
         bot,
         signal,
-        Math.min(RAKAZO_EXPORT_MAX_BYTES, room - overhead),
+        Math.min(GBOT_EXPORT_MAX_BYTES, room - overhead),
       ));
     } catch (error) {
       signal.throwIfAborted();
@@ -334,7 +334,7 @@ export function mountBotsExportRoute(
   },
 ): void {
   const headers = { "cache-control": "no-store" };
-  const bodyLimit = requestBodyLimit(RAKAZO_BOTS_EXPORT_MAX * (BOT_ID_MAX_LENGTH + 3) + 64);
+  const bodyLimit = requestBodyLimit(GBOT_BOTS_EXPORT_MAX * (BOT_ID_MAX_LENGTH + 3) + 64);
   app.post("/api/bots/export", bodyLimit, async (c) => {
     const actor = await deps.sessionActor(c.req.raw);
     if (!actor) return c.json({ error: "Unauthorized" }, 401, headers);
@@ -403,7 +403,7 @@ export function mountBotsExportRoute(
       headers: {
         ...headers,
         "content-type": "application/zip",
-        "content-disposition": `attachment; filename="rakazo-bots-${new Date().toISOString().slice(0, 10)}.zip"`,
+        "content-disposition": `attachment; filename="gbot-bots-${new Date().toISOString().slice(0, 10)}.zip"`,
       },
     });
   });

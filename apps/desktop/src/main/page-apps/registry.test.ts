@@ -7,7 +7,7 @@ import { createRegistry, readRegistry } from "./registry.js";
 
 let dir: string;
 beforeEach(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), "rakazo-page-apps-"));
+  dir = await mkdtemp(path.join(tmpdir(), "gbot-page-apps-"));
 });
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true });
@@ -17,8 +17,8 @@ const app = (appId: string): InstalledPageApp => ({
   appId,
   pageId: "page1",
   title: "Deals",
-  server: "https://rakazo.example.com",
-  bundlePath: `/Applications/Rakazo Apps/${appId}.app`,
+  server: "https://gbot.example.com",
+  bundlePath: `/Applications/GBot Apps/${appId}.app`,
 });
 
 describe("page app registry", () => {

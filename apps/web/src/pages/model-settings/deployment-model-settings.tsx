@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { DeploymentModelSettings as Settings } from "@rakazo/contracts";
-import { sameCompatibleModelEndpoint } from "@rakazo/core";
+import type { DeploymentModelSettings as Settings } from "@g-bot/contracts";
+import { sameCompatibleModelEndpoint } from "@g-bot/core";
 import {
   Button,
   Field,
@@ -11,7 +11,7 @@ import {
   OptionSelect,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { Notice } from "../../components/Notice";

@@ -1,6 +1,6 @@
 import type { Api, Model } from "@earendil-works/pi-ai";
-import type { ModelConnectInput } from "@rakazo/contracts";
-import { modelRoutingId } from "@rakazo/contracts";
+import type { ModelConnectInput } from "@g-bot/contracts";
+import { modelRoutingId } from "@g-bot/contracts";
 
 type ProjectRouting = { projectId?: string; region?: string };
 

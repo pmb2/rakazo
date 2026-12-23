@@ -1,4 +1,4 @@
-import type { BillingStatus } from "@rakazo/contracts";
+import type { BillingStatus } from "@g-bot/contracts";
 import {
   ByokIntervalSchema,
   ByokPlanQuoteSchema,
@@ -11,7 +11,7 @@ import {
   MODEL_CREDIT_AMOUNTS,
   ModelCreditAmountSchema,
   paymentOverdue,
-} from "@rakazo/contracts/billing";
+} from "@g-bot/contracts/billing";
 import {
   billingDate,
   formatComputerHoursLeft,
@@ -19,7 +19,7 @@ import {
   subscribedTier,
   subscriptionLive,
   tierPriceCents,
-} from "@rakazo/core/subscription";
+} from "@g-bot/core/subscription";
 import type { Result, Sources } from "../../app.contract.d.ts";
 import { KEPT, Refusal, reply, rpc, serverBase } from "../api/client.ts";
 import { referralRewardLabel } from "./referral.ts";
@@ -184,7 +184,7 @@ function formatSummary(spaceId: string, status: BillingStatus): Result<"billingO
     state: STATE[status.state],
     plan:
       status.funding === "credits"
-        ? "Rakazo credits"
+        ? "GBot credits"
         : status.funding === "byok"
           ? (subscribedTier(status)?.name ?? "Own API key")
           : "",

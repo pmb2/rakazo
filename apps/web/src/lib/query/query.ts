@@ -1,11 +1,11 @@
 import type { RouterUtils } from "@orpc/tanstack-query";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
-import { useScopedSave } from "@rakazo/chat-ui/scoped-save";
-import type { AppBootstrap } from "@rakazo/contracts";
-import { isRetryableError, retryDelayMs } from "@rakazo/core";
-import type { SaveCacheWriter } from "@rakazo/core/query";
-import { applySaveWrites } from "@rakazo/core/query";
-import { toast } from "@rakazo/ui-web";
+import { useScopedSave } from "@g-bot/chat-ui/scoped-save";
+import type { AppBootstrap } from "@g-bot/contracts";
+import { isRetryableError, retryDelayMs } from "@g-bot/core";
+import type { SaveCacheWriter } from "@g-bot/core/query";
+import { applySaveWrites } from "@g-bot/core/query";
+import { toast } from "@g-bot/ui-web";
 import type { DataTag, QueryKey } from "@tanstack/react-query";
 import { QueryClient, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext } from "react";

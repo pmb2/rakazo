@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import { meetingSetup } from "@rakazo/i18n/meeting";
-import { SectionHeading } from "@rakazo/ui-web";
+import { meetingSetup } from "@g-bot/i18n/meeting";
+import { SectionHeading } from "@g-bot/ui-web";
 
 export function MeetingSetup({ reason }: { reason: Parameters<typeof meetingSetup>[0] }) {
   const { title, description, url } = meetingSetup(reason);

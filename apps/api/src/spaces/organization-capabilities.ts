@@ -1,6 +1,6 @@
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { retryWhileDatabaseUnavailable, runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { retryWhileDatabaseUnavailable, runAsSystem } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 
 export function signalSpaceCapabilities(
   events: Pick<ThreadEvents, "publishSpaceChange"> | undefined,

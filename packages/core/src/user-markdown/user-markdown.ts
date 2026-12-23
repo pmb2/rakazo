@@ -1,4 +1,4 @@
-import { httpUrl } from "@rakazo/contracts";
+import { httpUrl } from "@g-bot/contracts";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";

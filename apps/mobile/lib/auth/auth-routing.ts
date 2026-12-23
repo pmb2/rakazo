@@ -1,4 +1,4 @@
-import type { AuthMode } from "@rakazo/core";
+import type { AuthMode } from "@g-bot/core";
 import { router } from "expo-router";
 import type { NavigationState } from "expo-router/react-navigation";
 

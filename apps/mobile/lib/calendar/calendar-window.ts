@@ -1,4 +1,4 @@
-import { startOfDayLocal } from "@rakazo/core";
+import { startOfDayLocal } from "@g-bot/core";
 import { useEffect, useMemo, useState } from "react";
 
 function startOfToday() {

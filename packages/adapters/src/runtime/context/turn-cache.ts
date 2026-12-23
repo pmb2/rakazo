@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Api, Context, Message, Model } from "@earendil-works/pi-ai";
-import type { AgentRunModel, AgentRunRequest } from "@rakazo/adapter-kit";
+import type { AgentRunModel, AgentRunRequest } from "@g-bot/adapter-kit";
 import { z } from "zod";
 import { observedCacheWindowMs, turnRetentionMs } from "../pi/usage/pi-cache-retention.js";
 import { withoutSignedThinking, withoutThinkingFrom } from "../thinking-signatures.js";
@@ -177,7 +177,7 @@ export function rebuildPaysOff(
 /** The last stored message before the live prompt, shared with transcript capture. */
 export function lastHistoryIndex(messages: readonly Message[]) {
   return messages.findLastIndex((m) =>
-    Boolean((m as Message & { rakazoMessageId?: string }).rakazoMessageId),
+    Boolean((m as Message & { gbotMessageId?: string }).gbotMessageId),
   );
 }
 
@@ -203,7 +203,7 @@ export function makeTurnCache(
   // These edits can precede a checkpoint. The original worker's object identities
   // do not survive the round trip, but the message tags do.
   const stripped = messages.flatMap((message, i) =>
-    "rakazoRemovedThinking" in message ? [i] : [],
+    "gbotRemovedThinking" in message ? [i] : [],
   );
   const hashes = messages.map(hash);
   const latest = hashes.filter((_, i) => i > lastHistory && sent.messages[i]?.role !== "system");
@@ -225,12 +225,12 @@ export function makeTurnCache(
     },
     ...(stripped.length ? { stripped } : {}),
     shortened: messages.flatMap((message, i) =>
-      shortened.has(message) || "rakazoShortened" in message ? [i] : [],
+      shortened.has(message) || "gbotShortened" in message ? [i] : [],
     ),
   };
 }
 
-export const COMPACTED_LEAD = "Rakazo-owned compacted context through message sequence ";
+export const COMPACTED_LEAD = "GBot-owned compacted context through message sequence ";
 
 export function turnHistorySignals(history: AgentRunRequest["history"]) {
   const notes = history.filter((m) => !m.id && m.role === "user");

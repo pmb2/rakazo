@@ -5,10 +5,10 @@ import type {
   SpendingLimit,
   SpendingPeriod,
   UsageBreakdown,
-} from "@rakazo/contracts";
-import { planUsageMultiple } from "@rakazo/contracts";
-import { billingDate, formatMinorAmount, futureTimeUntilParts } from "@rakazo/core";
-import { usageModelKey } from "@rakazo/core/usage-model-labels";
+} from "@g-bot/contracts";
+import { planUsageMultiple } from "@g-bot/contracts";
+import { billingDate, formatMinorAmount, futureTimeUntilParts } from "@g-bot/core";
+import { usageModelKey } from "@g-bot/core/usage-model-labels";
 
 /**
  * Prices and billing dates both apps show, kept here so they read the same on each. Static

@@ -1,0 +1,10 @@
+{
+  "platforms": ["android", "apple"],
+  "android": {
+    "modules": ["com.gbot.notifications.GBotNotificationsModule"]
+  },
+  "apple": {
+    "modules": ["GBotNotificationsModule"],
+    "appDelegateSubscribers": ["GBotCallsSubscriber"]
+  }
+}

@@ -23,7 +23,7 @@ test("onboarding cannot continue with an empty or failed model catalog", async (
     unavailable === "failed" ? route.abort() : route.fulfill({ json: { json: [] } }),
   );
   const stamp = Date.now();
-  await signup(page, `catalog-${stamp}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `catalog-${stamp}@gbot.test`, "password12", "Model setup");
 
   for (const next of ["empty", "failed"] as const) {
     if (next === "failed") {
@@ -55,7 +55,7 @@ test("hosted compatible providers appear in onboarding and require a key", async
     return route.fulfill({ json: { json: { models: ["first-model", "second-model"] } } });
   });
   const stamp = Date.now();
-  await signup(page, `hosted-models-${stamp}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `hosted-models-${stamp}@gbot.test`, "password12", "Model setup");
   await expect(page.getByRole("heading", { name: "Connect a model" })).toBeVisible();
   const moreProviders = page.getByRole("button", { name: "More providers", exact: true });
   await expect(moreProviders).toBeVisible();
@@ -139,11 +139,11 @@ test("a rejected key can be skipped with starter credits", async ({ page }, test
       },
     }),
   );
-  await signup(page, `starter-recovery-${Date.now()}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `starter-recovery-${Date.now()}@gbot.test`, "password12", "Model setup");
   await page.getByRole("button", { name: "OpenAI API", exact: true }).click();
   await page.getByLabel("API key", { exact: true }).fill("fixture-key");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  const fallback = page.getByRole("button", { name: "Try with Rakazo credits" });
+  const fallback = page.getByRole("button", { name: "Try with GBot credits" });
   await expect(fallback).toBeVisible();
   await captureScreenshot(page, testInfo, "starter-credit-recovery");
   await fallback.click();
