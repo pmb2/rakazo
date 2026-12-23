@@ -1422,6 +1422,8 @@ model Bot {
   avatarSet         String            @default("organic")
   avatarSetPinned   Boolean           @default(false)
   notifyOnFinish    Boolean           @default(true)
+  /// null = auto: share the conversation only with local models; true/false pins the choice.
+  shareConversationContext Boolean?
   pinned            Boolean           @default(false)
   position          Int               @default(0)
   sectionId         String?

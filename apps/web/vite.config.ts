@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { lingui } from "@lingui/vite-plugin";
 import { buildIdAt } from "@g-bot/contracts/client-build";
@@ -59,7 +60,16 @@ export default defineConfig(({ command, mode }) => {
         },
       },
     },
-    define: { "import.meta.env.GBOT_BUILD": JSON.stringify(buildId) },
+    define: {
+      "import.meta.env.GBOT_BUILD": JSON.stringify(buildId),
+      "import.meta.env.GBOT_VERSION": JSON.stringify(
+        (
+          JSON.parse(
+            readFileSync(path.resolve(import.meta.dirname, "../desktop/package.json"), "utf8"),
+          ) as { version?: string }
+        ).version ?? "",
+      ),
+    },
     plugins: [
       // Rolldown pastes tldts's suffix trie into every charCodeAt call.
       dedupeTldtsTrie(),

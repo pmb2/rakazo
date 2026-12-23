@@ -180,6 +180,7 @@ const CREATED_RUN_TOOL_NAMES = new Set(["ask_user", "update_bot"]);
 
 /** Messaging and media tools a background run is not offered (see selectBuiltinToolsForRun). */
 const BACKGROUND_DROPPED_TOOL_NAMES: ReadonlySet<string> = new Set([
+  "show_chat_surface",
   "message_user",
   "message_bot",
   "handoff_to_bot",
@@ -194,6 +195,7 @@ const PERSON_TRIGGERS: ReadonlySet<string> = new Set(PERSON_RUN_TRIGGERS);
 
 /** Delegation stays one level deep; account settings and direct replies remain the parent's. */
 export const SUBAGENT_HIDDEN_TOOLS: ReadonlySet<string> = new Set([
+  "show_chat_surface",
   "run_subagent",
   "stop_subagent",
   "spawn_bot",

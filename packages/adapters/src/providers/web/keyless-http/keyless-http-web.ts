@@ -35,13 +35,20 @@ const SEARCH_UNAVAILABLE = "The web search service is unavailable. Try again lat
 export type KeylessHtmlSearchBackend = {
   id: string;
   endpoint: string;
-  parse(html: string, maxResults: number): Promise<WebSearchHit[]>;
+  parse(body: string, maxResults: number): WebSearchHit[] | Promise<WebSearchHit[]>;
+  /** Build the request URL for a query; defaults to adding `?q=`. */
+  buildUrl?(query: string): string;
 };
 
 export type KeylessHttpWebOptions = {
   fetch?: typeof globalThis.fetch;
   resolveHostname?: ResolveHostname;
+  /** A single backend, used alone. */
   searchBackend?: KeylessHtmlSearchBackend;
+  /** Backends tried in order until one returns results. */
+  searchBackends?: KeylessHtmlSearchBackend[];
+  /** Self-hosted SearXNG base URL; defaults to `WEB_SEARXNG_URL`. */
+  searxngUrl?: string;
   searchTimeoutMs?: number;
   fetchTimeoutMs?: number;
   maxBufferBytes?: number;
@@ -59,12 +66,144 @@ export const duckDuckGoHtmlSearchBackend: KeylessHtmlSearchBackend = {
 function isPdf(body: Uint8Array): boolean {
   return new TextDecoder().decode(body.subarray(0, 5)) === "%PDF-";
 }
+/**
+ * MediaWiki full-text search. Answers without a key and permits programmatic use with an
+ * identifying user agent, but only covers that wiki's articles.
+ */
+export function mediaWikiSearchBackend(options: {
+  id: string;
+  api: string;
+  wiki: string;
+}): KeylessHtmlSearchBackend {
+  const linkBase = options.wiki.endsWith("/") ? options.wiki : `${options.wiki}/`;
+  return {
+    id: options.id,
+    endpoint: options.api,
+    buildUrl(query) {
+      const url = new URL(options.api);
+      url.searchParams.set("action", "query");
+      url.searchParams.set("list", "search");
+      url.searchParams.set("format", "json");
+      url.searchParams.set("formatversion", "2");
+      url.searchParams.set("srprop", "snippet");
+      url.searchParams.set("srlimit", "10");
+      url.searchParams.set("srsearch", query);
+      return url.href;
+    },
+    parse: (body, maxResults) =>
+      parseMediaWikiResults(body, maxResults, `${linkBase}wiki/`),
+  };
+}
+
+/** Wikipedia (English) as a keyless, licensed source. */
+export const wikipediaSearchBackend = mediaWikiSearchBackend({
+  id: "wikipedia-search",
+  api: "https://en.wikipedia.org/w/api.php",
+  wiki: "https://en.wikipedia.org",
+});
+
+/** Wiby’s public JSON search for small independent sites. */
+export const wibySearchBackend: KeylessHtmlSearchBackend = {
+  id: "wiby",
+  endpoint: "https://wiby.me/json/",
+  buildUrl(query) {
+    const url = new URL("https://wiby.me/json/");
+    url.searchParams.set("q", query);
+    return url.href;
+  },
+  parse: parseWibyResults,
+};
+
+/** DuckDuckGo Instant Answer topics: an encyclopedia-style fallback, not a full SERP. */
+export const duckDuckGoInstantAnswerBackend: KeylessHtmlSearchBackend = {
+  id: "duckduckgo-instant-answer",
+  endpoint: "https://api.duckduckgo.com/",
+  buildUrl(query) {
+    const url = new URL("https://api.duckduckgo.com/");
+    url.searchParams.set("q", query);
+    url.searchParams.set("format", "json");
+    url.searchParams.set("no_html", "1");
+    url.searchParams.set("skip_disambig", "1");
+    return url.href;
+  },
+  parse: parseDuckDuckGoInstantAnswer,
+};
+
+/**
+ * A self-hosted SearXNG instance, which returns JSON at `/search` and needs no key.
+ * Operators opt in by setting `WEB_SEARXNG_URL`; nothing is sent there otherwise.
+ */
+export function searxngSearchBackend(baseUrl: string): KeylessHtmlSearchBackend {
+  const root = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  const endpoint = new URL("search", root).href;
+  return {
+    id: "searxng",
+    endpoint,
+    buildUrl(query) {
+      const url = new URL(endpoint);
+      url.searchParams.set("q", query);
+      url.searchParams.set("format", "json");
+      url.searchParams.set("categories", "general");
+      return url.href;
+    },
+    parse: parseSearxngResults,
+  };
+}
+
+/**
+ * The configured SearXNG base URL, or undefined when none is set or it is not http(s).
+ * `WEB_SEARXNG_URL` is the only setting: an instance is a deployment choice, not a
+ * default this package can pick for the operator.
+ */
+export function resolveSearxngUrl(source: NodeJS.ProcessEnv = process.env): string | undefined {
+  const raw = source.WEB_SEARXNG_URL?.trim();
+  if (!raw) return undefined;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+    return url.href;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Default order: the widest general index first, then licensed and small-web sources that
+ * keep search working when the first one serves a bot challenge.
+ */
+export const defaultKeylessSearchBackends: KeylessHtmlSearchBackend[] = [
+  duckDuckGoHtmlSearchBackend,
+  wikipediaSearchBackend,
+  wibySearchBackend,
+  duckDuckGoInstantAnswerBackend,
+];
+
+/**
+ * Markers of a bot-challenge page served with a 2xx status. A challenge looks exactly like
+ * "no results" unless the body is checked, so callers must not report it as an empty search.
+ */
+const CHALLENGE_MARKERS: readonly RegExp[] = [
+  /duckduckgo\.com\/anomaly\.js/i,
+  /id=["']?img-form["']?/i,
+  /cf-chl-|_cf_chl_opt|challenge-platform/i,
+  /<title>\s*just a moment\.\.\./i,
+  /verifying your browser/i,
+  /unusual traffic/i,
+  /enable javascript and cookies to continue/i,
+];
+
+/** Whether a body looks like a bot challenge rather than a result page. */
+export function isSearchChallenge(body: string): boolean {
+  const sample = body.slice(0, 200_000);
+  return CHALLENGE_MARKERS.some((marker) => marker.test(sample));
+
+}
 
 /** No API key, no sandbox, no JS execution. */
 export class KeylessHttpWebProvider implements WebProvider {
   private readonly fetchImpl?: typeof globalThis.fetch;
   private readonly resolveHostname?: ResolveHostname;
-  private readonly searchBackend: KeylessHtmlSearchBackend;
+  private readonly searchBackends: KeylessHtmlSearchBackend[];
   private readonly searchTimeoutMs: number;
   private readonly fetchTimeoutMs: number;
   private readonly maxBufferBytes: number;
@@ -73,7 +212,19 @@ export class KeylessHttpWebProvider implements WebProvider {
   constructor(options: KeylessHttpWebOptions = {}) {
     this.fetchImpl = options.fetch;
     this.resolveHostname = options.resolveHostname;
-    this.searchBackend = options.searchBackend ?? duckDuckGoHtmlSearchBackend;
+    const configured = options.searchBackend
+      ? [options.searchBackend]
+      : options.searchBackends;
+    if (configured) {
+      // An explicit list is the caller's complete choice; nothing is added to it.
+      this.searchBackends = configured;
+    } else {
+      const searxng = options.searxngUrl ?? resolveSearxngUrl();
+      // A configured instance is the operator's own index, so it is asked first.
+      this.searchBackends = searxng
+        ? [searxngSearchBackend(searxng), ...defaultKeylessSearchBackends]
+        : defaultKeylessSearchBackends;
+    }
     this.searchTimeoutMs = options.searchTimeoutMs ?? 15_000;
     this.fetchTimeoutMs = options.fetchTimeoutMs ?? 15_000;
     this.maxBufferBytes = options.maxBufferBytes ?? 5 * 1024 * 1024;
@@ -100,18 +251,59 @@ export class KeylessHttpWebProvider implements WebProvider {
     const query = request.query.trim();
     if (!query) throw new Error("query is required");
     const maxResults = clampMaxResults(request.maxResults);
-    const searchUrl = new URL(this.searchBackend.endpoint);
-    searchUrl.searchParams.set("q", query);
-    const { body, status } = await fetchSafeWebText(searchUrl.href, {
-      fetch: this.fetchImpl,
-      resolveHostname: this.resolveHostname,
-      timeoutMs: this.searchTimeoutMs,
-      maxBytes: 1024 * 1024,
-      userAgent: this.userAgent,
-      signal: request.signal ?? context.signal,
-    });
-    if (status !== 200) throw new WebProviderBusyError(SEARCH_UNAVAILABLE);
-    return this.searchBackend.parse(body, maxResults);
+    const signal = request.signal ?? context.signal;
+    const failures: string[] = [];
+
+    for (const backend of this.searchBackends) {
+      const requestUrl = backend.buildUrl
+        ? backend.buildUrl(query)
+        : withQuery(backend.endpoint, query);
+      try {
+        const { body, status } = await fetchSafeWebText(requestUrl, {
+          fetch: this.fetchImpl,
+          resolveHostname: this.resolveHostname,
+          timeoutMs: this.searchTimeoutMs,
+          maxBytes: 1024 * 1024,
+          userAgent: this.userAgent,
+          signal,
+        });
+        if (status !== 200) {
+          if (isSearchChallenge(body)) {
+            failures.push(`${backend.id}: blocked by a bot challenge`);
+          } else {
+            failures.push(`${backend.id}: HTTP ${status}`);
+          }
+          continue;
+        }
+        let hits: WebSearchHit[] = [];
+        let parseError: unknown;
+        try {
+          hits = await backend.parse(body, maxResults);
+        } catch (error) {
+          parseError = error;
+        }
+        if (hits.length > 0) return hits;
+        // A challenge page has no results to parse, so it is checked before a parse
+        // failure is reported: "blocked" is the actionable cause, not the parser.
+        if (isSearchChallenge(body)) {
+          failures.push(`${backend.id}: blocked by a bot challenge`);
+        } else if (parseError) {
+          failures.push(
+            `${backend.id}: ${parseError instanceof Error ? parseError.message : String(parseError)}`,
+          );
+        } else {
+          failures.push(`${backend.id}: no results`);
+        }
+      } catch (error) {
+        // Cancellation is the caller's own signal; never fall through to another backend.
+        if (signal.aborted) throw error;
+        failures.push(
+          `${backend.id}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
+
+    throw new Error(`No web search source returned results (${failures.join("; ")})`);
   }
 
   async fetch(request: WebFetchRequest, context: AdapterContext): Promise<WebFetchResult> {
@@ -183,6 +375,179 @@ export async function parseDuckDuckGoResults(
     throw new WebProviderBusyError(SEARCH_UNAVAILABLE);
   }
   return results;
+}
+
+/** MediaWiki search JSON (`action=query&list=search`) into hits. */
+export function parseMediaWikiResults(
+  body: string,
+  maxResults: number,
+  linkBase = "https://en.wikipedia.org/wiki/",
+): WebSearchHit[] {
+  let payload: unknown;
+  try {
+    payload = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  const search = (payload as { query?: { search?: unknown } } | null)?.query?.search;
+  if (!Array.isArray(search)) return [];
+  const hits: WebSearchHit[] = [];
+  for (const entry of search) {
+    if (!entry || typeof entry !== "object") continue;
+    const page = entry as { title?: unknown; snippet?: unknown };
+    const title = normalizeWhitespace(String(page.title ?? ""));
+    if (!title) continue;
+    let url: string;
+    try {
+      url = new URL(encodeURIComponent(title.replace(/ /g, "_")), linkBase).href;
+    } catch {
+      continue;
+    }
+    const snippet = normalizeWhitespace(decodeHtmlEntities(stripTags(String(page.snippet ?? ""))));
+    hits.push({ title, url, snippet });
+    if (hits.length >= maxResults) break;
+  }
+  return hits;
+}
+
+/** Wiby JSON (`[{URL, Title, Snippet}]`) into hits. */
+export function parseWibyResults(body: string, maxResults: number): WebSearchHit[] {
+  let payload: unknown;
+  try {
+    payload = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(payload)) return [];
+  const hits: WebSearchHit[] = [];
+  for (const entry of payload) {
+    if (!entry || typeof entry !== "object") continue;
+    const row = entry as { URL?: unknown; Title?: unknown; Snippet?: unknown };
+    const title = normalizeWhitespace(decodeHtmlEntities(String(row.Title ?? "")));
+    let url: string;
+    try {
+      const parsed = new URL(String(row.URL ?? ""));
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") continue;
+      url = parsed.href;
+    } catch {
+      continue;
+    }
+    if (!title) continue;
+    const snippet = normalizeWhitespace(decodeHtmlEntities(String(row.Snippet ?? "")));
+    hits.push({ title, url, snippet });
+    if (hits.length >= maxResults) break;
+  }
+  return hits;
+}
+
+/** SearXNG `/search?format=json` (`{results:[{url,title,content}]}`) into hits. */
+export function parseSearxngResults(body: string, maxResults: number): WebSearchHit[] {
+  let payload: unknown;
+  try {
+    payload = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  const results = (payload as { results?: unknown } | null)?.results;
+  if (!Array.isArray(results)) return [];
+  const hits: WebSearchHit[] = [];
+  for (const entry of results) {
+    if (!entry || typeof entry !== "object") continue;
+    const row = entry as { url?: unknown; title?: unknown; content?: unknown; pretty_url?: unknown };
+    const title = normalizeWhitespace(String(row.title ?? ""));
+    let url: string;
+    try {
+      const parsed = new URL(String(row.url ?? row.pretty_url ?? ""));
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") continue;
+      url = parsed.href;
+    } catch {
+      continue;
+    }
+    if (!title) continue;
+    hits.push({ title, url, snippet: normalizeWhitespace(String(row.content ?? "")) });
+    if (hits.length >= maxResults) break;
+  }
+  return hits;
+}
+
+/**
+ * DuckDuckGo Instant Answer JSON into hits. Related topics are nested one level deep and
+ * only some carry a URL, so the walk is deliberately shallow.
+ */
+export function parseDuckDuckGoInstantAnswer(body: string, maxResults: number): WebSearchHit[] {
+  let payload: unknown;
+  try {
+    payload = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  if (!payload || typeof payload !== "object") return [];
+  const root = payload as {
+    Abstract?: unknown;
+    AbstractURL?: unknown;
+    RelatedTopics?: unknown;
+  };
+  const hits: WebSearchHit[] = [];
+  const add = (text: unknown, rawUrl: unknown) => {
+    const url = String(rawUrl ?? "");
+    if (!/^https?:\/\//i.test(url)) return;
+    const label = normalizeWhitespace(String(text ?? ""));
+    if (!label) return;
+    const [title, ...rest] = label.split(" - ");
+    hits.push({
+      title: normalizeWhitespace(title ?? ""),
+      url,
+      snippet: normalizeWhitespace(rest.join(" - ")) || label,
+    });
+  };
+
+  add(root.Abstract, root.AbstractURL);
+  if (Array.isArray(root.RelatedTopics)) {
+    for (const topic of root.RelatedTopics) {
+      if (hits.length >= maxResults) break;
+      if (!topic || typeof topic !== "object") continue;
+      const entry = topic as { Text?: unknown; FirstURL?: unknown; Topics?: unknown };
+      if (Array.isArray(entry.Topics)) {
+        for (const nested of entry.Topics) {
+          if (hits.length >= maxResults) break;
+          if (!nested || typeof nested !== "object") continue;
+          const inner = nested as { Text?: unknown; FirstURL?: unknown };
+          add(inner.Text, inner.FirstURL);
+        }
+        continue;
+      }
+      add(entry.Text, entry.FirstURL);
+    }
+  }
+  return hits.slice(0, maxResults);
+}
+
+/** Add `q` to an endpoint that has no query of its own. */
+function withQuery(endpoint: string, query: string): string {
+  const url = new URL(endpoint);
+  url.searchParams.set("q", query);
+  return url.href;
+}
+
+/** Decode the handful of entities these feeds use; numeric forms included. */
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => safeCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => safeCodePoint(Number(dec)))
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&amp;/gi, "&");
+}
+
+function safeCodePoint(code: number): string {
+  try {
+    return String.fromCodePoint(code);
+  } catch {
+    return "";
+  }
 }
 
 function unwrapDuckDuckGoUrl(rawUrl: string): string {

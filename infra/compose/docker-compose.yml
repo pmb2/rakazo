@@ -498,7 +498,10 @@ services:
       SENTRY_RELEASE: ${SENTRY_RELEASE:-}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ../../data:/data
+      # Same volume the API and worker use (docker-compose.images.yml). The bind mount
+      # to ../../data left the supervisor unable to see bot homes, so every computer
+      # start failed with "computer home ... does not exist".
+      - appdata:/data
     depends_on:
       computer:
         condition: service_completed_successfully
@@ -791,3 +794,7 @@ volumes:
   postgres:
   pgdata:
   webassets:
+  # Bot homes and artifacts, owned by the images-based stack (rakazo_appdata).
+  appdata:
+    external: true
+    name: rakazo_appdata

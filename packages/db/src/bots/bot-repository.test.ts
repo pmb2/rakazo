@@ -494,6 +494,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
         color: "#123456",
         avatarSet: "organic",
         notifyOnFinish: false,
+        shareConversationContext: true,
         pinned: true,
         sectionId: null,
         updatedAt: new Date("2026-08-20T00:00:00.000Z"),
@@ -537,6 +538,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
         color: "#123456",
         avatarSet: "organic",
         notifyOnFinish: false,
+        shareConversationContext: true,
         pinned: true,
         sectionId: null,
         unread: true,
@@ -570,6 +572,7 @@ describe("createRepos.listSpaceBotsForSpaces", () => {
     expect(query.select).not.toHaveProperty("description");
     expect(query.select).not.toHaveProperty("instructions");
     expect(query.select).not.toHaveProperty("computer");
+    expect(query.select).toHaveProperty("shareConversationContext", true);
   });
 });
 

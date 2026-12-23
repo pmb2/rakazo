@@ -25,6 +25,7 @@ export const UpdateBotInput = z
     /** Ignored; installed mobile apps may still send it. */
     selfUpdateInstructions: z.boolean().optional(),
     notifyOnFinish: z.boolean().optional(),
+    shareConversationContext: z.boolean().nullable().optional(),
     color: BotAvatarValueSchema.optional(),
     /** The exact stored value the avatar editor opened, including older encodings. */
     expectedColor: z.string().max(BOT_AVATAR_VALUE_MAX_LENGTH).optional(),

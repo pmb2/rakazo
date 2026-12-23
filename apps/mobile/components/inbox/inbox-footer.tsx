@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro";
 import { connectedAppMarks } from "@g-bot/core";
+import { useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { usePathname, useRouter } from "expo-router";
 import { useEffect, useRef } from "react";

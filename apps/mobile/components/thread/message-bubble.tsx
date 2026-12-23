@@ -19,6 +19,7 @@ import { memo, useMemo, useState } from "react";
 import type { PressableProps, TextProps } from "react-native";
 import { Alert, Pressable, Text, View } from "react-native";
 import type { MobileBot, MobileMessage, MobileSnapshot } from "../../lib/api/mobile-types";
+import { ChatSurfaceCard } from "../cards/chat-surface-card";
 import { blockText } from "../../lib/api/mobile-types";
 import { errorText } from "../../lib/api/user-error";
 import { mobileTokens } from "../../lib/appearance/appearance";
@@ -141,6 +142,7 @@ function isOwnCardBlock(block: MessageBlock): boolean {
     isSpecialMessageBlock(block) ||
     block.kind === "page" ||
     block.kind === "products" ||
+    block.kind === "a2ui" ||
     block.kind === "app" ||
     block.kind === "feedback_receipt" ||
     block.kind === "tool_question"
@@ -163,6 +165,7 @@ function MessageBubbleBody(props: ComponentProps<typeof MessageBubbleContent>) {
   const firstContent = pieces.findIndex(pieceShowsSender);
   const content = pieces.map((blocks, index) => {
     const first = blocks[0]!;
+    if (first.kind === "a2ui") return <ChatSurfaceCard key={index} surface={first.surface} />;
     if (first.kind === "page")
       return <PageCard key={`page-${index}`} block={first} messageId={message.id} />;
     if (first.kind === "feedback_receipt")

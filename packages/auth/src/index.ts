@@ -308,13 +308,18 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
         origins: [env.webOrigin, env.baseURL],
         extraOrigins: env.extraOrigins,
       }),
-      APP_SCHEME_ORIGIN,
+      ...APP_SCHEME_ORIGINS,
       EXACT_SCHEME_ORIGIN,
       ...socialTrustedOrigins(env.social, request),
     ],
     account: {
       accountLinking: { enabled: true, disableImplicitLinking: true, trustedProviders: [] },
       encryptOAuthTokens: true,
+    },
+    // Stay signed in across restarts; the session refreshes once a day.
+    session: {
+      expiresIn: 60 * 60 * 24 * 30,
+      updateAge: 60 * 60 * 24,
     },
     // Store only a hash of identifiers that carry an emailed token. Other
     // identifiers hold no secret and stay readable.
@@ -373,6 +378,13 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
       maxPasswordLength: MAX_PASSWORD_LENGTH,
       revokeSessionsOnPasswordReset: true,
       onPasswordReset: async ({ user }) => {
+        // A delivered reset token proves mailbox control; mark verified so invited users can sign in.
+        if (!user.emailVerified) {
+          await prisma.user.updateMany({
+            where: { id: user.id, emailVerified: false },
+            data: { emailVerified: true },
+          });
+        }
         await revokePageApps(prisma, user.id);
         await recordSecurityEvent({
           type: "auth.password.changed",
@@ -1185,13 +1197,14 @@ export function buildTrustedOrigins({
   requestOrigins = false,
 }: TrustedOriginsInput): string[] {
   const listed = requestOrigins
-    ? origins.filter((origin) => origin && origin !== APP_SCHEME_ORIGIN)
+    ? origins.filter((origin) => origin && !APP_SCHEME_ORIGINS.includes(origin))
     : origins;
   const variants = listed.flatMap(requestOrigins ? requestOriginVariants : loopbackTwinOrigins);
   return [...new Set([...listed, ...extraOrigins, ...variants])];
 }
 
-const APP_SCHEME_ORIGIN = "gbot://";
+/** Both native app schemes: newer builds send gbot:// and the Rakazo builds send rakazo://. */
+const APP_SCHEME_ORIGINS = ["gbot://", "rakazo://"];
 const EXACT_SCHEME_ORIGIN = `${new URL(EXACT_SIGN_IN_CALLBACK_URL).protocol}//`;
 
 function requestOriginVariants(origin: string): string[] {

@@ -233,6 +233,9 @@ LABEL gbot.control.aimedScroll="1"
 COPY --from=capture-builder /build/libgbot-xcapture.so /usr/local/lib/libgbot-xcapture.so
 COPY --chmod=755 gbot-browser /usr/local/bin/gbot-browser
 COPY --chmod=755 gbot-browser-egress /usr/local/bin/gbot-browser-egress
+# The upstream edge image names this launcher rakazo-browser, and desktop files
+# saved in existing homes call it by that name.
+COPY --chmod=755 gbot-browser /usr/local/bin/rakazo-browser
 COPY --chmod=755 gbot-focus-or-launch /usr/local/bin/gbot-focus-or-launch
 COPY --chmod=755 gbot-page-browser /usr/local/bin/gbot-page-browser
 COPY --chmod=644 page_secrets.py /usr/local/lib/gbot/page_secrets.py
@@ -241,6 +244,9 @@ COPY --chmod=644 gbot-browser.desktop /usr/share/applications/gbot-browser.deskt
 # Every type start.sh would register for gbot-browser, so a boot whose home does not
 # override them skips the slow xdg-mime and xdg-settings calls.
 COPY --chmod=644 mimeapps.list /etc/xdg/mimeapps.list
+# Homes saved by the upstream edge image record rakazo-browser.desktop as the
+# default handler. Ship the same entry under that name so those homes still boot.
+COPY --chmod=644 gbot-browser.desktop /usr/share/applications/rakazo-browser.desktop
 # GBot keeps credentials itself; the browser's save prompts would cover pages.
 # Pop-ups open: one a page opens after making a report would be blocked unseen.
 COPY --chmod=644 browser-policy.json /etc/chromium/policies/managed/gbot-browser.json

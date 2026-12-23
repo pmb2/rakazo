@@ -1,6 +1,12 @@
 import { createAuth } from "@g-bot/auth";
+import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { isTrustedOrigin, mobileAuthOrigins, trustedRequestOrigins } from "./trusted-origins.js";
+import {
+  createApiCors,
+  isTrustedOrigin,
+  mobileAuthOrigins,
+  trustedRequestOrigins,
+} from "./trusted-origins.js";
 
 // Better Auth skips its origin middleware under NODE_ENV=test, so check the
 // matcher that production uses for callback URLs and request origins.
@@ -32,6 +38,8 @@ describe("CORS origins", () => {
       "http://127.0.0.1:19006",
       "http://[::1]:8081",
       "gbot://sign-in",
+      "rakazo://",
+      "rakazo://sign-in",
       "",
     ]) {
       expect(isTrustedOrigin(origin, env), origin).toBe(true);
@@ -70,6 +78,18 @@ describe("CORS origins", () => {
     expect(isTrustedOrigin("http://localhost:8081", production)).toBe(false);
     expect(isTrustedOrigin("http://127.0.0.1:19006", production)).toBe(false);
     expect(isTrustedOrigin("gbot://sign-in", production)).toBe(true);
+    expect(isTrustedOrigin("rakazo://", production)).toBe(true);
+    expect(mobileAuthOrigins("production")).toEqual(["gbot://", "rakazo://"]);
+  });
+
+  it("answers native app-scheme origins with the web origin from CORS", async () => {
+    const app = new Hono();
+    app.use("*", createApiCors(env));
+    app.get("/ok", (c) => c.text("ok"));
+    for (const origin of ["gbot://", "gbot://sign-in", "rakazo://", "rakazo://sign-in"]) {
+      const response = await app.request("/ok", { headers: { Origin: origin } });
+      expect(response.headers.get("access-control-allow-origin"), origin).toBe(env.webOrigin);
+    }
   });
 });
 
@@ -84,7 +104,7 @@ describe("request origin list", () => {
   }
 
   function previousVariants(origin: string): string[] {
-    if (!origin || origin === "gbot://") return [];
+    if (!origin || origin === "gbot://" || origin === "rakazo://") return [];
     const variants = [origin, ...previousLoopbackTwins(origin)];
     try {
       const url = new URL(origin);
@@ -155,9 +175,11 @@ describe("mobile auth origins", () => {
     }
   });
 
-  it("keeps the app scheme, Expo web dev server and web origin", async () => {
+  it("keeps the app schemes, Expo web dev server and web origin", async () => {
     for (const url of [
       "gbot://sign-in",
+      "rakazo://",
+      "rakazo://sign-in",
       "http://localhost:8081/sign-in",
       "https://app.example.test/sign-in",
     ]) {

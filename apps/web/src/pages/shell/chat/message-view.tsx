@@ -10,7 +10,7 @@ import type {
   MessageReaction,
   ThreadMessage,
 } from "@g-bot/contracts";
-import { consecutiveImageRun } from "@g-bot/contracts";
+import { chatSurfaceLayout, consecutiveImageRun } from "@g-bot/contracts";
 import type { ChildBotBlock, PeerExchange, UserMentionTarget } from "@g-bot/core";
 import {
   accountDisplay,
@@ -815,6 +815,25 @@ export const MessageView = memo(function MessageView({
                   </div>
                 </ChatBubble>
                 {i === hoverAnchorIndex ? hoverActions : null}
+              </div>
+            );
+          }
+          if (block.kind === "a2ui") {
+            const { horizontal, items } = chatSurfaceLayout(block.surface);
+            return (
+              <div
+                key={i}
+                className={`grid w-full min-w-0 gap-2 ${horizontal ? "grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))]" : "grid-cols-1"}`}
+              >
+                {items.map((item) => (
+                  <p
+                    dir="auto"
+                    key={item.id}
+                    className="min-w-0 whitespace-pre-wrap rounded-2xl bg-muted px-4 py-3 text-body-lg text-foreground [overflow-wrap:anywhere]"
+                  >
+                    {item.text}
+                  </p>
+                ))}
               </div>
             );
           }

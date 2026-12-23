@@ -300,6 +300,11 @@
       "development": "./src/messages/email-markdown.ts",
       "default": "./src/messages/email-markdown.ts"
     },
+    "./app-update": {
+      "types": "./src/platform/app-update.ts",
+      "development": "./src/platform/app-update.ts",
+      "default": "./src/platform/app-update.ts"
+    },
     "./screen-reconnect": {
       "types": "./src/computers/screen-reconnect.ts",
       "development": "./src/computers/screen-reconnect.ts",

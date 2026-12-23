@@ -8,15 +8,17 @@ type McpOAuthClientKind = z.infer<typeof McpOAuthClientKindSchema>;
  * window does, so a server that registers only loopback redirects can still be signed in to. */
 export const McpCapturesLoopbackSchema = z.boolean().optional();
 
-export const MOBILE_MCP_OAUTH_CALLBACK_URL = "gbot://mcp-oauth";
+/** The stock Rakazo mobile app only registers rakazo://, so keep mobile sign-ins on that scheme. */
+export const MOBILE_MCP_OAUTH_CALLBACK_URL = "rakazo://mcp-oauth";
 export const MOBILE_MCP_OAUTH_STATE_PREFIX = "mobile-";
 export const DESKTOP_MCP_OAUTH_STATE_PREFIX = "desktop-";
+const DESKTOP_MCP_OAUTH_CALLBACK_URL = "gbot://mcp-oauth";
 const EXACT_MCP_OAUTH_CALLBACK_URL = "gbot-exact://mcp-oauth";
 const EXACT_MCP_OAUTH_STATE_PREFIX = "exact-";
 
 const appReturns = {
   mobile: { prefix: MOBILE_MCP_OAUTH_STATE_PREFIX, url: MOBILE_MCP_OAUTH_CALLBACK_URL },
-  desktop: { prefix: DESKTOP_MCP_OAUTH_STATE_PREFIX, url: MOBILE_MCP_OAUTH_CALLBACK_URL },
+  desktop: { prefix: DESKTOP_MCP_OAUTH_STATE_PREFIX, url: DESKTOP_MCP_OAUTH_CALLBACK_URL },
   exact: { prefix: EXACT_MCP_OAUTH_STATE_PREFIX, url: EXACT_MCP_OAUTH_CALLBACK_URL },
 };
 

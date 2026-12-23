@@ -3,7 +3,7 @@
     "name": "GBot",
     "slug": "gbot",
     "owner": "inbox-zero",
-    "scheme": "gbot",
+    "scheme": ["gbot", "rakazo"],
     "version": "1.0.33",
     "orientation": "default",
     "userInterfaceStyle": "automatic",

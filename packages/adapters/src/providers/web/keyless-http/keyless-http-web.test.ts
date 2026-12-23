@@ -17,9 +17,16 @@ import { createWebProvider, resolveWebProviderKind } from "../../../web/web-prov
 import { webFetchFromTool, webSearchFromTool } from "../../../web/web-tools.js";
 import { FakeWebProvider } from "../fake/fake-web.js";
 import {
+  duckDuckGoHtmlSearchBackend,
   extractReadableText,
   KeylessHttpWebProvider,
+  parseDuckDuckGoInstantAnswer,
   parseDuckDuckGoResults,
+  parseMediaWikiResults,
+  parseSearxngResults,
+  parseWibyResults,
+  resolveSearxngUrl,
+  wikipediaSearchBackend,
 } from "./keyless-http-web.js";
 
 const ctx: AdapterContext = {
@@ -436,6 +443,187 @@ describe("keyless HTTP web provider", () => {
       return `<div class="result"><a class="result__a" href="https://example.test/${i}">T${i}</a><div class="result__snippet">S${i}</div></div>`;
     }).join("");
     expect(await parseDuckDuckGoResults(html, 3)).toHaveLength(3);
+  });
+
+  it("parses MediaWiki search results into article links", () => {
+    const body = JSON.stringify({
+      query: {
+        search: [
+          {
+            title: "OpenAI",
+            snippet: 'An <span class="searchmatch">OpenAI</span> &amp; research lab',
+          },
+          { title: "Open AI (disambiguation)", snippet: "Other uses" },
+        ],
+      },
+    });
+    expect(parseMediaWikiResults(body, 5)).toEqual([
+      {
+        title: "OpenAI",
+        url: "https://en.wikipedia.org/wiki/OpenAI",
+        snippet: "An OpenAI & research lab",
+      },
+      {
+        title: "Open AI (disambiguation)",
+        url: "https://en.wikipedia.org/wiki/Open_AI_(disambiguation)",
+        snippet: "Other uses",
+      },
+    ]);
+  });
+
+  it("parses Wiby results and drops non-http links", () => {
+    const body = JSON.stringify([
+      { URL: "https://example.test/a", Title: "A &amp; B", Snippet: "  Snippet  " },
+      { URL: "javascript:alert(1)", Title: "Bad", Snippet: "" },
+    ]);
+    expect(parseWibyResults(body, 5)).toEqual([
+      { title: "A & B", url: "https://example.test/a", snippet: "Snippet" },
+    ]);
+  });
+
+  it("parses SearXNG JSON results", () => {
+    const body = JSON.stringify({
+      query: "openai",
+      results: [
+        { url: "https://example.test/a", title: "Alpha", content: " First snippet " },
+        { url: "ftp://example.test/b", title: "Bad protocol", content: "" },
+        { url: "https://example.test/c", title: "  ", content: "no title" },
+      ],
+    });
+    expect(parseSearxngResults(body, 5)).toEqual([
+      { title: "Alpha", url: "https://example.test/a", snippet: "First snippet" },
+    ]);
+  });
+
+  it("parses instant-answer topics, including nested ones", () => {
+    const body = JSON.stringify({
+      Abstract: "OpenAI is an AI lab",
+      AbstractURL: "https://en.wikipedia.org/wiki/OpenAI",
+      RelatedTopics: [
+        { Text: "ChatGPT - A chatbot", FirstURL: "https://example.test/chatgpt" },
+        { Topics: [{ Text: "DALL-E - An image model", FirstURL: "https://example.test/dalle" }] },
+        { Text: "no url" },
+      ],
+    });
+    expect(parseDuckDuckGoInstantAnswer(body, 5)).toEqual([
+      {
+        title: "OpenAI is an AI lab",
+        url: "https://en.wikipedia.org/wiki/OpenAI",
+        snippet: "OpenAI is an AI lab",
+      },
+      { title: "ChatGPT", url: "https://example.test/chatgpt", snippet: "A chatbot" },
+      { title: "DALL-E", url: "https://example.test/dalle", snippet: "An image model" },
+    ]);
+  });
+
+  it("reads a SearXNG base URL only when it is http(s)", () => {
+    expect(resolveSearxngUrl({ WEB_SEARXNG_URL: "https://search.example.test/" })).toBe(
+      "https://search.example.test/",
+    );
+    expect(resolveSearxngUrl({ WEB_SEARXNG_URL: "  https://search.example.test  " })).toBe(
+      "https://search.example.test/",
+    );
+    expect(resolveSearxngUrl({})).toBeUndefined();
+    expect(resolveSearxngUrl({ WEB_SEARXNG_URL: "file:///etc/passwd" })).toBeUndefined();
+    expect(resolveSearxngUrl({ WEB_SEARXNG_URL: "not a url" })).toBeUndefined();
+  });
+});
+
+describe("keyless search failover", () => {
+  const challenge = `<html><head><title>DuckDuckGo</title></head>
+    <body><form id="img-form" action="//duckduckgo.com/anomaly.js?sv=html"></form></body></html>`;
+  const wikiBody = JSON.stringify({
+    query: { search: [{ title: "OpenAI", snippet: "An AI lab" }] },
+  });
+
+  it("moves to the next backend when one serves a bot challenge", async () => {
+    const seen: string[] = [];
+    const provider = new KeylessHttpWebProvider({
+      fetch: async (input) => {
+        const href = String(input);
+        seen.push(href);
+        if (href.startsWith("https://html.duckduckgo.com/")) {
+          return new Response(challenge, { status: 202, headers: { "content-type": "text/html" } });
+        }
+        return new Response(wikiBody, { headers: { "content-type": "application/json" } });
+      },
+      resolveHostname: publicResolver,
+      searchBackends: [duckDuckGoHtmlSearchBackend, wikipediaSearchBackend],
+    });
+
+    await expect(provider.search({ query: "openai", maxResults: 3 }, ctx)).resolves.toEqual([
+      {
+        title: "OpenAI",
+        url: "https://en.wikipedia.org/wiki/OpenAI",
+        snippet: "An AI lab",
+      },
+    ]);
+    expect(seen).toHaveLength(2);
+  });
+
+  it("names the challenge when every backend is blocked", async () => {
+    const provider = new KeylessHttpWebProvider({
+      fetch: async () => new Response(challenge, { status: 202 }),
+      resolveHostname: publicResolver,
+      searchBackends: [duckDuckGoHtmlSearchBackend],
+    });
+
+    await expect(provider.search({ query: "openai" }, ctx)).rejects.toThrow(
+      "No web search source returned results (duckduckgo-html: blocked by a bot challenge)",
+    );
+  });
+
+  it("does not fall through when the caller cancels", async () => {
+    const controller = new AbortController();
+    const provider = new KeylessHttpWebProvider({
+      fetch: async () => {
+        controller.abort(new Error("cancelled"));
+        throw new Error("cancelled");
+      },
+      resolveHostname: publicResolver,
+      searchBackends: [duckDuckGoHtmlSearchBackend, wikipediaSearchBackend],
+    });
+
+    await expect(
+      provider.search({ query: "openai", signal: controller.signal }, ctx),
+    ).rejects.toThrow("cancelled");
+  });
+
+  it("asks the configured SearXNG instance before any other source", async () => {
+    const seen: string[] = [];
+    const provider = new KeylessHttpWebProvider({
+      fetch: async (input) => {
+        seen.push(String(input));
+        return new Response(
+          JSON.stringify({
+            results: [{ url: "https://example.test/hit", title: "Hit", content: "Body" }],
+          }),
+          { headers: { "content-type": "application/json" } },
+        );
+      },
+      resolveHostname: publicResolver,
+      searxngUrl: "https://search.example.test",
+    });
+
+    await expect(provider.search({ query: "openai", maxResults: 3 }, ctx)).resolves.toEqual([
+      { title: "Hit", url: "https://example.test/hit", snippet: "Body" },
+    ]);
+    expect(seen).toEqual([
+      "https://search.example.test/search?q=openai&format=json&categories=general",
+    ]);
+  });
+
+  it("does not extend an explicit backend list with SearXNG", async () => {
+    const provider = new KeylessHttpWebProvider({
+      fetch: async () => new Response(challenge, { status: 202 }),
+      resolveHostname: publicResolver,
+      searchBackends: [duckDuckGoHtmlSearchBackend],
+      searxngUrl: "https://search.example.test",
+    });
+
+    await expect(provider.search({ query: "x" }, ctx)).rejects.toThrow(
+      "duckduckgo-html: blocked by a bot challenge",
+    );
   });
 });
 

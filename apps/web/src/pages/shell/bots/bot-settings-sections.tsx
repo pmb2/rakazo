@@ -1,5 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerMode, ConversationMode, ThinkingLevel } from "@g-bot/contracts";
+import type {
+  ComputerMode,
+  ConversationMode,
+  ModelSuggestion,
+  ThinkingLevel,
+} from "@g-bot/contracts";
 import {
   BOT_COMPUTER_MODES,
   BOT_DESCRIPTION_MAX_LENGTH,
@@ -111,6 +116,7 @@ export function ModelRow({
   choices,
   connectProviders,
   onConnectProvider,
+  suggestions,
   value,
   onModelChange,
   thinkingOptions,
@@ -125,6 +131,7 @@ export function ModelRow({
   choices: readonly ChatModelChoice[];
   connectProviders?: readonly ConnectableCliProvider[];
   onConnectProvider?: (provider: string) => void;
+  suggestions?: readonly ModelSuggestion[];
   value: string;
   onModelChange: (key: string) => void;
   thinkingOptions: ThinkingLevel[];
@@ -141,6 +148,7 @@ export function ModelRow({
           choices={choices}
           connectProviders={connectProviders}
           onConnectProvider={onConnectProvider}
+          suggestions={suggestions}
           value={value}
           onChange={onModelChange}
           disabled={locked !== undefined || disabled}

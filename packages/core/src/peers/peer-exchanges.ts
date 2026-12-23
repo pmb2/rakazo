@@ -24,6 +24,7 @@ export function isPeerReplyBlock(block: { kind: unknown }) {
     block.kind === "file" ||
     block.kind === "image" ||
     block.kind === "chart" ||
+    block.kind === "a2ui" ||
     block.kind === "products" ||
     block.kind === "page"
   );

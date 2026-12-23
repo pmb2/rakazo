@@ -2,6 +2,7 @@ import type { ConnectorTool } from "@g-bot/adapter-kit";
 import {
   BotSecretName,
   botSecretDestinationSchema,
+  ChatSurface,
   GenerateSecretInput,
   LOGIN_FIELD_LIMIT,
   MEMORY_INDEX_PATH,
@@ -283,6 +284,12 @@ export const conversationTools: ConnectorTool[] = [
     description:
       "Show product or hotel cards. Only show listings you found. Copy exact links (href), prices and photos (images, best first) from the source. Use [] for missing photos and omit unknown prices. For hotels set isHotel: true, price to the nightly rate and variant to known dates and guests. Set inStock: false for sold-out items. For an item already ordered, add the order's page as orderHref. The cards show only these details, so say why you picked each one in your reply.",
     inputSchema: z.toJSONSchema(ProductsInputSchema, { io: "input" }),
+  },
+  {
+    name: "show_chat_surface",
+    description:
+      "Show a compact A2UI comparison or set of steps directly in this conversation. Use a Row for alternatives or a Column for steps when grouping helps the reader. For a simple answer reply normally. Send a root layout with children referencing literal Text components. Do not repeat the surface in prose.",
+    inputSchema: z.toJSONSchema(ChatSurface, { io: "input" }),
   },
   {
     name: "save_page",

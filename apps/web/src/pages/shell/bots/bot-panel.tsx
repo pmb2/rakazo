@@ -54,6 +54,16 @@ import { InstructionSettings } from "./instruction-settings";
 import { MeetingSpeechSettings } from "./meeting-speech-settings";
 import { MemorySuggestionsSection } from "./memory-suggestions-section";
 
+function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
+  if (!baseUrl) return false;
+  try {
+    const host = new URL(baseUrl).hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "::1" || host.endsWith(".local");
+  } catch {
+    return false;
+  }
+}
+
 const ScratchpadSection = lazyComponent(() =>
   import("../../space/ScratchpadSection").then((module) => module.ScratchpadSection),
 );
@@ -112,6 +122,7 @@ export function BotSettings({
     color?: string;
     avatarSet?: BotAvatarSet;
     notifyOnFinish?: boolean;
+    shareConversationContext?: boolean | null;
     computerMode?: ComputerMode;
     autoSpeak?: boolean;
     fleetManagement?: boolean;
@@ -208,6 +219,9 @@ export function BotSettings({
   const [claimingEmail, setClaimingEmail] = useState(false);
   const [voiceId, setVoiceId] = useState(bot.voiceId ?? "");
   const [modelKey, setModelKey] = useState(botModelKey(bot));
+  const [shareContext, setShareContext] = useState<boolean | null>(
+    bot.shareConversationContext ?? null,
+  );
   const [thinkingLevel, setThinkingLevel] = useState(bot.thinkingLevel ?? "");
   const [disabledBuiltinTools, setDisabledBuiltinTools] = useState<string[]>(
     bot.disabledBuiltinTools ?? [],
@@ -228,8 +242,23 @@ export function BotSettings({
   const queries = useSpaceQueries();
   const refresh = { refetchOnMount: "always" } as const;
   const voices = useQuery({ ...queries.voice.voices.queryOptions({ input: {} }), ...refresh }).data;
-  const credentialsQuery = useQuery({ ...queries.models.credentials.queryOptions(), ...refresh });
-  const catalogQuery = useQuery({ ...queries.models.list.queryOptions(), ...refresh });
+  const credentialsQuery = useQuery({
+    ...queries.models.credentials.queryOptions(),
+    ...refresh,
+    refetchInterval: 30_000,
+  });
+  const catalogQuery = useQuery({
+    ...queries.models.list.queryOptions(),
+    ...refresh,
+    refetchInterval: 20_000,
+  });
+  // Refreshed on a timer while settings are open: the Suggested rows re-rank
+  // when a provider starts failing or recovers, without reopening the picker.
+  const suggestionsQuery = useQuery({
+    ...queries.models.suggested.queryOptions(),
+    ...refresh,
+    refetchInterval: 30_000,
+  });
   const meQuery = useQuery({ ...queries.me.queryOptions(), ...refresh });
   const credentials = credentialsQuery.data ?? NO_CREDENTIALS;
   const catalog = catalogQuery.data ?? NO_CATALOG;
@@ -258,6 +287,7 @@ export function BotSettings({
         color?: string;
         avatarSet?: BotAvatarSet;
         notifyOnFinish?: boolean;
+        shareConversationContext?: boolean | null;
         fleetManagement?: boolean;
         crossSpaceCommunication?: boolean;
         dailyCheckIns?: boolean;
@@ -315,6 +345,8 @@ export function BotSettings({
     me,
     modelKey,
   });
+  const selectedCredential = credentials.find((c) => c.provider === selectedModel?.provider);
+  const sharesConversation = shareContext ?? isLocalModelEndpoint(selectedCredential?.baseUrl);
   const lockedModel = useMemberLimits().model;
   const lockedModelLabel = lockedModel
     ? (catalog
@@ -331,6 +363,7 @@ export function BotSettings({
       color?: string;
       avatarSet?: BotAvatarSet;
       notifyOnFinish?: boolean;
+      shareConversationContext?: boolean | null;
       fleetManagement?: boolean;
       crossSpaceCommunication?: boolean;
       dailyCheckIns?: boolean;
@@ -354,6 +387,10 @@ export function BotSettings({
       }
       if (patchOverrides?.fleetManagement !== undefined) {
         await onSave({ fleetManagement: patchOverrides.fleetManagement });
+        return;
+      }
+      if (patchOverrides?.shareConversationContext !== undefined) {
+        await onSave({ shareConversationContext: patchOverrides.shareConversationContext });
         return;
       }
       if (patchOverrides?.replyMode !== undefined) {
@@ -389,6 +426,7 @@ export function BotSettings({
           ? { avatarSet: nextAvatarSet }
           : {}),
         notifyOnFinish: nextNotify,
+        shareConversationContext: patchOverrides?.shareConversationContext ?? shareContext,
         computerMode,
         autoSpeak,
         voiceId: voiceId || null,
@@ -515,6 +553,7 @@ export function BotSettings({
     color?: string;
     avatarSet?: BotAvatarSet;
     notifyOnFinish?: boolean;
+    shareConversationContext?: boolean | null;
     fleetManagement?: boolean;
     crossSpaceCommunication?: boolean;
     dailyCheckIns?: boolean;
@@ -748,6 +787,7 @@ export function BotSettings({
                 choices={modelChoices}
                 connectProviders={connectableCliProviders}
                 onConnectProvider={onConnectProvider}
+                suggestions={suggestionsQuery.data?.suggestions}
                 value={shownKey}
                 onModelChange={(key) => {
                   const picked = pickedModelKey(key);
@@ -761,6 +801,15 @@ export function BotSettings({
                   setThinkingLevel(savedThinkingLevel(level as ThinkingLevel) ?? "")
                 }
                 disabled={saving || !canEdit}
+              />
+              <SwitchRow
+                id={`${ids}-share-context`}
+                label={<Trans>Share conversation context</Trans>}
+                checked={sharesConversation}
+                onChange={(checked) => {
+                  setShareContext(checked);
+                  void enqueueSave({ shareConversationContext: checked });
+                }}
               />
               <SwitchRow
                 id={`${ids}-notify-finish`}
