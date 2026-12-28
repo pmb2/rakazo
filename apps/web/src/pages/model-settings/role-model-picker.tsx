@@ -108,11 +108,27 @@ export function RoleModelPicker({
     const grouped = new Map<string, RoleModelOption[]>();
     for (const row of visible) {
       if (!row.option) continue;
-      const option = row.option;
+      const option: RoleModelOption = row.option;
+      if (option.placeholder) continue;
       const name = option.providerName ?? option.provider;
       grouped.set(name, [...(grouped.get(name) ?? []), option]);
     }
-    return [...grouped].map(([name, entries]) => [name, newestModelsFirst(entries)] as const);
+    // Working models first, newest within each tier; exhausted models stay listed,
+    // greyed out at the end so a failure never hides a provider's newest models.
+    const rank = (option: RoleModelOption) => {
+      if (option.status === "exhausted") return 3;
+      if (option.recommended === true) return 0;
+      if (option.isNew === true) return 1;
+      return 2;
+    };
+    return [...grouped].map(([name, entries]) => [
+      name,
+      [...newestModelsFirst(entries)].sort(
+        (a, b) =>
+          rank(a) - rank(b) ||
+          Number(Boolean(b.recommended)) - Number(Boolean(a.recommended)),
+      ),
+    ] as const);
   }, [visible]);
   const needle = query.trim();
   const matchingProviders = visible.flatMap((row) => (row.provider ? [row.provider] : []));
@@ -235,20 +251,38 @@ export function RoleModelPicker({
             ) : null}
             {groups.map(([name, entries]) => (
               <CommandGroup key={name} heading={name}>
-                {entries.map((option) => (
+                {entries.map((option) => {
+                  const exhausted = option.status === "exhausted";
+                  const badge = exhausted
+                    ? t`Exhausted`
+                    : option.recommended
+                      ? t`Recommended`
+                      : option.isNew
+                        ? t`New`
+                        : null;
+                  return (
                   <CommandItem
                     key={optionValue(option)}
                     value={optionValue(option)}
                     data-checked={optionValue(option) === currentValue}
+                    disabled={exhausted}
                     onSelect={() => {
+                      if (exhausted) return;
                       // The model in use is already saved; picking it again changes nothing.
                       if (optionValue(option) !== currentValue) onPick(option);
                       close();
                     }}
                   >
-                    <span className="min-w-0 wrap-anywhere">{option.label}</span>
+                    <span
+                      title={exhausted ? option.exhaustedReason : undefined}
+                      className={`min-w-0 wrap-anywhere ${exhausted ? "text-muted-foreground line-through opacity-60" : ""}`}
+                    >
+                      {option.label}
+                    </span>
+                    {badge ? <span className={`ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${exhausted ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary"}`}>{badge}</span> : null}
                   </CommandItem>
-                ))}
+                  );
+                })}
               </CommandGroup>
             ))}
             {matchingProviders.length && groups.length ? <CommandSeparator /> : null}

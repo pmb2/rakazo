@@ -17,6 +17,8 @@ export function useScreenQuery<T>(
     queryFn: QueryFunction<T>;
     gcTime?: number;
     meta?: Record<string, unknown>;
+    staleTime?: number;
+    refetchInterval?: number | false;
   },
   { enabled = true, onFocus = true, onForeground = true } = {},
 ) {

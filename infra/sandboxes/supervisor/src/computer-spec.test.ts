@@ -685,7 +685,10 @@ describe("graphical computer spec", () => {
     expect(browser).toMatch(/chromium-screen-\$DISPLAY_NUM/);
     expect(browser).toMatch(/USER_DATA_DIR_SET/);
     expect(browser).toMatch(/GBOT_BROWSER_PROFILE/);
-    expect(desktop).toMatch(/Exec=\/usr\/local\/bin\/gbot-browser %U/);
+    // rakazo-browser is the launcher name the upstream edge image uses, so homes
+    // saved by it keep resolving. The local image ships the same script under both names.
+    expect(desktop).toMatch(/Exec=\/usr\/local\/bin\/rakazo-browser %U/);
+    expect(dockerfile).toMatch(/\/usr\/local\/bin\/rakazo-browser/);
     expect(dockerfile).toMatch(/gbot-page-browser/);
     expect(browser).toMatch(/remote-debugging-port/);
     expect(desktop).toMatch(/x-scheme-handler\/http/);

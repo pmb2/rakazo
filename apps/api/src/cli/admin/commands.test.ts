@@ -37,6 +37,15 @@ describe("parseAdminArgs", () => {
     ).toMatchObject({ json: true });
   });
 
+  it("reads account invite with email and optional name", () => {
+    expect(parseAdminArgs(["account", "invite", "person@example.test"])).toMatchObject({
+      json: false,
+    });
+    expect(
+      parseAdminArgs(["account", "invite", "person@example.test", "Hailey", "Belanger", "--json"]),
+    ).toMatchObject({ json: true });
+  });
+
   it("previews a refund without naming the invoice", () => {
     expect(parseAdminArgs(["billing", "refund", "person@example.test"])).toMatchObject({
       json: false,
@@ -77,6 +86,7 @@ describe("parseAdminArgs", () => {
 
   it("lists every command in the usage text", () => {
     expect(ADMIN_USAGE).toContain("bot webhook-key <bot-id> [--rotate]");
+    expect(ADMIN_USAGE).toContain("account invite <email> [name...]");
     expect(ADMIN_USAGE).toContain("account password-reset <email|userId> [--stdin | --generate]");
   });
 });

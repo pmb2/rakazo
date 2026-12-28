@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { getSupportedThinkingLevels } from "@earendil-works/pi-ai";
 import type { SecretStore } from "@g-bot/adapter-kit";
-import type { ModelSettings, ThinkingLevel } from "@g-bot/contracts";
+import type { ModelApiProtocol, ModelSettings, ThinkingLevel } from "@g-bot/contracts";
 import { canonicalPiProviderId, MediaModelRoleSchema } from "@g-bot/contracts";
 import type { PrismaClient } from "@g-bot/db";
 import { readModelCredential } from "../../../models/model-credential-read.js";
@@ -18,6 +18,10 @@ import {
   listPiCatalog,
   probeCatalogProviderModels,
 } from "./pi-models.js";
+import {
+  OPENAI_COMPATIBLE_PROVIDER_ID,
+  probeOpenAiCompatibleModels,
+} from "./pi-openai-compatible-provider.js";
 
 /** Credential governing each provider/model slot, shared with the run selection path. */
 export type CatalogSpaceAuth = {
@@ -55,12 +59,12 @@ export function overlayLiveCatalog(
 }
 
 export function trustedProviderModels(provider: string, ids: readonly string[]): boolean {
+  const live = new Set(ids.filter((id) => typeof id === "string" && id.trim().length > 0));
+  if (live.size === 0) return false;
+  // OpenAI-compatible endpoints are user-configured; trust the ids they expose.
+  if (provider === OPENAI_COMPATIBLE_PROVIDER_ID) return true;
   const bundled = listPiCatalog().filter((entry) => entry.provider === provider);
-  const live = new Set(ids);
-  return (
-    live.size > 0 &&
-    bundled.filter((entry) => live.has(entry.id)).length >= Math.ceil(bundled.length / 4)
-  );
+  return bundled.filter((entry) => live.has(entry.id)).length >= Math.ceil(bundled.length / 4);
 }
 
 const siblingModels = piBuiltinModels();
@@ -72,26 +76,45 @@ export function liveCatalogEntry(
 ): PiCatalogEntry | undefined {
   provider = canonicalPiProviderId(provider);
   const entry = listPiCatalog().find((entry) => entry.provider === provider);
+  if (!entry) return undefined;
   const sibling = liveModelSibling(siblingModels, provider, id);
-  if (!entry || !sibling) return undefined;
-  const model = withModelCapabilities(sibling, {
-    acceptsImages: settings.images,
-    reasoning: settings.reasoning,
-  });
+  if (sibling) {
+    const model = withModelCapabilities(sibling, {
+      acceptsImages: settings.images,
+      reasoning: settings.reasoning,
+    });
+    return {
+      ...entry,
+      id,
+      recommended: isRecommendedCatalogModel(provider, id),
+      label: catalogModelLabel(id),
+      live: true,
+      placeholder: false,
+      reasoning: model.reasoning,
+      // Only a model set to think gets levels, borrowed from its closest listed sibling.
+      thinkingLevels: settings.reasoning
+        ? (getSupportedThinkingLevels(model) as ThinkingLevel[])
+        : ["off"],
+      images: model.input.includes("image"),
+      contextWindow: model.contextWindow,
+      maxTokens: model.maxTokens,
+    };
+  }
+
+  // OpenAI-compatible/custom endpoints expose arbitrary model ids with no bundled sibling.
+  if (provider !== OPENAI_COMPATIBLE_PROVIDER_ID) return undefined;
   return {
     ...entry,
     id,
-    recommended: isRecommendedCatalogModel(provider, id),
+    recommended: false,
     label: catalogModelLabel(id),
     live: true,
-    reasoning: model.reasoning,
-    // Only a model set to think gets levels, borrowed from its closest listed sibling.
-    thinkingLevels: settings.reasoning
-      ? (getSupportedThinkingLevels(model) as ThinkingLevel[])
-      : ["off"],
-    images: model.input.includes("image"),
-    contextWindow: model.contextWindow,
-    maxTokens: model.maxTokens,
+    placeholder: false,
+    reasoning: settings.reasoning,
+    thinkingLevels: settings.reasoning ? (["off", "low", "medium", "high"] as ThinkingLevel[]) : ["off"],
+    ...(settings.images !== undefined ? { images: settings.images } : {}),
+    ...(settings.contextWindow ? { contextWindow: settings.contextWindow } : {}),
+    ...(settings.maxTokens ? { maxTokens: settings.maxTokens } : {}),
   };
 }
 
@@ -110,7 +133,8 @@ export function applyProviderLiveCatalog(
       override === undefined
         ? auth.secretIdByProvider?.[provider]
         : auth.secretIdByModel?.[provider]?.[id];
-    const ids = kind === "api_key" && secret ? live.get(secret) : undefined;
+    const ids =
+      (kind === "api_key" || kind === "openai_compatible") && secret ? live.get(secret) : undefined;
     if (!ids || !secret) return undefined;
     const key = `${provider}:${secret}`;
     if (!trusted.has(key))
@@ -119,7 +143,8 @@ export function applyProviderLiveCatalog(
   };
   const additions: PiCatalogEntry[] = [];
   for (const provider of new Set(base.map((entry) => entry.provider))) {
-    if (!catalogProviderProbeBaseUrl(provider)) continue;
+    const probeable = Boolean(catalogProviderProbeBaseUrl(provider)) || provider === OPENAI_COMPATIBLE_PROVIDER_ID;
+    if (!probeable) continue;
     const ids = new Set([
       ...(live.get(auth.secretIdByProvider?.[provider] ?? "") ?? []),
       ...Object.values(auth.secretIdByModel?.[provider] ?? {}).flatMap(
@@ -155,6 +180,17 @@ export type ProviderCatalogCredential = {
   secretId: string;
   version: string;
   apiKey: () => Promise<string | undefined>;
+  /** OpenAI-compatible endpoints probe a user-configured base URL instead of a fixed provider URL. */
+  openAiCompatible?: () => Promise<
+    | {
+        baseUrl: string;
+        apiKey?: string;
+        headers?: Record<string, string>;
+        apiProtocol?: ModelApiProtocol;
+        enabledModelIds?: string[];
+      }
+    | undefined
+  >;
 };
 
 /** API-key policy over the same cache lifecycle as Codex. No raw key enters cache identity. */
@@ -179,10 +215,14 @@ export class ProviderCatalogCache {
   ) {
     this.enabledOverride = options.enabled;
     this.probe = options.probe ?? probeCatalogProviderModels;
+    const envTtl = Number(process.env.GBOT_PROVIDER_CATALOG_TTL_MS);
+    const envFailureTtl = Number(process.env.GBOT_PROVIDER_CATALOG_FAILURE_TTL_MS);
     this.cache = new LiveCatalogCache({
       now: options.now,
-      ttlMs: options.ttlMs ?? 6 * 60 * 60_000,
-      failureTtlMs: options.failureTtlMs ?? 10 * 60_000,
+      ttlMs: options.ttlMs ?? (Number.isFinite(envTtl) && envTtl >= 0 ? envTtl : 5 * 60_000),
+      failureTtlMs:
+        options.failureTtlMs ??
+        (Number.isFinite(envFailureTtl) && envFailureTtl >= 0 ? envFailureTtl : 60_000),
       waitMs: options.waitMs ?? 1_500,
       deadlineMs: options.deadlineMs ?? 5_000,
       staleMaxAgeMs: 24 * 60 * 60_000,
@@ -193,11 +233,33 @@ export class ProviderCatalogCache {
     this.cache.invalidate(`${provider}:`);
   }
   read(credential: ProviderCatalogCredential, waitMs?: number): Promise<string[] | undefined> {
-    if (!this.enabled || !catalogProviderProbeBaseUrl(credential.provider))
-      return Promise.resolve(undefined);
+    const fixedBaseUrl = catalogProviderProbeBaseUrl(credential.provider);
+    const isCompatible = credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID;
+    if (!this.enabled || (!fixedBaseUrl && !isCompatible)) return Promise.resolve(undefined);
     return this.cache.read(
       `${credential.provider}:${credential.secretId}:${credential.version}`,
       async (signal) => {
+        if (isCompatible) {
+          const cfg = await credential.openAiCompatible?.();
+          if (!cfg?.baseUrl || signal.aborted) return { attempted: true, models: undefined };
+          const ids = await probeOpenAiCompatibleModels(
+            {
+              baseUrl: cfg.baseUrl,
+              ...(cfg.apiKey ? { apiKey: cfg.apiKey } : {}),
+              ...(cfg.headers ? { headers: cfg.headers } : {}),
+              ...(cfg.apiProtocol ? { apiProtocol: cfg.apiProtocol } : {}),
+            },
+            undefined,
+            signal,
+            { allowPrivate: true, catalogProbe: true },
+          ).catch(() => []);
+          const merged = [...new Set([...(ids ?? []), ...(cfg.enabledModelIds ?? [])].map((id) => id.trim()).filter(Boolean))];
+          return {
+            attempted: true,
+            models: trustedProviderModels(credential.provider, merged) ? merged : undefined,
+          };
+        }
+
         const apiKey = await credential.apiKey();
         if (!apiKey || signal.aborted) return { attempted: true, models: undefined };
         const ids = await this.probe({ provider: credential.provider, apiKey }, undefined, signal);
@@ -221,17 +283,36 @@ export async function providerLiveCatalogsForSpace(
   if (!cache.enabled) return new Map();
   const slots = new Map<string, string>();
   for (const provider of Object.keys(auth.byProvider)) {
-    if (auth.byProvider[provider] === "api_key" && catalogProviderProbeBaseUrl(provider)) {
+    const kind = auth.byProvider[provider];
+    const probeable =
+      (kind === "api_key" && Boolean(catalogProviderProbeBaseUrl(provider))) ||
+      (kind === "openai_compatible" && provider === OPENAI_COMPATIBLE_PROVIDER_ID);
+    if (probeable) {
       const id = auth.secretIdByProvider?.[provider];
       if (id) slots.set(id, provider);
     }
   }
   for (const [provider, models] of Object.entries(auth.byModel)) {
-    if (!catalogProviderProbeBaseUrl(provider)) continue;
+    const fixed = Boolean(catalogProviderProbeBaseUrl(provider));
+    const compatible = provider === OPENAI_COMPATIBLE_PROVIDER_ID;
+    if (!fixed && !compatible) continue;
     for (const [model, kind] of Object.entries(models ?? {})) {
       const id = auth.secretIdByModel?.[provider]?.[model];
-      if (kind === "api_key" && id) slots.set(id, provider);
+      const probeable = (kind === "api_key" && fixed) || (kind === "openai_compatible" && compatible);
+      if (probeable && id) slots.set(id, provider);
     }
+  }
+  // A compatible server lists its own models; every configured compatible
+  // connection takes part, even one without a saved preference row yet.
+  const compatibleConfigured =
+    auth.byProvider[OPENAI_COMPATIBLE_PROVIDER_ID] === "openai_compatible" ||
+    Object.values(auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {}).includes("openai_compatible");
+  if (compatibleConfigured) {
+    const rows = await prisma.userModelCredential.findMany({
+      where: { userId: scope.userId, provider: OPENAI_COMPATIBLE_PROVIDER_ID },
+      select: { secretId: true },
+    });
+    for (const row of rows) slots.set(row.secretId, OPENAI_COMPATIBLE_PROVIDER_ID);
   }
   const out = new Map<string, string[]>();
   if (!slots.size) return out;
@@ -247,12 +328,36 @@ export async function providerLiveCatalogsForSpace(
       if (ids) out.set(row.id, ids);
     }),
   );
+  // A compatible provider has several connections: mark each live model as
+  // governed by the connection whose own listing reported it, so every
+  // connection's newest models reach the merged catalog.
+  const secretIdByModel = (auth.secretIdByModel ??= {});
+  for (const [secretId, ids] of out) {
+    if (slots.get(secretId) !== OPENAI_COMPATIBLE_PROVIDER_ID) continue;
+    const modelKinds = auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {};
+    const modelSecrets = secretIdByModel[OPENAI_COMPATIBLE_PROVIDER_ID] ?? {};
+    for (const id of ids) {
+      if (modelKinds[id] !== undefined) continue;
+      modelKinds[id] = "openai_compatible";
+      modelSecrets[id] = secretId;
+    }
+    auth.byModel[OPENAI_COMPATIBLE_PROVIDER_ID] = modelKinds;
+    secretIdByModel[OPENAI_COMPATIBLE_PROVIDER_ID] = modelSecrets;
+  }
   return out;
 }
 
-export const providerCatalogCache = new ProviderCatalogCache();
+export const providerCatalogCache = new ProviderCatalogCache({
+  ttlMs: 5 * 60_000,
+  failureTtlMs: 60_000,
+});
 
-/** Cache identity is the secret id plus a ciphertext hash; the key is decrypted only to probe. */
+function openAiCompatibleModelIds(secret: { kind?: string; enabledModelIds?: string[] } | undefined): string[] {
+  if (!secret || secret.kind !== "openai_compatible") return [];
+  return [...new Set((secret.enabledModelIds ?? []).map((id) => id.trim()).filter(Boolean))];
+}
+
+/** Cache identity is the secret id plus a ciphertext hash; secrets are decrypted only to probe. */
 function readSecretCatalog(
   cache: ProviderCatalogCache,
   secrets: Pick<SecretStore, "load">,
@@ -268,6 +373,19 @@ function readSecretCatalog(
         await readModelCredential(secrets, row.ciphertext, row.id, "probe"),
       );
       return secret.kind === "api_key" ? secret.key : undefined;
+    },
+    openAiCompatible: async () => {
+      const secret = parseModelSecret(
+        await readModelCredential(secrets, row.ciphertext, row.id, "probe"),
+      );
+      if (secret.kind !== "openai_compatible") return undefined;
+      return {
+        baseUrl: secret.baseUrl,
+        ...(secret.apiKey ? { apiKey: secret.apiKey } : {}),
+        ...(secret.headers ? { headers: secret.headers } : {}),
+        ...(secret.apiProtocol ? { apiProtocol: secret.apiProtocol } : {}),
+        enabledModelIds: openAiCompatibleModelIds(secret),
+      };
     },
   });
 }
@@ -306,7 +424,7 @@ export async function providerLiveListsModel(
   provider = canonicalPiProviderId(provider);
   if (
     !cache.enabled ||
-    !catalogProviderProbeBaseUrl(provider) ||
+    (!catalogProviderProbeBaseUrl(provider) && provider !== OPENAI_COMPATIBLE_PROVIDER_ID) ||
     !liveCatalogEntry(provider, modelId)
   )
     return false;
@@ -320,6 +438,9 @@ export async function providerLiveListsModel(
   const ids = await readSecretCatalog(cache, secrets, provider, row);
   if (!ids) return false;
   if (ids.includes(modelId)) return true;
+  // Saved account choices do not prove which compatible connection lists a live
+  // model; its own listing (plus enabled ids merged into it) is the evidence.
+  if (provider === OPENAI_COMPATIBLE_PROVIDER_ID) return false;
   const selections = await readOnce(reads, `selections:${userId}`, () =>
     savedCatalogSelections(prisma, userId),
   );

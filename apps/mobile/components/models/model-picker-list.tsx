@@ -230,6 +230,7 @@ export function ModelPickerList({
   );
 
   const noMatchesMessage = emptyMessage ?? t`No matching models`;
+  const exhaustedLabel = t`Exhausted`;
   const noMatches = choices !== null && sections.length === 0;
 
   // The search field keeps focus, so tell screen readers once when the results run out.
@@ -316,6 +317,7 @@ export function ModelPickerList({
       }
       renderItem={({ item, index, section }) => {
         const selected = item.key === selectedKey;
+        const exhausted = item.status === "exhausted";
         return (
           <View
             style={[
@@ -326,13 +328,29 @@ export function ModelPickerList({
           >
             <SettingsRow
               accessibilityRole="button"
-              accessibilityLabel={item.detail ? `${item.label}, ${item.detail}` : item.label}
-              accessibilityHint={item.images === false ? t`Can't read images` : undefined}
-              accessibilityState={{ selected }}
-              onPress={() => onSelect(item)}
+              accessibilityLabel={
+                exhausted
+                  ? `${item.detail ? `${item.label}, ${item.detail}` : item.label}, ${exhaustedLabel}`
+                  : item.detail
+                    ? `${item.label}, ${item.detail}`
+                    : item.label
+              }
+              accessibilityHint={
+                exhausted
+                  ? (item.exhaustedReason ?? exhaustedLabel)
+                  : item.images === false
+                    ? t`Can't read images`
+                    : undefined
+              }
+              accessibilityState={{ selected, disabled: exhausted }}
+              disabled={exhausted}
+              dimmed={exhausted}
+              onPress={() => {
+                if (!exhausted) onSelect(item);
+              }}
               title={item.title ?? item.label}
               detail={item.detail}
-              value={section.connect ? t`Connect` : undefined}
+              value={section.connect ? t`Connect` : exhausted ? exhaustedLabel : undefined}
               chevron={section.connect ? "right" : undefined}
               trailing={
                 item.images === false || selected ? (

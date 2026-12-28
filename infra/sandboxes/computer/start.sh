@@ -89,10 +89,28 @@ EOF
 chmod +x /tmp/fluxbox-home/.fluxbox/startup
 HOME=/tmp/fluxbox-home /tmp/fluxbox-home/.fluxbox/startup >/tmp/gbot/fluxbox.log 2>&1 &
 
+# Homes saved by the upstream edge image name the handler rakazo-browser.desktop.
+# Either name launches the same browser, so accept both.
+browser_handler_ok() {
+  case "$1" in
+    gbot-browser.desktop | rakazo-browser.desktop) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 register_browser_handler() {
   local mime="$1"
-  if ! xdg-mime default gbot-browser.desktop "$mime" >/dev/null 2>&1 \
-    || [[ "$(xdg-mime query default "$mime" 2>/dev/null || true)" != "gbot-browser.desktop" ]]; then
+  local current
+  current="$(xdg-mime query default "$mime" 2>/dev/null || true)"
+  if browser_handler_ok "$current"; then
+    return 0
+  fi
+  if ! xdg-mime default gbot-browser.desktop "$mime" >/dev/null 2>&1; then
+    echo "failed to register gbot-browser for $mime" >&2
+    exit 1
+  fi
+  current="$(xdg-mime query default "$mime" 2>/dev/null || true)"
+  if ! browser_handler_ok "$current"; then
     echo "failed to register gbot-browser for $mime" >&2
     exit 1
   fi
@@ -123,7 +141,7 @@ browser_handlers_set() {
       n = split("x-scheme-handler/http x-scheme-handler/https text/html x-scheme-handler/about x-scheme-handler/unknown", types, " ")
       for (i = 1; i <= n; i++) {
         value = first[types[i]]
-        if (value != "gbot-browser.desktop" && value != "gbot-browser.desktop;") exit 1
+        if (value != "gbot-browser.desktop" && value != "gbot-browser.desktop;" && value != "rakazo-browser.desktop" && value != "rakazo-browser.desktop;") exit 1
       }
     }
   ' "${files[@]}"
@@ -132,11 +150,15 @@ if ! browser_handlers_set; then
   register_browser_handler x-scheme-handler/http
   register_browser_handler x-scheme-handler/https
   register_browser_handler text/html
-  if ! xdg-settings set default-web-browser gbot-browser.desktop >/dev/null 2>&1 \
-    || [[ "$(xdg-settings get default-web-browser 2>/dev/null || true)" != "gbot-browser.desktop" ]]; then
+  if ! xdg-settings set default-web-browser gbot-browser.desktop >/dev/null 2>&1; then
     echo "failed to set default web browser to gbot-browser" >&2
     exit 1
   fi
+  set="$(xdg-settings get default-web-browser 2>/dev/null || true)"
+  case "$set" in
+    gbot-browser.desktop | rakazo-browser.desktop) ;;
+    *) echo "failed to set default web browser to gbot-browser" >&2; exit 1 ;;
+  esac
 fi
 
 x11vnc -display :1 -forever -shared -viewonly -repeat -nopw -listen 127.0.0.1 -rfbport 5900 -xkb -ncache 0 >/tmp/gbot/x11vnc.log 2>&1 &

@@ -35,6 +35,7 @@ vi.mock("../../../lib/query/rpc", () => {
     voice: { voices: vi.fn().mockResolvedValue([]) },
     models: {
       credentials: vi.fn().mockResolvedValue([]),
+      suggested: vi.fn(async () => ({ checkedAt: "", windowDays: 14, suggestions: [] })),
       list: vi.fn().mockResolvedValue([]),
     },
     me: vi.fn().mockResolvedValue(null),
@@ -200,6 +201,7 @@ function bot(description = "Billing", overrides: Partial<Bot> = {}): Bot {
     instructions: longInstructions,
     color: "ink",
     notifyOnFinish: true,
+    shareConversationContext: null,
     pinned: false,
     sectionId: null,
     archivedAt: null,
@@ -356,7 +358,13 @@ it("shows the profile and folds the settings away", async () => {
     [...card.querySelectorAll('label, button[id$="-model"]')].map(
       (node) => node.firstChild?.textContent,
     ),
-  ).toEqual(["Model", "Notifications", "Own computer", "Reply in short texts"]);
+  ).toEqual([
+    "Model",
+    "Share conversation context",
+    "Notifications",
+    "Own computer",
+    "Reply in short texts",
+  ]);
   const permissionsCard = settings.children[1]!;
   expect(permissionsCard.textContent).toContain("Permissions");
   expect(

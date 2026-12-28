@@ -14,8 +14,16 @@ export default function BotModelScreen() {
   const { botId, value = "" } = useLocalSearchParams<{ botId: string; value?: string }>();
   // A model missing from the connections is named from the selected Space's default.
   const me = useScreenQuery(rpcQuery("me"));
-  const catalog = useScreenQuery(rpcQuery("models/list"));
-  const credentials = useScreenQuery(rpcQuery("models/credentials"));
+  const catalog = useScreenQuery({
+    ...rpcQuery("models/list"),
+    refetchInterval: 20_000,
+    staleTime: 10_000,
+  });
+  const credentials = useScreenQuery({
+    ...rpcQuery("models/credentials"),
+    refetchInterval: 30_000,
+    staleTime: 10_000,
+  });
   // Read each render, so model names follow a change of language.
   const state =
     me.data && catalog.data && credentials.data

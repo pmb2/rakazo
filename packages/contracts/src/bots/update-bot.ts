@@ -29,6 +29,7 @@ export const UpdateBotInput = z
      * that matches the caller's current setting records nothing; installed apps still send it.
      */
     notifyOnFinish: z.boolean().optional(),
+    shareConversationContext: z.boolean().nullable().optional(),
     color: BotAvatarValueSchema.optional(),
     /** The exact stored value the avatar editor opened, including older encodings. */
     expectedColor: z.string().max(BOT_AVATAR_VALUE_MAX_LENGTH).optional(),

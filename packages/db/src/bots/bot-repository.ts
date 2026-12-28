@@ -105,6 +105,7 @@ function mapBot(
     color: string;
     avatarSet?: string;
     notifyOnFinish: boolean;
+    shareConversationContext?: boolean | null;
     pinned: boolean;
     sectionId: string | null;
     archivedAt: Date | null;
@@ -155,6 +156,7 @@ function mapBot(
     avatarSet: resolveBotAvatarSet(bot.avatarSet),
     notifyOnFinish: !mutedFor(bot.thread, bot),
     muted: mutedFor(bot.thread, bot),
+    shareConversationContext: bot.shareConversationContext ?? null,
     pinned: bot.pinned,
     sectionId: bot.sectionId,
     archivedAt: bot.archivedAt?.toISOString() ?? null,
@@ -253,6 +255,7 @@ export function createRepos(
           avatarSet: true,
           primaryForUserId: true,
           notifyOnFinish: true,
+          shareConversationContext: true,
           pinned: true,
           sectionId: true,
           updatedAt: true,
@@ -285,6 +288,7 @@ export function createRepos(
         avatarSet: resolveBotAvatarSet(bot.avatarSet),
         notifyOnFinish: !mutedFor(bot.thread, bot),
         muted: mutedFor(bot.thread, bot),
+        shareConversationContext: bot.shareConversationContext ?? null,
         pinned: bot.pinned,
         sectionId: bot.sectionId,
         unread: unreadFor(bot.thread),
@@ -626,6 +630,7 @@ export function createRepos(
         description: string;
         instructions: string;
         notifyOnFinish: boolean;
+        shareConversationContext?: boolean | null;
         dailyCheckIns?: boolean;
         fleetManagement?: boolean;
         replyMode?: string;
@@ -752,6 +757,7 @@ export function createRepos(
               description: input.description,
               instructions: input.instructions,
               notifyOnFinish: input.notifyOnFinish,
+              shareConversationContext: input.shareConversationContext,
               dailyCheckIns: input.dailyCheckIns,
               fleetManagement: input.fleetManagement,
               replyMode: input.replyMode ?? (owner?.shortReplies === false ? "chat" : "messages"),

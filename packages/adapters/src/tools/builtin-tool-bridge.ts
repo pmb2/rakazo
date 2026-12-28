@@ -59,6 +59,7 @@ export const CORE_BUILTIN_TOOL_NAMES: ReadonlySet<string> = new Set([
   "list_bots",
   "skill_read",
   "remember",
+  "show_chat_surface",
   "save_memory",
   "recall_memory",
   "schedule_list",

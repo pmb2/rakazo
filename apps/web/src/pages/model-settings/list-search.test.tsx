@@ -279,6 +279,58 @@ it("does not mark or pick a connection of your own when the included model is in
   expect(onPick).toHaveBeenCalledWith(null);
 });
 
+it("orders working models before exhausted ones and refuses to pick an exhausted model", async () => {
+  const onPick = vi.fn();
+  await act(async () =>
+    root.render(
+      <RoleModelPicker
+        trigger={<button type="button">Choose</button>}
+        label="Choose"
+        options={[
+          {
+            id: "dead",
+            label: "Dead",
+            provider: "fixture",
+            providerName: "Fixture",
+            billing: "",
+            status: "exhausted",
+            exhaustedReason: "Recent runs failed (3 failed, 0 completed)",
+          },
+          {
+            id: "recommended",
+            label: "Best",
+            provider: "fixture",
+            providerName: "Fixture",
+            billing: "",
+            status: "available",
+            recommended: true,
+          },
+          {
+            id: "live-new",
+            label: "Fresh",
+            provider: "fixture",
+            providerName: "Fixture",
+            billing: "",
+            status: "new",
+            isNew: true,
+          },
+        ]}
+        providers={[]}
+        onPick={onPick}
+        onConnect={() => {}}
+      />,
+    ),
+  );
+  await click("Choose");
+  expect(options()).toEqual(["BestRecommended", "FreshNew", "DeadExhausted"]);
+  const dead = [...document.querySelectorAll<HTMLElement>("[cmdk-item]")].find((row) =>
+    row.textContent?.includes("Dead"),
+  )!;
+  expect(dead.getAttribute("data-disabled")).toBe("true");
+  await act(async () => dead.click());
+  expect(onPick).not.toHaveBeenCalled();
+});
+
 it("checks a model saved under a provider's older id", async () => {
   const onPick = vi.fn();
   await act(async () =>

@@ -392,6 +392,7 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["updater/check", {}],
       ["updater/apply", {}],
       ["models/list"],
+      ["models/suggested"],
       ["models/credentials"],
       ["models/organizationConnections/available"],
       ["models/organizationConnections/select", { id: null }],
