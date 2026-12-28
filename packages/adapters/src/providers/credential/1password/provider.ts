@@ -1,6 +1,6 @@
 import type { Item, ItemOverview, Website } from "@1password/sdk";
-import { authenticatorKey, itemHttpsSites, ProviderCatalogItem } from "@rakazo/contracts";
-import { deadlineSignal, withAbort } from "@rakazo/core";
+import { authenticatorKey, itemHttpsSites, ProviderCatalogItem } from "@g-bot/contracts";
+import { deadlineSignal, withAbort } from "@g-bot/core";
 import type { VaultProvider } from "../../../credential-providers/vault-provider.js";
 import { CredentialProviderError } from "../../../credential-providers/vault-provider.js";
 import { totpCode, totpCodeEnd } from "../../../secrets/vault/totp.js";
@@ -28,7 +28,7 @@ function checkToken(token: string) {
 
 async function client(token: string) {
   const { createClient } = await import("@1password/sdk");
-  return createClient({ auth: token, integrationName: "Rakazo", integrationVersion: "1.0.0" });
+  return createClient({ auth: token, integrationName: "GBot", integrationVersion: "1.0.0" });
 }
 
 type Login = Pick<

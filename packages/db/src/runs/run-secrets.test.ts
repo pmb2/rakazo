@@ -1,4 +1,4 @@
-import { TAKEOVER_COMPUTER_PENDING_STATE, takeoverComputerSettledState } from "@rakazo/core";
+import { TAKEOVER_COMPUTER_PENDING_STATE, takeoverComputerSettledState } from "@g-bot/core";
 import { describe, expect, it, vi } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { clearEndedRunState } from "./run-secrets.js";

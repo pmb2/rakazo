@@ -81,7 +81,7 @@ export async function openPointPermission(kind: "accessibility" | "screen", send
       lang: desktopLocale(),
       theme: nativeTheme.shouldUseDarkColors ? "dark" : "light",
       instruction: t("Drag the app into the list and turn it on."),
-      done: t("Return to Rakazo"),
+      done: t("Return to GBot"),
     });
     win.showInactive();
   } catch (error) {

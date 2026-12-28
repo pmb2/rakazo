@@ -1,4 +1,4 @@
-import { BOT_AVATAR_VALUE_MAX_LENGTH } from "@rakazo/contracts";
+import { BOT_AVATAR_VALUE_MAX_LENGTH } from "@g-bot/contracts";
 import * as z from "zod";
 
 // A fresh local scope for each signed-in account and Space. Never a credential.

@@ -1,5 +1,5 @@
-import { MessageBlock } from "@rakazo/contracts";
-import { recordedSpeech } from "@rakazo/core";
+import { MessageBlock } from "@g-bot/contracts";
+import { recordedSpeech } from "@g-bot/core";
 import type { Prisma } from "../database/client.js";
 import { warnJsonColumnOnce } from "../database/json-column.js";
 

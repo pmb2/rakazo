@@ -3,7 +3,7 @@
 CREATE FUNCTION signal_guest_departures() RETURNS trigger
 LANGUAGE plpgsql SET search_path = pg_catalog, public, pg_temp AS $$
 BEGIN
-  PERFORM pg_notify('rakazo_events', json_build_object(
+  PERFORM pg_notify('gbot_events', json_build_object(
     'topic', 'organization-changes:' || "userId", 'payload', ''
   )::text)
   FROM "member"

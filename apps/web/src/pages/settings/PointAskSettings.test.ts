@@ -31,7 +31,7 @@ describe("acceleratorFromKey", () => {
 });
 
 const LUA =
-  'hl.bind("CTRL + ALT + SPACE", function() local f = rakazo_point and io.open("/proc/" .. rakazo_point .. "/stat") if f then f:close() hl.dispatch(hl.dsp.event("rakazo:point-ask")) else hl.dispatch(hl.dsp.exec_cmd(%s)) end end)';
+  'hl.bind("CTRL + ALT + SPACE", function() local f = gbot_point and io.open("/proc/" .. gbot_point .. "/stat") if f then f:close() hl.dispatch(hl.dsp.event("gbot:point-ask")) else hl.dispatch(hl.dsp.exec_cmd(%s)) end end)';
 
 describe("bindLines", () => {
   it("quotes the launch command as a Lua string", () => {

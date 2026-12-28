@@ -6,7 +6,7 @@ import Security
 enum WatchCallVault {
   private static let item: [String: Any] = [
     kSecClass as String: kSecClassGenericPassword,
-    kSecAttrService as String: "rakazo.watch-call",
+    kSecAttrService as String: "gbot.watch-call",
     kSecAttrAccount as String: "access",
   ]
 

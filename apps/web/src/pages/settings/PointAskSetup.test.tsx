@@ -11,7 +11,7 @@ import { PointAskSettings } from "./PointAskSettings";
 
 it("enables computer access inline and offers voice setup only when needed", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  vi.stubGlobal("rakazoDesktop", { platform: "darwin", pointAskSettings: {} });
+  vi.stubGlobal("gbotDesktop", { platform: "darwin", pointAskSettings: {} });
   i18n.load("en", {});
   i18n.activate("en");
   const host = document.createElement("div");

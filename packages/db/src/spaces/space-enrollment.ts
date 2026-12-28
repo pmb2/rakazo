@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { ClientError } from "@rakazo/core";
+import { ClientError } from "@g-bot/core";
 import { recordAuditEventInTransaction } from "../account/audit-events.js";
 import { GUEST_ROLE } from "../billing/billing.js";
 import type { PrismaClient } from "../database/client.js";

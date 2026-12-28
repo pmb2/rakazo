@@ -2,8 +2,8 @@ import type {
   AnalyticsOnboardingChecklistAction,
   OnboardingChecklistStepId,
   StarterCreditRecoveryInput,
-} from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { Platform } from "react-native";
 import { rpc } from "../api/api";
 import { analyticsAppVersion } from "../platform/app-version";

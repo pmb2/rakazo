@@ -4,8 +4,8 @@ import type {
   PageAccessLevel,
   ReadPageCollectionInput,
   WritePageCollectionInput,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   createCollection,
@@ -15,7 +15,7 @@ import {
   runAsSystem,
   runAsTenant,
   saveCollectionRecord,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { grantPage, revokePage } from "./page-collaboration.js";
 import { pageCollections } from "./page-collections.js";
@@ -50,7 +50,7 @@ describe.skipIf(!enabled)("lists on a page (PostgreSQL)", () => {
       provisionMessagingIdentity(prisma, { provider: "test", address: `lists-${randomUUID()}` }),
     );
     users.push(identity.userId);
-    const email = `${identity.userId}@rakazo.test`.toLowerCase();
+    const email = `${identity.userId}@gbot.test`.toLowerCase();
     await system.user.update({
       where: { id: identity.userId },
       data: { email, emailVerified: true },
@@ -142,7 +142,7 @@ describe.skipIf(!enabled)("lists on a page (PostgreSQL)", () => {
       setPageVisibility(
         {
           prisma,
-          webOrigin: "https://rakazo.test",
+          webOrigin: "https://gbot.test",
           events: createThreadEvents(prisma),
         } as Parameters<typeof setPageVisibility>[0],
         owner,
@@ -293,7 +293,7 @@ describe.skipIf(!enabled)("lists on a page (PostgreSQL)", () => {
     const pageId = await savePage();
     const deps = {
       prisma,
-      webOrigin: "https://rakazo.test",
+      webOrigin: "https://gbot.test",
       secrets: { put: async () => ({ id: randomUUID(), ciphertext: "x" }), delete: async () => {} },
     } as unknown as Parameters<typeof setPageVisibility>[0];
     await expect(

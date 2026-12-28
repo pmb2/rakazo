@@ -1,0 +1,9 @@
+{
+  "platforms": ["android", "apple"],
+  "android": {
+    "modules": ["com.gbot.filedrop.GBotFileDropModule"]
+  },
+  "apple": {
+    "modules": ["GBotFileDropModule"]
+  }
+}

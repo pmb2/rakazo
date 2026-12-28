@@ -1,4 +1,4 @@
-import { readJsonObjectWithin, requestDeadline, withAbort } from "@rakazo/core";
+import { readJsonObjectWithin, requestDeadline, withAbort } from "@g-bot/core";
 import { File, FileMode } from "expo-file-system";
 import type { ApiRequestContext } from "../api/api";
 import { httpError, requestError } from "../api/api";
@@ -62,7 +62,7 @@ export async function downloadToFile(
     const response = await wait(
       fetchServer(
         `${context.apiBase}${path}`,
-        { headers: { origin: "rakazo://", ...context.headers }, signal: request.signal },
+        { headers: { origin: "gbot://", ...context.headers }, signal: request.signal },
         context.apiBase,
       ),
     );

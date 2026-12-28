@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
-import { lockMcpOAuthMaterial, mcpToolName, persistPreparedSecret } from "@rakazo/adapters";
-import type { Actor, McpServer, McpServerAccountInput, RpcInput } from "@rakazo/contracts";
+import { lockMcpOAuthMaterial, mcpToolName, persistPreparedSecret } from "@g-bot/adapters";
+import type { Actor, McpServer, McpServerAccountInput, RpcInput } from "@g-bot/contracts";
 import {
   connectionToolRuleValue,
   McpServerConfigInput,
   parseConnectionToolRuleValue,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ClientError,
   customMcpServerInput,
@@ -13,8 +13,8 @@ import {
   MCP_PRESET_CONNECTOR_ID,
   mcpPresetForBlock,
   normalizeMcpEndpoint,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   allowConnectedTool,
@@ -41,8 +41,8 @@ import {
   spacePaused,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { markAppConnected } from "../account/onboarding.js";
 import { AppCardChangedError } from "../integrations/assign-mcp-server.js";
 import type { McpMaterialUpdate, McpSecretMaterial } from "../integrations/mcp-material.js";

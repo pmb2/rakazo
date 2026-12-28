@@ -1,4 +1,4 @@
-import type { McpServer } from "@rakazo/contracts";
+import type { McpServer } from "@g-bot/contracts";
 
 export const searchConsoleServer: McpServer = {
   id: "mcp-agents-server",

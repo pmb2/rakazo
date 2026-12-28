@@ -1,6 +1,6 @@
-import type { CalendarResponse } from "@rakazo/contracts";
-import { isCalendarOperation, LocationResults, NativeDeviceOperation } from "@rakazo/contracts";
-import { locationSecrets } from "@rakazo/core";
+import type { CalendarResponse } from "@g-bot/contracts";
+import { isCalendarOperation, LocationResults, NativeDeviceOperation } from "@g-bot/contracts";
+import { locationSecrets } from "@g-bot/core";
 import { uncertainEffectResult } from "../approvals/approval-effect.js";
 import { redactConnectorPayload } from "../integrations/connector-safety.js";
 import type { RunContext } from "../runs/assembly/run-context.js";

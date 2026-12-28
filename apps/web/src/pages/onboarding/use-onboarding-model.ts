@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { BillingStatus, HeldCreditAmount } from "@rakazo/contracts";
+import type { BillingStatus, HeldCreditAmount } from "@g-bot/contracts";
 import {
   DEFAULT_MONTHLY_CREDIT_AMOUNT,
   ModelCreditAmountSchema,
@@ -10,8 +10,8 @@ import {
   offeredCreditAmounts,
   openAiCompatibleConnectReady,
   providerDisplayName,
-} from "@rakazo/contracts";
-import type { ModelProviderAuth } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ModelProviderAuth } from "@g-bot/core";
 import {
   connectionFormFields,
   MAIN_MODEL_PROVIDER_OPTIONS,
@@ -19,8 +19,8 @@ import {
   pickCatalogModelId,
   popularModelProvidersFirst,
   recommendedModelIds,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+} from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import { useMemo, useState } from "react";
 import { useBilling } from "../../components/billing/SubscriptionGate";
 import { useCopyText } from "../../lib/copy-text";
@@ -32,7 +32,7 @@ import { rpc } from "../../lib/query/rpc";
 import { useModelConnectionForm } from "../model-settings/use-model-connection-form";
 
 /** The included-AI plan sits among the providers as the one choice that needs no account of its own. */
-export const CREDITS_OPTION = "__rakazo_credits__";
+export const CREDITS_OPTION = "__gbot_credits__";
 /** Select value for a hosted compatible service; the rest of the value is its base URL. */
 const ENDPOINT_PRESET_OPTION = "endpoint-preset:";
 
@@ -222,7 +222,7 @@ export function useOnboardingModel({
             {
               value: CREDITS_OPTION,
               signIn: false,
-              label: t`Rakazo credits`,
+              label: t`GBot credits`,
             },
           ]
         : []),

@@ -1,5 +1,5 @@
-import type { MessageBlock, ProductItem } from "@rakazo/contracts";
-import { ProductsBlock } from "@rakazo/contracts";
+import type { MessageBlock, ProductItem } from "@g-bot/contracts";
+import { ProductsBlock } from "@g-bot/contracts";
 import { stripDirectionalControls } from "./text-safety.js";
 
 export function messageProductItems(blocks: readonly MessageBlock[]): ProductItem[] {

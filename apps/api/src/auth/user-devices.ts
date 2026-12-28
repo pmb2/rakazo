@@ -1,5 +1,5 @@
 import { createHmac, randomUUID } from "node:crypto";
-import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@rakazo/adapters";
+import type { UserDeviceHub, UserDeviceRevokeReason, UserDevices } from "@g-bot/adapters";
 import {
   browserEgressApproval,
   browserEgressBotScope,
@@ -9,8 +9,8 @@ import {
   listPhones,
   lockBrowserEgressPairing,
   USER_DEVICE_LIMIT,
-} from "@rakazo/adapters";
-import type { UserDeviceList, UserDevicePairResponse } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { UserDeviceList, UserDevicePairResponse } from "@g-bot/contracts";
 import {
   BROWSER_EGRESS_BOTS_PATH,
   BrowserEgressActivation,
@@ -23,17 +23,17 @@ import {
   USER_DEVICE_PATH,
   USER_DEVICE_SESSION_PATH,
   userDevicePairRequest,
-} from "@rakazo/contracts";
-import { deadlineSignal, withAbort } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { deadlineSignal, withAbort } from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   lockOwner,
   Prisma,
   recordSecurityEvent,
   runAsSystem,
   runAsSystemInTransaction,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { Hono } from "hono";
 import { mountUserDeviceForwardingRoutes } from "../devices/desktop-forwarding.js";
 import { parseJson, readBoundedBody } from "../http/http-body.js";

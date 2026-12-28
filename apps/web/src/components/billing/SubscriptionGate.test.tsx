@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
@@ -21,7 +21,7 @@ vi.mock("../../lib/query/rpc", () => ({
     },
   }),
   selectedSpaceId: () => space.selected,
-  SPACE_SELECTED_EVENT: "rakazo:space-selected",
+  SPACE_SELECTED_EVENT: "gbot:space-selected",
 }));
 vi.mock("../../lib/bootstrap", () => ({ peekInitialBootstrap: () => undefined }));
 vi.mock("../../pages/auth/Paywall", () => ({
@@ -204,7 +204,7 @@ it("reloads billing for a newly selected Space", async () => {
 
   api.status.mockResolvedValue({ access: true });
   await act(async () => {
-    window.dispatchEvent(new Event("rakazo:space-selected"));
+    window.dispatchEvent(new Event("gbot:space-selected"));
     await flush();
   });
   expect(container.textContent).toBe("app");
@@ -219,7 +219,7 @@ it("keeps checking billing after a newly selected Space's read fails", async () 
 
   api.status.mockRejectedValueOnce(new Error("offline"));
   await act(async () => {
-    window.dispatchEvent(new Event("rakazo:space-selected"));
+    window.dispatchEvent(new Event("gbot:space-selected"));
     await flush();
   });
   expect(container.textContent).toBe("app");
@@ -253,7 +253,7 @@ it("hands the plan choice the client of the space its prices were read for", asy
 
   // Selecting another organization in this tab moves billing with it.
   await act(async () => {
-    window.dispatchEvent(new Event("rakazo:space-selected"));
+    window.dispatchEvent(new Event("gbot:space-selected"));
     await flush();
   });
   expect(container.textContent).toBe("paywall space-b");
@@ -301,7 +301,7 @@ it("pins billing to the space the account opened in when nothing is selected yet
 });
 
 it("opens immediately for a returning user with a cached open gate and falls back to paywall if access lapsed", async () => {
-  window.localStorage.setItem("rakazo:billing-open-user", "user-returning");
+  window.localStorage.setItem("gbot:billing-open-user", "user-returning");
   const statusGate = deferred<{ access: boolean }>();
   api.me.mockResolvedValue({ billingEnabled: true, spaceId: "space-a" });
   api.status.mockReturnValue(statusGate.promise);
@@ -343,12 +343,12 @@ it("opens immediately for a returning user with a cached open gate and falls bac
     await flush();
   });
   expect(container.textContent).toBe("paywall space-a");
-  expect(window.localStorage.getItem("rakazo:billing-open-user")).toBeNull();
+  expect(window.localStorage.getItem("gbot:billing-open-user")).toBeNull();
   act(() => root.unmount());
 });
 
 it("follows a Space switch that happens while a returning user's initial billing check is pending", async () => {
-  window.localStorage.setItem("rakazo:billing-open-user", "user-returning");
+  window.localStorage.setItem("gbot:billing-open-user", "user-returning");
   space.selected = "space-a";
   const spaceAStatus = deferred<{ access: boolean }>();
   const spaceBStatus = deferred<{ access: boolean }>();
@@ -390,7 +390,7 @@ it("follows a Space switch that happens while a returning user's initial billing
   // User switches to Space B before Space A's billing.status resolves.
   space.selected = "space-b";
   await act(async () => {
-    window.dispatchEvent(new Event("rakazo:space-selected"));
+    window.dispatchEvent(new Event("gbot:space-selected"));
     spaceAStatus.resolve({ access: false });
     await flush();
   });

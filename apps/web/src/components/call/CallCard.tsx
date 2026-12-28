@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { useCountdown, useNow } from "@rakazo/chat-ui/hooks";
-import { timeLimitLine } from "@rakazo/i18n/billing";
-import { BotAvatar, Button, cn, defaultBotAvatarValue } from "@rakazo/ui-web";
+import { useCountdown, useNow } from "@g-bot/chat-ui/hooks";
+import { timeLimitLine } from "@g-bot/i18n/billing";
+import { BotAvatar, Button, cn, defaultBotAvatarValue } from "@g-bot/ui-web";
 import { Captions, ChevronDown, Mic, MicOff, PhoneOff, Settings } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import {

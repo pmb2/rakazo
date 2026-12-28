@@ -2,15 +2,15 @@
 
 import type { Messages } from "@lingui/core";
 import { i18n } from "@lingui/core";
-import type { Bot } from "@rakazo/contracts";
-import { messages as frenchMessages } from "@rakazo/i18n/locales/fr/messages.po";
+import type { Bot } from "@g-bot/contracts";
+import { messages as frenchMessages } from "@g-bot/i18n/locales/fr/messages.po";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
 import { BotCreatePicker } from "./bot-picker";
 
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@g-bot/ui-web", () => {
   const Container = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {
     BotAvatar: () => null,

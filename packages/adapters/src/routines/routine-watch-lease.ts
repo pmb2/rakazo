@@ -1,14 +1,14 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { RoutineWatch } from "@rakazo/contracts";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import type { RoutineWatch } from "@g-bot/contracts";
 import {
   abortableDelay,
   deadlineSignal,
   isAbortError,
   isTimeoutError,
   redactSecrets,
-} from "@rakazo/core";
-import type { ComputerMode, PrismaClient } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import type { ComputerMode, PrismaClient } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { ComputerExecutionLease } from "../computers/computer-lifecycle.js";
 import {
   acquireComputerExecutionLease,

@@ -1,8 +1,8 @@
-import type { SandboxProvider } from "@rakazo/adapter-kit";
-import { sandboxHourlyPriceMicros, sandboxKindCapabilities } from "@rakazo/adapters";
-import type { ComputerStatus } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { computerFundedSeconds, computerRunEndsAt } from "@rakazo/db";
+import type { SandboxProvider } from "@g-bot/adapter-kit";
+import { sandboxHourlyPriceMicros, sandboxKindCapabilities } from "@g-bot/adapters";
+import type { ComputerStatus } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { computerFundedSeconds, computerRunEndsAt } from "@g-bot/db";
 
 /** Below this, the time a stopped computer's credits allow is worth showing before it starts. */
 const SHOWN_BELOW_SECONDS = 60 * 60;

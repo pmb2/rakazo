@@ -1,8 +1,8 @@
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import type { Actor, BotSettingsValues, VoiceInfo } from "@rakazo/contracts";
-import { ThinkingLevelSchema } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext, SecretStore } from "@g-bot/adapter-kit";
+import { VoiceAccountError } from "@g-bot/adapter-kit";
+import type { Actor, BotSettingsValues, VoiceInfo } from "@g-bot/contracts";
+import { ThinkingLevelSchema } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   botChatMutedFor,
   commitBotUpdate,
@@ -12,8 +12,8 @@ import {
   readSpacePolicy,
   setBotNotifyFor,
   storedMessageBlocks,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import {
   connectedModelChoices,
   echoedQuery,

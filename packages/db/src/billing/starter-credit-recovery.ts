@@ -1,6 +1,6 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import type { StarterCreditRecoveryInput } from "@rakazo/contracts";
-import { StarterCreditFailure } from "@rakazo/contracts";
+import type { ProductAnalytics } from "@g-bot/adapter-kit";
+import type { StarterCreditRecoveryInput } from "@g-bot/contracts";
+import { StarterCreditFailure } from "@g-bot/contracts";
 import { z } from "zod";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";

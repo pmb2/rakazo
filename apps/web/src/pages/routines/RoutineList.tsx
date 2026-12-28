@@ -1,16 +1,16 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Routine, RoutineEventTrigger } from "@rakazo/contracts";
-import type { CronLabels } from "@rakazo/core";
+import type { Routine, RoutineEventTrigger } from "@g-bot/contracts";
+import type { CronLabels } from "@g-bot/core";
 import {
   ENGLISH_CRON_LABELS,
   formatCron,
   formatRoutineEnd,
   isOneShotRoutineCrons,
-} from "@rakazo/core";
-import { cronLabels } from "@rakazo/i18n/cron";
-import { routineEventFilterText, routineMessageTriggerLabel } from "@rakazo/i18n/routine-event";
-import { Button, Empty, EmptyHeader, EmptyMedia, EmptyTitle, Switch } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { cronLabels } from "@g-bot/i18n/cron";
+import { routineEventFilterText, routineMessageTriggerLabel } from "@g-bot/i18n/routine-event";
+import { Button, Empty, EmptyHeader, EmptyMedia, EmptyTitle, Switch } from "@g-bot/ui-web";
 import type { LucideIcon } from "lucide-react";
 import {
   Clock,

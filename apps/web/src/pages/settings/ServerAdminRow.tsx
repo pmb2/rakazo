@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Me } from "@rakazo/contracts";
-import { serverAdminCopy } from "@rakazo/i18n/server-admin";
-import { Button, buttonVariants, useCopyText } from "@rakazo/ui-web";
+import type { Me } from "@g-bot/contracts";
+import { serverAdminCopy } from "@g-bot/i18n/server-admin";
+import { Button, buttonVariants, useCopyText } from "@g-bot/ui-web";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { SettingsRow } from "../../components/settings/SettingsRows";
@@ -21,7 +21,7 @@ export function ServerAdminRow({
   const guide = (
     <a
       className="text-body-sm underline underline-offset-2"
-      href="https://github.com/elie222/rakazo/blob/main/docs/self-host-accounts.md#server-admin-setup"
+      href="https://github.com/elie222/gbot/blob/main/docs/self-host-accounts.md#server-admin-setup"
       target="_blank"
       rel="noopener noreferrer"
     >

@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
 import { ORPCError } from "@orpc/server";
-import { isMessagingEmail } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { isMessagingEmail } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { runAsSystem } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { RouterDeps } from "../router.js";
 
 type AdminDeps = Pick<RouterDeps, "prisma"> & { env: Pick<RouterDeps["env"], "adminEmails"> };
@@ -16,7 +16,7 @@ export const adminSelect = {
   accountTeardownStarted: true,
 } as const;
 type AdminAccount = Prisma.UserGetPayload<{ select: typeof adminSelect }>;
-const standalone = existsSync("/run/rakazo-secrets/start");
+const standalone = existsSync("/run/gbot-secrets/start");
 
 const activeGrant = {
   serverAdmin: true,

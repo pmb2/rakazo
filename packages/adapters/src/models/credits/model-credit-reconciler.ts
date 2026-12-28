@@ -1,5 +1,5 @@
-import type { AgentUsage, ModelUsageLookup, ProductAnalytics } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+import type { AgentUsage, ModelUsageLookup, ProductAnalytics } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
 import {
   expireModelCredits,
   hasFinalModelCost,
@@ -16,8 +16,8 @@ import {
   recordUsage,
   runAsSystem,
   trackStarterCreditRecovery,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import { reconcileMediaHold } from "../../media/media-video-poll.js";
 import type { ModelCreditOffering } from "../../model-credits/offerings.js";

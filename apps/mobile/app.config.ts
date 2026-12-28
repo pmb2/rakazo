@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { isLoopbackAddress, isLoopbackHost, normalizeHost } from "@rakazo/contracts/network-host";
+import { isLoopbackAddress, isLoopbackHost, normalizeHost } from "@g-bot/contracts/network-host";
 import type { ConfigContext, ExpoConfig } from "expo/config";
 
 const RELEASE_PROFILES = new Set(["production", "preview", "android-apk", "diagnostic"]);
@@ -26,28 +26,28 @@ export default ({ config, projectRoot }: ConfigContext): ExpoConfig => {
 
   // Local dev opt-in: skip Watch, Widget, Share, and Notification extensions to speed up
   // `expo prebuild` and `expo run:ios` when iterating on the main iOS app.
-  if (env("RAKAZO_IOS_MINIMAL") === "1") {
+  if (env("GBOT_IOS_MINIMAL") === "1") {
     if (releaseContext) {
-      throw new Error(`RAKAZO_IOS_MINIMAL=1 cannot be used in ${releaseContext}.`);
+      throw new Error(`GBOT_IOS_MINIMAL=1 cannot be used in ${releaseContext}.`);
     }
     result = stripIosExtensions(result);
   }
 
   // Self-signed iOS builds use their own bundle id and team. Config plugins derive extension ids
   // from ios.bundleIdentifier, and EAS appExtensions and the share extension's app group follow.
-  const ownBundleId = env("RAKAZO_IOS_BUNDLE_ID");
+  const ownBundleId = env("GBOT_IOS_BUNDLE_ID");
   if (ownBundleId && !BUNDLE_ID.test(ownBundleId)) {
-    throw new Error("RAKAZO_IOS_BUNDLE_ID must be a reverse-DNS bundle identifier.");
+    throw new Error("GBOT_IOS_BUNDLE_ID must be a reverse-DNS bundle identifier.");
   }
-  const ownTeamId = env("RAKAZO_APPLE_TEAM_ID");
+  const ownTeamId = env("GBOT_APPLE_TEAM_ID");
   if (ownTeamId && !APPLE_TEAM_ID.test(ownTeamId)) {
-    throw new Error("RAKAZO_APPLE_TEAM_ID must be a 10-character Apple Developer Team ID.");
+    throw new Error("GBOT_APPLE_TEAM_ID must be a 10-character Apple Developer Team ID.");
   }
-  const ownProjectId = env("RAKAZO_EXPO_PROJECT_ID");
+  const ownProjectId = env("GBOT_EXPO_PROJECT_ID");
   if (ownProjectId && !EXPO_PROJECT_ID.test(ownProjectId)) {
-    throw new Error("RAKAZO_EXPO_PROJECT_ID must be an Expo project ID.");
+    throw new Error("GBOT_EXPO_PROJECT_ID must be an Expo project ID.");
   }
-  const ownOwner = env("RAKAZO_EXPO_OWNER");
+  const ownOwner = env("GBOT_EXPO_OWNER");
 
   const prevBundleId = result.ios?.bundleIdentifier;
   const movedOffUpstreamBundle = Boolean(ownBundleId && ownBundleId !== prevBundleId);
@@ -130,7 +130,7 @@ export default ({ config, projectRoot }: ConfigContext): ExpoConfig => {
     // same list at runtime to hide passkeys on other servers. Developer mode makes a
     // development-signed build fetch the association file itself, for a server on a private
     // network or VPN that Apple's CDN cannot reach.
-    const mode = process.env.RAKAZO_PASSKEY_DEVELOPER_MODE === "1" ? "?mode=developer" : "";
+    const mode = process.env.GBOT_PASSKEY_DEVELOPER_MODE === "1" ? "?mode=developer" : "";
     result = {
       ...result,
       ios: {
@@ -330,7 +330,7 @@ function detachUpstreamExpoProject(config: ExpoConfig): ExpoConfig {
   };
 }
 
-/** Strips iOS app extensions and Watch targets for faster local dev builds (`RAKAZO_IOS_MINIMAL=1`). */
+/** Strips iOS app extensions and Watch targets for faster local dev builds (`GBOT_IOS_MINIMAL=1`). */
 function stripIosExtensions(config: ExpoConfig): ExpoConfig {
   const plugins: ExpoConfig["plugins"] = config.plugins
     ?.filter((plugin) => {

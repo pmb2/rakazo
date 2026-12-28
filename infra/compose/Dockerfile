@@ -41,8 +41,8 @@ COPY --chmod=755 infra/updater/package.json infra/updater/
 FROM manifests AS deps
 RUN --mount=type=cache,id=pnpm-runtime-store,target=/pnpm/runtime-store pnpm install --frozen-lockfile --prod \
   --store-dir=/pnpm/runtime-store --cpu=current --os=current \
-  --filter="@rakazo/api..." --filter="@rakazo/worker..." \
-  --filter="@rakazo/web..." --filter="@rakazo/sandbox-supervisor..."
+  --filter="@g-bot/api..." --filter="@g-bot/worker..." \
+  --filter="@g-bot/web..." --filter="@g-bot/sandbox-supervisor..."
 
 # Production peers pull in TypeScript 7. Keep its declarations, but leave the Go-based
 # compiler and its embedded standard library out of the runtime on both architectures.
@@ -54,8 +54,8 @@ FROM manifests AS build
 # never run here.
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile \
   --store-dir=/pnpm/store --cpu=current --os=current \
-  --filter=. --filter="@rakazo/api..." --filter="@rakazo/worker..." \
-  --filter="@rakazo/web..." --filter="@rakazo/sandbox-supervisor..."
+  --filter=. --filter="@g-bot/api..." --filter="@g-bot/worker..." \
+  --filter="@g-bot/web..." --filter="@g-bot/sandbox-supervisor..."
 # Normalize modes: a restrictive host umask (e.g. 077 on hardened hosts) would otherwise
 # leave the copied tree unreadable to USER node at runtime. Copy only what the server and web
 # builds use so edits to mobile, desktop, www, docs, or examples do not bust this layer.
@@ -66,9 +66,9 @@ COPY --chmod=755 infra infra
 COPY --chmod=755 apps/api apps/api
 COPY --chmod=755 apps/worker apps/worker
 COPY --chmod=755 apps/web apps/web
-RUN pnpm --filter @rakazo/db generate
-RUN RAKAZO_ALLOW_DEV_SECRETS=1 pnpm --parallel \
-  --filter @rakazo/api --filter @rakazo/worker --filter @rakazo/web build
+RUN pnpm --filter @g-bot/db generate
+RUN GBOT_ALLOW_DEV_SECRETS=1 pnpm --parallel \
+  --filter @g-bot/api --filter @g-bot/worker --filter @g-bot/web build
 # Build and test tooling stays here; the runtime takes its dependencies from the deps stage.
 RUN find . -name node_modules -type d -prune -exec rm -rf {} + \
   && rm -rf packages/testkit
@@ -105,7 +105,7 @@ ENV GIT_SHA=$GIT_SHA
 EXPOSE 3100 5173 7091
 # The signal on which a replaced API lets its chat turns end before it exits (apps/api/src/http/drain.ts).
 # deploy-main.sh sends it only to an API whose image names one.
-LABEL org.rakazo.run-drain-signal=SIGUSR2
+LABEL org.gbot.run-drain-signal=SIGUSR2
 USER node
 RUN bash infra/compose/check-native-addons.sh
-CMD ["pnpm", "--filter", "@rakazo/api", "start"]
+CMD ["pnpm", "--filter", "@g-bot/api", "start"]

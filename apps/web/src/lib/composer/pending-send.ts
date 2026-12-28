@@ -1,6 +1,6 @@
-import type { ReplyQuote, ThreadMessage } from "@rakazo/contracts";
-import type { SendState } from "@rakazo/core";
-import { isPendingSendMessage, newestMessageSeq, unmatchedSends } from "@rakazo/core";
+import type { ReplyQuote, ThreadMessage } from "@g-bot/contracts";
+import type { SendState } from "@g-bot/core";
+import { isPendingSendMessage, newestMessageSeq, unmatchedSends } from "@g-bot/core";
 
 /** A text send shown in its chat before its stored message arrives. */
 export type PendingSend = SendState & {

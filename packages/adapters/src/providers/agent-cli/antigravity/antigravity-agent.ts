@@ -6,14 +6,14 @@ import { privateProfile } from "../../../cli-models/cli-process.js";
 import type { AcpAgentDescriptor } from "../../../runtime/acp/acp-agent.js";
 import { ANTIGRAVITY_CLI_PROVIDER_ID } from "./provider-id.js";
 
-const PROFILE_DIRECTORY = ".rakazo-antigravity";
+const PROFILE_DIRECTORY = ".gbot-antigravity";
 
 export const ANTIGRAVITY_SIGN_IN_COMMAND = `agy acp --gemini-dir "$HOME/${PROFILE_DIRECTORY}" --login`;
 
 /**
  * The operator signs in through `agy acp --login` using the same profile as the bots. Every
- * session turns off the CLI's built-in tools, loads Rakazo's tool server up front so its calls
- * carry the server's name, and appends Rakazo's instructions to the CLI's system prompt.
+ * session turns off the CLI's built-in tools, loads GBot's tool server up front so its calls
+ * carry the server's name, and appends GBot's instructions to the CLI's system prompt.
  */
 export const antigravityAgent: AcpAgentDescriptor = {
   id: ANTIGRAVITY_CLI_PROVIDER_ID,
@@ -21,8 +21,8 @@ export const antigravityAgent: AcpAgentDescriptor = {
   command: "agy",
   acceptsImages: true,
   notInstalled:
-    "The Antigravity CLI is not installed on this server. Install it for the user that runs the Rakazo worker.",
-  signIn: `Run \`${ANTIGRAVITY_SIGN_IN_COMMAND}\` as the user that runs the Rakazo worker.`,
+    "The Antigravity CLI is not installed on this server. Install it for the user that runs the GBot worker.",
+  signIn: `Run \`${ANTIGRAVITY_SIGN_IN_COMMAND}\` as the user that runs the GBot worker.`,
   async launch({ cwd, env }) {
     const profile = await privateProfile(PROFILE_DIRECTORY, "Antigravity");
     // Antigravity 1.6.1 still runs native tools with enabledTools: [] alone.
@@ -30,10 +30,10 @@ export const antigravityAgent: AcpAgentDescriptor = {
     const agents = join(cwd, ".agents", "agents");
     await mkdir(agents, { recursive: true, mode: 0o700 });
     const temporary = join(agents, randomUUID());
-    await writeFile(temporary, "---\nname: rakazo\ndescription: Rakazo\ntools: []\n---\n", {
+    await writeFile(temporary, "---\nname: gbot\ndescription: GBot\ntools: []\n---\n", {
       mode: 0o600,
     });
-    await rename(temporary, join(agents, "rakazo.md"));
+    await rename(temporary, join(agents, "gbot.md"));
     const cliBinDir = join(homedir(), ".antigravity", "antigravity", "bin");
     const pathKey =
       process.platform === "win32" && !("PATH" in env) && "Path" in env ? "Path" : "PATH";
@@ -44,7 +44,7 @@ export const antigravityAgent: AcpAgentDescriptor = {
       : { ...env, [pathKey]: [...parts, cliBinDir].join(delimiter) };
     // The CLI advertises HTTP MCP support only with a process per session.
     return {
-      args: ["acp", "--gemini-dir", profile, "--process-per-session", "--agent", "rakazo"],
+      args: ["acp", "--gemini-dir", profile, "--process-per-session", "--agent", "gbot"],
       env: nextEnv,
     };
   },

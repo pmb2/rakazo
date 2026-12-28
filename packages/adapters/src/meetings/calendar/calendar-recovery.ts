@@ -1,6 +1,6 @@
-import { RetryJobLaterError } from "@rakazo/adapter-kit";
-import type { HeldLease } from "@rakazo/db";
-import { assertLeaseHeld } from "@rakazo/db";
+import { RetryJobLaterError } from "@g-bot/adapter-kit";
+import type { HeldLease } from "@g-bot/db";
+import { assertLeaseHeld } from "@g-bot/db";
 import { signCalendarConnectionRef } from "./calendar-authorization.js";
 import type { MeetingCalendarOptions } from "./calendar-service.js";
 

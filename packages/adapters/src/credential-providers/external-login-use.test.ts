@@ -3,13 +3,13 @@ import type {
   AgentToolCompletion,
   BrowserProvider,
   ComputerRef,
-} from "@rakazo/adapter-kit";
-import type { ExternalLoginReference } from "@rakazo/contracts";
-import { encodeExternalLoginReference, encodeLoginSecret } from "@rakazo/contracts";
-import { createStreamingRedactor } from "@rakazo/core";
-import type * as DbModule from "@rakazo/db";
-import { runLoginKind } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import type { ExternalLoginReference } from "@g-bot/contracts";
+import { encodeExternalLoginReference, encodeLoginSecret } from "@g-bot/contracts";
+import { createStreamingRedactor } from "@g-bot/core";
+import type * as DbModule from "@g-bot/db";
+import { runLoginKind } from "@g-bot/db";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApprovedEffectReplayQueue } from "../approvals/approval-effect.js";
 import { vaultProvider } from "../providers/credential/configured.js";
@@ -71,7 +71,7 @@ vi.mock("../runs/lifecycle/run-effects.js", async (importOriginal) => ({
 }));
 // Audit rows go to the organization's audit log, which has no store here.
 const audit = vi.hoisted(() => ({ record: vi.fn(async (_event: unknown) => undefined) }));
-vi.mock("@rakazo/db", async (importOriginal) => ({
+vi.mock("@g-bot/db", async (importOriginal) => ({
   ...(await importOriginal<typeof DbModule>()),
   recordAuditEvent: audit.record,
 }));
@@ -140,7 +140,7 @@ async function world(options: WorldOptions = {}) {
     code: CODE,
   });
   closers.push(provider.close);
-  vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", `${provider.origin}@${USER}`);
+  vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", `${provider.origin}@${USER}`);
   const store = { prisma: db.prisma, secretStore };
   await createConnection(
     store,
@@ -342,7 +342,7 @@ describe("a provider login is read safely by every reader of saved logins", () =
       origin: provider.id,
       access,
     });
-    vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", provider.id);
+    vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", provider.id);
     const result = {
       fields: [
         { label: "Username", value: USERNAME, hidden: false },
@@ -356,7 +356,7 @@ describe("a provider login is read safely by every reader of saved logins", () =
     expect(read.mock.calls[0]?.[0]).toEqual(access);
     w.acts.length = 0;
     read.mockImplementationOnce(async () => {
-      vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", "");
+      vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", "");
       return result;
     });
     expect(seen(await signInCall(w))).toContain(PROVIDER_FILL_FAILED);
@@ -613,7 +613,7 @@ describe("a vault whose values are under its own key", () => {
 
   it("reads no vault value before the gate where the deployment names no provider", async () => {
     const w = await sealedWorld();
-    vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", "");
+    vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", "");
     const findUnique = vi.mocked(w.db.prisma.vaultCredential.findUnique);
     findUnique.mockClear();
     expect((await prepare(w, { actions: signIn() })).refusal).toBeUndefined();
@@ -625,7 +625,7 @@ describe("the fill", () => {
   let sink: ReturnType<typeof createTestSink>;
   beforeEach(() => {
     sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-worker", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-worker", sinks: [sink] }));
   });
 
   it("types the provider's fields without asking, hidden from the model and the logs", async () => {
@@ -730,7 +730,7 @@ describe("the fill", () => {
       PROVIDER_FILL_FAILED,
     );
     const removed = await world();
-    const unlist = () => vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", "");
+    const unlist = () => vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", "");
     expect(seen((await signInCall(removed, signIn(), unlist)).result)).toContain(
       PROVIDER_FILL_FAILED,
     );
@@ -757,7 +757,7 @@ describe("review fixes", () => {
   let sink: ReturnType<typeof createTestSink>;
   beforeEach(() => {
     sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-worker", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-worker", sinks: [sink] }));
   });
   const events = () =>
     sink.events.filter((event) => JSON.stringify(event).includes("credential_provider_fill"));
@@ -825,7 +825,7 @@ describe("a provider login's authenticator code", () => {
   let sink: ReturnType<typeof createTestSink>;
   beforeEach(() => {
     sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-worker", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-worker", sinks: [sink] }));
   });
 
   const withCode = (name = "bank") => [

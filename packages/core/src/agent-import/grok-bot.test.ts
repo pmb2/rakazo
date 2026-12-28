@@ -1,10 +1,10 @@
-import type { Bot, Group } from "@rakazo/contracts";
+import type { Bot, Group } from "@g-bot/contracts";
 import {
   AGENT_IMPORT_MAX_BATCH,
   GROK_BOT_EXPORT_MAX_LENGTH,
   GROK_BOT_EXPORT_PATH,
   THREAD_MESSAGE_TEXT_MAX_LENGTH,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { zipSync } from "fflate";
 import { describe, expect, it } from "vitest";
 import type { GrokBot, RoutineTriggersAvailable } from "./index.js";
@@ -887,13 +887,13 @@ describe("Grok Bot groups and workspace files", () => {
       name: bot.name,
     }));
     const created = new Map([
-      ["row-0", { id: "rakazo-ada", name: "Ada" }],
-      ["row-1", { id: "rakazo-ben", name: "Ben" }],
+      ["row-0", { id: "gbot-ada", name: "Ada" }],
+      ["row-1", { id: "gbot-ben", name: "Ben" }],
     ]);
     const [resolved] = resolveGrokBotGroups(withGroups.groups, rows, created);
     expect(resolved).toMatchObject({
       name: "Launch Team",
-      importedBotIds: ["rakazo-ada", "rakazo-ben"],
+      importedBotIds: ["gbot-ada", "gbot-ben"],
       missingMembers: ["missing-bot"],
       notImportedNames: [],
       ambiguousMembers: [],
@@ -904,7 +904,7 @@ describe("Grok Bot groups and workspace files", () => {
     const [tooFew] = resolveGrokBotGroups(
       withGroups.groups,
       rows,
-      new Map([["row-0", { id: "rakazo-ada", name: "Ada" }]]),
+      new Map([["row-0", { id: "gbot-ada", name: "Ada" }]]),
     );
     expect(tooFew?.status).toBe("too_few_members");
     expect(tooFew?.notImportedNames).toEqual(["Ben"]);

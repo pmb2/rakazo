@@ -1,4 +1,4 @@
-import { useLatestGate } from "@rakazo/chat-ui/hooks";
+import { useLatestGate } from "@g-bot/chat-ui/hooks";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 import { currentSessionAccountGeneration } from "../../api/session";

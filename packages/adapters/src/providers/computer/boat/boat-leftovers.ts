@@ -2,7 +2,7 @@ import path from "node:path";
 import { shellQuote } from "../../../computers/screens/computer-support.js";
 
 /** Keep the archive outside the workspace so it cannot include itself. */
-export const BOAT_ARCHIVE_PREFIX = "/tmp/rakazo-workspace-archive-";
+export const BOAT_ARCHIVE_PREFIX = "/tmp/gbot-workspace-archive-";
 
 /**
  * Stops and removes what earlier exports left behind. A worker that exits mid-save cannot clean

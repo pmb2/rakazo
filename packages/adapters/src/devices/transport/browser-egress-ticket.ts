@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { BrowserEgressApproval, Id } from "@rakazo/contracts";
+import { BrowserEgressApproval, Id } from "@g-bot/contracts";
 import { z } from "zod";
 
 const browserTicket = BrowserEgressApproval.extend({
@@ -25,7 +25,7 @@ export const BROWSER_EGRESS_INTERNAL_PATH = "/internal/user-devices/browser-egre
 export const BROWSER_EGRESS_SETUP_MS = 12_000;
 
 export function browserEgressTickets(secret: string) {
-  const key = createHmac("sha256", secret).update("rakazo:paired-browser-egress:v1").digest();
+  const key = createHmac("sha256", secret).update("gbot:paired-browser-egress:v1").digest();
   const mac = (payload: string) => createHmac("sha256", key).update(payload).digest();
   return {
     sign(ticket: BrowserEgressTicket) {

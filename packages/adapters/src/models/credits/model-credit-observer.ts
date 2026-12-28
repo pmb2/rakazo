@@ -1,6 +1,6 @@
-import type { ModelCallObserver, ProductAnalytics } from "@rakazo/adapter-kit";
-import { HOSTED_MODEL_CREDITS_REQUIRED_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { ModelCallObserver, ProductAnalytics } from "@g-bot/adapter-kit";
+import { HOSTED_MODEL_CREDITS_REQUIRED_ERROR } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   claimFirstGrantSpend,
   creditAccount,
@@ -9,8 +9,8 @@ import {
   organizationForMember,
   recordCreditReceipt,
   reserveCredits,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 
 import {
   atModelMultiple,

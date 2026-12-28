@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useAppConnectAccount } from "@rakazo/chat-ui/hooks";
-import type { MessageBlock } from "@rakazo/contracts";
+import { useAppConnectAccount } from "@g-bot/chat-ui/hooks";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   appConnectedInput,
   appConnectRequest,
@@ -11,9 +11,9 @@ import {
   mcpPresetInstallInput,
   waitForDeviceFlow,
   waitForSignIn,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
+import { fontWeight, typeScale } from "@g-bot/ui-tokens";
 import * as Clipboard from "expo-clipboard";
 import { useEffect, useRef, useState } from "react";
 import type { ViewProps } from "react-native";

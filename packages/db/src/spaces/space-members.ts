@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { TRANSFERRED_WATCH_ROUTE } from "@rakazo/contracts";
-import { ClientError, displayName } from "@rakazo/core";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { TRANSFERRED_WATCH_ROUTE } from "@g-bot/contracts";
+import { ClientError, displayName } from "@g-bot/core";
 import { GUEST_ROLE, isOwnerRole } from "../billing/billing.js";
 import type { RetiredMemberComputer } from "../computers/computers.js";
 import {

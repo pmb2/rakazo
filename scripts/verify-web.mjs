@@ -102,7 +102,7 @@ async function captureTheme(browser, targetUrl, scheme, viewport, options) {
   await context.addInitScript(() => {
     try {
       window.localStorage.removeItem("theme");
-      window.localStorage.removeItem("rakazo:theme");
+      window.localStorage.removeItem("gbot:theme");
     } catch {
       // Storage may be unavailable on opaque origins.
     }

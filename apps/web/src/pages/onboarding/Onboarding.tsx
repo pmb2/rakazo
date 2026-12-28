@@ -134,7 +134,7 @@ export function OnboardingPage() {
   return (
     <div
       className="flex min-h-full items-center justify-center bg-background px-6 py-12"
-      data-rakazo-surface="onboarding"
+      data-gbot-surface="onboarding"
     >
       <AccountMenu signingOut={signingOut} onLogOut={() => void logOut()} />
       <div className="mx-auto w-full max-w-[560px]">

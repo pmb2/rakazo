@@ -1,5 +1,5 @@
-import type { PluginPreview } from "@rakazo/contracts";
-import { isAbortError, isTimeoutError } from "@rakazo/core";
+import type { PluginPreview } from "@g-bot/contracts";
+import { isAbortError, isTimeoutError } from "@g-bot/core";
 import type { ParsedPlugin } from "./plugin-connectors.js";
 
 /** Public preview deliberately excludes skill bodies and all header values. */

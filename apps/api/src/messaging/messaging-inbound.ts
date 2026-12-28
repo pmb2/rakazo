@@ -3,15 +3,15 @@ import type {
   JobQueueOrder,
   MessagingInboundMessage,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import type { MessagingDelivery } from "@rakazo/adapters";
-import { abortableDelay } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import type { MessagingDelivery } from "@g-bot/adapters";
+import { abortableDelay } from "@g-bot/core";
 import type {
   MessagingIdentityRequest,
   PrismaClient,
   ProvisionedMessagingIdentity,
   ThreadEvents,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type {
   InboundAttachmentStore,
   InboundVoiceTranscriber,

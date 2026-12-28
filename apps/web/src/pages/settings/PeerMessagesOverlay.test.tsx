@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -19,11 +19,11 @@ vi.mock("../../lib/query/rpc", () => {
     selectedSpaceId: () => null,
   };
 });
-vi.mock("@rakazo/chat-ui/web", () => ({
+vi.mock("@g-bot/chat-ui/web", () => ({
   ChatMarkdown: ({ children }: { children: ReactNode }) => <p>{children}</p>,
 }));
-vi.mock("@rakazo/ui-web", async () => {
-  const dialog = await import("@rakazo/ui-web/components/ui/dialog");
+vi.mock("@g-bot/ui-web", async () => {
+  const dialog = await import("@g-bot/ui-web/components/ui/dialog");
   const Container = ({ children, ...props }: { children?: ReactNode }) => (
     <div {...props}>{children}</div>
   );

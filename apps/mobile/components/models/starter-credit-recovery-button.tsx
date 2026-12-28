@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { useStarterCreditRecovery } from "@rakazo/chat-ui/hooks";
+import { useStarterCreditRecovery } from "@g-bot/chat-ui/hooks";
 import { useRouter } from "expo-router";
 import { analyticsClient, reportStarterCreditRecovery } from "../../lib/native/analytics-surface";
 import { NativeActionButton } from "../native/native-action-button";
@@ -10,7 +10,7 @@ export function StarterCreditRecoveryButton() {
   const clicked = useStarterCreditRecovery(analyticsClient().surface, reportStarterCreditRecovery);
   return (
     <NativeActionButton
-      label={t`Try with Rakazo credits`}
+      label={t`Try with GBot credits`}
       prominence="plain"
       onPress={() => {
         clicked();

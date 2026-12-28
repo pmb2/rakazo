@@ -96,7 +96,7 @@ describe("LazyPhotonAdapter", () => {
   it("retries a stream delivery whose processing fails, then gives up", async () => {
     const adapter = new LazyPhotonAdapter({ ...credentials, pollInboundMessages: true });
     const real = new Chat({
-      userName: "rakazo",
+      userName: "gbot",
       adapters: { imessage: adapter },
       state: createMemoryState(),
       concurrency: "concurrent",
@@ -132,7 +132,7 @@ describe("LazyPhotonAdapter", () => {
   it("lets the bot download files that arrive on the stream", async () => {
     const adapter = new LazyPhotonAdapter({ ...credentials, pollInboundMessages: true });
     const real = new Chat({
-      userName: "rakazo",
+      userName: "gbot",
       adapters: { imessage: adapter },
       state: createMemoryState(),
       concurrency: "concurrent",

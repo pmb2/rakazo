@@ -7,10 +7,10 @@ import {
   previewPluginInstall,
   skillReadFromTool,
   withSecretPersistence,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { buildSkillMd, pollUntil } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { buildSkillMd, pollUntil } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   createDb,
   createOrganizationForUser,
@@ -18,7 +18,7 @@ import {
   lockSpacePolicy,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createAgentSkillsService } from "../bots/agent-skills.js";
 import type { RouterDeps } from "../router.js";

@@ -14,13 +14,13 @@ test("bot creation, editing, and deletion persist", async ({ page }, testInfo) =
   const stamp = Date.now();
   // Installed before the shell starts its roster poll, so the focus check below can hold it.
   await page.clock.install();
-  await signup(page, `bot-crud-${stamp}@rakazo.test`, "password12", "Bot CRUD");
+  await signup(page, `bot-crud-${stamp}@gbot.test`, "password12", "Bot CRUD");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
 
   const botList = page.locator("aside").first();
-  await expect(botList.getByRole("button", { name: /^Rakazo/ })).toBeVisible();
+  await expect(botList.getByRole("button", { name: /^GBot/ })).toBeVisible();
 
   let createFailed = false;
   let resolveCreateAborted!: () => void;
@@ -37,7 +37,7 @@ test("bot creation, editing, and deletion persist", async ({ page }, testInfo) =
   await dialog.getByPlaceholder("Name your bot").fill("New Bot");
   await dialog.getByRole("button", { name: "Create", exact: true }).click();
   await createAborted;
-  await expect(page.getByPlaceholder("Message Rakazo")).toBeVisible();
+  await expect(page.getByPlaceholder("Message GBot")).toBeVisible();
   await expect(dialog).toBeVisible();
   await expect(dialog.getByTestId("create-bot-error")).toBeVisible();
   expect(createFailed).toBe(true);
@@ -325,19 +325,19 @@ test("bot creation, editing, and deletion persist", async ({ page }, testInfo) =
   await deleteDialog.getByRole("button", { name: "Delete", exact: true }).click();
 
   await expect(botList.getByText(longUnbrokenName, { exact: true })).toHaveCount(0);
-  await expect(botList.getByRole("button", { name: /^Rakazo/ })).toBeVisible();
+  await expect(botList.getByRole("button", { name: /^GBot/ })).toBeVisible();
   await page.waitForURL((url) => url.pathname !== deletedBotPath);
 
   await page.goto(deletedBotPath);
   await page.waitForURL((url) => url.pathname !== deletedBotPath);
   await expect(botList.getByText(longUnbrokenName, { exact: true })).toHaveCount(0);
-  await expect(botList.getByRole("button", { name: /^Rakazo/ })).toBeVisible();
-  await expect(page.getByPlaceholder("Message Rakazo")).toBeVisible();
+  await expect(botList.getByRole("button", { name: /^GBot/ })).toBeVisible();
+  await expect(page.getByPlaceholder("Message GBot")).toBeVisible();
   await captureScreenshot(page, testInfo, "31-deleted-bot-fallback");
 });
 
 test("the sidebar displays a saved photo from its avatar file", async ({ page }, testInfo) => {
-  await signup(page, `avatar-file-${Date.now()}@rakazo.test`, "password12", "Avatar File");
+  await signup(page, `avatar-file-${Date.now()}@gbot.test`, "password12", "Avatar File");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
@@ -365,8 +365,8 @@ test("the sidebar displays a saved photo from its avatar file", async ({ page },
   );
   await page.reload();
   await failedImage;
-  const firstBot = page.getByTestId("bots-sidebar").getByRole("button", { name: /^Rakazo/ });
-  await expect(firstBot.locator(".rakazo-organic-avatar, .rakazo-logo-avatar")).toBeVisible();
+  const firstBot = page.getByTestId("bots-sidebar").getByRole("button", { name: /^GBot/ });
+  await expect(firstBot.locator(".gbot-organic-avatar, .gbot-logo-avatar")).toBeVisible();
   await expect(portrait).toHaveCount(0);
   await captureScreenshot(page, testInfo, "sidebar-avatar-file-fallback");
 });
@@ -374,7 +374,7 @@ test("the sidebar displays a saved photo from its avatar file", async ({ page },
 test("the primary bot starts quiet and changing it never transfers consent", async ({
   page,
 }, testInfo) => {
-  await signup(page, `primary-${Date.now()}@rakazo.test`, "password12", "Robin");
+  await signup(page, `primary-${Date.now()}@gbot.test`, "password12", "Robin");
   await completeOnboarding(page);
   await openBotSettings(page);
   const primary = page.getByRole("switch", { name: "Primary bot", exact: true });

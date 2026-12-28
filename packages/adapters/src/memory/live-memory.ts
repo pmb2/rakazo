@@ -1,7 +1,7 @@
-import type { AgentRunRequest, LiveMemoryBatch, LiveMemoryNote } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { deadlineSignal, redactSecrets, sliceWellFormed } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { AgentRunRequest, LiveMemoryBatch, LiveMemoryNote } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
+import { deadlineSignal, redactSecrets, sliceWellFormed } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { redactKeptToolText } from "../integrations/connector-safety.js";
 import type { RunContext } from "../runs/assembly/run-context.js";
 import { messageBlocksText } from "../runs/assembly/run-replies.prompt.js";

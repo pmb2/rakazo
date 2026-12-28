@@ -3,8 +3,8 @@ import type {
   ComputerRef,
   ScreenRequest,
   ScreenSession,
-} from "@rakazo/adapter-kit";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+} from "@g-bot/adapter-kit";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
 import { screenSessionKey } from "../../../computers/screens/computer-screens.js";
 import type { CreateOSClient } from "./createos-client.js";
 import {
@@ -15,8 +15,8 @@ import {
 } from "./createos-client.js";
 
 const CREATEOS_DRAINING_SCREEN = "draining:";
-const CREATEOS_SCREEN_MAP_PATH = `${CREATEOS_WORKSPACE}/.rakazo/screens.json`;
-export const CREATEOS_SCREEN_MAP_SENTINEL = "RAKAZO_SCREEN_MAP_V1";
+const CREATEOS_SCREEN_MAP_PATH = `${CREATEOS_WORKSPACE}/.gbot/screens.json`;
+export const CREATEOS_SCREEN_MAP_SENTINEL = "GBOT_SCREEN_MAP_V1";
 const CREATEOS_SCREEN_MAP_NEED_CREATE = "NEED_CREATE";
 /**
  * Shared by the API and worker. Screen ids are claimed under a file lock so two

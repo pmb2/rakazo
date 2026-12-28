@@ -1,9 +1,9 @@
 import { setTimeout as delay } from "node:timers/promises";
-import type { UnreferencedMachine, UnreferencedMachineRecords } from "@rakazo/adapter-kit";
-import { SandboxRateLimitError, SandboxSizeUnavailableError } from "@rakazo/adapter-kit";
-import type { ComputerSize } from "@rakazo/contracts";
-import { COMPUTER_SIZE_SPECS, ComputerSizeSchema } from "@rakazo/contracts";
-import { withAbort } from "@rakazo/core";
+import type { UnreferencedMachine, UnreferencedMachineRecords } from "@g-bot/adapter-kit";
+import { SandboxRateLimitError, SandboxSizeUnavailableError } from "@g-bot/adapter-kit";
+import type { ComputerSize } from "@g-bot/contracts";
+import { COMPUTER_SIZE_SPECS, ComputerSizeSchema } from "@g-bot/contracts";
+import { withAbort } from "@g-bot/core";
 import type {
   CommandResult,
   CommandStartOpts,

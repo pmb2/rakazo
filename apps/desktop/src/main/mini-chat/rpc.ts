@@ -3,8 +3,8 @@ import path from "node:path";
 import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import type { ContractRouterClient } from "@orpc/contract";
-import type { AppContract } from "@rakazo/contracts";
-import { CLIENT_BUILD_HEADER, formatClientBuild, isBuildId } from "@rakazo/contracts/client-build";
+import type { AppContract } from "@g-bot/contracts";
+import { CLIENT_BUILD_HEADER, formatClientBuild, isBuildId } from "@g-bot/contracts/client-build";
 import {
   cancelResponseBody,
   isRetryableError,
@@ -13,7 +13,7 @@ import {
   requestDeadline,
   spaceRequestHeaders,
   withAbort,
-} from "@rakazo/core";
+} from "@g-bot/core";
 
 let build: Promise<string | undefined> | undefined;
 

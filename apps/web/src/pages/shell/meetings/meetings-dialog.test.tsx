@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import { useScopedSave } from "@rakazo/chat-ui/scoped-save";
-import { flush } from "@rakazo/core/test-async";
+import { useScopedSave } from "@g-bot/chat-ui/scoped-save";
+import { flush } from "@g-bot/core/test-async";
 import { notifyManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
@@ -45,7 +45,7 @@ vi.mock("../../../lib/query/query", () => ({
       onSaved,
     }),
 }));
-vi.mock("@rakazo/ui-web", () => {
+vi.mock("@g-bot/ui-web", () => {
   const Container = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   return {
     Button: ({

@@ -1,5 +1,5 @@
-import type { ByokInterval, ByokTier } from "@rakazo/contracts";
-import { ByokTierSchema } from "@rakazo/contracts";
+import type { ByokInterval, ByokTier } from "@g-bot/contracts";
+import { ByokTierSchema } from "@g-bot/contracts";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { isUniqueViolation } from "../database/prisma-errors.js";
 import { byokTierTerms, isUnifiedPlanPrice } from "./billing-configuration.js";

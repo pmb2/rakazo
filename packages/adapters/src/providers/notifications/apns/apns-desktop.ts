@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { NotificationMessage } from "@rakazo/adapter-kit";
-import { chatAlertNeedsAttention } from "@rakazo/contracts";
+import type { NotificationMessage } from "@g-bot/adapter-kit";
+import { chatAlertNeedsAttention } from "@g-bot/contracts";
 import type { ApnsTransport, ApnsVoipConfig } from "../../../calls/apns-voip.js";
 import { ApnsClient } from "../../../calls/apns-voip.js";
 import type { DesktopPushProvider } from "../../../notifications/expo-push.js";

@@ -1,5 +1,5 @@
-import type { CalendarRef } from "@rakazo/contracts";
-import { CalendarInfo, CalendarOperation, isReminderOperation } from "@rakazo/contracts";
+import type { CalendarRef } from "@g-bot/contracts";
+import { CalendarInfo, CalendarOperation, isReminderOperation } from "@g-bot/contracts";
 import type { MacAppHandler } from "./mac-apps.js";
 import { cut, helperFailure, ok, oneLine, UNAVAILABLE } from "./mac-apps.js";
 

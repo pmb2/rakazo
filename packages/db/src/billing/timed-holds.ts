@@ -1,9 +1,9 @@
-import type { BillingKind } from "@rakazo/contracts";
+import type { BillingKind } from "@g-bot/contracts";
 import {
   ClientError,
   MODEL_CREDIT_CAP_REACHED_ERROR,
   MODEL_CREDITS_EXHAUSTED_ERROR,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { billingConfiguration, longestHoldSeconds } from "./billing-configuration.js";
 import {

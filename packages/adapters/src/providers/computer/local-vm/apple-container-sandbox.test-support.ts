@@ -23,11 +23,11 @@ if (command === "exec") {
   log(stdin);
   if (state.vms[name]?.status.state !== "running") { process.stderr.write("not running"); process.exit(1); }
   const uid = argv.includes("--uid") ? option("--uid") : "";
-  const workdir = argv.includes("--workdir") ? option("--workdir") : "/home/rakazo";
+  const workdir = argv.includes("--workdir") ? option("--workdir") : "/home/gbot";
   // uid 0 has no DAC override, so a 0700 image home is not a cwd. Only "/" is.
   if (uid === "0" && state.homeMode === "0700" && workdir !== "/") {
     process.stderr.write(
-      "Error: failed to change directory to '/home/rakazo' " +
+      "Error: failed to change directory to '/home/gbot' " +
         '... Code=13 "Permission denied"',
     );
     process.exit(13);
@@ -39,7 +39,7 @@ if (command === "exec") {
   if (program === "nft") {
     if (state.nftHangs) { setInterval(() => {}, 1000); return; }
     if (state.nftMissing) { process.stderr.write("exec failed: nft: not found"); process.exit(127); }
-    if (rest[0] === "list") process.stdout.write("table inet rakazo {}\\n");
+    if (rest[0] === "list") process.stdout.write("table inet gbot {}\\n");
     process.exit(0);
   }
   if (program === "mkdir") { state.vms[name].marker = rest.at(-1); save(); process.exit(0); }
@@ -55,23 +55,23 @@ if (command === "exec") {
   const file = state.files[tool.at(-1)];
   if (file !== undefined && tool[0] === "stat") { process.stdout.write(String(Buffer.from(file, "base64").length)); process.exit(0); }
   if (file !== undefined && tool[0] === "cat") { process.stdout.write(Buffer.from(file, "base64")); process.exit(0); }
-  const execAt = rest.indexOf("rakazo-exec");
+  const execAt = rest.indexOf("gbot-exec");
   const requested = execAt >= 0 ? rest.slice(rest.indexOf("timeout", execAt) + 4) : [];
   if (requested[0] === "echo") { process.stdout.write(requested.slice(1).join(" ") + "\\n"); process.exit(0); }
   const script = rest.join(" ");
-  if (script.includes('printf "RAKAZO_DESKTOP=')) {
-    process.stdout.write("RAKAZO_DESKTOP=0:view-token\\n");
+  if (script.includes('printf "GBOT_DESKTOP=')) {
+    process.stdout.write("GBOT_DESKTOP=0:view-token\\n");
     process.exit(0);
   }
-  if (script.includes("/usr/local/bin/rakazo-page-browser")) {
+  if (script.includes("/usr/local/bin/gbot-page-browser")) {
     const request = JSON.parse(stdin);
     process.stdout.write(JSON.stringify({
       ok: true, completed: request.actions.length, url: "https://example.test/login", title: "Sign in"
     }));
     process.exit(0);
   }
-  if (script.includes("mkdir -p -- '/home/rakazo'")) process.exit(0);
-  if (script.includes("/dev/tcp/127.0.0.1/6080") || script.includes("rakazo-write")) process.exit(0);
+  if (script.includes("mkdir -p -- '/home/gbot'")) process.exit(0);
+  if (script.includes("/dev/tcp/127.0.0.1/6080") || script.includes("gbot-write")) process.exit(0);
   if (script.includes("sleep")) setInterval(() => {}, 1000);
   else { process.stdout.write("out:" + script.slice(-5)); process.stderr.write("err"); process.exit(7); }
 } else {
@@ -86,7 +86,7 @@ if (command === "exec") {
     state.vms[name] = {
       configuration: {
         id: name,
-        labels: { "rakazo.bot-id": option("--label").split("=")[1] },
+        labels: { "gbot.bot-id": option("--label").split("=")[1] },
         resources: { memoryInBytes: Number.parseInt(option("--memory")) * 1024 ** 3 },
         initProcess: { arguments: argv.slice(argv.indexOf("--no-new-privs")) },
       },
@@ -94,7 +94,7 @@ if (command === "exec") {
     };
     save();
   } else if (command === "inspect") {
-    if (sub === "rakazo-unreadable") { process.stderr.write("Error: XPC connection interrupted"); process.exit(1); }
+    if (sub === "gbot-unreadable") { process.stderr.write("Error: XPC connection interrupted"); process.exit(1); }
     if (!state.vms[sub]) { process.stderr.write("Error: container not found: " + sub); process.exit(1); }
     process.stdout.write(JSON.stringify([state.vms[sub]]));
   } else if (command === "ls") {
@@ -153,7 +153,7 @@ export function fakeCli(
   files: Record<string, Uint8Array> = {},
   options: FakeContainerOptions = {},
 ) {
-  const dir = mkdtempSync(path.join(tmpdir(), "rakazo-fake-container-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "gbot-fake-container-"));
   fakes.push(dir);
   const cli = path.join(dir, "container");
   writeFileSync(cli, `#!/usr/bin/env node\n${FAKE_CLI}`);
@@ -164,7 +164,7 @@ export function fakeCli(
       {
         configuration: {
           id: name,
-          labels: vm.botId === undefined ? {} : { "rakazo.bot-id": vm.botId },
+          labels: vm.botId === undefined ? {} : { "gbot.bot-id": vm.botId },
           resources: {
             memoryInBytes: vm.memoryInBytes ?? 2 * 1024 ** 3,
           },

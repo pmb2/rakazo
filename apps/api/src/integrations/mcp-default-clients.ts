@@ -2,7 +2,7 @@ import type {
   McpOAuthDefaultClientSettings,
   McpOAuthDefaultClients,
   SecretCleanup,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   cleanUpUnsavedSecret,
   finishSecretCleanup,
@@ -11,10 +11,10 @@ import {
   parseMcpOAuthDefaultClients,
   recordSecretCleanup,
   savedSecretIn,
-} from "@rakazo/adapters";
-import type { Actor, McpDefaultOAuthClientInput, McpDefaultOAuthClients } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { Prisma, recordSecurityEvent, withTransactionRetry } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor, McpDefaultOAuthClientInput, McpDefaultOAuthClients } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { Prisma, recordSecurityEvent, withTransactionRetry } from "@g-bot/db";
 import { requireAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 

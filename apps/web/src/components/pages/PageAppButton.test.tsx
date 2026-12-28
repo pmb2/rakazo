@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -21,7 +21,7 @@ afterEach(() => {
 
 it("opens the install dialog again without the last attempt's failure", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  vi.stubGlobal("rakazoDesktop", {
+  vi.stubGlobal("gbotDesktop", {
     pageApps: { installed: async () => [], install: vi.fn(), open: vi.fn() },
   });
   const root = createRoot(document.body.appendChild(document.createElement("div")));

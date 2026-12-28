@@ -5,10 +5,10 @@ import type {
   BackgroundJob,
   BackgroundJobAttempt,
   JobPublisher,
-} from "@rakazo/adapter-kit";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import { containsSecret, deadlineSignal, withAbort } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { AI_DISCLOSURE_VERSION } from "@g-bot/contracts";
+import { containsSecret, deadlineSignal, withAbort } from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   assertLeaseHeld,
   assertSpaceNotPaused,
@@ -24,14 +24,14 @@ import {
   spacePaused,
   verifiedPageAccount,
   withLease,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import {
   authoredViewerCode,
   pageCollectionBindings,
   pageLiveBindings,
-} from "@rakazo/page-kit/compile";
-import { checkPageSource, pageAbilities } from "@rakazo/page-kit/validate";
+} from "@g-bot/page-kit/compile";
+import { checkPageSource, pageAbilities } from "@g-bot/page-kit/validate";
 import { aiRecipient } from "../models/ai-consent.js";
 import { stableStringify } from "../routines/routine-watch-reading.js";
 import { modelCreditBillingEnabled } from "../runs/turn/run-model.js";

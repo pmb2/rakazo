@@ -1,4 +1,4 @@
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { HINDSIGHT_CLOUD_BASE_URL } from "../providers/memory/hindsight/hindsight-client.js";
 import { HindsightMemoryProvider } from "../providers/memory/hindsight/hindsight-memory-provider.js";
@@ -164,7 +164,7 @@ describe("live memory", () => {
       ctx.context,
     );
     expect(new Set(calls.map((c) => c.url)).size).toBe(1);
-    expect(calls[0]?.url).toMatch(/\/sessions\/rakazo-chat-3-bot$/);
+    expect(calls[0]?.url).toMatch(/\/sessions\/gbot-chat-3-bot$/);
     expect(calls[0]?.body.messages?.[0]?.id).toBe(calls[3]?.body.messages?.[0]?.id);
   });
 

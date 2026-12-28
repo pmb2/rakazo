@@ -1,10 +1,10 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { BillingStatus } from "@rakazo/contracts";
-import { ownKeySubscriptionCents } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { formatBillingAmount } from "@rakazo/i18n/billing";
-import { typeScale } from "@rakazo/ui-tokens";
+import type { BillingStatus } from "@g-bot/contracts";
+import { ownKeySubscriptionCents } from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
+import { formatBillingAmount } from "@g-bot/i18n/billing";
+import { typeScale } from "@g-bot/ui-tokens";
 import { useEffect, useState } from "react";
 import type { ViewProps } from "react-native";
 import { Alert, Platform, Text, View } from "react-native";

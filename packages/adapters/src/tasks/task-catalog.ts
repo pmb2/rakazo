@@ -1,5 +1,5 @@
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { taughtSkillVisibleWhere } from "@rakazo/db";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { taughtSkillVisibleWhere } from "@g-bot/db";
 import { listSchedulesFromTool } from "../tools/schedule-tools.js";
 import { listAgentSkillRecords } from "../tools/skill-tools.js";
 import { listScratchpadItems } from "./scratchpad-tools.js";

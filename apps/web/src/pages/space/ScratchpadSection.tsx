@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useDraft } from "@rakazo/chat-ui/hooks";
-import type { ConversationMode, ScratchpadItem } from "@rakazo/contracts";
-import { shownOpenWork } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
+import { useDraft } from "@g-bot/chat-ui/hooks";
+import type { ConversationMode, ScratchpadItem } from "@g-bot/contracts";
+import { shownOpenWork } from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
 import {
   Button,
   Checkbox,
@@ -12,7 +12,7 @@ import {
   Disclosure,
   Input,
   SectionHeading,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Plus, Undo2, X } from "lucide-react";
 import { useState } from "react";

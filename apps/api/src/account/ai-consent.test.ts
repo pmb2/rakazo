@@ -1,11 +1,11 @@
-import { aiRecipient } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import type * as Database from "@rakazo/db";
-import { fundableSpeechMicros } from "@rakazo/db";
+import { aiRecipient } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { AI_DISCLOSURE_VERSION } from "@g-bot/contracts";
+import type * as Database from "@g-bot/db";
+import { fundableSpeechMicros } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@rakazo/db", async (original) => ({
+vi.mock("@g-bot/db", async (original) => ({
   ...(await original<typeof Database>()),
   fundableSpeechMicros: vi.fn(async () => 1000),
 }));

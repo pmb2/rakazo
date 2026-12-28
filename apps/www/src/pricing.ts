@@ -1,5 +1,5 @@
-import type { ComputerSize, PublicPlan } from "@rakazo/contracts";
-import { PUBLIC_PLANS_PATH, PublicPlansSchema, TRIAL_DAYS } from "@rakazo/contracts";
+import type { ComputerSize, PublicPlan } from "@g-bot/contracts";
+import { PUBLIC_PLANS_PATH, PublicPlansSchema, TRIAL_DAYS } from "@g-bot/contracts";
 import { PLACEHOLDER_PLANS } from "./pricing-fixture";
 import { APP_URL, SELF_HOST_GUIDE_PATH } from "./site";
 
@@ -162,7 +162,7 @@ export const PRICING_COMPARISON = {
       },
     })),
   ],
-  /** Most important first: what sets Rakazo apart, then the limits. */
+  /** Most important first: what sets GBot apart, then the limits. */
   rows: [
     {
       feature: "Included credits",
@@ -228,10 +228,10 @@ ${plan.price}${plan.note ? ` (${plan.note})` : ""}
 
 ${plan.features.map((feature) => `- ${feature}`).join("\n")}
 
-[${plan.action.label}](${new URL(plan.action.href, "https://rakazo.com").href})`;
+[${plan.action.label}](${new URL(plan.action.href, "https://gbot.backus.agency").href})`;
 }
 
-export const PRICING_MARKDOWN = `# Rakazo pricing
+export const PRICING_MARKDOWN = `# GBot pricing
 
 ${[...PRICING_PLANS, CREDITS_PLAN].map(planMarkdown).join("\n\n")}
 

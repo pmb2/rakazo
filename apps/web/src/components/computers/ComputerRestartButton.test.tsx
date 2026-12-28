@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import type { ComputerStatus } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import { toast } from "@rakazo/ui-web";
+import type { ComputerStatus } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
+import { toast } from "@g-bot/ui-web";
 import { act } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createQueryRoot } from "../../lib/query/query-root.test-support";

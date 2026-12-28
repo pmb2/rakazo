@@ -1,5 +1,5 @@
-import { modelRoleConnectionId } from "@rakazo/contracts";
-import { hasReadCache, loadUsableBotMcpServers, usableMcpServerIn } from "@rakazo/db";
+import { modelRoleConnectionId } from "@g-bot/contracts";
+import { hasReadCache, loadUsableBotMcpServers, usableMcpServerIn } from "@g-bot/db";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import type { RunHold } from "../lifecycle/run-attempt.js";
 import type { RunCapabilities, StartedTurnModel } from "./run-assembly-capabilities.js";

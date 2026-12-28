@@ -1,12 +1,12 @@
-import type { ListedBot } from "@rakazo/contracts";
-import { parseBotAvatarValue } from "@rakazo/contracts";
+import type { ListedBot } from "@g-bot/contracts";
+import { parseBotAvatarValue } from "@g-bot/contracts";
 import {
   chatSnoozed,
   displayName,
   isOpaqueName,
   notificationAvatarSource,
   truncatedPlainText,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { desktopBot } from "../desktop-bot.js";
 import { avatarSource } from "./photos.js";
 import { miniBotLimit, miniSnippetLength } from "./protocol.js";
@@ -132,7 +132,7 @@ export function panelBots(bots: readonly MenuBot[], previous?: readonly MenuBot[
     const icon = artwork(bot);
     if (!icon || icon.length > budget) return row;
     budget -= icon.length;
-    const logo = bot.avatarSet === "rakazo" && parseBotAvatarValue(bot.color).kind !== "shape";
+    const logo = bot.avatarSet === "gbot" && parseBotAvatarValue(bot.color).kind !== "shape";
     return { ...row, icon, logo };
   });
 }

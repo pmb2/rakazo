@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MemorySuggestion } from "@rakazo/contracts";
-import { MEMORY_SUGGESTION_MAX_LENGTH } from "@rakazo/contracts";
+import type { MemorySuggestion } from "@g-bot/contracts";
+import { MEMORY_SUGGESTION_MAX_LENGTH } from "@g-bot/contracts";
 import { Text, View } from "react-native";
 import { errorText } from "../../lib/api/user-error";
 import { useMemorySuggestions } from "../../lib/bots/memory-suggestions";

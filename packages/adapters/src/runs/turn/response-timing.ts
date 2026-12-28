@@ -1,5 +1,5 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { finishQueryTiming } from "@rakazo/db";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { finishQueryTiming } from "@g-bot/db";
 
 export function responseTiming(
   startedAt: Date,

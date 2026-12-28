@@ -1,14 +1,14 @@
-import type { AgentRunModel, AgentRunRequest } from "@rakazo/adapter-kit";
-import { isModelCredentialRejected } from "@rakazo/adapter-kit";
-import type { ModelRoleChoice, ModelRoleSettings } from "@rakazo/contracts";
-import { creditOfferingFromConnectionId, modelRoleConnectionId } from "@rakazo/contracts";
+import type { AgentRunModel, AgentRunRequest } from "@g-bot/adapter-kit";
+import { isModelCredentialRejected } from "@g-bot/adapter-kit";
+import type { ModelRoleChoice, ModelRoleSettings } from "@g-bot/contracts";
+import { creditOfferingFromConnectionId, modelRoleConnectionId } from "@g-bot/contracts";
 import {
   isTimeoutError,
   MISSING_MODEL_RUN_ERROR,
   MODEL_ACCESS_REQUIRED_RUN_ERROR,
-} from "@rakazo/core";
-import { memberHasModelAccess } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { memberHasModelAccess } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { HostedModelCreditsRequiredError } from "../../models/credits/model-credit-observer.js";
 import type { SavedDeploymentModel } from "../../models/deployment-model.js";
 import { withoutDeclinedModels } from "../../models/model-ai-recipient.js";

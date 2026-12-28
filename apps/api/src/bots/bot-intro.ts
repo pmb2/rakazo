@@ -1,8 +1,8 @@
-import { wakeRun } from "@rakazo/adapters";
-import type { Actor, Bot } from "@rakazo/contracts";
-import { FIRST_BOT_SPAWN_KEY } from "@rakazo/contracts";
-import { displayName } from "@rakazo/core";
-import { THREAD_LOCK_TRANSACTION_OPTIONS } from "@rakazo/db";
+import { wakeRun } from "@g-bot/adapters";
+import type { Actor, Bot } from "@g-bot/contracts";
+import { FIRST_BOT_SPAWN_KEY } from "@g-bot/contracts";
+import { displayName } from "@g-bot/core";
+import { THREAD_LOCK_TRANSACTION_OPTIONS } from "@g-bot/db";
 import type { RouterDeps } from "../router.js";
 import { modelSetup } from "../routes/shared.js";
 import { botIntroPrompt } from "./hidden-turns.prompt.js";

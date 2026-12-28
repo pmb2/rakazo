@@ -1,6 +1,6 @@
-import { InMemoryRealtimeFanout } from "@rakazo/adapters";
-import { spaceChangesTopic } from "@rakazo/db";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import { InMemoryRealtimeFanout } from "@g-bot/adapters";
+import { spaceChangesTopic } from "@g-bot/db";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { expect, it } from "vitest";
 import type { ChangeScopes } from "./notification-resume.js";
 import { resumeChanges } from "./notification-resume.js";

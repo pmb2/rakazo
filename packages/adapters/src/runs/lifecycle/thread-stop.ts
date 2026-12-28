@@ -1,7 +1,7 @@
-import type { SandboxProvider } from "@rakazo/adapter-kit";
-import type { Actor, MessageBlock } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { SandboxProvider } from "@g-bot/adapter-kit";
+import type { Actor, MessageBlock } from "@g-bot/contracts";
+import { BACKGROUND_HELPER_TRIGGER, parseMessagingCommand, runStatusSources } from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   appendEventInTransaction,
   cancelRunsInTransaction,
@@ -11,8 +11,8 @@ import {
   expireComputerExecutionLeases,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   transientRunEventsWhere,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { screenLeaseIdForRun } from "../../computers/computer-execution-lease.js";
 import { cancelComputerRunWork } from "../../computers/computer-idle.js";
 import { toComputerRef } from "../../computers/screens/computer-support.js";

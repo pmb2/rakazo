@@ -1,4 +1,4 @@
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@g-bot/logging";
 import type { Session, WebContents } from "electron";
 import { app } from "electron";
 import { desktop, permissionTarget } from "../desktop-state.js";

@@ -1,4 +1,4 @@
-import { isServerUnreachable } from "@rakazo/core";
+import { isServerUnreachable } from "@g-bot/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { selectedSpaceId, subscribeSessionRejected } from "../api/api";
 import {
@@ -25,7 +25,7 @@ import {
 const setHomeBots = vi.hoisted(() => vi.fn());
 vi.mock("expo-modules-core", () => ({
   requireOptionalNativeModule: (name: string) =>
-    name === "RakazoNotifications" ? { setHomeBots } : null,
+    name === "GBotNotifications" ? { setHomeBots } : null,
 }));
 
 vi.mock("../notifications/live-notifications", () => ({
@@ -51,8 +51,8 @@ describe("widget destinations", () => {
   };
   async function start(space: string) {
     const store = new Map([
-      ["rakazo.session_token", "session"],
-      ["rakazo.space_id", space],
+      ["gbot.session_token", "session"],
+      ["gbot.space_id", space],
     ]);
     mockSecureStore(store);
     await restoreSessionToken("session");
@@ -94,7 +94,7 @@ describe("widget destinations", () => {
         : jsonResponse({ json: { current: empty, spaces: [empty] } }),
     );
     expect(await selectWidgetSpace("team", null, new AbortController().signal)).toBe(true);
-    expect(store.get("rakazo.space_id")).toBe("team");
+    expect(store.get("gbot.space_id")).toBe("team");
   });
 
   it("remembers a paused space on a cold widget switch and publishes the destination roster", async () => {
@@ -102,7 +102,7 @@ describe("widget destinations", () => {
     const epoch = organizationSwitchEpoch();
     vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
       if (String(url).endsWith("/organizations/list")) {
-        if (new Headers(init.headers).get("x-rakazo-space-id") !== "team")
+        if (new Headers(init.headers).get("x-gbot-space-id") !== "team")
           return rpcErrorResponse(403, "SPACE_PAUSED", "Space paused");
         return jsonResponse({
           json: {
@@ -113,13 +113,13 @@ describe("widget destinations", () => {
           },
         });
       }
-      expect(new Headers(init.headers).get("x-rakazo-space-id")).toBe("team");
+      expect(new Headers(init.headers).get("x-gbot-space-id")).toBe("team");
       // An inbox refresh in the old space completes during the tap.
       publishHomeBots(null);
       return jsonResponse({ json: { current: team, spaces: [team] } });
     });
     expect(await selectWidgetSpace("team", "planner", new AbortController().signal)).toBe(true);
-    expect(store.get("rakazo.space_id")).toBe("team");
+    expect(store.get("gbot.space_id")).toBe("team");
     expect(await loadOrganizationSpaces()).toMatchObject({ old: "work" });
     expect(organizationSwitchEpoch()).toBe(epoch + 1);
     expect(setHomeBots).toHaveBeenLastCalledWith(expect.stringContaining("Planner"));
@@ -149,7 +149,7 @@ describe("widget destinations", () => {
       const store = await start("work");
       const spaces: (string | null)[] = [];
       vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
-        const space = new Headers(init.headers).get("x-rakazo-space-id");
+        const space = new Headers(init.headers).get("x-gbot-space-id");
         spaces.push(space);
         if (String(_url).endsWith("/api/auth/get-session"))
           return jsonResponse(expired ? null : { user: { id: "owner" } });
@@ -165,7 +165,7 @@ describe("widget destinations", () => {
         expect(spaces).toEqual(expired ? ["team", null] : ["team", null, "work"]);
         if (!expired) expect(setHomeBots).toHaveBeenLastCalledWith("[]");
         expect(rejected).toHaveBeenCalledTimes(expired ? 1 : 0);
-        expect(store.has("rakazo.session_token")).toBe(!expired);
+        expect(store.has("gbot.session_token")).toBe(!expired);
         if (!expired) expect(selectedSpaceId()).toBe("work");
       } finally {
         unsubscribe();
@@ -211,7 +211,7 @@ describe("widget destinations", () => {
     };
     publish({ current, spaces: [], firstBotDue: false });
     expect(setHomeBots).toHaveBeenLastCalledWith(null);
-    expect(store.has("rakazo.session_token")).toBe(true);
+    expect(store.has("gbot.session_token")).toBe(true);
   });
 
   it("refuses paused destinations and archived picks even when the next tap is offline", async () => {

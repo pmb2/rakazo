@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { DesktopRecentBot, SpaceBot } from "@rakazo/contracts";
+import type { DesktopRecentBot, SpaceBot } from "@g-bot/contracts";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
@@ -18,7 +18,7 @@ it("shows the five latest unsnoozed bots across Spaces and opens a bot in its ow
       this.dispatchEvent(new Event("error"));
     });
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  vi.stubGlobal("rakazoDesktop", {
+  vi.stubGlobal("gbotDesktop", {
     tray: {
       setRecentBots: publish,
       onOpenBot: (listener: typeof choose) => {
@@ -92,7 +92,7 @@ it("retries an unchanged menu after a failed publish and skips it after success"
   const publish = vi.fn(async (_bots: DesktopRecentBot[]) => {});
   publish.mockRejectedValueOnce(new Error("Tray unavailable"));
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  vi.stubGlobal("rakazoDesktop", { tray: { setRecentBots: publish, onOpenBot: vi.fn() } });
+  vi.stubGlobal("gbotDesktop", { tray: { setRecentBots: publish, onOpenBot: vi.fn() } });
   const root = createRoot(document.createElement("div"));
   const spaces: { bots: SpaceBot[] }[] = [];
   const retryTray = { current: null as (() => void) | null };

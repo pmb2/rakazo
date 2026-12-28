@@ -2,7 +2,7 @@ import { createStoredPreference } from "./stored-preference";
 
 export type CollectionsRailVisibility = "auto" | "show" | "hide";
 
-const COLLECTIONS_RAIL_STORAGE_KEY = "rakazo.collectionsRail";
+const COLLECTIONS_RAIL_STORAGE_KEY = "gbot.collectionsRail";
 
 function normalizeCollectionsRailVisibility(
   raw: string | null | undefined,

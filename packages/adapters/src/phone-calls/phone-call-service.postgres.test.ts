@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import type { TelephonyProvider } from "@rakazo/adapter-kit";
-import { phoneCallRecoverJobKey, phoneCallWakeJobKey } from "@rakazo/adapter-kit";
-import { ClientError } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
-import { clearThread, LeaseLostError, reconcileCreditPurchase, withLease } from "@rakazo/db";
+import type { TelephonyProvider } from "@g-bot/adapter-kit";
+import { phoneCallRecoverJobKey, phoneCallWakeJobKey } from "@g-bot/adapter-kit";
+import { ClientError } from "@g-bot/core";
+import { deferred } from "@g-bot/core/test-async";
+import { clearThread, LeaseLostError, reconcileCreditPurchase, withLease } from "@g-bot/db";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { phoneCallFixture, postgresOnly } from "./phone-call.test-support.js";
 import {

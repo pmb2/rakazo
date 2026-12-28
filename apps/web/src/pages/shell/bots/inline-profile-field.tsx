@@ -1,4 +1,4 @@
-import { Input } from "@rakazo/ui-web";
+import { Input } from "@g-bot/ui-web";
 import { useRef, useState } from "react";
 
 export function InlineProfileField({

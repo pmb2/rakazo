@@ -1,4 +1,4 @@
-import { isBotChatRouteId, isReservedAppSegment } from "@rakazo/core";
+import { isBotChatRouteId, isReservedAppSegment } from "@g-bot/core";
 
 /** The same bot can be opened by a deep link, a tray item or Point and Ask. */
 export function isDesktopBotId(id: unknown): id is string {

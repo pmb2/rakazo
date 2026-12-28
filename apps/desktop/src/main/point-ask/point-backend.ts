@@ -3,9 +3,9 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline";
-import type { HostScreenScope, ScreenDestination } from "@rakazo/adapters/host-screen";
-import { deadlineSignal, isPrivateSurface, sliceWellFormed } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { HostScreenScope, ScreenDestination } from "@g-bot/adapters/host-screen";
+import { deadlineSignal, isPrivateSurface, sliceWellFormed } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { app, screen } from "electron";
 import type { LinuxDesktop, LinuxWindow } from "./linux.js";
 import {
@@ -536,7 +536,7 @@ export type LineHelper = ReturnType<typeof createLineHelper>;
 function pointHelperPath(file: string): string {
   return app.isPackaged
     ? path.join(process.resourcesPath, "point", file)
-    : file === "rakazo-point"
+    : file === "gbot-point"
       ? path.join(app.getAppPath(), "build", "point", file)
       : path.join(app.getAppPath(), "native", "point", file);
 }
@@ -547,14 +547,14 @@ export function macControlHelper(
 ): LineHelper & { lifetime: AbortSignal } {
   const lifetime = new AbortController();
   const helper = createLineHelper(
-    () => quiet(pointHelperPath("rakazo-point"), ["--control", String(pid), String(windowId)]),
+    () => quiet(pointHelperPath("gbot-point"), ["--control", String(pid), String(windowId)]),
     () => lifetime.abort(),
   );
   return { ...helper, lifetime: lifetime.signal };
 }
 
 export async function* liveWindowFrames(pid: number, windowId: number, signal: AbortSignal) {
-  const file = pointHelperPath("rakazo-point");
+  const file = pointHelperPath("gbot-point");
   if (signal.aborted || !existsSync(file)) return;
   const helper = quiet(file, ["--live-window", String(pid), String(windowId)]);
   const lines = createInterface({ input: helper.stdout });
@@ -622,7 +622,7 @@ export function createPointBackend(deps: {
   ownPids: ReadonlySet<number>;
 }): PointBackend {
   if (deps.platform === "darwin") {
-    const file = pointHelperPath("rakazo-point");
+    const file = pointHelperPath("gbot-point");
     if (!existsSync(file)) return unavailable();
     const helper = createLineHelper(() => quiet(file, []));
     return helperBackend(helper, null);

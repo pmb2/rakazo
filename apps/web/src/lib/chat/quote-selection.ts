@@ -1,6 +1,6 @@
-import type { ThreadMessage } from "@rakazo/contracts";
-import { truncateReplyQuote } from "@rakazo/contracts";
-import { isPendingSendMessage } from "@rakazo/core";
+import type { ThreadMessage } from "@g-bot/contracts";
+import { truncateReplyQuote } from "@g-bot/contracts";
+import { isPendingSendMessage } from "@g-bot/core";
 
 /**
  * Resolves a text selection to the message it quotes. A quote stays scoped to

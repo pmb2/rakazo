@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import { canManageOrganizationMembers, organizationInventoryAvailable } from "@rakazo/core";
+import { canManageOrganizationMembers, organizationInventoryAvailable } from "@g-bot/core";
 import {
   integrationSummary,
   inventoryNote,
   inventoryUnavailable,
-} from "@rakazo/i18n/integration-summary";
+} from "@g-bot/i18n/integration-summary";
 import { useIsFocused, useLocalSearchParams } from "expo-router";
 import { ActivityIndicator, ScrollView, StyleSheet } from "react-native";
 import { SettingsGroup, SettingsRow } from "../../../components/settings/settings-group";

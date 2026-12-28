@@ -1,4 +1,4 @@
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import type { Notification } from "pg";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RealtimeListenerClient } from "./realtime.js";
@@ -88,19 +88,19 @@ describe("PostgresRealtimeFanout", () => {
     await vi.waitFor(() =>
       expect(clients[0]?.queries).toEqual([
         expect.stringContaining("tcp_keepalives_idle"),
-        "LISTEN rakazo_events",
+        "LISTEN gbot_events",
       ]),
     );
     received.forEach((subscriber) => {
       subscriber.mockClear();
     });
     clients[0]?.notify(
-      "rakazo_events",
+      "gbot_events",
       JSON.stringify({ topic: "thread:a", payload: '{"cursor":3}' }),
     );
     expect(received.filter((subscriber) => subscriber.mock.calls.length > 0)).toHaveLength(100);
 
-    clients[0]?.notify("rakazo_events", "malformed");
+    clients[0]?.notify("gbot_events", "malformed");
     clients[0]?.notify("another_channel", JSON.stringify({ topic: "thread:a", payload: "x" }));
     await Promise.all(unsubscribers.map((unsubscribe) => unsubscribe()));
     expect(clients[0]?.ended).toBe(false);
@@ -112,7 +112,7 @@ describe("PostgresRealtimeFanout", () => {
     const { realtime, published } = setup();
     await realtime.publish("thread:a", "wake");
     expect(published[0]?.sql).toBe("SELECT pg_notify($1, $2)");
-    expect(published[0]?.values[0]).toBe("rakazo_events");
+    expect(published[0]?.values[0]).toBe("gbot_events");
     expect(JSON.parse(String(published[0]?.values[1] ?? "{}"))).toEqual({
       topic: "thread:a",
       payload: "wake",
@@ -130,10 +130,10 @@ describe("PostgresRealtimeFanout", () => {
     const topic = "space-changes:one";
     await first.realtime.publish(topic, "pins");
     for (const { clients } of [first, second])
-      clients[0]?.notify("rakazo_events", String(first.published[0]?.values[1]));
+      clients[0]?.notify("gbot_events", String(first.published[0]?.values[1]));
     const cursor = first.realtime.changeCursor();
     if (!cursor) throw new Error("Missing checkpoint");
-    second.clients[0]?.notify("rakazo_events", JSON.stringify({ topic, payload: "runs" }));
+    second.clients[0]?.notify("gbot_events", JSON.stringify({ topic, payload: "runs" }));
     expect(second.realtime.changesSince(cursor)).toEqual([{ topic, payload: "runs" }]);
     second.clients[0]?.disconnect();
     await vi.advanceTimersByTimeAsync(1);
@@ -161,7 +161,7 @@ describe("PostgresRealtimeFanout", () => {
     expect(received).toHaveBeenCalledWith("");
     received.mockClear();
     clients[1]?.notify(
-      "rakazo_events",
+      "gbot_events",
       JSON.stringify({ topic: "thread:a", payload: "after-reconnect" }),
     );
     expect(received).toHaveBeenCalledWith("after-reconnect");
@@ -180,7 +180,7 @@ describe("PostgresRealtimeFanout", () => {
     expect(received).toHaveBeenCalledWith("");
     clients[0]?.disconnect();
     await vi.advanceTimersByTimeAsync(1);
-    clients[1]?.notify("rakazo_events", JSON.stringify({ topic: "thread:a", payload: "wake" }));
+    clients[1]?.notify("gbot_events", JSON.stringify({ topic: "thread:a", payload: "wake" }));
     expect(received).toHaveBeenCalledWith("wake");
     await realtime.close();
   });
@@ -208,7 +208,7 @@ describe("PostgresRealtimeFanout", () => {
     const unsubscribe = await realtime.subscribe("thread:a", healthy);
     await Promise.resolve();
     clients[0]?.notify(
-      "rakazo_events",
+      "gbot_events",
       JSON.stringify({ topic: "thread:a", payload: "still-delivered" }),
     );
     expect(healthy).toHaveBeenCalledWith("still-delivered");
@@ -236,7 +236,7 @@ describe("PostgresRealtimeFanout", () => {
       expect(realtime.changeHistoryStats().historySize).toBe(0);
 
       clients[0]?.notify(
-        "rakazo_events",
+        "gbot_events",
         JSON.stringify({ topic: "space-changes:s1", payload: "pins", id: "c1" }),
       );
       expect(realtime.changeHistoryStats()).toMatchObject({

@@ -3,9 +3,9 @@ import {
   incomingCallThreadWhere,
   loadUserIncomingCalls,
   settleCallRequest,
-} from "@rakazo/adapters";
-import { callRequestClientNonce } from "@rakazo/core";
-import { runAsSystem } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { callRequestClientNonce } from "@g-bot/core";
+import { runAsSystem } from "@g-bot/db";
 import type { RouterContext } from "../routes/context.js";
 import { HEARTBEAT, withHeartbeats } from "../routes/shared.js";
 

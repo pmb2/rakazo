@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import type { Actor, PageAppView, PageAskEvent } from "@rakazo/contracts";
+import type { Actor, PageAppView, PageAskEvent } from "@g-bot/contracts";
 import {
   PAGE_APP_API_PATH,
   PAGE_STATE_MAX_BYTES,
@@ -10,11 +10,11 @@ import {
   PageAppStateBodySchema,
   PageAskInputSchema,
   pageSourceErrorOf,
-} from "@rakazo/contracts";
-import { abortableDelay, ClientError } from "@rakazo/core";
-import { assertSpaceNotPaused, IsolationError, pageChangesScope, runAsTenant } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
-import { widgetValues } from "@rakazo/page-kit/compile";
+} from "@g-bot/contracts";
+import { abortableDelay, ClientError } from "@g-bot/core";
+import { assertSpaceNotPaused, IsolationError, pageChangesScope, runAsTenant } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
+import { widgetValues } from "@g-bot/page-kit/compile";
 import type { Context, Hono } from "hono";
 import { clientErrorStatus } from "../client-error-status.js";
 import { readBoundedBody } from "../http/http-body.js";
@@ -144,7 +144,7 @@ export function mountPageAppRoutes(
         }));
       const widget = stored && storedWidget(stored.source);
       if (!widget || widget.binding !== c.req.query("binding"))
-        return c.json({ error: "Update widget in Rakazo" }, 409, PAGE_APP_HEADERS);
+        return c.json({ error: "Update widget in GBot" }, 409, PAGE_APP_HEADERS);
       const reading = widget.live
         ? await pageSourceReader(deps)(actor, { pageId, version, sourceId: widget.id })
         : { value: widget.snapshot, asOf: page.updatedAt };

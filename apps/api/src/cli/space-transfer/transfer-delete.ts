@@ -1,6 +1,6 @@
-import type { ObjectStorage } from "@rakazo/adapter-kit";
-import type { Pool, PoolClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { ObjectStorage } from "@g-bot/adapter-kit";
+import type { Pool, PoolClient } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { assertNoWorkInFlight, holdOpen } from "./transfer-export.js";
 import { TransferFiles } from "./transfer-files.js";
 import { leavingRows, organizationsLeaving, receiptDigest } from "./transfer-receipt.js";

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createLocaleHandler,
@@ -26,12 +26,12 @@ import { readUiLocale, writeUiLocale } from "./setup/setup-store.js";
 const srcDir = path.resolve(import.meta.dirname, "..");
 /** Product and vendor names the setup page shows as they are. */
 const UNTRANSLATED = new Set([
-  "Rakazo",
-  "Rakazo Cloud",
+  "GBot",
+  "GBot Cloud",
   "Docker Desktop",
   "OrbStack",
   "Docker Engine",
-  "https://rakazo.example.com",
+  "https://gbot.example.com",
 ]);
 
 /** Literal `t("…")` ids; the formatter keeps every string double-quoted. */
@@ -87,8 +87,8 @@ describe("desktop language", () => {
   it("starts in the saved language, ignoring a saved value that is not a language tag", () => {
     expect(startDesktopLocale("es-MX", "en-US")).toBe("es");
     expect(t("Check for Updates…")).toBe("Buscar actualizaciones…");
-    expect(t("Rakazo {version} is ready to install.", { version: "1.2.0" })).toBe(
-      "Rakazo 1.2.0 está listo para instalarse.",
+    expect(t("GBot {version} is ready to install.", { version: "1.2.0" })).toBe(
+      "GBot 1.2.0 está listo para instalarse.",
     );
     expect(desktopMessages()).toBe(ES_MESSAGES);
 
@@ -101,8 +101,8 @@ describe("desktop language", () => {
     expect(startDesktopLocale("pl-PL", "en-US")).toBe("pl");
     expect(desktopMessages()).toBe(PL_MESSAGES);
     expect(t("Check for Updates…")).toBe("Sprawdź aktualizacje…");
-    expect(t("Rakazo {version} is ready to install.", { version: "1.2.0" })).toBe(
-      "Rakazo 1.2.0 jest gotowe do zainstalowania.",
+    expect(t("GBot {version} is ready to install.", { version: "1.2.0" })).toBe(
+      "GBot 1.2.0 jest gotowe do zainstalowania.",
     );
   });
 
@@ -110,8 +110,8 @@ describe("desktop language", () => {
     expect(startDesktopLocale("th-TH", "en-US")).toBe("th");
     expect(desktopMessages()).toBe(TH_MESSAGES);
     expect(t("Check for Updates…")).toBe("ตรวจสอบการอัปเดต…");
-    expect(t("Rakazo {version} is ready to install.", { version: "1.2.0" })).toBe(
-      "Rakazo 1.2.0 พร้อมติดตั้งแล้ว",
+    expect(t("GBot {version} is ready to install.", { version: "1.2.0" })).toBe(
+      "GBot 1.2.0 พร้อมติดตั้งแล้ว",
     );
   });
 
@@ -119,8 +119,8 @@ describe("desktop language", () => {
     expect(startDesktopLocale("vi-VN", "en-US")).toBe("vi");
     expect(desktopMessages()).toBe(VI_MESSAGES);
     expect(t("Check for Updates…")).toBe("Kiểm tra cập nhật…");
-    expect(t("Rakazo {version} is ready to install.", { version: "1.2.0" })).toBe(
-      "Rakazo 1.2.0 đã sẵn sàng để cài.",
+    expect(t("GBot {version} is ready to install.", { version: "1.2.0" })).toBe(
+      "GBot 1.2.0 đã sẵn sàng để cài.",
     );
   });
 
@@ -227,7 +227,7 @@ describe("desktop language", () => {
   it.each(["es-AR", "pl-PL"])(
     "opens the next launch in the reported language %s",
     async (locale) => {
-      const userData = await mkdtemp(path.join(tmpdir(), "rakazo-locale-"));
+      const userData = await mkdtemp(path.join(tmpdir(), "gbot-locale-"));
       try {
         await expect(readUiLocale(userData)).resolves.toBeNull();
         const handle = createLocaleHandler(

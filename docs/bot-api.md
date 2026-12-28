@@ -3,16 +3,16 @@
 Send messages and start tasks from your code. To connect another agent, use the
 [MCP server](./mcp-server.md). To work from a terminal, use the [CLI](./cli.md).
 
-The examples use Rakazo Cloud. If you self-host, replace `https://app.rakazo.com` with
-your Rakazo base URL and keep the path.
+The examples use GBot Cloud. If you self-host, replace `https://app.gbot.backus.agency` with
+your GBot base URL and keep the path.
 
 ## API keys
 
 An API key acts as you. It can use the bots you can use in every Space you belong to,
 and nothing else in your account.
 
-In **Settings**, under **API keys**, choose **Create key** and give it a name. Rakazo asks you to
-confirm it's you, then shows the key once. Copy it then: Rakazo keeps only a hash.
+In **Settings**, under **API keys**, choose **Create key** and give it a name. GBot asks you to
+confirm it's you, then shows the key once. Copy it then: GBot keeps only a hash.
 
 Send the key as `Authorization: Bearer <key>`. Delete a key in the same place to stop everything
 using it at once. By default each key may make 60 requests a minute (self-host operators can tune
@@ -31,14 +31,14 @@ question with a follow-up message; approve or decline an action in the app.
 
 ## OpenAI-compatible endpoint
 
-<https://app.rakazo.com/api/v1/openapi.json> describes these endpoints and the task API for
+<https://app.gbot.backus.agency/api/v1/openapi.json> describes these endpoints and the task API for
 tools that read OpenAPI.
 
-Point any OpenAI SDK at `https://app.rakazo.com/api/v1` with your key. Models are your bots:
+Point any OpenAI SDK at `https://app.gbot.backus.agency/api/v1` with your key. Models are your bots:
 `GET /models` lists them, and `model` takes a bot's id or its exact name.
 
 `GET /models` can include an `avatar` path alongside each bot's name.
-Fetch it from the same Rakazo origin with the same API key in the request header.
+Fetch it from the same GBot origin with the same API key in the request header.
 The path is not a public link. Each request checks access and returns the current PNG or JPEG
 thumbnail. Fall back to initials if the field is absent or the image is unavailable.
 
@@ -46,8 +46,8 @@ thumbnail. Fall back to initials if the field is absent or the image is unavaila
 import OpenAI from "openai";
 
 const client = new OpenAI({
-  baseURL: "https://app.rakazo.com/api/v1",
-  apiKey: process.env.RAKAZO_API_KEY,
+  baseURL: "https://app.gbot.backus.agency/api/v1",
+  apiKey: process.env.GBOT_API_KEY,
 });
 
 const stream = await client.chat.completions.create({
@@ -62,7 +62,7 @@ for await (const chunk of stream) process.stdout.write(chunk.choices[0]?.delta?.
 
 `POST /chat/completions` reads the last `user` message and ignores sampling settings: the bot uses
 the model it is set to. Streaming sends each reply as the bot posts it. The response carries an
-`x-rakazo-task-id` header, so a long turn can be followed with the task API below. A request that
+`x-gbot-task-id` header, so a long turn can be followed with the task API below. A request that
 does not stream returns once the turn settles, or after 15 minutes with what the bot has said so
 far, marked `finish_reason: "length"`; the bot keeps working either way. A turn that fails or is cancelled answers with an error, as
 the last event of a stream. Token counts are reported as zero.
@@ -102,14 +102,14 @@ bot asked while it needs input.
 
 ### Callbacks
 
-With an HTTPS `callback_url`, Rakazo posts `{ "type": "task.settled", "id": "…", "task": { … } }`
+With an HTTPS `callback_url`, GBot posts `{ "type": "task.settled", "id": "…", "task": { … } }`
 there each time the task completes, fails, is cancelled or needs input. `id`, also sent as the
-`x-rakazo-delivery` header, names that state and stays the same if a delivery is retried, so drop
+`x-gbot-delivery` header, names that state and stays the same if a delivery is retried, so drop
 one you have already handled. A callback carries at most the newest 65,536 characters of output, with
 `"truncated": true` when it was cut; read the task for all of it.
 
 The create response includes a `callback_secret`, shown once. It is the same for every task one
-key sends to the same address; a new key gets a new secret. Each callback carries `x-rakazo-signature: t=<unix seconds>,v1=<signature>`,
+key sends to the same address; a new key gets a new secret. Each callback carries `x-gbot-signature: t=<unix seconds>,v1=<signature>`,
 where the signature is the hex HMAC-SHA256 of `<t>.<raw body>` with that secret. Check it, and
 reject an old `t`. A failed delivery is retried with backoff. The address must be public: private
 and local addresses are refused.

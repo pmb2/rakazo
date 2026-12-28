@@ -10,9 +10,9 @@ import {
   createSecretStore,
   homeStorageMode,
   unwrapEnvFromKeyManager,
-} from "@rakazo/adapters";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
+} from "@g-bot/adapters";
+import { loadRootEnv } from "@g-bot/core/node/load-root-env";
+import { resolveEncryptionKey } from "@g-bot/core/node/secrets-guard";
 import {
   createDb,
   createPool,
@@ -20,8 +20,8 @@ import {
   LocalKeyProvider,
   masterKeysFromEnv,
   runAsSystem,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { parseCommand } from "./space-transfer/transfer-command.js";
 import { deleteSource } from "./space-transfer/transfer-delete.js";
 import { exportSpaces } from "./space-transfer/transfer-export.js";
@@ -96,7 +96,7 @@ async function main() {
   const urls = databaseUrls(process.env);
   // The owner login reads past row-level security and may turn triggers off while rows land.
   const pool = createPool(urls.migrationUrl, {
-    applicationName: "rakazo-space-transfer",
+    applicationName: "gbot-space-transfer",
     poolMax: 2,
   });
   const storage = createObjectStorage(process.env);
@@ -177,7 +177,7 @@ async function run(
   }
 
   const db = createDb(databaseUrl, {
-    applicationName: "rakazo-space-transfer",
+    applicationName: "gbot-space-transfer",
     keyProvider: contentKeyProviderFromEnv(),
   });
   const secrets = createSecretStore(resolveEncryptionKey(process.env));

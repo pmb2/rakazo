@@ -6,10 +6,10 @@ import {
   DisabledBuiltinToolsSchema,
   isBuiltinToolName,
   UpdateBotInput,
-} from "@rakazo/contracts";
-import { argumentGiven } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { botAsSeenBy } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { argumentGiven } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { botAsSeenBy } from "@g-bot/db";
 import * as z from "zod";
 
 export type UpdateBotPatch = {

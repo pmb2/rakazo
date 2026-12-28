@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import type { AccountChatPreferencesPatch } from "@rakazo/contracts";
-import { canCreateAvatarDesigner } from "@rakazo/contracts";
-import { APP_LOCALE_LABELS, avatarDesignerRequest } from "@rakazo/core";
-import { appIconLabel } from "@rakazo/i18n/app-icon";
-import { avatarRequestText } from "@rakazo/i18n/avatar-label";
-import { serverAdminCopy } from "@rakazo/i18n/server-admin";
+import type { AccountChatPreferencesPatch } from "@g-bot/contracts";
+import { canCreateAvatarDesigner } from "@g-bot/contracts";
+import { APP_LOCALE_LABELS, avatarDesignerRequest } from "@g-bot/core";
+import { appIconLabel } from "@g-bot/i18n/app-icon";
+import { avatarRequestText } from "@g-bot/i18n/avatar-label";
+import { serverAdminCopy } from "@g-bot/i18n/server-admin";
 import * as Clipboard from "expo-clipboard";
 import * as Notifications from "expo-notifications";
 import { useFocusEffect, useIsFocused, useNavigation, useRouter } from "expo-router";

@@ -1,8 +1,8 @@
-import type { Auth } from "@rakazo/auth";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, requireMembershipStatus, SpacePausedError, spacePaused } from "@rakazo/db";
-import { enrichLogContext, warnExpectedFailure } from "@rakazo/logging";
+import type { Auth } from "@g-bot/auth";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { IsolationError, requireMembershipStatus, SpacePausedError, spacePaused } from "@g-bot/db";
+import { enrichLogContext, warnExpectedFailure } from "@g-bot/logging";
 import type { Hono, MiddlewareHandler } from "hono";
 
 import { noStore } from "../http/no-store.js";
@@ -60,13 +60,13 @@ export function requestSessions({ auth, prisma }: { auth: Auth; prisma: PrismaCl
   const requestSession = async (
     request: Request,
     disableRefresh = false,
-    spaceId = request.headers.get("x-rakazo-space-id"),
+    spaceId = request.headers.get("x-gbot-space-id"),
   ) => {
     // The bearer plugin turns a signed `Authorization: Bearer` into the session cookie.
     const session = await readSession(request, disableRefresh);
     if (!session?.user) return null;
     // A background request may outlive the browser account that started it.
-    const expectedUserId = request.headers.get("x-rakazo-expected-user-id");
+    const expectedUserId = request.headers.get("x-gbot-expected-user-id");
     if (expectedUserId !== null && expectedUserId !== session.user.id) return null;
     const membership = await actorFromMembership(
       requireMembershipStatus(prisma, session.user, spaceId, session.session),

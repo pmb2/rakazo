@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { localDateKey } from "@rakazo/core";
+import { localDateKey } from "@g-bot/core";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";

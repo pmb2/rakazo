@@ -1,13 +1,13 @@
 import { t } from "@lingui/core/macro";
-import { useScopedSave } from "@rakazo/chat-ui/scoped-save";
-import type { RpcInput, RpcOutput, RpcPath } from "@rakazo/contracts";
+import { useScopedSave } from "@g-bot/chat-ui/scoped-save";
+import type { RpcInput, RpcOutput, RpcPath } from "@g-bot/contracts";
 import {
   isServerUnreachable,
   refreshQueriesAfterInFlight,
   refreshQueriesAfterSignal,
-} from "@rakazo/core";
-import type { SaveCacheWriter } from "@rakazo/core/query";
-import { applySaveWrites } from "@rakazo/core/query";
+} from "@g-bot/core";
+import type { SaveCacheWriter } from "@g-bot/core/query";
+import { applySaveWrites } from "@g-bot/core/query";
 import type { DataTag, Query, QueryFilters, QueryFunction, QueryKey } from "@tanstack/react-query";
 import { QueryClient } from "@tanstack/react-query";
 import type { ApiRequestContext, RpcArgs } from "../api/api";
@@ -65,7 +65,7 @@ export function assertSpaceScope(queryKey: QueryKey): void {
  */
 function requestScope(context: ApiRequestContext, account: boolean): string {
   const session = [`server:${context.apiBase}`, `session:${context.sessionGeneration}`];
-  const space = `space:${context.headers["x-rakazo-space-id"] ?? ""}`;
+  const space = `space:${context.headers["x-gbot-space-id"] ?? ""}`;
   return (account ? session : [...session, space]).join("\n");
 }
 

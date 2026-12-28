@@ -3,8 +3,8 @@ import {
   botAvatarFileUrl,
   botAvatarPhoto,
   isAttachmentImageMimeType,
-} from "@rakazo/contracts";
-import { cancelResponseBody, deadlineSignal, readResponseWithin, withAbort } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { cancelResponseBody, deadlineSignal, readResponseWithin, withAbort } from "@g-bot/core";
 import { miniImageMaxBytes } from "./protocol.js";
 import type { createMiniRpc } from "./rpc.js";
 import { scopedRequest } from "./rpc.js";

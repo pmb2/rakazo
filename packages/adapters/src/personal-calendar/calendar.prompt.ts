@@ -1,4 +1,4 @@
-import type { CalendarResponse } from "@rakazo/contracts";
+import type { CalendarResponse } from "@g-bot/contracts";
 
 export function calendarOutcome(result: CalendarResponse) {
   if (result.status === "ok") return result;

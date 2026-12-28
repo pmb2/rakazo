@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { buildLiveVoiceWsUrl } from "@rakazo/contracts/voice-live";
-import { LiveVoiceLink } from "@rakazo/core";
+import { buildLiveVoiceWsUrl } from "@g-bot/contracts/voice-live";
+import { LiveVoiceLink } from "@g-bot/core";
 import WebSocket from "ws";
 import * as z from "zod";
 

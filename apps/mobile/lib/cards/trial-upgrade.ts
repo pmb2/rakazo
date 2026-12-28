@@ -1,4 +1,4 @@
-import type { BillingStatus } from "@rakazo/contracts";
+import type { BillingStatus } from "@g-bot/contracts";
 import type { StoreOffer } from "../billing/store-purchase";
 
 type MobileTrialUpgradeMode =

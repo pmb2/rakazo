@@ -1,5 +1,5 @@
-import { SandboxRateLimitError } from "@rakazo/adapter-kit";
-import { isTimeoutError } from "@rakazo/core";
+import { SandboxRateLimitError } from "@g-bot/adapter-kit";
+import { isTimeoutError } from "@g-bot/core";
 import { sandboxIdleMs } from "../../../computers/computer-idle.js";
 import type {
   CommandResult,

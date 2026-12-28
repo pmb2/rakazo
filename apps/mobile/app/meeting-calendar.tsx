@@ -1,18 +1,18 @@
 import { useLingui } from "@lingui/react/macro";
-import type { RpcOutput } from "@rakazo/contracts";
+import type { RpcOutput } from "@g-bot/contracts";
 import {
   MeetingCalendarAccountSchema,
   MeetingCalendarOAuthErrorSchema,
   MOBILE_MEETING_CALENDAR_CALLBACK_URL,
-} from "@rakazo/contracts";
-import type { MeetingCalendarAction } from "@rakazo/i18n/meeting";
+} from "@g-bot/contracts";
+import type { MeetingCalendarAction } from "@g-bot/i18n/meeting";
 import {
   meetingCalendarActionLabel,
   meetingCalendarActions,
   meetingCalendarSharingNotice,
   meetingCalendarStatusLabel,
   meetingPlatformLabel,
-} from "@rakazo/i18n/meeting";
+} from "@g-bot/i18n/meeting";
 import { useIsFocused, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Alert, Platform, ScrollView } from "react-native";
@@ -277,7 +277,7 @@ function CalendarAccountForm({
     <>
       <SettingsGroup
         label={calendarLabel}
-        footer={t`Use an app password made for Rakazo. Rakazo reads your upcoming meetings, and you choose which ones your bot joins.`}
+        footer={t`Use an app password made for GBot. GBot reads your upcoming meetings, and you choose which ones your bot joins.`}
       >
         <SettingsInputRow
           accessibilityLabel={t`Server address`}

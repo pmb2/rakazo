@@ -1,4 +1,4 @@
-import type { Bot, MailMailboxDto } from "@rakazo/contracts";
+import type { Bot, MailMailboxDto } from "@g-bot/contracts";
 
 export function botsForMailboxClaim(bots: readonly Bot[], userId: string | null | undefined) {
   return bots.filter((bot) => !bot.archivedAt && (!bot.ownerId || bot.ownerId === userId));

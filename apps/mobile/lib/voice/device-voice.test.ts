@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import * as SecureStore from "expo-secure-store";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -50,7 +50,7 @@ describe("device voice preference", () => {
   });
 
   it("preserves a legacy on-device choice when a hosted voice is ready", async () => {
-    store.set("rakazo.device-voice", "1");
+    store.set("gbot.device-voice", "1");
     status.ready = true;
     const { DEVICE_VOICE_KEY, loadDeviceVoiceEnabled } = await import("./device-voice");
     expect(await loadDeviceVoiceEnabled()).toBe(true);
@@ -58,7 +58,7 @@ describe("device voice preference", () => {
   });
 
   it("resets a legacy auto-default when no hosted voice is ready", async () => {
-    store.set("rakazo.device-voice", "1");
+    store.set("gbot.device-voice", "1");
     status.ready = false;
     const { DEVICE_VOICE_KEY, loadDeviceVoiceEnabled } = await import("./device-voice");
     expect(await loadDeviceVoiceEnabled()).toBe(false);
@@ -69,7 +69,7 @@ describe("device voice preference", () => {
   });
 
   it("fails closed without persisting when migrating a legacy choice offline", async () => {
-    store.set("rakazo.device-voice", "1");
+    store.set("gbot.device-voice", "1");
     status.fail = true;
     const { DEVICE_VOICE_KEY, loadDeviceVoiceEnabled } = await import("./device-voice");
     expect(await loadDeviceVoiceEnabled()).toBe(true);
@@ -80,7 +80,7 @@ describe("device voice preference", () => {
     const { DEVICE_VOICE_KEY, needsDeviceVoiceConfirmation, saveDeviceVoiceEnabled } = await import(
       "./device-voice"
     );
-    store.set("rakazo.device-voice", "1");
+    store.set("gbot.device-voice", "1");
     expect(await needsDeviceVoiceConfirmation()).toBe(true);
     expect(store.has(DEVICE_VOICE_KEY)).toBe(false);
     await saveDeviceVoiceEnabled(false);
@@ -94,7 +94,7 @@ describe("device voice preference", () => {
       saveDeviceVoiceEnabled,
       loadDeviceVoiceEnabled,
     } = await import("./device-voice");
-    store.set("rakazo.device-voice", "1");
+    store.set("gbot.device-voice", "1");
     store.set(DEVICE_VOICE_KEY, "1");
     expect(await needsDeviceVoiceConfirmation()).toBe(true);
     await saveDeviceVoiceEnabled(true);
@@ -106,7 +106,7 @@ describe("device voice preference", () => {
     const { DEVICE_VOICE_KEY, needsDeviceVoiceConfirmation, saveDeviceVoiceEnabled } = await import(
       "./device-voice"
     );
-    store.set("rakazo.device-voice", "1");
+    store.set("gbot.device-voice", "1");
     vi.mocked(SecureStore.deleteItemAsync).mockRejectedValueOnce(new Error("locked"));
     await expect(saveDeviceVoiceEnabled(true)).rejects.toThrow("locked");
     expect(store.get(DEVICE_VOICE_KEY)).toBe("1");
@@ -132,7 +132,7 @@ describe("device voice preference", () => {
       await landed.promise;
       store.set(key, value);
     });
-    store.set("rakazo.device-voice", "1");
+    store.set("gbot.device-voice", "1");
     const { needsDeviceVoiceConfirmation } = await import("./device-voice");
     const saving = saveDeviceVoiceEnabled(true);
     const confirming = needsDeviceVoiceConfirmation();
@@ -179,7 +179,7 @@ describe("device voice preference", () => {
     const { rpc } = await import("../api/api");
     const started = deferred();
     const finish = deferred();
-    store.set("rakazo.device-voice", "1");
+    store.set("gbot.device-voice", "1");
     vi.mocked(rpc).mockImplementationOnce(async () => {
       started.resolve();
       await finish.promise;

@@ -55,7 +55,7 @@ export const EMAIL_COPY_KEYS = {
     request: [],
     placement: [],
     promptIntro: [],
-    prompt: ["plugin_name", "rakazo_integration_url"],
+    prompt: ["plugin_name", "gbot_integration_url"],
     share: ["x", "linkedin"],
     sharePost: ["plugin_name"],
     badge: [],

@@ -1,4 +1,4 @@
-import { Spinner } from "@rakazo/ui-web";
+import { Spinner } from "@g-bot/ui-web";
 import type { ComponentProps } from "react";
 import { Suspense } from "react";
 import { lazyComponent } from "../../lib/platform/preload-recovery";

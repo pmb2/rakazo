@@ -1,14 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { MeetingCalendarAccountSchema } from "@rakazo/contracts";
-import { showCalendarStatusRetry } from "@rakazo/core";
-import type { MeetingCalendarAction } from "@rakazo/i18n/meeting";
+import { MeetingCalendarAccountSchema } from "@g-bot/contracts";
+import { showCalendarStatusRetry } from "@g-bot/core";
+import type { MeetingCalendarAction } from "@g-bot/i18n/meeting";
 import {
   meetingCalendarActionLabel,
   meetingCalendarActions,
   meetingCalendarSharingNotice,
   meetingCalendarStatusLabel,
   meetingPlatformLabel,
-} from "@rakazo/i18n/meeting";
+} from "@g-bot/i18n/meeting";
 import {
   Button,
   DropdownMenu,
@@ -23,7 +23,7 @@ import {
   Input,
   SectionHeading,
   SwitchField,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, ChevronDown, Ellipsis } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -320,7 +320,7 @@ function CalendarAccountForm({
     >
       <p className="text-body text-muted-foreground">
         <Trans>
-          Connect {calendarLabel} with an app password made for Rakazo. Rakazo reads your upcoming
+          Connect {calendarLabel} with an app password made for GBot. GBot reads your upcoming
           meetings, and you choose which ones your bot joins.
         </Trans>
       </p>

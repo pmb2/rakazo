@@ -56,7 +56,7 @@ it("bounds replayed JSON while leaving live results and stored history intact", 
       content: [{ type: "text", text: value }],
       timestamp: 0,
       isError: false,
-      rakazoHistory: history,
+      gbotHistory: history,
     }) as Context["messages"][number];
   const old = result("old", source, true);
   const recent = result("recent", "Short result", true);
@@ -151,13 +151,13 @@ it("bounds replayed tool-turn transcripts and oversized tool-call arguments whil
       { type: "toolCall", id: "call-exempt", name: "read_history", arguments: longArgs },
     ],
     timestamp: 0,
-    rakazoHistory: true,
+    gbotHistory: true,
   } as unknown as Context["messages"][number];
   const plainReply = {
     role: "assistant",
     content: [{ type: "text", text: longTranscript }],
     timestamp: 0,
-    rakazoHistory: true,
+    gbotHistory: true,
   } as unknown as Context["messages"][number];
   const liveToolTurn = {
     role: "assistant",
@@ -166,7 +166,7 @@ it("bounds replayed tool-turn transcripts and oversized tool-call arguments whil
       { type: "toolCall", id: "call-live", name: "connector", arguments: longArgs },
     ],
     timestamp: 0,
-    rakazoHistory: false,
+    gbotHistory: false,
   } as unknown as Context["messages"][number];
   const recentToolTurn = {
     role: "assistant",
@@ -175,7 +175,7 @@ it("bounds replayed tool-turn transcripts and oversized tool-call arguments whil
       { type: "toolCall", id: "call-recent", name: "connector", arguments: { q: "ok" } },
     ],
     timestamp: 0,
-    rakazoHistory: true,
+    gbotHistory: true,
   } as unknown as Context["messages"][number];
 
   const context = { messages: [oldToolTurn, plainReply, recentToolTurn, liveToolTurn] };
@@ -202,8 +202,8 @@ it("bounds replayed tool-turn transcripts and oversized tool-call arguments whil
     "Working through historical output.",
   );
 
-  expect(truncatedCall.arguments).toHaveProperty("_rakazoTruncated");
-  expect(typeof truncatedCall.arguments._rakazoTruncated).toBe("string");
+  expect(truncatedCall.arguments).toHaveProperty("_gbotTruncated");
+  expect(typeof truncatedCall.arguments._gbotTruncated).toBe("string");
   expect(exemptCall.arguments).toEqual(longArgs);
 
   // Deterministic across repeated projections.

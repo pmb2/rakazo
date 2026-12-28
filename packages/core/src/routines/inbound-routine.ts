@@ -2,8 +2,8 @@ import type {
   RoutineEventFilter,
   RoutineSubscription,
   RoutineSubscriptionKind,
-} from "@rakazo/contracts";
-import { appTriggerConfigHash, ROUTINE_EVENT_WHOLE_FIELDS } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { appTriggerConfigHash, ROUTINE_EVENT_WHOLE_FIELDS } from "@g-bot/contracts";
 
 export type InboundRoutine = { name: string; prompt: string };
 

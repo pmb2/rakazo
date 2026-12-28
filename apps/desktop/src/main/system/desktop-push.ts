@@ -1,14 +1,14 @@
-/** The APNs environment a build's push entitlement names, from `RAKAZO_DESKTOP_PUSH`. */
+/** The APNs environment a build's push entitlement names, from `GBOT_DESKTOP_PUSH`. */
 export function desktopPushEnvironment(value: string | undefined) {
   return value === "production" || value === "development" ? value : undefined;
 }
 
 /**
- * Builds with `RAKAZO_DESKTOP_PUSH` set carry the push entitlement and the bundler inlines it, so
+ * Builds with `GBOT_DESKTOP_PUSH` set carry the push entitlement and the bundler inlines it, so
  * other builds never ask macOS for a token they cannot get.
  */
 export const DESKTOP_PUSH_BUILD =
-  process.platform === "darwin" && Boolean(desktopPushEnvironment(process.env.RAKAZO_DESKTOP_PUSH));
+  process.platform === "darwin" && Boolean(desktopPushEnvironment(process.env.GBOT_DESKTOP_PUSH));
 
 /** The chat a notification click opened the app for. */
 type DesktopPushChat = {

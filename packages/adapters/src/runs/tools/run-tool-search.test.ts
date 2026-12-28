@@ -1,4 +1,4 @@
-import type { ToolSearchHit } from "@rakazo/adapter-kit";
+import type { ToolSearchHit } from "@g-bot/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../assembly/run-context.js";
 import { searchRunTools } from "./run-tool-search.js";

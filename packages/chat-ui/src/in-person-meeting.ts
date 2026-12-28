@@ -1,5 +1,5 @@
-import { messageTextFits, THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@rakazo/contracts";
-import type { meetingDestination, Recording, RecordingStore } from "@rakazo/core";
+import { messageTextFits, THREAD_MESSAGE_TEXT_MAX_LENGTH } from "@g-bot/contracts";
+import type { meetingDestination, Recording, RecordingStore } from "@g-bot/core";
 import {
   ClientError,
   emptyRecording,
@@ -8,7 +8,7 @@ import {
   newRecording,
   sliceWellFormed,
   transcriptTime,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTimeout } from "./hooks.js";
 

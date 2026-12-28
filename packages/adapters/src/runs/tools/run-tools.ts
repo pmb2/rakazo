@@ -1,7 +1,7 @@
-import type { AgentToolExecutionObserver } from "@rakazo/adapter-kit";
-import { BACKGROUND_HELPER_TRIGGER } from "@rakazo/core";
-import { finishQueryTiming, withQueryTiming } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AgentToolExecutionObserver } from "@g-bot/adapter-kit";
+import { BACKGROUND_HELPER_TRIGGER } from "@g-bot/core";
+import { finishQueryTiming, withQueryTiming } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import {
   isInternalTermination,
   isTerminatingReplyResult,

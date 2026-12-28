@@ -1,11 +1,11 @@
 import path from "node:path";
 import { lingui } from "@lingui/vite-plugin";
-import { buildIdAt } from "@rakazo/contracts/client-build";
+import { buildIdAt } from "@g-bot/contracts/client-build";
 import {
   COMPUTER_SCREEN_PREFIX,
   COMPUTER_SCREEN_RUNTIME_PATH,
   contentSecurityPolicyFor,
-} from "@rakazo/contracts/content-security-policy";
+} from "@g-bot/contracts/content-security-policy";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
@@ -21,7 +21,7 @@ import {
   sharedPageHeaders,
   webServerSettings,
 } from "./server/preview-middleware.js";
-import { rakazoPwa } from "./server/pwa-plugin.js";
+import { gbotPwa } from "./server/pwa-plugin.js";
 import { dedupeTldtsTrie } from "./server/tldts-trie.js";
 
 export default defineConfig(({ command, mode }) => {
@@ -31,7 +31,7 @@ export default defineConfig(({ command, mode }) => {
   const webPort = Number(process.env.WEB_PORT ?? rootEnv.WEB_PORT ?? 5173);
   const settings = webServerSettings(
     (name) => process.env[name] ?? rootEnv[name],
-    createServiceLogger({ service: "rakazo-web" }),
+    createServiceLogger({ service: "gbot-web" }),
   );
   const { api, allowedHosts, appPolicy, instanceTheme } = settings;
   const e2ePreview = process.env.E2E_PREVIEW === "1";
@@ -69,14 +69,14 @@ export default defineConfig(({ command, mode }) => {
         },
       },
     },
-    define: { "import.meta.env.RAKAZO_BUILD": JSON.stringify(buildId) },
+    define: { "import.meta.env.GBOT_BUILD": JSON.stringify(buildId) },
     plugins: [
       // Rolldown pastes tldts's suffix trie into every charCodeAt call.
       dedupeTldtsTrie(),
       {
         // The API reads this to name the deployed build, and a tab fetches it to confirm the
         // server already serves a newer build before it reloads.
-        name: "rakazo-build-id",
+        name: "gbot-build-id",
         apply: "build",
         generateBundle() {
           this.emitFile({ type: "asset", fileName: "build-id", source: `${buildId}\n` });
@@ -85,10 +85,10 @@ export default defineConfig(({ command, mode }) => {
       react(),
       lingui({ macroTransform: true }),
       tailwindcss(),
-      rakazoPwa(buildId),
+      gbotPwa(buildId),
       {
         // Dev keeps React Refresh unrestricted in app pages; screen documents always use CSP.
-        name: "rakazo-content-security-policy",
+        name: "gbot-content-security-policy",
         generateBundle() {
           for (const [pathname, asset] of Object.entries(wuyingScreenAssets)) {
             this.emitFile({ type: "asset", fileName: pathname.slice(1), source: asset.source });
@@ -117,7 +117,7 @@ export default defineConfig(({ command, mode }) => {
           });
           server.middlewares.use(sharedPageHeaders);
           const devApiDelayMs = Number(
-            process.env.RAKAZO_DEV_API_DELAY_MS ?? rootEnv.RAKAZO_DEV_API_DELAY_MS ?? 0,
+            process.env.GBOT_DEV_API_DELAY_MS ?? rootEnv.GBOT_DEV_API_DELAY_MS ?? 0,
           );
           if (Number.isFinite(devApiDelayMs) && devApiDelayMs > 0) {
             server.middlewares.use((req, res, next) => {
@@ -146,14 +146,14 @@ export default defineConfig(({ command, mode }) => {
         },
       },
       {
-        // Without RAKAZO_THEME the page never links the theme, so the default deploy is unchanged.
-        name: "rakazo-instance-theme",
+        // Without GBOT_THEME the page never links the theme, so the default deploy is unchanged.
+        name: "gbot-instance-theme",
         transformIndexHtml: (html) =>
           command === "serve" && instanceTheme ? withInstanceThemeLink(html) : html,
       },
     ],
     server: {
-      host: process.env.RAKAZO_DEV_HOST ?? rootEnv.RAKAZO_DEV_HOST ?? "127.0.0.1",
+      host: process.env.GBOT_DEV_HOST ?? rootEnv.GBOT_DEV_HOST ?? "127.0.0.1",
       port: webPort,
       strictPort: true,
       allowedHosts,

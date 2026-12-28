@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import type { AgentSkillCatalogEntry, ReplyQuoteInput, RpcPath } from "@rakazo/contracts";
+import type { AgentSkillCatalogEntry, ReplyQuoteInput, RpcPath } from "@g-bot/contracts";
 import type {
   ComposerMention,
   LiveThreadMessage,
@@ -10,7 +10,7 @@ import type {
   OutboxState,
   resolveComposerSendPlan,
   SendState,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   abortableDelay,
   createOutboxState,
@@ -28,8 +28,8 @@ import {
   retryDelayMs,
   unmatchedSends,
   waitingOutboxAttempts,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RpcOptions, rpc } from "../../api/api";
 import type { PickedAttachment } from "../../composer/pick-attachments";

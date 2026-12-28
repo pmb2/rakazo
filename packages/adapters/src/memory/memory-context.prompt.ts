@@ -1,7 +1,7 @@
-import type { MemoryPromptBudget, MemoryPromptDocumentUse } from "@rakazo/contracts";
-import { MEMORY_INDEX_PATH } from "@rakazo/contracts";
-import { byteLength, escapePromptData, truncateUtf8 } from "@rakazo/core";
-import { botMemoryBudget } from "@rakazo/core/node/bot-memory-limit";
+import type { MemoryPromptBudget, MemoryPromptDocumentUse } from "@g-bot/contracts";
+import { MEMORY_INDEX_PATH } from "@g-bot/contracts";
+import { byteLength, escapePromptData, truncateUtf8 } from "@g-bot/core";
+import { botMemoryBudget } from "@g-bot/core/node/bot-memory-limit";
 import { withoutStamp } from "./memory-expiry.js";
 import { selectMemoryLines } from "./memory-query.js";
 

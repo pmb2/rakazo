@@ -1,15 +1,15 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import type { ScopedBatchAction } from "@rakazo/contracts";
-import { CATALOG_APPROVAL_TOOL } from "@rakazo/contracts";
-import type { ApprovalEffectStatus } from "@rakazo/core";
-import { isRecord } from "@rakazo/core";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import type { ScopedBatchAction } from "@g-bot/contracts";
+import { CATALOG_APPROVAL_TOOL } from "@g-bot/contracts";
+import type { ApprovalEffectStatus } from "@g-bot/core";
+import { isRecord } from "@g-bot/core";
 import {
   isToolEffectIdempotencyKey,
   legacyScopedToolEffectIdempotencyKey,
   stableJsonValue,
-} from "@rakazo/core/node/approval-effect-key";
-import type { Prisma } from "@rakazo/db";
-import { assertRunCanWriteHistory, RUN_TURN_CHECKPOINT_KIND } from "@rakazo/db";
+} from "@g-bot/core/node/approval-effect-key";
+import type { Prisma } from "@g-bot/db";
+import { assertRunCanWriteHistory, RUN_TURN_CHECKPOINT_KIND } from "@g-bot/db";
 import type { BoundApprovalRoute } from "../../approvals/approval-effect.js";
 import {
   approvalRoutesMatch,
@@ -42,7 +42,7 @@ export const PASSED_EFFECT_STATUSES: ApprovalEffectStatus[] = [
 
 export const APPROVED_EFFECT_REPLAY_ORDER = [{ createdAt: "asc" as const }, { id: "asc" as const }];
 
-export { CATALOG_APPROVAL_TOOL } from "@rakazo/contracts";
+export { CATALOG_APPROVAL_TOOL } from "@g-bot/contracts";
 
 export function approvalReplayEffectToolName(
   liveName: string,

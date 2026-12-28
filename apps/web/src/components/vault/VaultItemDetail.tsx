@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { BotSecretMetadata, SettingsScope, VaultRevealed } from "@rakazo/contracts";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { BotSecretMetadata, SettingsScope, VaultRevealed } from "@g-bot/contracts";
 import {
   BotSecretName,
   cardExpiry,
@@ -8,10 +8,10 @@ import {
   hasVaultAccess,
   otherSitesText,
   vaultKind,
-} from "@rakazo/contracts";
-import { siteHost } from "@rakazo/core";
-import { vaultBotsLine } from "@rakazo/i18n/vault";
-import { Button, FormActions } from "@rakazo/ui-web";
+} from "@g-bot/contracts";
+import { siteHost } from "@g-bot/core";
+import { vaultBotsLine } from "@g-bot/i18n/vault";
+import { Button, FormActions } from "@g-bot/ui-web";
 import { Check, Copy, Eye, EyeOff, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";

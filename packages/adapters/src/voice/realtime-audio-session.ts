@@ -3,7 +3,7 @@ import type {
   AdapterContext,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import { openOpenAiStyleRealtimeSession, realtimeAudioFormatSpec } from "./realtime-ws.js";
 import { voiceLanguageHint } from "./voice-http.js";
 

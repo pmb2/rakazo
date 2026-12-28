@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@rakazo/db";
+import type { PrismaClient } from "@g-bot/db";
 
 /**
  * Whether an API key may still act for its person in a Space: the key is enabled and unexpired,

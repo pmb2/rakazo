@@ -18,7 +18,7 @@ for (const theme of ["light", "dark"] as const) {
     page,
   }, testInfo) => {
     await page.emulateMedia({ colorScheme: theme });
-    await signup(page, `cart-${theme}-${Date.now()}@rakazo.test`, "password12", "Cart");
+    await signup(page, `cart-${theme}-${Date.now()}@gbot.test`, "password12", "Cart");
     await completeOnboarding(page);
     await page.goto("/app");
     await page.waitForURL(/\/app\/[^/]+$/);
@@ -67,7 +67,7 @@ for (const theme of ["light", "dark"] as const) {
         },
       });
     });
-    await page.evaluate((theme) => localStorage.setItem("rakazo.uiAppearance", theme), theme);
+    await page.evaluate((theme) => localStorage.setItem("gbot.uiAppearance", theme), theme);
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 

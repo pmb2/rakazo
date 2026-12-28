@@ -1,7 +1,7 @@
-import type { ModelCreditAmount } from "@rakazo/contracts";
-import { MODEL_CREDIT_AMOUNTS } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { ModelCreditAmount } from "@g-bot/contracts";
+import { MODEL_CREDIT_AMOUNTS } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 
 /** Large first purchases are often reversed, so an organization that has not paid yet buys less. */
 const FIRST_PURCHASE_MAX_CENTS = 10_000;

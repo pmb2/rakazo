@@ -9,7 +9,7 @@ import {
 } from "../helpers/helpers";
 
 test("a chat's menu exports the conversation as a Markdown file", async ({ page }, testInfo) => {
-  await signup(page, `chat-export-${Date.now()}@rakazo.test`, "password12", "Export User");
+  await signup(page, `chat-export-${Date.now()}@gbot.test`, "password12", "Export User");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
@@ -21,15 +21,15 @@ test("a chat's menu exports the conversation as a Markdown file", async ({ page 
   });
 
   const sidebar = page.locator("aside").first();
-  await sidebar.getByRole("button", { name: /^Rakazo/ }).click({ button: "right" });
+  await sidebar.getByRole("button", { name: /^GBot/ }).click({ button: "right" });
   await expect(page.getByRole("menuitem", { name: "Export chat", exact: true })).toBeVisible();
   await captureScreenshot(page, testInfo, "chat-context-menu-export");
 
   const download = page.waitForEvent("download");
   await page.getByRole("menuitem", { name: "Export chat", exact: true }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toBe("rakazo-chat.md");
+  expect(file.suggestedFilename()).toBe("gbot-chat.md");
   const markdown = await readFile((await file.path())!, "utf8");
-  expect(markdown).toMatch(/^# Rakazo\n/);
+  expect(markdown).toMatch(/^# GBot\n/);
   expect(markdown).toContain("Plan the launch for Friday");
 });

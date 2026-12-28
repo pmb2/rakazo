@@ -1,4 +1,4 @@
-import { queryTimingSnapshot } from "@rakazo/db";
+import { queryTimingSnapshot } from "@g-bot/db";
 
 type ContextTask = "image_messages" | "recall" | "images" | "memory" | "scratchpad" | "tickets";
 type ParallelTask =

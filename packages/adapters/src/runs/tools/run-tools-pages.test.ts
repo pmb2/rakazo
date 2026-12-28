@@ -1,9 +1,9 @@
-import type { PageVisibility } from "@rakazo/contracts";
+import type { PageVisibility } from "@g-bot/contracts";
 import {
   PAGE_LIST_MAX_LIMIT,
   PAGE_SOURCE_MAX_BYTES,
   PAGE_TITLE_MAX_LENGTH,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import sharp from "sharp";
 import type { Mock } from "vitest";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -899,12 +899,12 @@ describe("saving a page with live sources", () => {
   });
 
   it("saves declared sources when a run secret only matches the viewer's own code", async () => {
-    const { tx, ctx } = withTools([READ], ["rakazo"]);
+    const { tx, ctx } = withTools([READ], ["gbot"]);
     const result = await save(ctx, { sales: { snapshot: [1] } });
     expect(result.error).toBeUndefined();
     expect(tx.page.create).toHaveBeenCalledTimes(1);
 
-    const shared = context({}, { currentVersion: 1, visibility: "link" }, ["rakazo"]);
+    const shared = context({}, { currentVersion: 1, visibility: "link" }, ["gbot"]);
     const held = request({ pageId: "page-1", source: live({ sales: { snapshot: [1] } }) });
     await holdSharedPageSave(shared, held as never);
     expect(held.heldForApproval).toBe(true);

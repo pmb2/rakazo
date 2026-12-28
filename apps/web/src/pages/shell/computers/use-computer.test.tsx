@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 
-import type { ComputerStatus } from "@rakazo/contracts";
-import { COMPUTER_ALLOWANCE_USED_ERROR } from "@rakazo/contracts";
-import { SCREEN_RECONNECT_STABLE_MS } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { ComputerStatus } from "@g-bot/contracts";
+import { COMPUTER_ALLOWANCE_USED_ERROR } from "@g-bot/contracts";
+import { SCREEN_RECONNECT_STABLE_MS } from "@g-bot/core";
+import { deferred, flush } from "@g-bot/core/test-async";
 import type { ComponentProps } from "react";
 import { act } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { SCREEN_FRAME_LOAD_TIMEOUT_MS, screenFrames } from "../../../lib/computers/computer-screen";
 import { createQueryRoot as createRoot } from "../../../lib/query/query-root.test-support";
 
-vi.mock("@rakazo/ui-web", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@rakazo/ui-web")>()),
+vi.mock("@g-bot/ui-web", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@g-bot/ui-web")>()),
   Button: (props: ComponentProps<"button">) => <button type="button" {...props} />,
   Spinner: () => null,
 }));
@@ -73,11 +73,11 @@ async function read() {
   });
 }
 
-async function report(rakazoScreen: string) {
+async function report(gbotScreen: string) {
   const frame = container.querySelector("iframe");
   await act(async () => {
     window.dispatchEvent(
-      new MessageEvent("message", { data: { rakazoScreen }, source: frame?.contentWindow }),
+      new MessageEvent("message", { data: { gbotScreen }, source: frame?.contentWindow }),
     );
   });
 }
@@ -551,10 +551,10 @@ it("keeps a newer read's answer when the hung reconnect read runs out of time", 
 const proxied = (policy: "view" | "control", token: string) =>
   `/novnc/session/${policy}/9999999999999.${token}/embed.html`;
 
-async function reportFrom(frame: HTMLIFrameElement, rakazoScreen: string) {
+async function reportFrom(frame: HTMLIFrameElement, gbotScreen: string) {
   await act(async () => {
     window.dispatchEvent(
-      new MessageEvent("message", { data: { rakazoScreen }, source: frame.contentWindow }),
+      new MessageEvent("message", { data: { gbotScreen }, source: frame.contentWindow }),
     );
   });
 }

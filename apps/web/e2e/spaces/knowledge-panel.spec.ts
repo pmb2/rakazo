@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import type { MemoryDocument } from "@rakazo/contracts";
+import type { MemoryDocument } from "@g-bot/contracts";
 import {
   activeBotId,
   captureScreenshot,
@@ -15,7 +15,7 @@ import {
 test("memory and skills are readable and editable in the app", async ({ page }, testInfo) => {
   const stamp = Date.now();
   const userName = `Knowledge ${stamp}`;
-  await signup(page, `knowledge-${stamp}@rakazo.test`, "password12", userName);
+  await signup(page, `knowledge-${stamp}@gbot.test`, "password12", userName);
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
@@ -32,7 +32,7 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
     content: `# Memory\n\n${retiredContent}\n`,
   });
   const savedFact = `Printing jobs go to Clyde ${stamp}`;
-  const setupComposer = page.getByRole("combobox", { name: "Message Rakazo" });
+  const setupComposer = page.getByRole("combobox", { name: "Message GBot" });
   await setupComposer.fill(`save shared memory with: ${savedFact}`);
   await setupComposer.press("Enter");
   await expect
@@ -121,7 +121,7 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
   expect(exported).toBe(latestMarker);
   expect(exported).not.toContain(retiredContent);
   expect(exported).not.toContain(marker);
-  expect(exported).not.toContain("# Rakazo");
+  expect(exported).not.toContain("# GBot");
   // Exporting must not hide why Save stays disabled.
   const conflictNotice = spaceDocs.getByText(
     "Document changed. Reopen to edit the latest version.",
@@ -160,7 +160,7 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
   });
   await rpc(page, "memory/update", {
     documentId: seededDocs[0]!.id,
-    content: "# Rakazo\n\nA remembered preference.\n",
+    content: "# GBot\n\nA remembered preference.\n",
   });
   await openBotSettings(page);
   const settings = page.getByTestId("bot-settings");
@@ -170,9 +170,9 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
   await expect(botMemoryRow).toBeVisible();
   await botMemoryRow.click();
   const botDocEditor = botMemory.locator("textarea");
-  await expect(botDocEditor).toHaveValue(/# Rakazo/);
+  await expect(botDocEditor).toHaveValue(/# GBot/);
   const botMarker = `Bot memory e2e ${stamp}`;
-  await botDocEditor.fill(`# Rakazo\n\n${botMarker}\n`);
+  await botDocEditor.fill(`# GBot\n\n${botMarker}\n`);
   await botMemory.getByRole("button", { name: "Save", exact: true }).scrollIntoViewIfNeeded();
   await captureScreenshot(page, testInfo, "80-knowledge-bot-memory");
   const botMemorySaved = page.waitForResponse(
@@ -185,7 +185,7 @@ test("memory and skills are readable and editable in the app", async ({ page }, 
       botId: activeBotId(page),
       scope: "bot",
     }),
-  ).toContainEqual(expect.objectContaining({ content: `# Rakazo\n\n${botMarker}\n`, revision: 3 }));
+  ).toContainEqual(expect.objectContaining({ content: `# GBot\n\n${botMarker}\n`, revision: 3 }));
   await botMemoryRow.click();
   await expect(botDocEditor).toHaveValue(new RegExp(botMarker));
   await botMemory.getByRole("button", { name: "Cancel", exact: true }).click();

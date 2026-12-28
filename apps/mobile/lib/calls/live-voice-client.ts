@@ -1,10 +1,10 @@
 import { t } from "@lingui/core/macro";
-import type { VoiceTiming } from "@rakazo/contracts";
-import type { LiveVoicePlayer, LiveVoiceResume } from "@rakazo/contracts/voice-live";
-import { buildLiveVoiceWsUrl, VOICE_LIVE_SAMPLE_RATE } from "@rakazo/contracts/voice-live";
-import type { LiveVoiceLinkMessage, LiveVoiceSocket } from "@rakazo/core";
-import { AiConsentBlocked, LiveVoiceLink, voiceTiming } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { VoiceTiming } from "@g-bot/contracts";
+import type { LiveVoicePlayer, LiveVoiceResume } from "@g-bot/contracts/voice-live";
+import { buildLiveVoiceWsUrl, VOICE_LIVE_SAMPLE_RATE } from "@g-bot/contracts/voice-live";
+import type { LiveVoiceLinkMessage, LiveVoiceSocket } from "@g-bot/core";
+import { AiConsentBlocked, LiveVoiceLink, voiceTiming } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { ApiRequestContext } from "../api/api";
 import { serverHeaders } from "../api/server-headers";
 import { reportMobileError } from "../platform/monitoring";
@@ -400,10 +400,10 @@ export function startMobileLiveVoiceSession(
       return;
     }
 
-    const spaceId = host.requestContext.headers["x-rakazo-space-id"];
+    const spaceId = host.requestContext.headers["x-gbot-space-id"];
     const headers: Record<string, string> = {
       ...serverHeaders(host.requestContext.apiBase),
-      origin: "rakazo://",
+      origin: "gbot://",
       ...host.requestContext.headers,
     };
 

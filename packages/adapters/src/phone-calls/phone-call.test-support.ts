@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import type { BackgroundJob, RealtimeFanout } from "@rakazo/adapter-kit";
+import type { BackgroundJob, RealtimeFanout } from "@g-bot/adapter-kit";
 import {
   createDb,
   createThreadEvents,
   currentDbContext,
   runAsSystem,
   storedMessageBlocks,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { vi } from "vitest";
 import { TelephonyEmulator } from "../providers/telephony/emulator/telephony-emulator.js";
 import { phoneCallBlock, phoneCallCardNonce } from "./phone-call-cards.js";
@@ -68,7 +68,7 @@ export function phoneCallFixture() {
     organizationIds.push(organizationId);
     return fixture(async () => {
       await prismaOf().user.create({
-        data: { id: userId, name: CALLER_NAME, email: `${id}@rakazo.test` },
+        data: { id: userId, name: CALLER_NAME, email: `${id}@gbot.test` },
       });
       await prismaOf().organization.create({
         data: { id: organizationId, name: "Call tests", slug: id, createdAt: new Date() },

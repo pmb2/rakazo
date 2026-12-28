@@ -1,4 +1,4 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 
 export const CLOUD_STATUS: Record<
   Extract<MessageBlock, { kind: "cloud_agent" }>["status"],

@@ -4,9 +4,9 @@ import type {
   JobPublisher,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { runAsSystemInTransaction } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
+import { runAsSystemInTransaction } from "@g-bot/db";
 import type { MeetingCalendarService } from "../meetings/calendar/calendar-service.js";
 import type { MeetingService } from "../meetings/meeting-service.js";
 import type { MemoryProviderResolver } from "../memory/memory-provider-factory.js";

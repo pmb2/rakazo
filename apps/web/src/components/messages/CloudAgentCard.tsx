@@ -1,8 +1,8 @@
 import { Trans } from "@lingui/react/macro";
-import { useExternalLinkOpener } from "@rakazo/chat-ui/web";
-import type { MessageBlock } from "@rakazo/contracts";
-import { cloudAgentHttpsUrl } from "@rakazo/core";
-import { Badge } from "@rakazo/ui-web";
+import { useExternalLinkOpener } from "@g-bot/chat-ui/web";
+import type { MessageBlock } from "@g-bot/contracts";
+import { cloudAgentHttpsUrl } from "@g-bot/core";
+import { Badge } from "@g-bot/ui-web";
 import type { MouseEvent } from "react";
 import { BuiCard } from "../ai/primitives";
 

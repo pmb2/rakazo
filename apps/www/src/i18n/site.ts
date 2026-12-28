@@ -51,7 +51,7 @@ export type SiteCopy = {
 const SITE_COPY: Record<Locale, SiteCopy> = {
   pl: {
     nav: {
-      home: "Strona główna Rakazo",
+      home: "Strona główna GBot",
       primary: "Nawigacja główna",
       menu: "Menu",
       docs: "Dokumentacja",
@@ -97,7 +97,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   en: {
     nav: {
-      home: "Rakazo home",
+      home: "GBot home",
       primary: "Primary",
       menu: "Menu",
       docs: "Docs",
@@ -143,7 +143,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   de: {
     nav: {
-      home: "Rakazo-Startseite",
+      home: "GBot-Startseite",
       primary: "Hauptnavigation",
       menu: "Menü",
       docs: "Docs",
@@ -189,7 +189,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   ko: {
     nav: {
-      home: "Rakazo 홈",
+      home: "GBot 홈",
       primary: "주 메뉴",
       menu: "메뉴",
       docs: "Docs",
@@ -235,7 +235,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   zh: {
     nav: {
-      home: "Rakazo 首页",
+      home: "GBot 首页",
       primary: "主导航",
       menu: "菜单",
       docs: "文档",
@@ -281,7 +281,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   ja: {
     nav: {
-      home: "Rakazo ホーム",
+      home: "GBot ホーム",
       primary: "メインナビゲーション",
       menu: "メニュー",
       docs: "ドキュメント",
@@ -327,7 +327,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   es: {
     nav: {
-      home: "Inicio de Rakazo",
+      home: "Inicio de GBot",
       primary: "Navegación principal",
       menu: "Menú",
       docs: "Documentación",
@@ -373,7 +373,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   fr: {
     nav: {
-      home: "Accueil Rakazo",
+      home: "Accueil GBot",
       primary: "Navigation principale",
       menu: "Menu",
       docs: "Documentation",
@@ -419,7 +419,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   "pt-br": {
     nav: {
-      home: "Página inicial do Rakazo",
+      home: "Página inicial do GBot",
       primary: "Navegação principal",
       menu: "Menu",
       docs: "Documentação",
@@ -465,7 +465,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   nl: {
     nav: {
-      home: "Rakazo-startpagina",
+      home: "GBot-startpagina",
       primary: "Hoofdnavigatie",
       menu: "Menu",
       docs: "Docs",
@@ -511,7 +511,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   ru: {
     nav: {
-      home: "Главная Rakazo",
+      home: "Главная GBot",
       primary: "Основная навигация",
       menu: "Меню",
       docs: "Документация",
@@ -557,7 +557,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   tr: {
     nav: {
-      home: "Rakazo ana sayfa",
+      home: "GBot ana sayfa",
       primary: "Ana menü",
       menu: "Menü",
       docs: "Belgeler",
@@ -603,7 +603,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   he: {
     nav: {
-      home: "דף הבית של Rakazo",
+      home: "דף הבית של GBot",
       primary: "ניווט ראשי",
       menu: "תפריט",
       docs: "תיעוד",
@@ -649,7 +649,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   hi: {
     nav: {
-      home: "Rakazo होम",
+      home: "GBot होम",
       primary: "मुख्य नेविगेशन",
       menu: "मेनू",
       docs: "दस्तावेज़",
@@ -695,7 +695,7 @@ const SITE_COPY: Record<Locale, SiteCopy> = {
   },
   "zh-tw": {
     nav: {
-      home: "Rakazo 首頁",
+      home: "GBot 首頁",
       primary: "主要導覽",
       menu: "選單",
       docs: "說明文件",

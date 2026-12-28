@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Collection } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Collection } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

@@ -6,8 +6,8 @@ import type {
   AppTriggerSubscriptionResult,
   AppTriggerUnsubscribeInput,
   AppTriggerWebhookOutcome,
-} from "@rakazo/adapter-kit";
-import { isRecord } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { isRecord } from "@g-bot/core";
 import { connectorActorId } from "../../../integrations/connector-accounts.js";
 import type { VerifyWebhookInput } from "../../../triggers/trigger-helpers.js";
 import {

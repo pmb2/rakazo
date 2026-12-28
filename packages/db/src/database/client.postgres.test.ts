@@ -12,7 +12,7 @@ describePostgres("database connections (PostgreSQL)", () => {
 
   it.each([
     ["the main pool", () => createDb(databaseUrl!).pool],
-    ["a listener pool", () => createListenerPool(databaseUrl!, "rakazo-test-listener")],
+    ["a listener pool", () => createListenerPool(databaseUrl!, "gbot-test-listener")],
   ])("asks the server to drop %s's connections when their machine vanishes", async (_, open) => {
     pool = open();
     const { rows } = await pool.query(

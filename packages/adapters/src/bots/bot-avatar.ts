@@ -1,11 +1,11 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   BOT_AVATAR_VALUE_MAX_LENGTH,
   isAttachmentImageMimeType,
   isBotAvatarValue,
-} from "@rakazo/contracts";
-import { artifactVisibilityFilters } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { artifactVisibilityFilters } from "@g-bot/db";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";
 
 export const BOT_AVATAR_ENCODE_SIZE = 256;

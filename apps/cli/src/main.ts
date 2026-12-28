@@ -1,13 +1,13 @@
 import { stdin, stdout } from "node:process";
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
-import type { PublicTask } from "@rakazo/contracts";
+import type { PublicTask } from "@g-bot/contracts";
 import { ApiError, createClient } from "./client.js";
 import { loadConfig, saveConfig } from "./config.js";
 import { printChat, terminalText } from "./output.js";
 import { waitFor } from "./wait.js";
 
-const USAGE = `Usage: rakazo <command>
+const USAGE = `Usage: gbot <command>
 
   login [--url <server>] [--key <api key>]   Save the server and API key
   bots                                       List the bots you can use
@@ -17,7 +17,7 @@ const USAGE = `Usage: rakazo <command>
   task wait <task id>                        Wait until the task finishes or asks something
   task send <task id> <message> [--wait]
 
-<bot> is a bot's id or exact name. RAKAZO_URL and RAKAZO_API_KEY override saved login.
+<bot> is a bot's id or exact name. GBOT_URL and GBOT_API_KEY override saved login.
 `;
 
 function printTask(task: PublicTask & { callback_secret?: string }, json: boolean) {
@@ -70,7 +70,7 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   if (command === "login") {
-    const url = values.url ?? (await ask("Rakazo URL: "));
+    const url = values.url ?? (await ask("GBot URL: "));
     const key = values.key ?? (await ask("API key: ", true));
     if (!url || !key) throw new Error("Both a URL and an API key are needed");
     const config = { url: url.replace(/\/+$/, ""), key };
@@ -83,7 +83,7 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   const config = await loadConfig();
-  if (!config) throw new Error("Run `rakazo login` or set RAKAZO_URL and RAKAZO_API_KEY");
+  if (!config) throw new Error("Run `gbot login` or set GBOT_URL and GBOT_API_KEY");
   const client = createClient(config);
   const [sub, first, ...words] = rest;
 
@@ -99,7 +99,7 @@ export async function main(argv: string[]): Promise<number> {
   }
   if (command === "chat") {
     const [bot, ...message] = rest;
-    if (!bot || message.length === 0) throw new Error("Usage: rakazo chat <bot> <message>");
+    if (!bot || message.length === 0) throw new Error("Usage: gbot chat <bot> <message>");
     await printChat(client.chat(bot, message.join(" ")), values.json, (text) => stdout.write(text));
     return 0;
   }
@@ -147,7 +147,7 @@ main(process.argv.slice(2)).then(
       error instanceof ApiError
         ? `${terminalText(error.message)} (${terminalText(String(error.status))})`
         : terminalText(error instanceof Error ? error.message : String(error));
-    process.stderr.write(`rakazo: ${message}\n`);
+    process.stderr.write(`gbot: ${message}\n`);
     process.exitCode = 1;
   },
 );

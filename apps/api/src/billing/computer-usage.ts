@@ -1,9 +1,9 @@
-import type { RealtimeFanout, SandboxProvider } from "@rakazo/adapter-kit";
-import { sandboxDisplayedHourMicros, sandboxKindsWhere } from "@rakazo/adapters";
-import type { Actor, ComputerSize, ComputerSizeSetting, SettingsScope } from "@rakazo/contracts";
-import { ComputerSizeSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { RealtimeFanout, SandboxProvider } from "@g-bot/adapter-kit";
+import { sandboxDisplayedHourMicros, sandboxKindsWhere } from "@g-bot/adapters";
+import type { Actor, ComputerSize, ComputerSizeSetting, SettingsScope } from "@g-bot/contracts";
+import { ComputerSizeSchema } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   allowedComputerSizes,
   COMPUTER_SIZE_PLAN_SELECT,
@@ -12,8 +12,8 @@ import {
   effectiveComputerSize,
   publishOrganizationChange,
   runAsSystem,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 
 const sizedKinds = () => sandboxKindsWhere((capabilities) => capabilities.sizedUsage === true);
 

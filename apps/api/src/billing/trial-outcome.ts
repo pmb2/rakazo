@@ -1,7 +1,7 @@
-import type { BillingSubscriptionSnapshot } from "@rakazo/adapter-kit";
-import type { AnalyticsTrialOutcome } from "@rakazo/contracts";
-import type { BillingAccount } from "@rakazo/db";
-import { needsBillingPortal } from "@rakazo/db";
+import type { BillingSubscriptionSnapshot } from "@g-bot/adapter-kit";
+import type { AnalyticsTrialOutcome } from "@g-bot/contracts";
+import type { BillingAccount } from "@g-bot/db";
+import { needsBillingPortal } from "@g-bot/db";
 
 /**
  * What this sync says about a trial, once that is known: how it ended, or `recovered` when a

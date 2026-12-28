@@ -8,9 +8,9 @@ import type {
   VoiceSynthesizeRequest,
   VoiceTranscribeRequest,
   VoiceVerifyResult,
-} from "@rakazo/adapter-kit";
-import { ClientError, deadlineSignal, ResponseTooLargeError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { ClientError, deadlineSignal, ResponseTooLargeError } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import {
   isSpeechModelId,
   readVoiceAudio,
@@ -90,7 +90,7 @@ export class FishAudioVoiceProvider implements VoiceProvider {
     return voice;
   }
 
-  /** Return user-owned then bounded public Fish Audio voices as Rakazo choices. */
+  /** Return user-owned then bounded public Fish Audio voices as GBot choices. */
   async listVoices(
     apiKey: string,
     context: AdapterContext,

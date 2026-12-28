@@ -3,17 +3,17 @@ import {
   configuredAppTriggerRegistry,
   formatAppTriggerPrompt,
   linkedChatThread,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { RoutineSubscriptionsSchema } from "@rakazo/contracts";
-import { ClientError, routinesMatchingAppTrigger } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { RoutineSubscriptionsSchema } from "@g-bot/contracts";
+import { ClientError, routinesMatchingAppTrigger } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   accountDeactivated,
   runAsTenant,
   SpaceDeletionInProgressError,
   spacePaused,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { Hono } from "hono";
 import { z } from "zod";
 import { clientErrorStatus } from "../client-error-status.js";
@@ -209,7 +209,7 @@ export function mountAppTriggerWebhookRoutes(app: Hono, deps: AppTriggerWebhookD
     c.header("Referrer-Policy", "no-referrer");
     const actor = await authenticate(c.req.raw);
     if (!actor) {
-      return c.text("Sign in to Rakazo in this browser, then connect the account again.", 401);
+      return c.text("Sign in to GBot in this browser, then connect the account again.", 401);
     }
     const provider = c.req.param("provider")?.trim();
     const { state, code, installation_id: installationId, error } = c.req.query();
@@ -232,7 +232,7 @@ export function mountAppTriggerWebhookRoutes(app: Hono, deps: AppTriggerWebhookD
         ...(installationId ? { installationId } : {}),
       });
       return c.html(
-        `<!doctype html><html><body><script>if(window.opener){window.opener.postMessage({type:"rakazo:app-trigger-connected"},window.location.origin);window.close();}else{window.location.replace("/app?triggerConnected=1");}</script></body></html>`,
+        `<!doctype html><html><body><script>if(window.opener){window.opener.postMessage({type:"gbot:app-trigger-connected"},window.location.origin);window.close();}else{window.location.replace("/app?triggerConnected=1");}</script></body></html>`,
       );
     } catch (cause) {
       if (cause instanceof ClientError) {

@@ -1,5 +1,5 @@
-import type { DatabaseOutage } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { DatabaseOutage } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { Job } from "graphile-worker";
 import type { Pool } from "pg";
 import { ABANDONED_LAST_ATTEMPT_ERROR, recordJobGaveUp } from "./job-give-up.js";

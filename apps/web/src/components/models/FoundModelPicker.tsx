@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import { modelMenuLabels } from "@rakazo/contracts";
-import { compatibleModelLabel, compatibleModelSearchText } from "@rakazo/core";
+import { useListSearch } from "@g-bot/chat-ui/hooks";
+import { modelMenuLabels } from "@g-bot/contracts";
+import { compatibleModelLabel, compatibleModelSearchText } from "@g-bot/core";
 import {
   Button,
   Command,
@@ -12,7 +12,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { ChevronDown } from "lucide-react";
 import { useRef, useState } from "react";
 

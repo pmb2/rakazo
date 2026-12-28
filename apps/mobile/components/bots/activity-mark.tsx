@@ -1,6 +1,6 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { MAX_FONT_SCALE, typeScale } from "@rakazo/ui-tokens";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { BotAvatarSet } from "@g-bot/contracts";
+import { MAX_FONT_SCALE, typeScale } from "@g-bot/ui-tokens";
 import { useEffect, useState } from "react";
 import Animated, {
   Easing,

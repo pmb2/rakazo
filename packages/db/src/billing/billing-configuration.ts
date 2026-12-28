@@ -5,8 +5,8 @@ import type {
   ByokTier,
   ComputerSize,
   DevSandboxSize,
-} from "@rakazo/contracts";
-import { BillingConfigurationSchema, ByokTierSchema } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { BillingConfigurationSchema, ByokTierSchema } from "@g-bot/contracts";
 
 let cached: { raw: string; value: BillingConfiguration } | undefined;
 

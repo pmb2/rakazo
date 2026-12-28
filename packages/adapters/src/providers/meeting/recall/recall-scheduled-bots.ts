@@ -3,9 +3,9 @@ import type {
   CreateMeetingReservation,
   MeetingJoinRequest,
   MeetingProvider,
-} from "@rakazo/adapter-kit";
-import { MeetingCalendarScheduleRejected, RetryJobLaterError } from "@rakazo/adapter-kit";
-import { cancelResponseBody, readBoundedJsonResponse } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { MeetingCalendarScheduleRejected, RetryJobLaterError } from "@g-bot/adapter-kit";
+import { cancelResponseBody, readBoundedJsonResponse } from "@g-bot/core";
 import { z } from "zod";
 import { buildRecallBotConfig, checkReservationRetry } from "./recall-meeting.js";
 
@@ -13,7 +13,7 @@ const createdBot = z.object({ id: z.string().uuid() });
 
 /**
  * Bots reserved ahead of a meeting found outside the provider's own calendar integration.
- * One bot serves one Rakazo meeting session, found again through the session in its metadata.
+ * One bot serves one GBot meeting session, found again through the session in its metadata.
  */
 export class RecallScheduledBots {
   constructor(

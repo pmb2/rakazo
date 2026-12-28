@@ -1,5 +1,5 @@
-import { displayIdentityResult, displayMessageBlock } from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
+import { displayIdentityResult, displayMessageBlock } from "@g-bot/core";
+import { identityLabels } from "@g-bot/i18n/identity-display";
 import { beforeEach, expect, it, vi } from "vitest";
 import type { MobileMe, MobileSnapshot, MobileSpaceNavigation } from "../api/mobile-types";
 import { resetI18nForTests } from "../i18n/i18n";
@@ -197,7 +197,7 @@ it("round trips only what the inbox shows", () => {
   expect(saved.messages).toHaveLength(SAVED_CHAT_MESSAGES);
   expect(saved.run).toBeNull();
   // The event cursor is retained so a failed opening fetch can resume the subscription from
-  // the saved watermark instead of replaying from -1 (rakazo#8448).
+  // the saved watermark instead of replaying from -1 (gbot#8448).
   expect(saved.cursor).toBe(42);
 });
 

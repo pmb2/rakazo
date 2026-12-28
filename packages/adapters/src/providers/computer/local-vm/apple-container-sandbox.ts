@@ -9,10 +9,10 @@ import type {
   PageBrowserCommand,
   PageBrowserResult,
   SandboxStopOptions,
-} from "@rakazo/adapter-kit";
-import { SandboxMemoryFullError, SandboxUnavailableError } from "@rakazo/adapter-kit";
-import { COMPUTER_CACHE_ENV } from "@rakazo/core/node/desktop-runtime";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { SandboxMemoryFullError, SandboxUnavailableError } from "@g-bot/adapter-kit";
+import { COMPUTER_CACHE_ENV } from "@g-bot/core/node/desktop-runtime";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { RawExecEvent } from "../../../computers/sandbox/exec-computer.js";
 import {
   RawExecChannel,
@@ -29,7 +29,7 @@ import {
 } from "../../../computers/sandbox/sandbox-errors.js";
 import { vmMemoryBytes } from "./local-vm-memory.js";
 
-const DEFAULT_COMPUTER_IMAGE = "ghcr.io/elie222/rakazo/computer:edge";
+const DEFAULT_COMPUTER_IMAGE = "ghcr.io/elie222/gbot/computer:edge";
 const DEFAULT_CPUS = "2";
 const DEFAULT_MEMORY = "2g";
 const DEFAULT_READY_TIMEOUT_MS = 120_000;
@@ -39,16 +39,16 @@ const CREATE_TIMEOUT_MS = 15 * 60_000;
 const IMAGE_USER = "1000";
 // Root creates this once the firewall is loaded. The bot's files are on the disk when a stopped VM
 // starts again, so nothing of theirs may run before that. /dev/shm is empty at every boot.
-const FIREWALL_READY = "/dev/shm/rakazo-firewall-ready";
+const FIREWALL_READY = "/dev/shm/gbot-firewall-ready";
 const IMAGE_COMMAND = [
   "/usr/bin/env",
   "-u",
   "LD_PRELOAD",
   "/bin/sh",
   "-c",
-  `until [ -e ${FIREWALL_READY} ]; do /bin/sleep 0.1; done; exec /usr/local/bin/rakazo-computer`,
+  `until [ -e ${FIREWALL_READY} ]; do /bin/sleep 0.1; done; exec /usr/local/bin/gbot-computer`,
 ];
-const BOT_ID_LABEL = "rakazo.bot-id";
+const BOT_ID_LABEL = "gbot.bot-id";
 const KIND = "local-vm";
 
 export interface AppleContainerSandboxOptions {
@@ -82,9 +82,9 @@ interface ContainerRecord {
  */
 export function localVmFirewall(gateway: string): string {
   if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(gateway)) throw new Error(`invalid VM gateway ${gateway}`);
-  return `add table inet rakazo
-delete table inet rakazo
-table inet rakazo {
+  return `add table inet gbot
+delete table inet gbot
+table inet gbot {
   chain output {
     type filter hook output priority filter; policy accept;
     oif "lo" accept
@@ -171,7 +171,7 @@ export class AppleContainerSandboxProvider extends ImageComputerSandbox {
       if (existing) replaced = name;
     }
     if (request.resumeOnly) throw computerGoneError("VM", request.providerRef ?? request.botId);
-    const name = `rakazo-${randomUUID()}`;
+    const name = `gbot-${randomUUID()}`;
     const runArgs = this.runArgs(name, request.botId);
     const memory = vmMemoryBytes(runArgs[runArgs.indexOf("--memory") + 1]!) ?? 0;
     const release = await this.reserveMemory(request.botId, name, memory, signal);
@@ -257,7 +257,7 @@ export class AppleContainerSandboxProvider extends ImageComputerSandbox {
     const record = await this.inspect(name, context.signal);
     if (record?.status?.state !== "running") return false;
     if (!waitsForFirewall(record)) return true;
-    // One started outside Rakazo, or by a start that was cut short, has no firewall yet.
+    // One started outside GBot, or by a start that was cut short, has no firewall yet.
     const probe = `[ -e ${FIREWALL_READY} ] && echo ready || echo waiting`;
     const { stdout } = await this.cliRun(
       ["exec", "--workdir", "/", name, "/bin/sh", "-c", probe],
@@ -372,7 +372,7 @@ export class AppleContainerSandboxProvider extends ImageComputerSandbox {
   private async lockDown(name: string, signal: AbortSignal) {
     const gateway = (await this.inspect(name, signal))?.status?.networks?.[0]?.ipv4Gateway;
     if (!gateway) throw new Error(`VM computer ${name} has no network gateway`);
-    // `/`, not the image WORKDIR: /home/rakazo is mode 0700 and uid 0 cannot chdir into it.
+    // `/`, not the image WORKDIR: /home/gbot is mode 0700 and uid 0 cannot chdir into it.
     const asRoot = async (args: string[], input?: string) => {
       const result = await this.cliRun(
         ["exec", "--uid", "0", "--gid", "0", "--workdir", "/", ...args],
@@ -390,7 +390,7 @@ export class AppleContainerSandboxProvider extends ImageComputerSandbox {
       }
     };
     await asRoot(["--interactive", name, "nft", "-f", "-"], localVmFirewall(gateway));
-    await asRoot([name, "nft", "list", "table", "inet", "rakazo"]);
+    await asRoot([name, "nft", "list", "table", "inet", "gbot"]);
     await asRoot([name, "mkdir", "-p", FIREWALL_READY]);
   }
 

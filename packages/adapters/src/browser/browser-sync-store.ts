@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
+import type { AdapterContext, SecretStore } from "@g-bot/adapter-kit";
 import type {
   BrowserSyncConfigPatch,
   BrowserSyncConnectionView,
@@ -9,7 +9,7 @@ import type {
   BrowserSyncSiteSummary,
   BrowserSyncStatus,
   BrowserSyncStoredSite,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   BrowserSyncModeSchema,
   BrowserSyncStoredSiteSchema,
@@ -17,11 +17,11 @@ import {
   encodeBrowserSyncConnectionCode,
   isBrowserSyncHostAllowed,
   normalizeBrowserSyncHost,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { runAsSystem } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { isPermanentDecryptFailure } from "../secrets/secrets.js";
 
 const TOKEN_PREFIX = "rks_";

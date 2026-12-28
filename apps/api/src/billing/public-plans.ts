@@ -1,6 +1,6 @@
-import type { PublicPlans } from "@rakazo/contracts";
-import { ByokTierSchema, PUBLIC_PLANS_PATH, sandboxAllowanceHours } from "@rakazo/contracts";
-import { byokTierTerms, computerHourPriceMicros } from "@rakazo/db";
+import type { PublicPlans } from "@g-bot/contracts";
+import { ByokTierSchema, PUBLIC_PLANS_PATH, sandboxAllowanceHours } from "@g-bot/contracts";
+import { byokTierTerms, computerHourPriceMicros } from "@g-bot/db";
 import type { Hono } from "hono";
 
 /** The plans on sale, as the pricing page shows them; empty where the deployment sells none. */

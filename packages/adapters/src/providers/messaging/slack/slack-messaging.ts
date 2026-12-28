@@ -5,7 +5,7 @@ import type {
   MessagingCapabilities,
   MessagingInboundMessage,
   MessagingOutbound,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import type { Adapter } from "chat";
 import { convertEmojiPlaceholders } from "chat";
 import { boundInboundMarkdown } from "../../../messaging/chat-sdk-surface.js";

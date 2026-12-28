@@ -1,5 +1,5 @@
-appId: com.rakazo.app
-name: Rakazo split view on a wide window
+appId: com.gbot.app
+name: GBot split view on a wide window
 tags:
   - screenshots
 ---
@@ -22,9 +22,9 @@ tags:
 - tapOn: "Sign in"
 - runFlow: helpers/server.yaml
 - tapOn: "Email"
-- inputText: ${RAKAZO_SCREENSHOT_EMAIL}
+- inputText: ${GBOT_SCREENSHOT_EMAIL}
 - tapOn: "Password"
-- inputText: ${RAKAZO_SCREENSHOT_PASSWORD}
+- inputText: ${GBOT_SCREENSHOT_PASSWORD}
 - hideKeyboard
 - tapOn: "Sign in"
 - tapOn:

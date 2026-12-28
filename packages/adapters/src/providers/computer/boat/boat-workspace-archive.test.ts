@@ -19,8 +19,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Readable } from "node:stream";
 import { gunzipSync } from "node:zlib";
-import type { WorkspaceExportLimits } from "@rakazo/adapter-kit";
-import { SandboxUnresponsiveError } from "@rakazo/adapter-kit";
+import type { WorkspaceExportLimits } from "@g-bot/adapter-kit";
+import { SandboxUnresponsiveError } from "@g-bot/adapter-kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   checkpointComputerWorkspace,
@@ -82,9 +82,9 @@ afterEach(async () => {
 });
 
 async function workspace() {
-  const dir = await mkdtemp(path.join(tmpdir(), "rakazo-boat-archive-"));
+  const dir = await mkdtemp(path.join(tmpdir(), "gbot-boat-archive-"));
   temporary.push(dir);
-  const home = path.join(dir, "rakazo-home");
+  const home = path.join(dir, "gbot-home");
   await mkdir(home);
   const put = async (name: string, content: string, mode = 0o644) => {
     const target = path.join(home, name);
@@ -308,7 +308,7 @@ describe.skipIf(!gnuTools)("Boat workspace archive script", () => {
     ]);
     // The script leaves only the archive, which the adapter removes after downloading it.
     expect(execFileSync("ls", ["-A", dir], { encoding: "utf8" }).split("\n").sort()).toEqual(
-      ["", "rakazo-home", "workspace.tar.gz"].sort(),
+      ["", "gbot-home", "workspace.tar.gz"].sort(),
     );
   });
 
@@ -396,7 +396,7 @@ describe.skipIf(!gnuTools)("Boat workspace archive script", () => {
     await rm(archive);
     expect(archiveScript(home, archive, { limits: { ...within, maxFiles: 1 } }).status).toBe(4);
     expect(archiveScript(home, archive, { limits: { ...within, maxBytes: 19 } }).status).toBe(5);
-    expect(execFileSync("ls", ["-A", dir], { encoding: "utf8" }).trim()).toBe("rakazo-home");
+    expect(execFileSync("ls", ["-A", dir], { encoding: "utf8" }).trim()).toBe("gbot-home");
   });
 
   it.skipIf(root)("fails on a file it cannot read instead of leaving it out", async () => {
@@ -543,7 +543,7 @@ describe.skipIf(process.platform === "win32")("Boat restore", () => {
       failInstall = false;
       await apply();
       expect(await readFile(saved, "utf8")).toBe("restored");
-      expect((await readdir(dir)).filter((name) => name.startsWith(".rakazo-"))).toEqual([]);
+      expect((await readdir(dir)).filter((name) => name.startsWith(".gbot-"))).toEqual([]);
     } finally {
       upload.mockRestore();
     }
@@ -976,7 +976,7 @@ describe.skipIf(process.platform === "win32")("small files sent in packs", () =>
       return { archive: Buffer.concat(chunks), entries, bundles };
     };
     const restored = async (saved: Buffer) => {
-      const dest = await mkdtemp(path.join(tmpdir(), "rakazo-packed-"));
+      const dest = await mkdtemp(path.join(tmpdir(), "gbot-packed-"));
       temporary.push(dest);
       await unpackHome(Readable.from([saved]), dest);
       const found: Record<string, Buffer> = {};
@@ -1105,7 +1105,7 @@ it.skipIf(process.platform !== "linux")(
   "stops and removes what an interrupted export left, but nothing of the current one",
   async () => {
     const { dir } = await workspace();
-    const name = (id: string) => path.join(dir, `rakazo-workspace-archive-${id}.tar.gz`);
+    const name = (id: string) => path.join(dir, `gbot-workspace-archive-${id}.tar.gz`);
     const old = name("00000000-0000-4000-8000-000000000001");
     const own = name("00000000-0000-4000-8000-000000000002");
     const kept = [own, `${own}.known`, path.join(dir, "notes.txt")];
@@ -1120,7 +1120,7 @@ it.skipIf(process.platform !== "linux")(
       expect((await stopped)[1]).toBe("SIGKILL");
       expect(current.exitCode ?? current.signalCode).toBeNull();
       expect((await readdir(dir)).map((file) => path.join(dir, file)).sort()).toEqual(
-        [...kept, path.join(dir, "rakazo-home")].sort(),
+        [...kept, path.join(dir, "gbot-home")].sort(),
       );
     } finally {
       abandoned.kill("SIGKILL");
@@ -1201,7 +1201,7 @@ it("runs the whole shared-memory backup without detached commands when disk is f
   const computer = await provider.provision({ botId: "bot", homePath: "/unused" }, context);
   api
     .files(computer.id)
-    .set("/home/user/rakazo-home/note.txt", { content: Buffer.from("kept"), executable: false });
+    .set("/home/user/gbot-home/note.txt", { content: Buffer.from("kept"), executable: false });
   const exported: string[] = [];
   for await (const file of provider.exportWorkspace(computer, context, {
     maxFiles: 10,
@@ -1263,7 +1263,7 @@ it("falls back to shared memory when writing the inventory fills /tmp", async ()
   const computer = await provider.provision({ botId: "bot", homePath: "/unused" }, context);
   api
     .files(computer.id)
-    .set("/home/user/rakazo-home/note.txt", { content: Buffer.from("kept"), executable: false });
+    .set("/home/user/gbot-home/note.txt", { content: Buffer.from("kept"), executable: false });
   const exported: string[] = [];
   for await (const file of provider.exportWorkspace(computer, context, {
     maxFiles: 10,

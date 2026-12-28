@@ -1,14 +1,14 @@
-import type { AdapterContext, ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import type { ConnectionCatalogItem, McpSourcePreset, MessageBlock } from "@rakazo/contracts";
-import { MCP_PRESET_CONNECTOR_ID, mcpSourcePresetsFor } from "@rakazo/core";
-import type * as db from "@rakazo/db";
+import type { AdapterContext, ManagedConnectorProvider } from "@g-bot/adapter-kit";
+import type { ConnectionCatalogItem, McpSourcePreset, MessageBlock } from "@g-bot/contracts";
+import { MCP_PRESET_CONNECTOR_ID, mcpSourcePresetsFor } from "@g-bot/core";
+import type * as db from "@g-bot/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { connectApp } from "./connect-app.js";
 
 const stored = vi.hoisted(
   () => [] as { blocks: MessageBlock[]; clientNonce: string; runId: string }[],
 );
-vi.mock("@rakazo/db", async (original) => ({
+vi.mock("@g-bot/db", async (original) => ({
   ...(await original<typeof db>()),
   createThreadMessageInTransaction: vi.fn(async (_tx, input) => {
     stored.push(input);
@@ -548,8 +548,8 @@ describe("built-in MCP presets", () => {
   });
 
   it("offers Postiz OAuth on hosted origins and Postiz Public API on ordinary self-hosts", async () => {
-    const hostedPresets = mcpSourcePresetsFor("https://app.rakazo.com");
-    const selfHostedPresets = mcpSourcePresetsFor("https://rakazo.self-hosted.example");
+    const hostedPresets = mcpSourcePresetsFor("https://app.gbot.backus.agency");
+    const selfHostedPresets = mcpSourcePresetsFor("https://gbot.self-hosted.example");
 
     const hosted = presetFixture();
     await connectApp(

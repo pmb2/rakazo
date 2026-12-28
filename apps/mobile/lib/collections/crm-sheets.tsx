@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Collection, CollectionField, CollectionRecord } from "@rakazo/contracts";
-import { COLLECTION_NAME_MAX_LENGTH, defaultCollectionFields } from "@rakazo/contracts";
-import { localDateKey } from "@rakazo/core";
+import type { Collection, CollectionField, CollectionRecord } from "@g-bot/contracts";
+import { COLLECTION_NAME_MAX_LENGTH, defaultCollectionFields } from "@g-bot/contracts";
+import { localDateKey } from "@g-bot/core";
 import { useEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
 import { FormModalSheet } from "../../components/native/form-modal-sheet";

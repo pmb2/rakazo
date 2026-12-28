@@ -1,9 +1,9 @@
-import type { BillingSubscriptionSnapshot } from "@rakazo/adapter-kit";
-import { QUIET_AFTER_MS } from "@rakazo/adapters";
-import { retry } from "@rakazo/core";
-import type { BillingAccount } from "@rakazo/db";
-import { hasBillingAccess, isUnifiedPlanSubscription, needsBillingPortal } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { BillingSubscriptionSnapshot } from "@g-bot/adapter-kit";
+import { QUIET_AFTER_MS } from "@g-bot/adapters";
+import { retry } from "@g-bot/core";
+import type { BillingAccount } from "@g-bot/db";
+import { hasBillingAccess, isUnifiedPlanSubscription, needsBillingPortal } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import {
   AGENT_IMPORT_EMAIL_DELAY_MS,

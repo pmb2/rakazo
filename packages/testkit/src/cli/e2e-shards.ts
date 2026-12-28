@@ -129,7 +129,7 @@ export async function selectBalancedE2eShard(
     files = new Set(prSmokeSpecs);
   } else {
     const raw = await capturePnpm(
-      ["--filter", "@rakazo/web", "exec", "playwright", "test", "--list", "--reporter=json"],
+      ["--filter", "@g-bot/web", "exec", "playwright", "test", "--list", "--reporter=json"],
       env,
     );
     const jsonStart = raw.indexOf("{");

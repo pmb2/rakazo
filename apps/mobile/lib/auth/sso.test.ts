@@ -17,7 +17,7 @@ vi.mock("../platform/browser-auth", () => ({
 }));
 vi.mock("../api/api", () => ({
   authHeaders: vi.fn(async () => ({ authorization: "Bearer old-session" })),
-  currentApiBase: vi.fn(() => "https://rakazo.example.test"),
+  currentApiBase: vi.fn(() => "https://gbot.example.test"),
   fetchMobileJson: vi.fn(),
 }));
 vi.mock("../api/api-server", () => ({
@@ -59,7 +59,7 @@ async function fakeServer(input: unknown, init?: RequestInit): Promise<Reply> {
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(replaceSessionTokenIfCurrent).mockReset().mockResolvedValue(true);
-  vi.mocked(currentApiBase).mockReturnValue("https://rakazo.example.test");
+  vi.mocked(currentApiBase).mockReturnValue("https://gbot.example.test");
   vi.mocked(currentSessionGeneration).mockReturnValue(1);
   vi.mocked(clearSpace).mockResolvedValue(true);
   startReply = {
@@ -78,7 +78,7 @@ beforeEach(() => {
     .mockImplementation(fakeServer as typeof fetchMobileJson);
   vi.mocked(openInAppAuthSession).mockResolvedValue({
     type: "success",
-    url: "rakazo://sign-in?code=one-time-code",
+    url: "gbot://sign-in?code=one-time-code",
   });
 });
 afterEach(() => vi.restoreAllMocks());
@@ -95,11 +95,11 @@ const socialBody = () =>
 it("uses the Expo proxy, exchanges the returned code, and saves the existing session store", async () => {
   await expect(continueWithSso()).resolves.toBe(true);
   expect(vi.mocked(fetchMobileJson).mock.calls[1]?.[1]?.headers).toMatchObject({
-    "x-rakazo-signup-surface": "ios",
+    "x-gbot-signup-surface": "ios",
   });
-  expect(socialBody().callbackURL).toBe("rakazo://sign-in?challenge=app-challenge");
+  expect(socialBody().callbackURL).toBe("gbot://sign-in?challenge=app-challenge");
   const [url, callback] = vi.mocked(openInAppAuthSession).mock.calls[0]!;
-  expect(callback).toBe("rakazo://sign-in");
+  expect(callback).toBe("gbot://sign-in");
   expect(new URL(url).pathname).toBe("/api/auth/expo-authorization-proxy");
   expect(new URL(url).searchParams.get("oauthState")).toBe("encrypted-state");
   expect(replaceSessionTokenIfCurrent).toHaveBeenCalledWith(1, "new-session");
@@ -107,8 +107,8 @@ it("uses the Expo proxy, exchanges the returned code, and saves the existing ses
 });
 it("ignores a session cookie or someone else's code on the return, since any app can send it", async () => {
   for (const url of [
-    `rakazo://sign-in?cookie=${legacyCookie}`,
-    "rakazo://sign-in?code=someone-elses-code",
+    `gbot://sign-in?cookie=${legacyCookie}`,
+    "gbot://sign-in?code=someone-elses-code",
   ]) {
     vi.mocked(openInAppAuthSession).mockResolvedValue({ type: "success", url });
     await expect(continueWithSso()).rejects.toThrow();
@@ -119,10 +119,10 @@ it("reads the session cookie from a server without the code exchange", async () 
   startReply = { response: new Response(null, { status: 404 }), body: {} };
   vi.mocked(openInAppAuthSession).mockResolvedValue({
     type: "success",
-    url: `rakazo://sign-in?cookie=${legacyCookie}`,
+    url: `gbot://sign-in?cookie=${legacyCookie}`,
   });
   await expect(continueWithSso()).resolves.toBe(true);
-  expect(socialBody().callbackURL).toBe("rakazo://sign-in");
+  expect(socialBody().callbackURL).toBe("gbot://sign-in");
   expect(replaceSessionTokenIfCurrent).toHaveBeenCalledWith(1, "new-session");
 });
 it("does not store a session on cancel", async () => {
@@ -132,8 +132,8 @@ it("does not store a session on cancel", async () => {
 });
 it.each([
   "https://attacker.example.test/?code=one-time-code",
-  "rakazo://sign-in?error=account_not_linked",
-  "rakazo://sign-in",
+  "gbot://sign-in?error=account_not_linked",
+  "gbot://sign-in",
 ])("rejects invalid callbacks", async (url) => {
   vi.mocked(openInAppAuthSession).mockResolvedValue({ type: "success", url });
   await expect(continueWithSso()).rejects.toThrow();
@@ -142,7 +142,7 @@ it.each([
 it("says when the server refused a deactivated account", async () => {
   vi.mocked(openInAppAuthSession).mockResolvedValue({
     type: "success",
-    url: "rakazo://sign-in?error=ACCOUNT_DEACTIVATED",
+    url: "gbot://sign-in?error=ACCOUNT_DEACTIVATED",
   });
   await expect(continueWithSso()).rejects.toThrow("This account is deactivated");
   expect(replaceSessionTokenIfCurrent).not.toHaveBeenCalled();
@@ -152,7 +152,7 @@ it.each(["server", "session"])("drops results when the %s changes", async (chang
     if (changed === "server")
       vi.mocked(currentApiBase).mockReturnValue("https://other.example.test");
     else vi.mocked(currentSessionGeneration).mockReturnValue(2);
-    return { type: "success", url: "rakazo://sign-in?code=one-time-code" };
+    return { type: "success", url: "gbot://sign-in?code=one-time-code" };
   });
   await expect(continueWithSso()).rejects.toThrow();
   expect(fetchMobileJson).toHaveBeenCalledTimes(2);
@@ -163,7 +163,7 @@ it("requires reauthentication to return the same account", async () => {
   sessionUsers = ["user-1", "other-user"];
   vi.mocked(openInAppAuthSession).mockResolvedValue({
     type: "success",
-    url: "rakazo://account?code=one-time-code",
+    url: "gbot://account?code=one-time-code",
   });
   await expect(continueWithSso("reauthenticate")).rejects.toThrow();
   expect(authHeaders).toHaveBeenCalled();
@@ -172,7 +172,7 @@ it("requires reauthentication to return the same account", async () => {
 it("keeps unsent messages when reauthentication returns the same account", async () => {
   vi.mocked(openInAppAuthSession).mockResolvedValue({
     type: "success",
-    url: "rakazo://account?code=one-time-code",
+    url: "gbot://account?code=one-time-code",
   });
   await expect(continueWithSso("reauthenticate")).resolves.toBe(true);
   // Like a password change: the queue and its cache namespace move to the new token.
@@ -183,7 +183,7 @@ it("keeps unsent messages when reauthentication returns the same account", async
 it("moves unsent messages from the token the reauthentication request carried", async () => {
   vi.mocked(openInAppAuthSession).mockResolvedValue({
     type: "success",
-    url: "rakazo://account?code=one-time-code",
+    url: "gbot://account?code=one-time-code",
   });
   // A second read of the session store fails and reads as no session.
   vi.mocked(loadSessionToken).mockResolvedValueOnce("");
@@ -191,7 +191,7 @@ it("moves unsent messages from the token the reauthentication request carried", 
   expect(rotateSessionTokenIfCurrent).toHaveBeenCalledWith(1, "old-session", "new-session");
 });
 it("starts authenticated linking without replacing the session", async () => {
-  vi.mocked(openInAppAuthSession).mockResolvedValue({ type: "success", url: "rakazo://account" });
+  vi.mocked(openInAppAuthSession).mockResolvedValue({ type: "success", url: "gbot://account" });
   await expect(continueWithSso("link")).resolves.toBe(true);
   const link = vi
     .mocked(fetchMobileJson)

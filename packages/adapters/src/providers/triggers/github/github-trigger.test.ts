@@ -4,7 +4,7 @@ import type { GitHubOAuthClient } from "./github-trigger.js";
 import { GitHubAppTriggerProvider, githubAppTriggerConfigFromEnv } from "./github-trigger.js";
 
 const CONFIG = {
-  appSlug: "rakazo-app",
+  appSlug: "gbot-app",
   clientId: "Iv1.test",
   clientSecret: "gh_client_secret_test",
   webhookSecret: "gh_app_whsec_test",
@@ -34,19 +34,19 @@ describe("GitHubAppTriggerProvider", () => {
     expect(githubAppTriggerConfigFromEnv({})).toBeUndefined();
     expect(
       githubAppTriggerConfigFromEnv({
-        GITHUB_APP_SLUG: "rakazo",
+        GITHUB_APP_SLUG: "gbot",
         GITHUB_APP_WEBHOOK_SECRET: "sec",
       }),
     ).toBeUndefined();
     expect(
       githubAppTriggerConfigFromEnv({
-        GITHUB_APP_SLUG: "rakazo",
+        GITHUB_APP_SLUG: "gbot",
         GITHUB_APP_CLIENT_ID: "cid",
         GITHUB_APP_CLIENT_SECRET: "csec",
         GITHUB_APP_WEBHOOK_SECRET: "sec",
       }),
     ).toEqual({
-      appSlug: "rakazo",
+      appSlug: "gbot",
       clientId: "cid",
       clientSecret: "csec",
       webhookSecret: "sec",
@@ -61,7 +61,7 @@ describe("GitHubAppTriggerProvider", () => {
         state: "state-123",
         redirectUri: "https://api.example.test/api/v1/triggers/oauth/github/callback",
       }),
-    ).toBe("https://github.com/apps/rakazo-app/installations/new?state=state-123");
+    ).toBe("https://github.com/apps/gbot-app/installations/new?state=state-123");
 
     const account = await provider.exchangeOAuthCode({
       code: "oauth-code-1",

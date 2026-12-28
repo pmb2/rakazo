@@ -1,14 +1,14 @@
 import { createHash } from "node:crypto";
-import type { AdapterContext, ConnectorTool } from "@rakazo/adapter-kit";
-import { CloudAgentRequestRejected, CloudAgentRetryLater } from "@rakazo/adapter-kit";
-import type { McpServer, Prisma, PrismaClient } from "@rakazo/db";
+import type { AdapterContext, ConnectorTool } from "@g-bot/adapter-kit";
+import { CloudAgentRequestRejected, CloudAgentRetryLater } from "@g-bot/adapter-kit";
+import type { McpServer, Prisma, PrismaClient } from "@g-bot/db";
 import {
   enabledMcpServerIn,
   hasReadCache,
   loadUsableBotMcpServers,
   usableMcpServerIn,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type {
   CloudAgentActor,
   CloudAgentConnection,

@@ -9,9 +9,9 @@ import type {
   OnJobScheduled,
   QueuedAhead,
   RealtimeFanout,
-} from "@rakazo/adapter-kit";
-import { dispatchBackgroundJob } from "@rakazo/adapter-kit";
-import type { DatabaseOutage, Prisma, PrismaClient, ReadCacheSnapshot } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { dispatchBackgroundJob } from "@g-bot/adapter-kit";
+import type { DatabaseOutage, Prisma, PrismaClient, ReadCacheSnapshot } from "@g-bot/db";
 import {
   databaseOutage,
   endTakeoverWaits,
@@ -20,8 +20,8 @@ import {
   runAsTenant,
   snapshotReadCache,
   withReadCacheSeed,
-} from "@rakazo/db";
-import { getLogger, runCorrelatedJob } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger, runCorrelatedJob } from "@g-bot/logging";
 import type { Pool } from "pg";
 import { RunExecutionHost } from "../lifecycle/run-execution.js";
 import { findRunRecoveryBlockers } from "../lifecycle/run-recovery.js";

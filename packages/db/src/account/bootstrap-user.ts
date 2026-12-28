@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { ClientError } from "@rakazo/core";
+import { ClientError } from "@g-bot/core";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { withTransactionRetry } from "../database/transaction-retry.js";

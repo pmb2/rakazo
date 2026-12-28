@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import type { ManagedConnectorProvider } from "@rakazo/adapter-kit";
-import { EncryptedSecretStore, IntegrationProviderSettings } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { asSystem, createDb } from "@rakazo/db";
+import type { ManagedConnectorProvider } from "@g-bot/adapter-kit";
+import { EncryptedSecretStore, IntegrationProviderSettings } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { asSystem, createDb } from "@g-bot/db";
 import { expect, it, vi } from "vitest";
 import { updateDeploymentModelSettings } from "../models/deployment-model-settings.js";
 import type { RouterDeps } from "../router.js";

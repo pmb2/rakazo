@@ -1,9 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ToolAnswer } from "@rakazo/chat-ui/tool-question";
-import { useToolQuestion } from "@rakazo/chat-ui/tool-question";
-import type { ThreadMessage, ToolQuestionDraft, ToolQuestionField } from "@rakazo/contracts";
-import { toolApprovalText } from "@rakazo/contracts";
-import { toolApprovalLabel, toolApprovalSource } from "@rakazo/i18n/approval-action";
+import type { ToolAnswer } from "@g-bot/chat-ui/tool-question";
+import { useToolQuestion } from "@g-bot/chat-ui/tool-question";
+import type { ThreadMessage, ToolQuestionDraft, ToolQuestionField } from "@g-bot/contracts";
+import { toolApprovalText } from "@g-bot/contracts";
+import { toolApprovalLabel, toolApprovalSource } from "@g-bot/i18n/approval-action";
 import {
   Button,
   Checkbox,
@@ -12,7 +12,7 @@ import {
   FieldLabel,
   Input,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useId } from "react";
 import type { ArtifactTarget } from "../../lib/pages/artifact-open";
 import { useSave } from "../../lib/query/query";

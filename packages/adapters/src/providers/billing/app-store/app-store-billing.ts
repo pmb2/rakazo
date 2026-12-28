@@ -4,14 +4,14 @@ import type {
   BillingSubscriptionStatus,
   StoreBillingProvider,
   StorePurchase,
-} from "@rakazo/adapter-kit";
-import { BILLING_REQUEST_TIMEOUT_MS } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { BILLING_REQUEST_TIMEOUT_MS } from "@g-bot/adapter-kit";
 import {
   APP_STORE_SUBSCRIPTIONS_URL,
   APP_STORE_TOKEN_PREFIX,
   appStorePlanForProduct,
-} from "@rakazo/contracts";
-import { readBoundedJsonResponse } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { readBoundedJsonResponse } from "@g-bot/core";
 import { z } from "zod";
 import { storeSubscriptionSnapshot } from "../../../billing/store-snapshot.js";
 

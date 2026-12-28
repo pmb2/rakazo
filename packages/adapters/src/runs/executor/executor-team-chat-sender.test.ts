@@ -1,4 +1,4 @@
-import type { AgentRunRequest, MemoryReadRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, MemoryReadRequest } from "@g-bot/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import { createRunExecutor } from "./executor.js";
 import { executorDeps, fakeRuntime } from "./executor.test-support.js";
@@ -116,7 +116,7 @@ async function teamChatRun(input: {
         args?.select?.prompt
           ? {
               id: run.taskId,
-              prompt: "Use @Private recipe and @Rakazo and @Grill Me",
+              prompt: "Use @Private recipe and @GBot and @Grill Me",
             }
           : run,
       ),
@@ -574,7 +574,7 @@ describe("private skills in shared-channel prompts", () => {
     const result = await teamChatRun({ senders: [{ senderId: "member" }], sharedChannel: true });
     expect(result.context).not.toContain("PRIVATE_SKILL");
     expect(result.context).not.toContain("PRIVATE_TAUGHT");
-    expect(result.context).toContain("Use skill: Rakazo");
+    expect(result.context).toContain("Use skill: GBot");
     expect(result.context).toContain("Use skill: Grill Me");
   });
 

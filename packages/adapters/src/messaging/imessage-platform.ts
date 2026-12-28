@@ -1,4 +1,4 @@
-import type { MessagingCapabilities } from "@rakazo/adapter-kit";
+import type { MessagingCapabilities } from "@g-bot/adapter-kit";
 
 /**
  * Shared baseline capabilities across iMessage/SMS/RCS providers (Sendblue, Linq, Photon).

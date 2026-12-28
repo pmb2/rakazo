@@ -1,6 +1,6 @@
-import { messagingReplyJobKey } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
-import { externalConversationAsksPath, pageWebAppUrl } from "@rakazo/contracts";
+import { messagingReplyJobKey } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
+import { externalConversationAsksPath, pageWebAppUrl } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   BOT_MESSAGE_MAX_HOPS,
@@ -13,8 +13,8 @@ import {
   pageLinksAsTitles,
   productTextLines,
   teamChatResponseText,
-} from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 import {
   accountDeactivated,
   appendEventInTransaction,
@@ -31,7 +31,7 @@ import {
   sharedBotMessagingIdentity,
   storedMessageBlocks,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { z } from "zod";
 import { loadRunOrigin } from "../runs/lifecycle/run-origin.js";
 import { isUserProgressClientNonce } from "../runs/lifecycle/user-progress.js";
@@ -638,7 +638,7 @@ export class MessagingDelivery extends MessagingOutboundQueue {
           : this.teamChatReplyText(reply, run, provider, quiet)
         : ambient || isBusinessChat
           ? ""
-          : `${run.bot.name} could not complete that request. Open Rakazo for details.`;
+          : `${run.bot.name} could not complete that request. Open GBot for details.`;
     const recorded = await this.deps.prisma.$transaction(async (tx) => {
       const claimed = await tx.externalMessage.updateMany({
         where: { id: message.id, status: "running" },
@@ -684,7 +684,7 @@ export class MessagingDelivery extends MessagingOutboundQueue {
     const message = run.externalMessage;
     const conversation = message.externalConversation;
     // External contacts in a Telegram Business chat must never see internal
-    // owner approval prompts or Rakazo app URLs; those stay in the app.
+    // owner approval prompts or GBot app URLs; those stay in the app.
     if (isTelegramBusinessConversation(conversation.conversationId)) return undefined;
     const outbound = this.platformFor(conversation.provider)?.outbound;
     const threadId = resolveMessagingThreadId(conversation.conversationId, message.replyThreadId);
@@ -755,7 +755,7 @@ export class MessagingDelivery extends MessagingOutboundQueue {
       run.status === "failed"
         ? isBusinessChat
           ? ""
-          : `${run.bot.name} could not complete the delegated request. Open Rakazo for details.`
+          : `${run.bot.name} could not complete the delegated request. Open GBot for details.`
         : this.teamChatReplyText(reply, run, origin.externalConversation.provider, true);
     const files = await this.teamChatFiles(reply, origin.externalConversation.provider);
     if (!body && files.length === 0) return undefined;

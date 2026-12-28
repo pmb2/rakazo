@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 
-import type { ThreadScrollState } from "@rakazo/core";
+import type { ThreadScrollState } from "@g-bot/core";
 import {
   openThreadWindow,
   signalSpaceAvailabilityChange,
   withLiveStreamingProgress,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { act, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
@@ -20,7 +20,7 @@ import { applyThreadMessageJump } from "./thread-window";
 vi.mock("../api/api", () => ({
   rpc: vi.fn(),
   captureApiRequestContext: async (spaceId: string) => ({
-    headers: { "x-rakazo-space-id": spaceId },
+    headers: { "x-gbot-space-id": spaceId },
   }),
 }));
 vi.mock("../api/verified-scope", () => ({ isVerifiedScopeCurrent: () => true }));

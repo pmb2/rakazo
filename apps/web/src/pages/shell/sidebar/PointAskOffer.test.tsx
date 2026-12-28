@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import type { RakazoDesktopPointAskSettings } from "@rakazo/contracts";
+import type { GBotDesktopPointAskSettings } from "@g-bot/contracts";
 import { act } from "react";
 import { expect, it, vi } from "vitest";
 import { createQueryRoot } from "../../../lib/query/query-root.test-support";
@@ -16,7 +16,7 @@ it("resumes a closed permission guide from the shortcut and starts picking on re
   const root = createQueryRoot(host);
   let resume = () => {};
   vi.useFakeTimers();
-  let saved: RakazoDesktopPointAskSettings = {
+  let saved: GBotDesktopPointAskSettings = {
     shortcut: true,
     accelerator: "Alt+Space",
     registered: false,
@@ -27,7 +27,7 @@ it("resumes a closed permission guide from the shortcut and starts picking on re
   const setup = vi.fn(async (action: string) =>
     action === "finish" ? { ...saved, setup: "done", permissions: undefined } : saved,
   );
-  vi.stubGlobal("rakazoDesktop", {
+  vi.stubGlobal("gbotDesktop", {
     platform: "darwin",
     pointAskSettings: {
       get: async () => saved,

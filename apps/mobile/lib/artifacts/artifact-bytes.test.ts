@@ -1,4 +1,4 @@
-import { MAX_RPC_RESPONSE_BYTES } from "@rakazo/core";
+import { MAX_RPC_RESPONSE_BYTES } from "@g-bot/core";
 import type { File as ExpoFile } from "expo-file-system";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { downloadArtifactBytes } from "./artifact-bytes";
@@ -50,7 +50,7 @@ vi.mock("../api/api", () => ({
 const { File } = await import("expo-file-system");
 const context = {
   apiBase: "https://api.example.test",
-  headers: { authorization: "Bearer fake-token", "x-rakazo-space-id": "space-1" },
+  headers: { authorization: "Bearer fake-token", "x-gbot-space-id": "space-1" },
 };
 const MIB = 1024 * 1024;
 const assertCurrent = () => {};

@@ -1,4 +1,4 @@
-import type { ContactFields, LoginFieldInput, MessageBlock, RpcInput } from "@rakazo/contracts";
+import type { ContactFields, LoginFieldInput, MessageBlock, RpcInput } from "@g-bot/contracts";
 import {
   encodeCardSecret,
   encodeContactSecret,
@@ -6,7 +6,7 @@ import {
   loginCardFields,
   normalizeOneTimeCode,
   parseCardExpiry,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { siteHost } from "../integrations/vault.js";
 import { ClientError } from "../primitives/client-error.js";
 

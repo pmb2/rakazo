@@ -32,7 +32,7 @@ function runTool(cmd, args) {
 
 await Promise.all(
   HELPERS.map(async ({ folder, embedInfo, macOS = "12", swift = "5" }) => {
-    const binary = `rakazo-${folder}`;
+    const binary = `gbot-${folder}`;
     const source = path.join(root, "native", folder);
     const out = path.join(root, "build", folder);
     const helper = path.join(out, binary);

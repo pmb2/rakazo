@@ -6,8 +6,8 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
 
-vi.mock("@rakazo/ui-web", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@rakazo/ui-web")>()),
+vi.mock("@g-bot/ui-web", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@g-bot/ui-web")>()),
   Button: ({ children, ...props }: React.ComponentProps<"button">) => (
     <button type="button" {...props}>
       {children}
@@ -324,7 +324,7 @@ it("hides server updates and never requests server authority", async () => {
 });
 
 it("shows Updates in the desktop app", async () => {
-  vi.stubGlobal("rakazoDesktop", { update: {} });
+  vi.stubGlobal("gbotDesktop", { update: {} });
   const { container, cleanup } = await render({});
   try {
     expect(updatesNav(container)).not.toBeNull();
@@ -452,7 +452,7 @@ it("keeps the organization options in the page header, on the main Organization 
 });
 
 it("finds a desktop shortcut from a different section and clears search on selection", async () => {
-  vi.stubGlobal("rakazoDesktop", { pointAskSettings: {} });
+  vi.stubGlobal("gbotDesktop", { pointAskSettings: {} });
   const onSectionChange = vi.fn();
   const { container, cleanup } = await render({ section: "spaces", onSectionChange });
   try {

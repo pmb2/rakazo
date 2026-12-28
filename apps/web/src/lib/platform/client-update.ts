@@ -3,8 +3,8 @@ import {
   CLIENT_UPDATE_REQUIRED_STATUS,
   compareBuilds,
   SERVER_BUILD_HEADER,
-} from "@rakazo/contracts";
-import { toast } from "@rakazo/ui-web";
+} from "@g-bot/contracts";
+import { toast } from "@g-bot/ui-web";
 import { voiceWorkInProgress } from "../calls/call-activity";
 import {
   composerBlocksRequiredReload,

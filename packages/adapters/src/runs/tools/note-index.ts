@@ -5,9 +5,9 @@ import {
   redactSecrets,
   resolveActionApprovalDetail,
   unescapePromptData,
-} from "@rakazo/core";
-import { looksLikeCredential } from "@rakazo/core/credentials";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { looksLikeCredential } from "@g-bot/core/credentials";
+import { getLogger } from "@g-bot/logging";
 import { withoutStamp } from "../../memory/memory-expiry.js";
 import type { RunContext } from "../assembly/run-context.js";
 

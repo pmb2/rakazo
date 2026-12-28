@@ -1,14 +1,14 @@
-import type { Actor, GroupMember, MentionTargetInput } from "@rakazo/contracts";
-import { GROUP_MEMBER_MIN, resolveBotAvatarSet } from "@rakazo/contracts";
-import { resolveGroupTargets } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { Actor, GroupMember, MentionTargetInput } from "@g-bot/contracts";
+import { GROUP_MEMBER_MIN, resolveBotAvatarSet } from "@g-bot/contracts";
+import { resolveGroupTargets } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   connectionIn,
   createGroupRepos,
   createRepos,
   IsolationError,
   lockSpaceGroup,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 export type ThreadTarget =
   | {

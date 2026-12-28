@@ -16,14 +16,14 @@ import type { ParkedAccount } from "./server-sessions";
 describe("server menu", () => {
   const titles = { addServer: "Add server…" };
   const saved: SavedServer[] = [
-    { apiBase: "https://rakazo.example.com", headers: {} },
+    { apiBase: "https://gbot.example.com", headers: {} },
     { apiBase: "https://other.example.net", headers: { "x-a": "1" } },
   ];
 
   it("puts the current server first and lists the rest once", () => {
     expect(serverMenuEntries("https://other.example.net", saved).map((s) => s.apiBase)).toEqual([
       "https://other.example.net",
-      "https://rakazo.example.com",
+      "https://gbot.example.com",
       defaultApiBase(),
     ]);
   });
@@ -38,14 +38,14 @@ describe("server menu", () => {
     const current = defaultApiBase();
     expect(showsServerRow(current, serverMenuEntries(current, []))).toBe(false);
     expect(showsServerRow(current, serverMenuEntries(current, saved))).toBe(true);
-    expect(showsServerRow("https://rakazo.example.com", [])).toBe(true);
+    expect(showsServerRow("https://gbot.example.com", [])).toBe(true);
   });
 
   it("checks the current server and ends with Add server", () => {
-    const entries = serverMenuEntries("https://rakazo.example.com", saved);
-    const actions = serverMenuActions("https://rakazo.example.com", entries, titles);
+    const entries = serverMenuEntries("https://gbot.example.com", saved);
+    const actions = serverMenuActions("https://gbot.example.com", entries, titles);
     expect(actions[0]?.subactions?.map((a) => [a.title, a.state])).toEqual([
-      ["rakazo.example.com", "on"],
+      ["gbot.example.com", "on"],
       ["other.example.net", "off"],
       [displaySavedServer(defaultApiBase()), "off"],
     ]);
@@ -56,7 +56,7 @@ describe("server menu", () => {
   const parked: ParkedAccount[] = [
     { apiBase: defaultApiBase(), userId: "u2", email: "work@example.com", headers: {}, leftAt: 2 },
     {
-      apiBase: "https://rakazo.example.com",
+      apiBase: "https://gbot.example.com",
       userId: "u3",
       email: "home@example.com",
       headers: {},
@@ -67,7 +67,7 @@ describe("server menu", () => {
   it("names an account by its server only when not the default", () => {
     expect(parked.map(accountTitle)).toEqual([
       "work@example.com",
-      "home@example.com on rakazo.example.com",
+      "home@example.com on gbot.example.com",
     ]);
   });
 
@@ -101,13 +101,13 @@ it("only adds email to inbox headings for accounts sharing a server", () => {
   const self = { apiBase: "https://chat.example.org:8443", email: cloud.email };
   const accounts = [cloud, self];
   expect(accounts.map((account) => inboxAccountTitle(account, accounts))).toEqual([
-    { server: "Rakazo" },
+    { server: "GBot" },
     { server: "chat.example.org:8443" },
   ]);
   accounts.push({ ...cloud, email: "two@example.org" });
   expect(accounts.map((account) => inboxAccountTitle(account, accounts))).toEqual([
-    { server: "Rakazo", email: cloud.email },
+    { server: "GBot", email: cloud.email },
     { server: "chat.example.org:8443" },
-    { server: "Rakazo", email: "two@example.org" },
+    { server: "GBot", email: "two@example.org" },
   ]);
 });

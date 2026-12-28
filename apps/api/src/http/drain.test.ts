@@ -4,7 +4,7 @@ import { createServer, IncomingMessage, request } from "node:http";
 import type { AddressInfo } from "node:net";
 import { Socket } from "node:net";
 import { fileURLToPath } from "node:url";
-import { PHONE_CALL_ROUTES } from "@rakazo/adapters";
+import { PHONE_CALL_ROUTES } from "@g-bot/adapters";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { allowPhoneHandover, RUN_DRAIN_SIGNAL, trackConnections } from "./drain.js";
 
@@ -205,6 +205,6 @@ describe("RUN_DRAIN_SIGNAL", () => {
       fileURLToPath(new URL("../../../../infra/compose/Dockerfile", import.meta.url)),
       "utf8",
     );
-    expect(dockerfile).toContain(`LABEL org.rakazo.run-drain-signal=${RUN_DRAIN_SIGNAL}\n`);
+    expect(dockerfile).toContain(`LABEL org.gbot.run-drain-signal=${RUN_DRAIN_SIGNAL}\n`);
   });
 });

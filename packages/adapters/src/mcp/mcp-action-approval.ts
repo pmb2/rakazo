@@ -1,7 +1,7 @@
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { McpServer, PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import type { McpServer, PrismaClient } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import {
   currentMcpAssignment,
   mcpToolAllowed,

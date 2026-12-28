@@ -2,10 +2,10 @@ import { generateKeyPairSync, randomUUID, sign } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import { FakeSandboxProvider } from "@rakazo/adapters";
-import { deferred } from "@rakazo/core/test-async";
-import { bootstrapUserSpace, runAsSystem } from "@rakazo/db";
+import type { TransactionalEmail } from "@g-bot/adapter-kit";
+import { FakeSandboxProvider } from "@g-bot/adapters";
+import { deferred } from "@g-bot/core/test-async";
+import { bootstrapUserSpace, runAsSystem } from "@g-bot/db";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "../app.js";
 import { issueFirstAccountLink } from "./first-account-link.js";
@@ -50,7 +50,7 @@ describe.skipIf(!databaseUrl)("first-account setup", () => {
   const sent: TransactionalEmail[] = [];
 
   beforeAll(async () => {
-    dataDir = await mkdtemp(join(tmpdir(), "rakazo-first-account-"));
+    dataDir = await mkdtemp(join(tmpdir(), "gbot-first-account-"));
     handles = await createApp({
       databaseUrl: databaseUrl!,
       dataDir,

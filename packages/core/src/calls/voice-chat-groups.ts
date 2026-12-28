@@ -1,4 +1,4 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 import { isToolQuestionOpen } from "../messages/interactive-card-state.js";
 import { sliceWellFormed } from "../primitives/utf8.js";
 import { isApprovalAskBlock } from "../runs/action-approval.js";

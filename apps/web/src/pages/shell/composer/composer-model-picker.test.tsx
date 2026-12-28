@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { i18n } from "@lingui/core";
-import type { Bot } from "@rakazo/contracts";
+import type { Bot } from "@g-bot/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import type { Root } from "react-dom/client";
@@ -446,7 +446,7 @@ describe("ComposerModelPicker", () => {
         label: "Gemini (Antigravity CLI)",
         auth: "cli",
         placeholder: true,
-        cliSetup: { signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login' },
+        cliSetup: { signInCommand: 'agy acp --gemini-dir "$HOME/.gbot-antigravity" --login' },
       },
     ] as never);
     const onConnectProvider = vi.fn();

@@ -5,11 +5,11 @@ import type {
   SpendingPayment,
   SpendingPeriod,
   SpendingStatus,
-} from "@rakazo/contracts";
-import { SPENDING_CURRENCIES } from "@rakazo/contracts";
-import { formatMinorAmount, parseLimitInput } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { spendingLimitSummary, spendingPeriods, spendingSpentSummary } from "@rakazo/i18n/billing";
+} from "@g-bot/contracts";
+import { SPENDING_CURRENCIES } from "@g-bot/contracts";
+import { formatMinorAmount, parseLimitInput } from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
+import { spendingLimitSummary, spendingPeriods, spendingSpentSummary } from "@g-bot/i18n/billing";
 import {
   Button,
   FormActions,
@@ -20,7 +20,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";

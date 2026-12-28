@@ -1,17 +1,17 @@
 import { createHash } from "node:crypto";
-import type { DesktopSetup, DesktopStackProbeResponse } from "@rakazo/contracts";
-import { parseServerHeaders } from "@rakazo/contracts";
-import { isLoopbackHost, normalizeServerUrl } from "@rakazo/contracts/network-host";
-import { isAbortError, isTimeoutError } from "@rakazo/core";
+import type { DesktopSetup, DesktopStackProbeResponse } from "@g-bot/contracts";
+import { parseServerHeaders } from "@g-bot/contracts";
+import { isLoopbackHost, normalizeServerUrl } from "@g-bot/contracts/network-host";
+import { isAbortError, isTimeoutError } from "@g-bot/core";
 import { t } from "../i18n.js";
 
 /** Managed desktop origin; development keeps its usual web/API ports. */
 export const DEFAULT_LOCAL_WEB_URL = "http://127.0.0.1:45173";
-/** Hosted Rakazo; setup saves it as an `existing` server so it opens like any other. */
-export const RAKAZO_CLOUD_URL = "https://app.rakazo.com";
+/** Hosted GBot; setup saves it as an `existing` server so it opens like any other. */
+export const GBOT_CLOUD_URL = "https://app.gbot.backus.agency";
 export const PROBE_RESPONSE_LIMIT_BYTES = 64 * 1024;
 
-export { normalizeServerUrl } from "@rakazo/contracts/network-host";
+export { normalizeServerUrl } from "@g-bot/contracts/network-host";
 
 export const SETUP_FILE_NAME = "setup.json";
 
@@ -159,9 +159,9 @@ export function serializeSetup(setup: DesktopSetup, servers: readonly DesktopSet
 }
 
 /**
- * Decides between the setup window and the app window. A first launch opens Rakazo
+ * Decides between the setup window and the app window. A first launch opens GBot
  * Cloud; other servers are a choice made from setup later. An explicit
- * `RAKAZO_WEB_URL` still wins over saved configuration so test and performance
+ * `GBOT_WEB_URL` still wins over saved configuration so test and performance
  * harnesses can point the shell anywhere without touching a user's real setup.
  */
 export function resolveStartupTarget(input: {
@@ -183,7 +183,7 @@ export function resolveStartupTarget(input: {
   }
   // An earlier choice that cannot be read must be made again, never replaced by Cloud.
   if (input.hasSetupFile === true) return { kind: "setup" };
-  return { kind: "app", url: RAKAZO_CLOUD_URL, source: "cloud" };
+  return { kind: "app", url: GBOT_CLOUD_URL, source: "cloud" };
 }
 
 /** Turns a network failure into something a person can act on. */
@@ -217,13 +217,13 @@ export function servesBundledRenderer(targetUrl: string, managedLocalStack: bool
   }
 }
 
-/** Each Rakazo origin gets its own persistent cookie and storage partition. */
+/** Each GBot origin gets its own persistent cookie and storage partition. */
 export function sessionPartitionForServerUrl(targetUrl: string): string | null {
   try {
     const url = new URL(targetUrl);
     if (url.protocol !== "http:" && url.protocol !== "https:") return null;
     const digest = createHash("sha256").update(url.origin).digest("hex").slice(0, 24);
-    return `persist:rakazo-${digest}`;
+    return `persist:gbot-${digest}`;
   } catch {
     return null;
   }
@@ -256,7 +256,7 @@ export function safeExternalUrl(targetUrl: string): string | null {
   }
 }
 
-export function isRakazoHealth(value: unknown): boolean {
+export function isGBotHealth(value: unknown): boolean {
   if (typeof value !== "object" || value === null) return false;
   const json = (value as { json?: unknown }).json;
   return (

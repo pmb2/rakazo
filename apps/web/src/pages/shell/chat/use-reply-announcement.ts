@@ -1,11 +1,11 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { ThreadMessage } from "@rakazo/contracts";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { ThreadMessage } from "@g-bot/contracts";
 import {
   isDurableMessage,
   isPeerReceiptBlocks,
   selectableMessageText,
   truncatedPlainText,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useEffect, useRef, useState } from "react";
 
 const ANNOUNCED_CHARS = 200;

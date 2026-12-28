@@ -4,14 +4,14 @@ import type {
   AgentSkillCatalogEntry,
   MemoryDocument,
   MemoryScope,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   isDeletableMemoryDocument,
   isEmptyBotMemory,
   omittedMemoryKilobytes,
-} from "@rakazo/contracts/bot-memory";
-import { activeOrganizationForSpace, canShareWithOrganization, sortOwnSkills } from "@rakazo/core";
-import { fetchFresh } from "@rakazo/core/query";
+} from "@g-bot/contracts/bot-memory";
+import { activeOrganizationForSpace, canShareWithOrganization, sortOwnSkills } from "@g-bot/core";
+import { fetchFresh } from "@g-bot/core/query";
 import {
   Badge,
   Button,
@@ -22,8 +22,8 @@ import {
   SectionHeading,
   Skeleton,
   Textarea,
-} from "@rakazo/ui-web";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@rakazo/ui-web/components/ui/tooltip";
+} from "@g-bot/ui-web";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@g-bot/ui-web/components/ui/tooltip";
 import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, Download, Plus } from "lucide-react";
 import type { ReactNode } from "react";

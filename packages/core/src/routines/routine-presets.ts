@@ -12,7 +12,7 @@ export {
   routineEventTriggers,
   routineWatchNarrowable,
   subscriptionsFromLegacyRoutine,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 export { wallClock, zonedDateTime } from "../primitives/time.js";
 export {
   applyMcpEventFilterEdits,

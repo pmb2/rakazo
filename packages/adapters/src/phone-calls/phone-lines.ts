@@ -1,5 +1,5 @@
-import { runAsSystem } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import { runAsSystem } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { PhoneCallServiceDeps, PlaceCallRun } from "./phone-call-service.js";
 
 /** The user's line, bought on their first call. */

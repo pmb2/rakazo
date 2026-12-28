@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { mcpApprovalSetup, useAppConnectAccount } from "@rakazo/chat-ui/hooks";
-import { useLinkPrompt } from "@rakazo/chat-ui/web";
-import type { BotAvatarSet, McpServer, MessageBlock } from "@rakazo/contracts";
-import type { ChildBotBlock } from "@rakazo/core";
+import { mcpApprovalSetup, useAppConnectAccount } from "@g-bot/chat-ui/hooks";
+import { useLinkPrompt } from "@g-bot/chat-ui/web";
+import type { BotAvatarSet, McpServer, MessageBlock } from "@g-bot/contracts";
+import type { ChildBotBlock } from "@g-bot/core";
 import {
   appConnectedInput,
   appConnectRequest,
@@ -16,7 +16,7 @@ import {
   mcpPresetSite,
   waitForDeviceFlow,
   waitForSignIn,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   BotAvatar,
   Button,
@@ -27,8 +27,8 @@ import {
   FormActions,
   Input,
   resolvePersonaColorDef,
-} from "@rakazo/ui-web";
-import { Disclosure } from "@rakazo/ui-web/components/ui/disclosure";
+} from "@g-bot/ui-web";
+import { Disclosure } from "@g-bot/ui-web/components/ui/disclosure";
 import { useQuery } from "@tanstack/react-query";
 import { UserRound, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
@@ -373,7 +373,7 @@ export function AppConnectCard({
           ? await rpc.connections.reconnectOrganization(request.input)
           : await rpc.connections.begin(request.input);
       if (started.authorizationUrl) {
-        window.open(started.authorizationUrl, "rakazo-app-connect", "popup,width=560,height=720");
+        window.open(started.authorizationUrl, "gbot-app-connect", "popup,width=560,height=720");
       }
       const result = await waitForSignIn(
         started.connectionId,
@@ -622,7 +622,7 @@ function ChartCanvas({
     void (async () => {
       try {
         const { buildPlotParts, interactivePlotSpec } = await importChunk(
-          () => import("@rakazo/core/plot"),
+          () => import("@g-bot/core/plot"),
         );
         if (cancelled || !ref.current) return;
         const parts = buildPlotParts(interactivePlotSpec(spec), data, document, { width, height });

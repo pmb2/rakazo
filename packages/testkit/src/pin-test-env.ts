@@ -9,7 +9,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 // Stand-ins for native modules (aliased in vitest.config.ts) start each test from their defaults.
-const stubResets = Symbol.for("rakazo.test-stub-resets");
+const stubResets = Symbol.for("gbot.test-stub-resets");
 beforeEach(() => {
   const resets = (globalThis as { [stubResets]?: Set<() => void> })[stubResets];
   for (const reset of resets ?? []) reset();
@@ -65,7 +65,7 @@ if (dom) {
  * Pi, Docker, Graphile, or live Composio. Opt-in canaries set VERIFY_PROVIDERS.
  */
 if (!process.env.VERIFY_PROVIDERS) {
-  process.env.RAKAZO_LIVE_MODEL_CATALOG = "off";
+  process.env.GBOT_LIVE_MODEL_CATALOG = "off";
   process.env.AGENT_RUNTIME = "scripted";
   process.env.SANDBOX_PROVIDER = "fake";
   process.env.CLOUD_AGENT_PROVIDER = "emulator";
@@ -109,7 +109,7 @@ process.env.BILLING_CONFIGURATION = JSON.stringify(TEST_BILLING_CONFIGURATION);
 // Tests must never export product analytics to a configured collector.
 process.env.ANALYTICS_PROVIDER = "none";
 
-const workerDbSymbol = Symbol.for("rakazo.worker-test-db");
+const workerDbSymbol = Symbol.for("gbot.worker-test-db");
 
 interface WorkerTestDb {
   migrationUrl: string;
@@ -123,7 +123,7 @@ function withCacheScope(connectionString: string, fileSeq: number): string {
   // Unique connection string per file so in-process caches keyed by URL (e.g. deployment config)
   // never serve rows from a previous file after TRUNCATE, without overriding application_name.
   const url = new URL(connectionString);
-  url.searchParams.set("rakazo_test_seq", String(fileSeq));
+  url.searchParams.set("gbot_test_seq", String(fileSeq));
   return url.href;
 }
 
@@ -131,13 +131,13 @@ function withCacheScope(connectionString: string, fileSeq: number): string {
 // without runAsTenant/runAsSystem returns nothing there, as in production, so
 // fail the suite on it instead. Loaded only then: other tests need no database.
 if (process.env.VERIFY_DATABASE) {
-  const { createPool, drainUnscopedDatabaseAccess } = await import("@rakazo/db");
+  const { createPool, drainUnscopedDatabaseAccess } = await import("@g-bot/db");
   // Each app reconciles all durable work in its database, including a fixture's unfinished
   // runs, so parallel workers each get a copy of the pristine migrated database. Shared-worker
   // suites reuse their worker's database copy and truncate all tables between files instead of
   // running CREATE DATABASE ... TEMPLATE for every file.
   if (process.env.COPY_TEST_DATABASE) {
-    const reuseWorkerDb = process.env.RAKAZO_REUSE_WORKER_DB === "1";
+    const reuseWorkerDb = process.env.GBOT_REUSE_WORKER_DB === "1";
     const workerGlobals = globalThis as { [workerDbSymbol]?: WorkerTestDb };
     const existing = reuseWorkerDb ? workerGlobals[workerDbSymbol] : undefined;
 
