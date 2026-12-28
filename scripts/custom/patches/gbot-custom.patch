@@ -2741,7 +2741,7 @@ index dee781f0fb..e4c7220227 100644
  
  interface ImportMeta {
 diff --git a/apps/web/vite.config.ts b/apps/web/vite.config.ts
-index 88229468d2..bdd1af7999 100644
+index 97cc341897..954bb259e5 100644
 --- a/apps/web/vite.config.ts
 +++ b/apps/web/vite.config.ts
 @@ -1,3 +1,4 @@
@@ -2749,7 +2749,7 @@ index 88229468d2..bdd1af7999 100644
  import path from "node:path";
  import { lingui } from "@lingui/vite-plugin";
  import { buildIdAt } from "@g-bot/contracts/client-build";
-@@ -58,7 +59,16 @@ export default defineConfig(({ command, mode }) => {
+@@ -69,7 +70,16 @@ export default defineConfig(({ command, mode }) => {
          },
        },
      },
@@ -2960,10 +2960,10 @@ index 9cc8cfc51a..09af88d3d4 100644
    const builtInPublicHost =
      url.protocol === "https:" && url.port === "" && builtInPublicModelHosts().has(url.hostname);
 diff --git a/packages/adapters/src/models/model-selection.ts b/packages/adapters/src/models/model-selection.ts
-index 81f286a215..f25cc1d9ba 100644
+index c7f37ad97f..aa172e5836 100644
 --- a/packages/adapters/src/models/model-selection.ts
 +++ b/packages/adapters/src/models/model-selection.ts
-@@ -1194,6 +1194,23 @@ async function validateSelectedModelChoice(
+@@ -1193,6 +1193,23 @@ async function validateSelectedModelChoice(
      }
      return UNKNOWN_PROVIDER_MODEL;
    }
@@ -3680,7 +3680,7 @@ index 10c4f04d9e..d0be295252 100644
 +  }
 +}
 diff --git a/packages/adapters/src/runs/assembly/run-instructions.prompt.ts b/packages/adapters/src/runs/assembly/run-instructions.prompt.ts
-index 5b5b9e1dd0..0c779f958c 100644
+index b21cf60abe..23dcb590d8 100644
 --- a/packages/adapters/src/runs/assembly/run-instructions.prompt.ts
 +++ b/packages/adapters/src/runs/assembly/run-instructions.prompt.ts
 @@ -278,6 +278,11 @@ function secretGuidance(disabled?: ReadonlySet<string>): string[] {
@@ -3695,8 +3695,45 @@ index 5b5b9e1dd0..0c779f958c 100644
    }
    if (builtinOffered(disabled, "generate_secret")) {
      clauses.push(
+diff --git a/packages/adapters/src/runs/executor/executor-readonly-approval.test.ts b/packages/adapters/src/runs/executor/executor-readonly-approval.test.ts
+index f0679ef520..4746d97b93 100644
+--- a/packages/adapters/src/runs/executor/executor-readonly-approval.test.ts
++++ b/packages/adapters/src/runs/executor/executor-readonly-approval.test.ts
+@@ -233,7 +233,7 @@ function fixture({
+   routinePromptPluginFree?: boolean;
+   routinePromptLength?: number;
+   routinePromptSnapshot?: boolean;
+-  bot?: { name: string; description: string };
++  bot?: { name: string; description: string; shareConversationContext?: boolean | null };
+   shutdownSignal?: AbortSignal;
+ } = {}) {
+   let taskPrompt = prompt;
+@@ -492,6 +492,7 @@ function fixture({
+         userId: botUserId,
+         name: bot.name,
+         description: bot.description,
++        shareConversationContext: bot.shareConversationContext ?? null,
+         color: "#8B5CF6",
+         notifyOnFinish: true,
+         modelProvider: null,
+@@ -4200,6 +4201,7 @@ describe("outbound destinations", () => {
+       const recall = vi.fn(async () => ({ ok: true as const, value: [memory] }));
+       const f = fixture({
+         autoReview: true,
++        bot: { name: "Assistant", description: "Test assistant", shareConversationContext: true },
+         memoryProvider: {
+           describe: () => ({ capabilities: { recall: true, save: true, recallEachRun: true } }),
+           recall,
+@@ -4255,6 +4257,7 @@ describe("outbound destinations", () => {
+ 
+   it("puts per-run recall after the kept history, so history stays a stable cached prefix", async () => {
+     const f = fixture({
++      bot: { name: "Assistant", description: "Test assistant", shareConversationContext: true },
+       memoryProvider: {
+         describe: () => ({ capabilities: { recall: true, save: true, recallEachRun: true } }),
+         recall: vi.fn(async () => ({
 diff --git a/packages/adapters/src/runs/executor/executor.test.ts b/packages/adapters/src/runs/executor/executor.test.ts
-index 2fd82b4af6..b4d05e61e8 100644
+index 8af4d1b4c7..b22375908b 100644
 --- a/packages/adapters/src/runs/executor/executor.test.ts
 +++ b/packages/adapters/src/runs/executor/executor.test.ts
 @@ -1672,7 +1672,7 @@ describe("run notification preference", () => {
@@ -3717,7 +3754,7 @@ index 2fd82b4af6..b4d05e61e8 100644
      expect(text).not.toContain("Use remember");
      expect(text).not.toContain("scratchpad_");
 diff --git a/packages/adapters/src/runs/tools/run-tool-selection.ts b/packages/adapters/src/runs/tools/run-tool-selection.ts
-index fac5ec1f7c..296446f1f4 100644
+index b47d737ace..3ee4387e53 100644
 --- a/packages/adapters/src/runs/tools/run-tool-selection.ts
 +++ b/packages/adapters/src/runs/tools/run-tool-selection.ts
 @@ -152,6 +152,7 @@ const CREATED_RUN_TOOL_NAMES = new Set(["ask_user", "update_bot"]);
@@ -4203,12 +4240,33 @@ index 01c027dcbe..22c59a82d2 100644
    it("links the release notes the site serves from the repository's changelog", () => {
      expect(GBOT_DOCS_URLS).toContain(CHANGELOG_URL);
      // The route must serve the repository's own changelog, not a copy of it.
+diff --git a/packages/adapters/src/tools/builtin-tool-bridge.test.ts b/packages/adapters/src/tools/builtin-tool-bridge.test.ts
+index 05d5d58245..8c14bca6b1 100644
+--- a/packages/adapters/src/tools/builtin-tool-bridge.test.ts
++++ b/packages/adapters/src/tools/builtin-tool-bridge.test.ts
+@@ -74,6 +74,7 @@ describe("built-in tool bridge", () => {
+       "scratchpad_update",
+       "search_history",
+       "shell",
++      "show_chat_surface",
+       "skill_read",
+       "task_catalog",
+       "use_tool",
+@@ -86,7 +87,7 @@ describe("built-in tool bridge", () => {
+       ownerChat,
+       hostFor(async () => ({ ok: true })),
+     ).map(({ name, description, parameters }) => ({ name, description, parameters }));
+-    expect(Buffer.byteLength(JSON.stringify(definitions))).toBeLessThanOrEqual(20_000);
++    expect(Buffer.byteLength(JSON.stringify(definitions))).toBeLessThanOrEqual(21_000);
+     expect(deferred.map((tool) => tool.name)).toEqual(
+       expect.arrayContaining([
+         "diagnose",
 diff --git a/packages/adapters/src/tools/builtin-tool-bridge.ts b/packages/adapters/src/tools/builtin-tool-bridge.ts
-index a188c830dc..28905ca374 100644
+index 9868848410..8088debde3 100644
 --- a/packages/adapters/src/tools/builtin-tool-bridge.ts
 +++ b/packages/adapters/src/tools/builtin-tool-bridge.ts
-@@ -58,6 +58,7 @@ export const CORE_BUILTIN_TOOL_NAMES: ReadonlySet<string> = new Set([
-   "message_bot",
+@@ -59,6 +59,7 @@ export const CORE_BUILTIN_TOOL_NAMES: ReadonlySet<string> = new Set([
+   "list_bots",
    "skill_read",
    "remember",
 +  "show_chat_surface",
@@ -4228,10 +4286,10 @@ index 56fdaa2fc2..c3aaaced5c 100644
      "http://127.0.0.1:8081",
      "http://localhost:19006",
 diff --git a/packages/auth/src/index.ts b/packages/auth/src/index.ts
-index 1bb107373e..e3a4c6b211 100644
+index 4440d1e4c0..fc71437c14 100644
 --- a/packages/auth/src/index.ts
 +++ b/packages/auth/src/index.ts
-@@ -272,7 +272,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
+@@ -271,7 +271,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
          origins: [env.webOrigin, env.baseURL],
          extraOrigins: env.extraOrigins,
        }),
@@ -4240,7 +4298,7 @@ index 1bb107373e..e3a4c6b211 100644
        EXACT_SCHEME_ORIGIN,
        ...socialTrustedOrigins(env.social, request),
      ],
-@@ -280,6 +280,11 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
+@@ -279,6 +279,11 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
        accountLinking: { enabled: true, disableImplicitLinking: true, trustedProviders: [] },
        encryptOAuthTokens: true,
      },
@@ -4252,7 +4310,7 @@ index 1bb107373e..e3a4c6b211 100644
      // Store only a hash of identifiers that carry an emailed token. Other
      // identifiers hold no secret and stay readable.
      verification: {
-@@ -337,6 +342,13 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
+@@ -336,6 +341,13 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
        maxPasswordLength: MAX_PASSWORD_LENGTH,
        revokeSessionsOnPasswordReset: true,
        onPasswordReset: async ({ user }) => {
@@ -4266,7 +4324,7 @@ index 1bb107373e..e3a4c6b211 100644
          await revokePageApps(prisma, user.id);
          await recordSecurityEvent({
            type: "auth.password.changed",
-@@ -1137,13 +1149,14 @@ export function buildTrustedOrigins({
+@@ -1136,13 +1148,14 @@ export function buildTrustedOrigins({
    requestOrigins = false,
  }: TrustedOriginsInput): string[] {
    const listed = requestOrigins

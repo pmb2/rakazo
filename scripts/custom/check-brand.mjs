@@ -7,7 +7,7 @@ import path from "node:path";
 const root = path.resolve(process.argv[2] ?? process.cwd());
 const skip = new Set([".git", "node_modules", ".turbo", "dist", "build", ".next", ".venv"]);
 const textExt = new Set([
-  ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json", ".md", ".mdx", ".css",
+  ".ts", ".tsx", ".astro", ".svg", ".webmanifest", ".js", ".jsx", ".mjs", ".cjs", ".json", ".md", ".mdx", ".css",
   ".html", ".yml", ".yaml", ".toml", ".txt", ".sql", ".prisma", ".sh", ".ps1",
   ".py", ".swift", ".kt", ".gradle", ".xml", ".plist", ".example", ".env",
   ".gitattributes", ".gitignore", "",

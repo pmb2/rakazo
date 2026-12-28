@@ -8,6 +8,9 @@ const skip = new Set([".git", "node_modules", ".turbo", "dist", "build", ".next"
 const textExt = new Set([
   ".ts",
   ".tsx",
+  ".astro",
+  ".svg",
+  ".webmanifest",
   ".js",
   ".jsx",
   ".mjs",
