@@ -1329,7 +1329,7 @@ index 0000000000..b1d0ac738a
 +  );
 +}
 diff --git a/apps/mobile/components/thread/message-bubble.tsx b/apps/mobile/components/thread/message-bubble.tsx
-index b006d521a8..2045658401 100644
+index 2f39403cc7..138a093062 100644
 --- a/apps/mobile/components/thread/message-bubble.tsx
 +++ b/apps/mobile/components/thread/message-bubble.tsx
 @@ -19,6 +19,7 @@ import { memo, useMemo, useState } from "react";
@@ -1369,7 +1369,7 @@ index 0127e3221c..ad15adb30c 100644
      pinned: false,
      status: "idle",
 diff --git a/apps/mobile/lib/integrations/integrations-screen.test.tsx b/apps/mobile/lib/integrations/integrations-screen.test.tsx
-index 1cc12f20b0..fbf4ca97f2 100644
+index 97ed1d9101..fa45f80e7d 100644
 --- a/apps/mobile/lib/integrations/integrations-screen.test.tsx
 +++ b/apps/mobile/lib/integrations/integrations-screen.test.tsx
 @@ -280,7 +280,7 @@ beforeEach(() => {
@@ -1829,7 +1829,7 @@ index 1d24879809..4aa56463f0 100644
      const input = { role, expectedUserId: userId, scope };
      const settingsKey = queries.models.role.queryKey({ input });
 diff --git a/apps/web/src/pages/model-settings/list-search.test.tsx b/apps/web/src/pages/model-settings/list-search.test.tsx
-index 617aa15fb7..618f52f03e 100644
+index ce55c8c36d..66b65c4079 100644
 --- a/apps/web/src/pages/model-settings/list-search.test.tsx
 +++ b/apps/web/src/pages/model-settings/list-search.test.tsx
 @@ -279,6 +279,58 @@ it("does not mark or pick a connection of your own when the included model is in
@@ -1999,7 +1999,7 @@ index 8599c71511..2b27630694 100644
                      <ModelSettingsOverlay
                        embedded
 diff --git a/apps/web/src/pages/shell/bots/bot-panel.test.tsx b/apps/web/src/pages/shell/bots/bot-panel.test.tsx
-index b763bf671d..8521fa46d3 100644
+index 64f9a52176..0e048acc0b 100644
 --- a/apps/web/src/pages/shell/bots/bot-panel.test.tsx
 +++ b/apps/web/src/pages/shell/bots/bot-panel.test.tsx
 @@ -35,6 +35,7 @@ vi.mock("../../../lib/query/rpc", () => {
@@ -2034,7 +2034,7 @@ index b763bf671d..8521fa46d3 100644
    expect(permissionsCard.textContent).toContain("Permissions");
    expect(
 diff --git a/apps/web/src/pages/shell/bots/bot-panel.tsx b/apps/web/src/pages/shell/bots/bot-panel.tsx
-index 7392df6728..a953980522 100644
+index 1d4faddfe8..2c1436ccd1 100644
 --- a/apps/web/src/pages/shell/bots/bot-panel.tsx
 +++ b/apps/web/src/pages/shell/bots/bot-panel.tsx
 @@ -64,6 +64,16 @@ import { MeetingSpeechSettings } from "./meeting-speech-settings";
@@ -2106,7 +2106,7 @@ index 7392df6728..a953980522 100644
          fleetManagement?: boolean;
          crossSpaceCommunication?: boolean;
          dailyCheckIns?: boolean;
-@@ -339,6 +369,8 @@ export function BotSettings({
+@@ -340,6 +370,8 @@ export function BotSettings({
      me,
      modelKey,
    });
@@ -2115,7 +2115,7 @@ index 7392df6728..a953980522 100644
    const lockedModel = useMemberLimits().model;
    const lockedModelLabel = lockedModel
      ? (catalog
-@@ -355,6 +387,7 @@ export function BotSettings({
+@@ -356,6 +388,7 @@ export function BotSettings({
        color?: string;
        avatarSet?: BotAvatarSet;
        notifyOnFinish?: boolean;
@@ -2123,7 +2123,7 @@ index 7392df6728..a953980522 100644
        fleetManagement?: boolean;
        crossSpaceCommunication?: boolean;
        dailyCheckIns?: boolean;
-@@ -393,6 +426,10 @@ export function BotSettings({
+@@ -394,6 +427,10 @@ export function BotSettings({
          await onSave({ fleetManagement: patchOverrides.fleetManagement });
          return;
        }
@@ -2134,15 +2134,17 @@ index 7392df6728..a953980522 100644
        if (patchOverrides?.replyMode !== undefined) {
          await onSave({ replyMode: patchOverrides.replyMode });
          return;
-@@ -449,6 +486,7 @@ export function BotSettings({
+@@ -456,6 +493,9 @@ export function BotSettings({
          nextNotify !== acceptedAutomatic.current.notifyOnFinish
            ? { notifyOnFinish: nextNotify }
            : {}),
-+        shareConversationContext: patchOverrides?.shareConversationContext ?? shareContext,
-         computerMode,
-         autoSpeak,
-         voiceId: voiceId || null,
-@@ -584,6 +622,7 @@ export function BotSettings({
++        ...(patchOverrides?.shareConversationContext !== undefined
++          ? { shareConversationContext: patchOverrides.shareConversationContext }
++          : {}),
+         ...(computerMode !== held[2] ? { computerMode } : {}),
+         ...(autoSpeak !== held[3] ? { autoSpeak } : {}),
+         ...(voiceId !== held[4] ? { voiceId: voiceId || null } : {}),
+@@ -580,6 +620,7 @@ export function BotSettings({
      color?: string;
      avatarSet?: BotAvatarSet;
      notifyOnFinish?: boolean;
@@ -2150,7 +2152,7 @@ index 7392df6728..a953980522 100644
      fleetManagement?: boolean;
      crossSpaceCommunication?: boolean;
      dailyCheckIns?: boolean;
-@@ -823,6 +862,7 @@ export function BotSettings({
+@@ -819,6 +860,7 @@ export function BotSettings({
                  choices={modelChoices}
                  connectProviders={connectableCliProviders}
                  onConnectProvider={onConnectProvider}
@@ -2158,7 +2160,7 @@ index 7392df6728..a953980522 100644
                  value={shownKey}
                  onModelChange={(key) => {
                    const picked = pickedModelKey(key);
-@@ -837,6 +877,15 @@ export function BotSettings({
+@@ -833,6 +875,15 @@ export function BotSettings({
                  }
                  disabled={saving || !canEdit}
                />
@@ -2215,7 +2217,7 @@ index fd831d43b7..3af162e438 100644
            onChange={onModelChange}
            disabled={locked !== undefined || disabled}
 diff --git a/apps/web/src/pages/shell/bots/bot-settings.test.tsx b/apps/web/src/pages/shell/bots/bot-settings.test.tsx
-index 242cbf1dc4..710458ad5e 100644
+index ee2b2f51de..27decffbc5 100644
 --- a/apps/web/src/pages/shell/bots/bot-settings.test.tsx
 +++ b/apps/web/src/pages/shell/bots/bot-settings.test.tsx
 @@ -24,6 +24,7 @@ vi.mock("../../../lib/query/rpc", () => {
@@ -2227,11 +2229,11 @@ index 242cbf1dc4..710458ad5e 100644
      },
      me: vi.fn(async () => ({})),
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
-index 861a5fa012..479419c059 100644
+index aa2739a180..0381b64ea3 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 @@ -1,5 +1,6 @@
- // @vitest-environment jsdom
+ // @vitest-environment ctrl-dom
  
 +import type { ModelSuggestion } from "@g-bot/contracts";
  import type { ChatModelChoice } from "@g-bot/core";
@@ -2575,7 +2577,7 @@ index d0f0240224..7f07c431b6 100644
                      <CommandItem
                        value={`more:${section.key}`}
 diff --git a/apps/web/src/pages/shell/chat/message-view.tsx b/apps/web/src/pages/shell/chat/message-view.tsx
-index 279bdc57bc..92bf90da7c 100644
+index 8528d26fba..40cec0dc12 100644
 --- a/apps/web/src/pages/shell/chat/message-view.tsx
 +++ b/apps/web/src/pages/shell/chat/message-view.tsx
 @@ -11,7 +11,7 @@ import type {
@@ -2614,7 +2616,7 @@ index 279bdc57bc..92bf90da7c 100644
              return (
                <div key={i} className="flex justify-start">
 diff --git a/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx b/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
-index 5565f3f369..428c1e1832 100644
+index b6588993bf..8ac8987800 100644
 --- a/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
 +++ b/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
 @@ -14,6 +14,7 @@ vi.mock("../../../lib/query/rpc", () => {
@@ -2716,7 +2718,7 @@ index 496d21dce8..d0d54a95c5 100644
            <PopoverContent
              side="top"
 diff --git a/apps/web/src/pages/space/GroupPanel.test.tsx b/apps/web/src/pages/space/GroupPanel.test.tsx
-index de66b0eaba..dfb2100574 100644
+index fd1a4ca8c2..16d06c9653 100644
 --- a/apps/web/src/pages/space/GroupPanel.test.tsx
 +++ b/apps/web/src/pages/space/GroupPanel.test.tsx
 @@ -80,6 +80,7 @@ function fakeBot(id: string, name: string): Bot {
@@ -2811,10 +2813,10 @@ index 0000000000..5a6fd2b085
 +
 +Web and desktop lay out rows within the chat column and stack them when space runs out. Mobile rows wrap within their parent, allowing for the system font scale. Colors follow the active app theme.
 diff --git a/infra/compose/docker-compose.yml b/infra/compose/docker-compose.yml
-index ef773fd210..84626e44f7 100644
+index d0eee70d82..1deb9f47e4 100644
 --- a/infra/compose/docker-compose.yml
 +++ b/infra/compose/docker-compose.yml
-@@ -513,7 +513,10 @@ services:
+@@ -515,7 +515,10 @@ services:
        SENTRY_RELEASE: ${SENTRY_RELEASE:-}
      volumes:
        - /var/run/docker.sock:/var/run/docker.sock
@@ -2826,7 +2828,7 @@ index ef773fd210..84626e44f7 100644
      depends_on:
        computer:
          condition: service_completed_successfully
-@@ -806,3 +809,7 @@ volumes:
+@@ -808,3 +811,7 @@ volumes:
    postgres:
    pgdata:
    webassets:
@@ -3754,10 +3756,10 @@ index 8af4d1b4c7..b22375908b 100644
      expect(text).not.toContain("Use remember");
      expect(text).not.toContain("scratchpad_");
 diff --git a/packages/adapters/src/runs/tools/run-tool-selection.ts b/packages/adapters/src/runs/tools/run-tool-selection.ts
-index b47d737ace..3ee4387e53 100644
+index a8b7baada4..e7573818e9 100644
 --- a/packages/adapters/src/runs/tools/run-tool-selection.ts
 +++ b/packages/adapters/src/runs/tools/run-tool-selection.ts
-@@ -152,6 +152,7 @@ const CREATED_RUN_TOOL_NAMES = new Set(["ask_user", "update_bot"]);
+@@ -153,6 +153,7 @@ const CREATED_RUN_TOOL_NAMES = new Set(["ask_user", "update_bot"]);
  
  /** Messaging and media tools a background run is not offered (see selectBuiltinToolsForRun). */
  const BACKGROUND_DROPPED_TOOL_NAMES: ReadonlySet<string> = new Set([
@@ -3765,7 +3767,7 @@ index b47d737ace..3ee4387e53 100644
    "message_user",
    "message_bot",
    "message_group",
-@@ -166,6 +167,7 @@ const PERSON_TRIGGERS: ReadonlySet<string> = new Set(PERSON_RUN_TRIGGERS);
+@@ -168,6 +169,7 @@ const PERSON_TRIGGERS: ReadonlySet<string> = new Set(PERSON_RUN_TRIGGERS);
  
  /** Delegation stays one level deep; account settings and direct replies remain the parent's. */
  export const SUBAGENT_HIDDEN_TOOLS: ReadonlySet<string> = new Set([
@@ -4286,10 +4288,10 @@ index 56fdaa2fc2..c3aaaced5c 100644
      "http://127.0.0.1:8081",
      "http://localhost:19006",
 diff --git a/packages/auth/src/index.ts b/packages/auth/src/index.ts
-index 4440d1e4c0..fc71437c14 100644
+index 75b36f5f7b..3f5e61c8ab 100644
 --- a/packages/auth/src/index.ts
 +++ b/packages/auth/src/index.ts
-@@ -271,7 +271,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
+@@ -272,7 +272,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
          origins: [env.webOrigin, env.baseURL],
          extraOrigins: env.extraOrigins,
        }),
@@ -4298,7 +4300,7 @@ index 4440d1e4c0..fc71437c14 100644
        EXACT_SCHEME_ORIGIN,
        ...socialTrustedOrigins(env.social, request),
      ],
-@@ -279,6 +279,11 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
+@@ -280,6 +280,11 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
        accountLinking: { enabled: true, disableImplicitLinking: true, trustedProviders: [] },
        encryptOAuthTokens: true,
      },
@@ -4677,7 +4679,7 @@ index 0000000000..cee9915aac
 +  };
 +}
 diff --git a/packages/contracts/src/threads/message-blocks.ts b/packages/contracts/src/threads/message-blocks.ts
-index 572b579fbf..e74ba43b74 100644
+index 04bdb92d62..9534010164 100644
 --- a/packages/contracts/src/threads/message-blocks.ts
 +++ b/packages/contracts/src/threads/message-blocks.ts
 @@ -11,6 +11,7 @@ import { Id, ThinkingLevelSchema } from "../ids.js";
@@ -5487,10 +5489,10 @@ index c0fe56dcd0..3105d29e86 100644
                fleetManagement: input.fleetManagement,
                replyMode: input.replyMode ?? (owner?.shortReplies === false ? "chat" : "messages"),
 diff --git a/packages/testkit/src/product/authorization.test.ts b/packages/testkit/src/product/authorization.test.ts
-index f8ec923d99..270f3b7e12 100644
+index e859225b71..a7af5420ce 100644
 --- a/packages/testkit/src/product/authorization.test.ts
 +++ b/packages/testkit/src/product/authorization.test.ts
-@@ -392,6 +392,7 @@ describeWithDatabase("API authorization and resource isolation", () => {
+@@ -340,6 +340,7 @@ describeAuthorization("API authorization and resource isolation", () => {
        ["updater/check", {}],
        ["updater/apply", {}],
        ["models/list"],
