@@ -1,6 +1,6 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
-import { settleWithTimeout } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
+import type { MessagingInboundMessage } from "@g-bot/adapter-kit";
+import { settleWithTimeout } from "@g-bot/core";
+import { deferred } from "@g-bot/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { prefersTeamChatSurface } from "./team-chat-startup.js";
 

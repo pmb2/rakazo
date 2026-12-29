@@ -1,5 +1,5 @@
 import { once } from "node:events";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { expect, it, onTestFinished } from "vitest";
 import { WebSocketServer } from "ws";
 import { nativeLiveCall } from "./native-live-call.js";

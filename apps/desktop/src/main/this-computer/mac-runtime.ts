@@ -1,5 +1,5 @@
 // What This computer runs on an Apple silicon Mac without Docker, fetched only when it is chosen:
-// the Rakazo server bundle and, unless the person already runs one, the computer runtime. Every
+// the GBot server bundle and, unless the person already runs one, the computer runtime. Every
 // download is pinned by size and SHA-256 and checked before it is unpacked.
 import { createHash, randomUUID } from "node:crypto";
 import { createWriteStream } from "node:fs";
@@ -7,7 +7,7 @@ import { mkdir, readdir, readFile, realpath, rename, rm, stat, writeFile } from 
 import path from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@g-bot/logging";
 import type { RunDocker } from "./docker-cli.js";
 
 /** Darwin 25 is macOS 26, the first release whose virtualization the computer runtime supports. */
@@ -259,7 +259,7 @@ export interface ServerManifest {
   entrypoints: Record<"api" | "worker" | "web" | "migrate", string>;
 }
 
-/** Returns the unpacked `rakazo-server/` directory and its manifest. */
+/** Returns the unpacked `gbot-server/` directory and its manifest. */
 export async function installServerBundle(
   deps: RuntimeDeps,
   bundle: ServerBundle,
@@ -271,7 +271,7 @@ export async function installServerBundle(
       () => undefined,
     ),
   );
-  const dir = path.join(root, "rakazo-server");
+  const dir = path.join(root, "gbot-server");
   const manifest = JSON.parse(
     await readFile(path.join(dir, "manifest.json"), "utf8"),
   ) as ServerManifest;

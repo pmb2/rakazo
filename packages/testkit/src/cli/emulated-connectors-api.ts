@@ -7,9 +7,9 @@ import {
   FakeComposioClient,
   PipedreamConnector,
   ThirdPartyConnectorEmulator,
-} from "@rakazo/adapters";
-import { createApp } from "@rakazo/api/app";
-import { stopOnShutdownSignals } from "@rakazo/core/node/shutdown-signals";
+} from "@g-bot/adapters";
+import { createApp } from "@g-bot/api/app";
+import { stopOnShutdownSignals } from "@g-bot/core/node/shutdown-signals";
 
 /**
  * The API with offline app connectors, for developing a client's connect flow with no vendor

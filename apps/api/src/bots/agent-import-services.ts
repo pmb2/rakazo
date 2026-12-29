@@ -1,19 +1,19 @@
-import type { CodexLiveCatalog } from "@rakazo/adapters";
+import type { CodexLiveCatalog } from "@g-bot/adapters";
 import {
   mcpStdioRefusal,
   providerCatalogCache,
   teamBotWorkspaceDirectory,
   validateBotModelChange,
   wakeableComputerRef,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { canonicalPiProviderId, ModelConnectInputSchema } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { canonicalPiProviderId, ModelConnectInputSchema } from "@g-bot/contracts";
 import {
   isCredentialWorkspacePath,
   isSafeWorkspaceImportPath,
   looksLikeCredential,
-} from "@rakazo/core";
-import type { createGroupRepos, createRepos } from "@rakazo/db";
+} from "@g-bot/core";
+import type { createGroupRepos, createRepos } from "@g-bot/db";
 import {
   findModelCredential,
   IsolationError,
@@ -22,8 +22,8 @@ import {
   personalModelIn,
   serverSecretIn,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { managedAppCatalog } from "../account/onboarding.js";
 import { isAdmin } from "../auth/admins.js";
 import type { createMcpServers } from "../integrations/mcp-servers.js";

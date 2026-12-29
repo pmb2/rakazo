@@ -1,10 +1,10 @@
 import type { MenuAction } from "@expo/ui/community/menu";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { ModelCatalogEntry, ModelCredential } from "@rakazo/contracts";
-import { canonicalPiProviderId, modelConnectionNames } from "@rakazo/contracts";
-import { daysUntilSignInExpiry, modelMark } from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
+import type { ModelCatalogEntry, ModelCredential } from "@g-bot/contracts";
+import { canonicalPiProviderId, modelConnectionNames } from "@g-bot/contracts";
+import { daysUntilSignInExpiry, modelMark } from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
 import { Alert, Platform } from "react-native";
 import { useConfirmModelDisconnect } from "../../lib/models/model-disconnect";
 import { renameLabel } from "../../lib/models/rename-label";

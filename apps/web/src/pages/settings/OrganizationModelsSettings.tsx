@@ -1,12 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
-import { useOrganizationModelDraft } from "@rakazo/chat-ui/organization-model";
-import type { ModelApiProtocol, OrganizationModelConnectInput } from "@rakazo/contracts";
+import { useOrganizationModelDraft } from "@g-bot/chat-ui/organization-model";
+import type { ModelApiProtocol, OrganizationModelConnectInput } from "@g-bot/contracts";
 import {
   MAX_MODEL_CONNECTION_LABEL,
   MODEL_API_PROTOCOLS,
   ORGANIZATION_MODEL_API_KEY_MIN_LENGTH,
-} from "@rakazo/contracts";
-import { organizationProviderChoices } from "@rakazo/i18n/model-provider";
+} from "@g-bot/contracts";
+import { organizationProviderChoices } from "@g-bot/i18n/model-provider";
 import {
   Button,
   DropdownMenu,
@@ -20,7 +20,7 @@ import {
   FormActions,
   Input,
   OptionSelect,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal, Plus } from "lucide-react";
 import { useId, useState } from "react";

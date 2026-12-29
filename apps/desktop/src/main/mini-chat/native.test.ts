@@ -1,4 +1,4 @@
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@g-bot/core/test-async";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { nativeMenuChat } from "./native.js";
 import type { MiniChatUpdate } from "./protocol.js";
@@ -101,8 +101,8 @@ it("binds the first read and panel to one account and disposes the feed on an ac
   expect(JSON.stringify(f.packets)).not.toContain(account.token);
   for (const request of f.requests) {
     expect(request.headers.get("authorization")).toBe("Bearer fixture-token");
-    expect(request.headers.get("x-rakazo-expected-user-id")).toBe(account.userId);
-    expect(request.headers.get("x-rakazo-space-id")).toBe(account.spaceId);
+    expect(request.headers.get("x-gbot-expected-user-id")).toBe(account.userId);
+    expect(request.headers.get("x-gbot-space-id")).toBe(account.spaceId);
     expect(request.redirect).toBe("error");
   }
   const toggle = { type: "toggle", anchor: { x: 2, y: 0, width: 20, height: 20 } };

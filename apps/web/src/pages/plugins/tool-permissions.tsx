@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { AppPermissionTool, AppToolPermissionChange } from "@rakazo/core";
-import { appToolPermissions } from "@rakazo/i18n/approval-action";
-import { Disclosure, OptionSelect, SectionHeading } from "@rakazo/ui-web";
+import type { AppPermissionTool, AppToolPermissionChange } from "@g-bot/core";
+import { appToolPermissions } from "@g-bot/i18n/approval-action";
+import { Disclosure, OptionSelect, SectionHeading } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Notice } from "../../components/Notice";
 import { useSave, useSpaceQueries } from "../../lib/query/query";

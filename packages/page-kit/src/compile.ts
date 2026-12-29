@@ -1,4 +1,4 @@
-import type { PageCollectionBinding, PageLiveBinding, PageWidgetLayout } from "@rakazo/contracts";
+import type { PageCollectionBinding, PageLiveBinding, PageWidgetLayout } from "@g-bot/contracts";
 import {
   PAGE_COLLECTIONS_MAX,
   PAGE_LIVE_ARGS_MAX_BYTES,
@@ -7,7 +7,7 @@ import {
   PageCollectionBindingSchema,
   PageLiveBindingSchema,
   WidgetLayoutSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { transform } from "sucrase";
 
 export { widgetValues } from "./widget.js";
@@ -62,7 +62,7 @@ const SOURCES_PRAGMA =
 const encoder = new TextEncoder();
 
 const STRICT = '"use strict";';
-const SOURCES_GLOBAL = "globalThis.__rakazoPageSources=";
+const SOURCES_GLOBAL = "globalThis.__gbotPageSources=";
 
 function declaredObject(source: string): Record<string, unknown> | null {
   const match = SOURCES_PRAGMA.exec(source);

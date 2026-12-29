@@ -1,7 +1,7 @@
 import type { Api, Model, SimpleStreamOptions } from "@earendil-works/pi-ai";
-import type { ModelConnectInput } from "@rakazo/contracts";
-import { canonicalPiProviderId } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import type { ModelConnectInput } from "@g-bot/contracts";
+import { canonicalPiProviderId } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import { CHATGPT_OAUTH_PROVIDER } from "../../runtime/pi/models/pi-oauth.js";
 import type { CyberAccessProgram } from "./codex-model-fields.js";
 

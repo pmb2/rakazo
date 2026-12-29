@@ -1,8 +1,8 @@
-import type { MeetingBot, MeetingDevice } from "@rakazo/chat-ui/in-person-meeting";
-import { VOICE_LIVE_SAMPLE_RATE } from "@rakazo/contracts/voice-live";
-import type { RecordingStore } from "@rakazo/core";
-import { ClientError, isAbortError, requestDeadline, withAbort } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { MeetingBot, MeetingDevice } from "@g-bot/chat-ui/in-person-meeting";
+import { VOICE_LIVE_SAMPLE_RATE } from "@g-bot/contracts/voice-live";
+import type { RecordingStore } from "@g-bot/core";
+import { ClientError, isAbortError, requestDeadline, withAbort } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { beginMeetingCapture } from "../../../lib/calls/call-activity";
 import { sessionChangedUnderPage } from "../../../lib/calls/call-session";
 import { transcriptionLanguage } from "../../../lib/calls/dictation";
@@ -14,7 +14,7 @@ import { downloadBlob } from "../../../lib/pages/artifact-open";
 
 function database() {
   return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open("rakazo-meeting-audio", 1);
+    const request = indexedDB.open("gbot-meeting-audio", 1);
     request.onupgradeneeded = () => request.result.createObjectStore("recordings");
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
@@ -52,7 +52,7 @@ async function openStore(scope: string): Promise<RecordingStore> {
       // The browser releases it even when the recording tab crashes.
       return new Promise<() => void>((resolve, reject) => {
         navigator.locks
-          .request(`rakazo-meeting:${id}`, { ifAvailable: true }, (lock) => {
+          .request(`gbot-meeting:${id}`, { ifAvailable: true }, (lock) => {
             if (!lock) throw new ClientError("CONFLICT", "Recording in use");
             return new Promise<void>((unlock) => resolve(unlock));
           })

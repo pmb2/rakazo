@@ -6,9 +6,9 @@ import type {
   ModelCatalogEntry,
   ModelRoleView,
   ModelTestResult,
-} from "@rakazo/contracts";
-import { organizationModelProviders, providerDisplayName } from "@rakazo/contracts";
-import { moreModelsSectionState, popularModelProvidersFirst } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { organizationModelProviders, providerDisplayName } from "@g-bot/contracts";
+import { moreModelsSectionState, popularModelProvidersFirst } from "@g-bot/core";
 
 export function localizeModelEntry<
   T extends Pick<ModelCatalogEntry, "provider" | "subscriptionName" | "subscriptionNameId">,
@@ -87,9 +87,9 @@ export function modelApiKeyAdvice(): string {
 
 export function cliSelfHostSetupAdvice(): string {
   return i18n._({
-    id: "Self-hosting setup: install the CLI on the computer running Rakazo, run this command to sign in, then select Verify.",
+    id: "Self-hosting setup: install the CLI on the computer running GBot, run this command to sign in, then select Verify.",
     message:
-      "Self-hosting setup: install the CLI on the computer running Rakazo, run this command to sign in, then select Verify.",
+      "Self-hosting setup: install the CLI on the computer running GBot, run this command to sign in, then select Verify.",
   });
 }
 

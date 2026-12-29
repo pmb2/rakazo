@@ -19,7 +19,7 @@ import { KIMI_CODE_CLI_PROVIDER_ID } from "./provider-id.js";
 let operatorHome: string | undefined;
 
 function useTestHome(): string {
-  operatorHome = mkdtempSync(join(tmpdir(), "rakazo-kimi-code-test-"));
+  operatorHome = mkdtempSync(join(tmpdir(), "gbot-kimi-code-test-"));
   vi.stubEnv(process.platform === "win32" ? "USERPROFILE" : "HOME", operatorHome);
   return operatorHome;
 }
@@ -33,7 +33,7 @@ afterEach(() => {
 describe("kimiCodeAgent", () => {
   it("starts each turn in a home of its own that allows only the tool server's tools", async () => {
     const home = useTestHome();
-    const profile = join(home, ".rakazo-kimi-code");
+    const profile = join(home, ".gbot-kimi-code");
     mkdirSync(profile, { mode: 0o700 });
     writeFileSync(
       join(profile, "config.toml"),
@@ -56,7 +56,7 @@ describe("kimiCodeAgent", () => {
       cwd: files,
       files,
       instructions: "You are Pip.",
-      toolServer: "rakazo",
+      toolServer: "gbot",
       env: { PATH: "/usr/bin" },
     });
 
@@ -75,9 +75,9 @@ describe("kimiCodeAgent", () => {
       [
         "---",
         "name: agent",
-        "description: Rakazo bot",
+        "description: GBot bot",
         "override: true",
-        'tools: ["mcp__rakazo__*"]',
+        'tools: ["mcp__gbot__*"]',
         "---",
         "You are Pip.",
         "",
@@ -89,7 +89,7 @@ describe("kimiCodeAgent", () => {
       default_model: "kimi-code/k3",
       providers: { "managed:kimi-code": { type: "kimi" } },
       telemetry: false,
-      permission: { rules: [{ decision: "allow", pattern: "mcp__rakazo__*" }] },
+      permission: { rules: [{ decision: "allow", pattern: "mcp__gbot__*" }] },
     });
     // Sign-in and sessions are the profile's, so refreshed tokens and the chat's session persist.
     for (const shared of ["credentials", "sessions"]) {
@@ -103,7 +103,7 @@ describe("kimiCodeAgent", () => {
     "refuses a profile accessible to other users",
     async () => {
       const home = useTestHome();
-      const profile = join(home, ".rakazo-kimi-code");
+      const profile = join(home, ".gbot-kimi-code");
       mkdirSync(profile);
       chmodSync(profile, 0o755);
 
@@ -114,18 +114,18 @@ describe("kimiCodeAgent", () => {
   );
 
   it("names a tool the way Kimi Code reports it", () => {
-    expect(kimiToolName("rakazo", "get_weather")).toBe("mcp__rakazo__get_weather");
-    expect(kimiToolName("rakazo", "web.search")).toBe("mcp__rakazo__web_search");
+    expect(kimiToolName("gbot", "get_weather")).toBe("mcp__gbot__get_weather");
+    expect(kimiToolName("gbot", "web.search")).toBe("mcp__gbot__web_search");
     // Past 64 characters Kimi Code shortens the name and adds a hash of the whole of it.
-    const long = kimiToolName("rakazo", "a".repeat(80));
+    const long = kimiToolName("gbot", "a".repeat(80));
     expect(long).toHaveLength(64);
-    expect(long).toMatch(/^mcp__rakazo__a+_-?[0-9a-f]{7,8}$/);
+    expect(long).toMatch(/^mcp__gbot__a+_-?[0-9a-f]{7,8}$/);
     expect(
       kimiCodeAgent.reportedToolName?.({
         sessionUpdate: "tool_call",
-        title: "mcp__rakazo__get_weather",
+        title: "mcp__gbot__get_weather",
       }),
-    ).toBe("mcp__rakazo__get_weather");
+    ).toBe("mcp__gbot__get_weather");
     expect(
       kimiCodeAgent.reportedToolName?.({ sessionUpdate: "tool_call_update", title: "done" }),
     ).toBeUndefined();

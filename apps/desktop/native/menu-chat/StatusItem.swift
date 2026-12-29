@@ -25,8 +25,8 @@ final class ChatStatusItem: NSObject {
     }
     mark.isTemplate = true
     button.image = mark
-    button.toolTip = "Rakazo"
-    button.setAccessibilityLabel("Rakazo")
+    button.toolTip = "GBot"
+    button.setAccessibilityLabel("GBot")
     button.target = self
     button.action = #selector(toggle)
     if let window = button.window {

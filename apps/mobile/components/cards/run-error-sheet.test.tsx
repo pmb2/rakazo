@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import { normalizeRunError, runErrorDisplay } from "@rakazo/core";
+import { normalizeRunError, runErrorDisplay } from "@g-bot/core";
 import * as Clipboard from "expo-clipboard";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";

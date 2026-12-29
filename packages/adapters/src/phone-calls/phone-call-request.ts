@@ -1,5 +1,5 @@
-import { PhoneCallFact as PhoneCallFactSchema } from "@rakazo/contracts";
-import { callableNumber, displayPhoneNumber } from "@rakazo/core";
+import { PhoneCallFact as PhoneCallFactSchema } from "@g-bot/contracts";
+import { callableNumber, displayPhoneNumber } from "@g-bot/core";
 import { z } from "zod";
 
 const MAX_FACTS = 12;

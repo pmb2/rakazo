@@ -1,5 +1,5 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { humanizeToolName } from "@rakazo/core";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import { humanizeToolName } from "@g-bot/core";
 import { composioOutgoingDraft, composioSessionToolBatch } from "./composio-batch.js";
 import { returnsToolSchemas, withComputerFileInputs } from "./composio-file-inputs.js";
 import { COMPOSIO_TOOL_PREFIX, composioTagsDeclareRead } from "./composio-reads.js";

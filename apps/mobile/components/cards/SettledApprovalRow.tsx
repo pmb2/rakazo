@@ -1,12 +1,12 @@
 import { ph, t } from "@lingui/core/macro";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   isApprovalAccepted,
   isSettledApprovalBlock,
   selectedAskActionLabel,
   settledApprovalTitle,
-} from "@rakazo/core";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { fontWeight, typeScale } from "@g-bot/ui-tokens";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { allowsSpace } from "../../lib/cards/ask-action-label";

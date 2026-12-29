@@ -1,4 +1,4 @@
-import { botMemoryBudget } from "@rakazo/core/node/bot-memory-limit";
+import { botMemoryBudget } from "@g-bot/core/node/bot-memory-limit";
 import type { Criterion, EvalCase, Evidence } from "../../cases.js";
 import type { JudgeInput } from "../../judge.js";
 import {

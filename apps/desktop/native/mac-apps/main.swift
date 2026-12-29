@@ -1,6 +1,6 @@
 // The Mac's own apps for desktop bots. The main process runs one command per process:
 //
-//   rakazo-mac-apps <app> <command>
+//   gbot-mac-apps <app> <command>
 //
 // The command's JSON object arrives on stdin, and one JSON line answers on stdout:
 //   {"ok": <result>}

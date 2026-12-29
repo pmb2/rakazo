@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { SignupSurveySource } from "@rakazo/contracts";
-import { SIGNUP_SURVEY_SOURCES, SIGNUP_SURVEY_USES } from "@rakazo/contracts";
+import type { SignupSurveySource } from "@g-bot/contracts";
+import { SIGNUP_SURVEY_SOURCES, SIGNUP_SURVEY_USES } from "@g-bot/contracts";
 
 export function signupUseChoices() {
   const labels = { personal: t`Personal`, work: t`Work`, both: t`Both` };

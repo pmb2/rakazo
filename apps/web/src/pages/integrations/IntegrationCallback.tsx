@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { buttonVariants, SectionHeading } from "@rakazo/ui-web";
+import { buttonVariants, SectionHeading } from "@g-bot/ui-web";
 import { useEffect } from "react";
 
 export function IntegrationCallbackPage() {
@@ -22,8 +22,8 @@ export function IntegrationCallbackPage() {
             <Trans>Checkout canceled</Trans>
           )}
         </SectionHeading>
-        <a className={buttonVariants({ size: "xl" })} href="rakazo://billing">
-          <Trans>Open Rakazo</Trans>
+        <a className={buttonVariants({ size: "xl" })} href="gbot://billing">
+          <Trans>Open GBot</Trans>
         </a>
       </main>
     );

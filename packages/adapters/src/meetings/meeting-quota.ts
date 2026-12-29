@@ -1,5 +1,5 @@
-import type { Prisma } from "@rakazo/db";
-import { runAsSystemInTransaction } from "@rakazo/db";
+import type { Prisma } from "@g-bot/db";
+import { runAsSystemInTransaction } from "@g-bot/db";
 
 const DAY_MS = 24 * 60 * 60_000;
 export const MEETING_DAILY_LIMIT = 20;

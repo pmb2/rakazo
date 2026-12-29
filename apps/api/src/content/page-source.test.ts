@@ -3,15 +3,15 @@ import type {
   ConnectorCall,
   ConnectorEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { InstalledConnectorProvider } from "@rakazo/adapters";
-import type { PageLiveBinding } from "@rakazo/contracts";
-import { PAGE_LIVE_RESULT_MAX_BYTES, PAGE_SOURCE_ERROR_CODES } from "@rakazo/contracts";
-import type { ActionApprovalRule } from "@rakazo/core";
-import { ClientError } from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { IsolationError } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { InstalledConnectorProvider } from "@g-bot/adapters";
+import type { PageLiveBinding } from "@g-bot/contracts";
+import { PAGE_LIVE_RESULT_MAX_BYTES, PAGE_SOURCE_ERROR_CODES } from "@g-bot/contracts";
+import type { ActionApprovalRule } from "@g-bot/core";
+import { ClientError } from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
+import { IsolationError } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   createPageSourceReader,

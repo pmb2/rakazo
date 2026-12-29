@@ -4,13 +4,13 @@ import { connectMeetingCalendar } from "./meeting-calendar-connect";
 
 describe("connectMeetingCalendar", () => {
   afterEach(() => {
-    delete window.rakazoDesktop;
+    delete window.gbotDesktop;
     vi.restoreAllMocks();
   });
 
   it("cleans up the callback wait when desktop oauth.open rejects", async () => {
     const release = vi.fn();
-    window.rakazoDesktop = {
+    window.gbotDesktop = {
       platform: "darwin",
       oauth: {
         open: vi.fn(async () => {
@@ -18,7 +18,7 @@ describe("connectMeetingCalendar", () => {
         }),
         onCallback: vi.fn(() => release),
       },
-    } as unknown as NonNullable<Window["rakazoDesktop"]>;
+    } as unknown as NonNullable<Window["gbotDesktop"]>;
 
     const rpc = {
       meetingCalendar: {

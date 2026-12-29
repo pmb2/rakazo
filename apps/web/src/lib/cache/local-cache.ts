@@ -1,11 +1,11 @@
-import type { AppBootstrap, ThreadSnapshot } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { AppBootstrap, ThreadSnapshot } from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { QueryClient } from "@tanstack/react-query";
 import type { ChatTarget } from "../query/query";
 import { spaceQueries, spaceSeedKey } from "../query/query";
 import { getQueryUserId, onQueryUserChange } from "../query/query-user";
 
-const DB_NAME = "rakazo-local-cache";
+const DB_NAME = "gbot-local-cache";
 const DB_VERSION = 1;
 const STORE_NAME = "entries";
 const SCHEMA_VERSION = 1;

@@ -40,7 +40,7 @@ it.each(["wait", "refocus", "type", "sidebar", "replace"] as const)(
   "respects the latest intent while preferences load (%s)",
   async (action) => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-    vi.stubGlobal("rakazoDesktop", {});
+    vi.stubGlobal("gbotDesktop", {});
     const host = document.body.appendChild(document.createElement("div"));
     const root = createRoot(host);
     try {

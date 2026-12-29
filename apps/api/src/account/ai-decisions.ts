@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import type { Actor } from "@rakazo/contracts";
-import { AI_DISCLOSURE_VERSION } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import { AI_DISCLOSURE_VERSION } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 
 type Owner = Pick<Actor, "userId" | "spaceId">;
 type Member = { id: string; aiConsentReset: number };

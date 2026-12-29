@@ -8,15 +8,15 @@ import {
   MessagingDelivery,
   ScriptedAgentRuntime,
   SendBlueEmulator,
-} from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { PrismaClient } from "@g-bot/db";
 import {
   createThreadEvents,
   createThreadMessage,
   formatMessagingLinkCode,
   issueMessagingLinkCode,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { asSystem } from "../system-db.js";
 
@@ -101,8 +101,8 @@ describeMessaging("messaging surface journeys", () => {
   };
 
   beforeAll(async () => {
-    dataDir = mkdtempSync(path.join(tmpdir(), "rakazo-messaging-"));
-    const { createApp } = await import("@rakazo/api/app");
+    dataDir = mkdtempSync(path.join(tmpdir(), "gbot-messaging-"));
+    const { createApp } = await import("@g-bot/api/app");
     const handles = await createApp({
       databaseUrl: process.env.DATABASE_URL!,
       dataDir,
@@ -813,7 +813,7 @@ describeMessaging("messaging surface journeys", () => {
       content: "legacy path",
       handle: `legacy-dm-${stamp}`,
     });
-    const res = await app.request("https://rakazo.test/api/v1/phone/webhook", {
+    const res = await app.request("https://gbot.test/api/v1/phone/webhook", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -830,7 +830,7 @@ describeMessaging("messaging surface journeys", () => {
     const stranger = uniqueNumber();
     // A mistaken parser that unwraps `data` would treat this as a message and
     // provision. The SendBlue inbound shape is flat; nested envelopes are ignored.
-    const res = await app.request("https://rakazo.test/api/v1/phone/webhook", {
+    const res = await app.request("https://gbot.test/api/v1/phone/webhook", {
       method: "POST",
       headers: {
         "content-type": "application/json",

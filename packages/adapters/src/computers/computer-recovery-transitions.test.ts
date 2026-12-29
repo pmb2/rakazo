@@ -1,4 +1,4 @@
-import { SandboxMemoryFullError } from "@rakazo/adapter-kit";
+import { SandboxMemoryFullError } from "@g-bot/adapter-kit";
 import { describe, expect, it } from "vitest";
 import { damageRecovery, failedProvision, failedReplacementState } from "./computer-recovery.js";
 

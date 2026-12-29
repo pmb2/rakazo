@@ -1,15 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useCountdown } from "@rakazo/chat-ui/hooks";
-import type { MeetingBot } from "@rakazo/chat-ui/in-person-meeting";
-import { canLeaveMeeting } from "@rakazo/contracts";
-import { countdownLabel, timeAvailableLabel } from "@rakazo/i18n/billing";
+import { useCountdown } from "@g-bot/chat-ui/hooks";
+import type { MeetingBot } from "@g-bot/chat-ui/in-person-meeting";
+import { canLeaveMeeting } from "@g-bot/contracts";
+import { countdownLabel, timeAvailableLabel } from "@g-bot/i18n/billing";
 import {
   meetingLinkNotice,
   meetingPlatformLabel,
   meetingStatusLabel,
   meetingTime,
-} from "@rakazo/i18n/meeting";
-import { Button, Input } from "@rakazo/ui-web";
+} from "@g-bot/i18n/meeting";
+import { Button, Input } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ChevronRight, Mic } from "lucide-react";
 import { useState } from "react";

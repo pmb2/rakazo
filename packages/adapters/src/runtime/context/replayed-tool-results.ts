@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Context, Message } from "@earendil-works/pi-ai";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
 import { isVerbatimMcpResult, toolCallIdentity } from "../../mcp/verbatim-mcp-result.js";
 import { withoutThinkingFrom } from "../thinking-signatures.js";
 import type { ToolResultRecovery } from "./tool-result-recovery.js";
@@ -63,8 +63,8 @@ export function projectReplayedToolResults(
   let first = context.messages.length;
   const messages = [...context.messages];
   for (let index = messages.length - 1; index >= 0; index--) {
-    const message = messages[index]! as Message & { rakazoHistory?: boolean };
-    if (!message.rakazoHistory) continue;
+    const message = messages[index]! as Message & { gbotHistory?: boolean };
+    if (!message.gbotHistory) continue;
 
     if (message.role === "assistant") {
       if (!message.content.some((part) => part.type === "toolCall")) continue;
@@ -99,7 +99,7 @@ export function projectReplayedToolResults(
           }
           const notice = replayNotice(recovery, serialized);
           if (!notice) continue;
-          const replacement = { _rakazoTruncated: notice };
+          const replacement = { _gbotTruncated: notice };
           if (Buffer.byteLength(JSON.stringify(replacement), "utf8") >= bytes) continue;
           content[partIndex] = { ...part, arguments: replacement };
           changed = true;

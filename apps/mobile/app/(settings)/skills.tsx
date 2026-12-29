@@ -1,7 +1,7 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { CapabilityInstall, SkillDirectoryEntry } from "@rakazo/contracts";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { CapabilityInstall, SkillDirectoryEntry } from "@g-bot/contracts";
 import {
   BUILD_A_PLUGIN_DOCS_URL,
   browseSkillPacks,
@@ -10,7 +10,7 @@ import {
   SKILL_DIRECTORY_DEBOUNCE_MS,
   skillDirectoryQuery,
   sortOwnSkills,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -300,7 +300,7 @@ export default function SkillsScreen() {
         <View testID="skill-directory-results" style={styles.list}>
           <Text style={styles.section}>skills.sh</Text>
           <Text style={styles.secondary}>
-            {t`Not reviewed by Rakazo. Review the source before adding.`}
+            {t`Not reviewed by GBot. Review the source before adding.`}
           </Text>
           {directoryResults.map((entry) => {
             const existing = skillSets.find(

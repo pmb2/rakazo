@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { useNewBotLook } from "@rakazo/chat-ui/settings";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH, memberLimits, resolveBotAvatarSet } from "@rakazo/contracts";
+import { useNewBotLook } from "@g-bot/chat-ui/settings";
+import type { BotAvatarSet } from "@g-bot/contracts";
+import { BOT_NAME_MAX_LENGTH, memberLimits, resolveBotAvatarSet } from "@g-bot/contracts";
 import {
   existingBotsForSpace,
   newBotLookInput,
   newBotPreviewIdentity,
   ORGANIC_PREVIEW_IDENTITIES,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, BackHandler, ScrollView, Text, TextInput, View } from "react-native";

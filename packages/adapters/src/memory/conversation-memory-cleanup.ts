@@ -5,10 +5,10 @@ import type {
   JobTransaction,
   SemanticMemoryProvider,
   SemanticMemoryPurgeHistoryRequest,
-} from "@rakazo/adapter-kit";
-import { memoryPurgeHistoryJob } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { memoryPurgeHistoryJob } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { MemoryProviderResolver } from "./memory-provider-factory.js";
 
 /**

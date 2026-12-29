@@ -7,10 +7,10 @@ import type {
   PortableFile,
   RemoteDiskMount,
   RemoteDiskProvider,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { SandboxFileTooLargeError } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
 import { afterEach, describe, expect, it } from "vitest";
 import { normalizeWorkspacePath } from "../computers/screens/computer-support.js";
 import { createAgentHomeStore } from "./create-home-store.js";
@@ -235,7 +235,7 @@ afterEach(async () => {
 });
 
 async function makeTempDir() {
-  const dir = await mkdtemp(path.join(tmpdir(), "rakazo-remote-disk-"));
+  const dir = await mkdtemp(path.join(tmpdir(), "gbot-remote-disk-"));
   tempDirs.push(dir);
   return dir;
 }

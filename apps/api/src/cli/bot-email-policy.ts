@@ -2,9 +2,9 @@
 import { realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@rakazo/adapters/key-provider";
-import { BotEmailRecipientSchema } from "@rakazo/contracts";
-import { createDb, runAsSystem } from "@rakazo/db";
+import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@g-bot/adapters/key-provider";
+import { BotEmailRecipientSchema } from "@g-bot/contracts";
+import { createDb, runAsSystem } from "@g-bot/db";
 
 export async function runBotEmailPolicy(
   args: readonly string[],

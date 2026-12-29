@@ -1,5 +1,5 @@
-import { useComputerTimeLimit } from "@rakazo/chat-ui/hooks";
-import { timeLimitLine } from "@rakazo/i18n/billing";
+import { useComputerTimeLimit } from "@g-bot/chat-ui/hooks";
+import { timeLimitLine } from "@g-bot/i18n/billing";
 import { useQuery } from "@tanstack/react-query";
 import { computerUpdates } from "../../lib/computers/computer-updates";
 import { useSpaceQueries } from "../../lib/query/query";

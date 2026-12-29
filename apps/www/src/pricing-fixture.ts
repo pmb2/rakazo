@@ -1,4 +1,4 @@
-import type { PublicPlans } from "@rakazo/contracts";
+import type { PublicPlans } from "@g-bot/contracts";
 
 /**
  * Placeholder plans for builds that cannot reach the API, such as offline or preview builds.

@@ -1,10 +1,10 @@
 import { RPCHandler } from "@orpc/server/fetch";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { listPiCatalog } from "@rakazo/adapters";
-import type { Actor, BillingStatus } from "@rakazo/contracts";
-import { MAX_MODEL_SETTINGS_PER_CONNECTION, REPLY_QUOTE_MAX_LENGTH } from "@rakazo/contracts";
-import { MODEL_REQUIRED_SEND_ERROR } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import { listPiCatalog } from "@g-bot/adapters";
+import type { Actor, BillingStatus } from "@g-bot/contracts";
+import { MAX_MODEL_SETTINGS_PER_CONNECTION, REPLY_QUOTE_MAX_LENGTH } from "@g-bot/contracts";
+import { MODEL_REQUIRED_SEND_ERROR } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import type { RouterHandler } from "../router-test-support.js";
@@ -31,7 +31,7 @@ describe("model setup gate", () => {
         findMany: async () => [],
         findFirst: async () => null,
         findUniqueOrThrow: vi.fn().mockResolvedValue({
-          email: "user@rakazo.test",
+          email: "user@gbot.test",
           name: "Test User",
           avatarStyle: "robot",
           secrets: [],
@@ -77,12 +77,12 @@ describe("model setup gate", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-router-test",
+      dataDir: "/tmp/gbot-router-test",
     } as unknown as RouterDeps;
     const actor = {
       spaceId: "workspace-1",
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       isDeploymentOwner: true,
     } satisfies Actor;
     return { actor, handler: appHandler(deps) };
@@ -320,7 +320,7 @@ describe("model settings", () => {
   const actor = {
     spaceId: "space-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: true,
   } satisfies Actor;
 
@@ -688,7 +688,7 @@ describe("model set default auth", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: true,
   } satisfies Actor;
   const spark = "gpt-5.3-codex-spark";
@@ -1080,7 +1080,7 @@ describe("bot model auth on save", () => {
   const actor = {
     spaceId: "workspace-1",
     userId: "user-1",
-    email: "user@rakazo.test",
+    email: "user@gbot.test",
     isDeploymentOwner: true,
   } satisfies Actor;
   const spark = "gpt-5.3-codex-spark";

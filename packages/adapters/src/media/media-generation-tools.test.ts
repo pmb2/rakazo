@@ -1,7 +1,7 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
-import { toolRequiresApproval } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import { ATTACHMENT_MAX_BYTES } from "@g-bot/contracts";
+import { toolRequiresApproval } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { OpenRouterMediaGenerationProvider } from "../providers/media/openrouter/openrouter-media.js";
 import { clearOpenRouterMediaModelsForTest } from "../providers/media/openrouter/openrouter-media-models.js";

@@ -1,4 +1,4 @@
-import { DevSandboxSizeSchema } from "@rakazo/contracts";
+import { DevSandboxSizeSchema } from "@g-bot/contracts";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { runAsSystem } from "../database/row-security.js";
 import { computerHourPriceMicros } from "./billing-configuration.js";

@@ -1,7 +1,7 @@
 import { createHash, createHmac, generateKeyPairSync, sign } from "node:crypto";
-import { DESKTOP_SSO_RETURN_URL, EXACT_SIGN_IN_CALLBACK_URL } from "@rakazo/contracts";
-import type * as Db from "@rakazo/db";
-import { recordSecurityEvent, securityEventMetadata } from "@rakazo/db";
+import { DESKTOP_SSO_RETURN_URL, EXACT_SIGN_IN_CALLBACK_URL } from "@g-bot/contracts";
+import type * as Db from "@g-bot/db";
+import { recordSecurityEvent, securityEventMetadata } from "@g-bot/db";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Auth, AuthEnv } from "./index.js";
@@ -11,7 +11,7 @@ import { encryptStoredOAuthTokens, openIdToken, sealIdToken } from "./token-stor
 
 const state = vi.hoisted(() => ({ db: {} as Record<string, Record<string, unknown>[]> }));
 vi.mock("better-auth/adapters/prisma", () => ({ prismaAdapter: () => memoryAdapter(state.db) }));
-vi.mock("@rakazo/db", async (original) => ({
+vi.mock("@g-bot/db", async (original) => ({
   ...(await original<typeof Db>()),
   bootstrapSessionSpace: vi.fn(),
   recordSecurityEvent: vi.fn(),
@@ -19,7 +19,7 @@ vi.mock("@rakazo/db", async (original) => ({
 
 const issuer = "https://identity.example.test";
 const OTHER_ORIGIN = "https://other.example.test";
-const origin = "https://rakazo.example.test";
+const origin = "https://gbot.example.test";
 const secret = "offline-test-secret-with-at-least-32-characters";
 const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const jwk = { ...publicKey.export({ format: "jwk" }), kid: "test-key", alg: "RS256", use: "sig" };
@@ -458,17 +458,17 @@ describe("OIDC callbacks", () => {
       const callback = await start(
         undefined,
         false,
-        "rakazo://sign-in",
+        "gbot://sign-in",
         false,
         {
           serverContext: { signupAttribution: { surface: "desktop" } },
         },
-        { "x-rakazo-signup-surface": surface },
+        { "x-gbot-signup-surface": surface },
       );
       // The callback's browser has an unrelated web attribution cookie and no native header.
-      cookies += `; rakazo_signup_attribution=${encodeURIComponent(JSON.stringify({ surface: "web", utmSource: "unrelated" }))}`;
+      cookies += `; gbot_signup_attribution=${encodeURIComponent(JSON.stringify({ surface: "web", utmSource: "unrelated" }))}`;
       const returned = await request(callback);
-      expect(new URL(returned.headers.get("location")!).protocol).toBe("rakazo:");
+      expect(new URL(returned.headers.get("location")!).protocol).toBe("gbot:");
       expect(rows("user")[0]).toMatchObject({ signupSurface: surface });
       expect(rows("user")[0]?.signupUtmSource).toBeUndefined();
     },
@@ -805,13 +805,13 @@ describe("OIDC callbacks", () => {
       name: "Local",
     });
     rows("user")[0]!.emailVerified = true;
-    const callback = await start(undefined, true, "rakazo://account");
+    const callback = await start(undefined, true, "gbot://account");
     const authorize = `${issuer}/authorize?state=${new URL(`${origin}${callback}`).searchParams.get("state")}`;
     cookies = "";
     await request(
       `/expo-authorization-proxy?${new URLSearchParams({ authorizationURL: authorize })}`,
     );
-    expect(new URL((await request(callback)).headers.get("location")!).protocol).toBe("rakazo:");
+    expect(new URL((await request(callback)).headers.get("location")!).protocol).toBe("gbot:");
     expect(rows("account").filter((account) => account.providerId === "oidc")).toHaveLength(1);
   });
   it("drops an unverified account's SSO links when its mailbox owner resets the password", async () => {
@@ -864,7 +864,7 @@ describe("OIDC callbacks", () => {
 
     it("returns only an attempt and a code, which its verifier exchanges once", async () => {
       const returned = await exactReturn();
-      expect(returned.protocol).toBe("rakazo-exact:");
+      expect(returned.protocol).toBe("gbot-exact:");
       expect([...returned.searchParams.keys()].sort()).toEqual(["attempt", "code"]);
       expect(returned.searchParams.get("attempt")).toBe("a1");
       const code = returned.searchParams.get("code");
@@ -883,7 +883,7 @@ describe("OIDC callbacks", () => {
       const callback = await start(
         undefined,
         false,
-        `rakazo-exact://vault-confirm?${new URLSearchParams({ attempt: "a1", challenge })}`,
+        `gbot-exact://vault-confirm?${new URLSearchParams({ attempt: "a1", challenge })}`,
         true,
         {},
         { authorization: `Bearer ${signedBearer(original)}`, "x-skip-oauth-proxy": "true" },
@@ -929,7 +929,7 @@ describe("OIDC callbacks", () => {
 
     it("returns the attempt and a code in place of the session cookie, which the verifier exchanges", async () => {
       const returned = await desktopReturn();
-      expect(returned.protocol).toBe("rakazo:");
+      expect(returned.protocol).toBe("gbot:");
       expect(returned.host).toBe("sso");
       expect([...returned.searchParams.keys()].sort()).toEqual(["code", "nonce", "returnTo"]);
       expect(returned.searchParams.get("returnTo")).toBe(`${origin}/app`);
@@ -968,11 +968,11 @@ describe("OIDC callbacks", () => {
       const callback = await start(
         undefined,
         false,
-        `rakazo://sign-in?${new URLSearchParams({ challenge: challenge! })}`,
+        `gbot://sign-in?${new URLSearchParams({ challenge: challenge! })}`,
       );
       const returned = new URL((await request(callback)).headers.get("location")!);
       cookies = "";
-      expect(`${returned.protocol}//${returned.host}`).toBe("rakazo://sign-in");
+      expect(`${returned.protocol}//${returned.host}`).toBe("gbot://sign-in");
       expect([...returned.searchParams.keys()]).toEqual(["code"]);
       const code = returned.searchParams.get("code");
       const exchange = (proof: string) =>
@@ -982,7 +982,7 @@ describe("OIDC callbacks", () => {
       const again = await start(
         undefined,
         false,
-        `rakazo://sign-in?${new URLSearchParams({ challenge: challenge! })}`,
+        `gbot://sign-in?${new URLSearchParams({ challenge: challenge! })}`,
       );
       const second = new URL((await request(again)).headers.get("location")!).searchParams.get(
         "code",
@@ -1560,7 +1560,7 @@ describe("SSO-only account deletion", () => {
       "/sign-in/social",
       {
         provider: "oidc",
-        callbackURL: `rakazo://sign-in?${new URLSearchParams({ challenge: challenge! })}`,
+        callbackURL: `gbot://sign-in?${new URLSearchParams({ challenge: challenge! })}`,
         additionalData: { reauthenticate: true },
       },
       token,
@@ -1587,7 +1587,7 @@ describe("SSO-only account deletion", () => {
       `/callback/oidc?state=${url.searchParams.get("state")}&code=native-reauth`,
     );
     const destination = new URL(returned.headers.get("location")!);
-    expect(destination.protocol).toBe("rakazo:");
+    expect(destination.protocol).toBe("gbot:");
     cookies = "";
     const exchanged = await request("/exact-sign-in/exchange", {
       code: destination.searchParams.get("code"),
@@ -2597,8 +2597,8 @@ it.each([
       },
       undefined,
       {
-        "x-rakazo-signup-surface": surface,
-        cookie: `rakazo_signup_attribution=${originalAttribution}`,
+        "x-gbot-signup-surface": surface,
+        cookie: `gbot_signup_attribution=${originalAttribution}`,
       },
     );
     const authorization = new URL(((await initiation.json()) as { url: string }).url);

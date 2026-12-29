@@ -1,4 +1,4 @@
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
+import { secureHttpOrigin } from "@g-bot/contracts/network-host";
 import * as z from "zod";
 import { startDesktopLocale } from "../i18n.js";
 import { createMiniChat } from "./controller.js";
@@ -57,7 +57,7 @@ export function nativeMenuChat(
         if (closed || new URL(address).origin !== origin) throw new Error("Inactive menu bar chat");
         const headers = new Headers(init.headers);
         headers.set("authorization", `Bearer ${token}`);
-        headers.set("origin", "rakazo://");
+        headers.set("origin", "gbot://");
         const response = await fetch(address, {
           ...init,
           headers,

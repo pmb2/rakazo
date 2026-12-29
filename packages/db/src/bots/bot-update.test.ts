@@ -16,7 +16,7 @@ describe("botProfileLabelsChanged", () => {
     expect(botProfileLabelsChanged({ name: "SEO" })).toBe(true);
     expect(botProfileLabelsChanged({ description: "Helps with SEO" })).toBe(true);
     expect(botProfileLabelsChanged({ color: "#8B5CF6::shape_1" })).toBe(true);
-    expect(botProfileLabelsChanged({ avatarSet: "rakazo" })).toBe(true);
+    expect(botProfileLabelsChanged({ avatarSet: "gbot" })).toBe(true);
   });
 });
 
@@ -245,9 +245,9 @@ describe("commitBotUpdate", () => {
           spaceId: "space-1",
           threadId: "thread-1",
           botId: "bot-1",
-          data: { avatarSet: "rakazo" },
+          data: { avatarSet: "gbot" },
           emitBotUpdated: true,
-          expectedUserAvatarSet: { userId: "user-1", botAvatarSet: "rakazo" },
+          expectedUserAvatarSet: { userId: "user-1", botAvatarSet: "gbot" },
         },
         appendEvent,
       ),
@@ -265,7 +265,7 @@ describe("commitBotUpdate", () => {
       $queryRaw: vi.fn(async (strings: TemplateStringsArray) => {
         const sql = strings.join("");
         if (sql.includes("pg_advisory_xact_lock")) return [];
-        if (sql.includes("FOR SHARE")) return [{ botAvatarSet: "rakazo" }];
+        if (sql.includes("FOR SHARE")) return [{ botAvatarSet: "gbot" }];
         return [{ id: "thread-1" }] as Array<unknown>;
       }),
       bot: { update: botUpdate },
@@ -283,9 +283,9 @@ describe("commitBotUpdate", () => {
           spaceId: "space-1",
           threadId: "thread-1",
           botId: "bot-1",
-          data: { avatarSet: "rakazo" },
+          data: { avatarSet: "gbot" },
           emitBotUpdated: true,
-          expectedUserAvatarSet: { userId: "user-1", botAvatarSet: "rakazo" },
+          expectedUserAvatarSet: { userId: "user-1", botAvatarSet: "gbot" },
         },
         appendEvent,
       ),

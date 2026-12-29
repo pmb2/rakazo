@@ -1,12 +1,12 @@
-import type { ServerUpdateCheck, ServerUpdateRun, ServerUpdateStatus } from "@rakazo/contracts";
-import { ServerUpdateRunSchema } from "@rakazo/contracts";
+import type { ServerUpdateCheck, ServerUpdateRun, ServerUpdateStatus } from "@g-bot/contracts";
+import { ServerUpdateRunSchema } from "@g-bot/contracts";
 import {
   ClientError,
   deadlineSignal,
   OFFICIAL_REPO_URL,
   readBoundedJsonResponse,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 
 const STATUS_TIMEOUT_MS = 5_000;
 const PLAN_TIMEOUT_MS = 30_000;

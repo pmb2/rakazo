@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, bootstrapUserSpace, createDb, createRepos } from "@rakazo/db";
+import type { PrismaClient } from "@g-bot/db";
+import { asSystem, bootstrapUserSpace, createDb, createRepos } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { runAccountStatus } from "./account-status.js";
 

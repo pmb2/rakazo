@@ -196,7 +196,7 @@ set -e
 [[ "$offline_out" == *"Using local docker-compose.images.yml"* ]] || fail "--offline did not keep local compose file"
 [[ "$offline_out" == *"Using local .env.images.example"* ]] || fail "--offline did not keep local env example"
 [[ "$offline_out" == *"Skipping image pull"* ]] || fail "--offline did not skip image pull"
-[[ "$offline_out" == *"Rakazo is starting"* ]] || fail "--offline did not start"
+[[ "$offline_out" == *"GBot is starting"* ]] || fail "--offline did not start"
 [[ ! -s "$tmp/offline/curl.log" ]] || fail "--offline should not curl when files are local: $(cat "$tmp/offline/curl.log")"
 has_compose_pull "$tmp/offline" && fail "--offline should not run compose pull"
 has_up_pull_never "$tmp/offline" || fail "--offline should pass --pull never to compose up: $(cat "$tmp/offline/docker.log")"
@@ -250,8 +250,8 @@ unset STUB_COMPOSE_UP_HELP STUB_COMPOSE_SHORT
 [[ "$old_code" -eq 0 ]] || fail "old Compose --offline exited $old_code: $old_out"
 [[ "$old_out" == *"cannot enforce pull-never on this Compose version; startup fails if an image is missing locally"* ]] \
   || fail "old Compose --offline missing soft warning: $old_out"
-[[ "$old_out" != *"Rakazo setup failed:"* ]] || fail "old Compose --offline should not hard-fail: $old_out"
-[[ "$old_out" == *"Rakazo is starting"* ]] || fail "old Compose --offline should continue: $old_out"
+[[ "$old_out" != *"GBot setup failed:"* ]] || fail "old Compose --offline should not hard-fail: $old_out"
+[[ "$old_out" == *"GBot is starting"* ]] || fail "old Compose --offline should continue: $old_out"
 has_compose_pull "$tmp/old" && fail "old Compose --offline should not run compose pull"
 if grep -F -e ' --pull never' "$tmp/old/docker.log" >/dev/null; then
   fail "old Compose up should not receive --pull never: $(cat "$tmp/old/docker.log")"
@@ -291,21 +291,21 @@ grep -qF -e '-f docker-compose.override.yml up' "$tmp/unpassed/docker.log" ||
   fail "compose up did not layer the override: $(cat "$tmp/unpassed/docker.log")"
 
 # The Compose files come from the pinned release, whichever way the tag was pinned.
-unset RAKAZO_IMAGE_TAG
+unset GBOT_IMAGE_TAG
 download_ref() {
   local name="$1" image_tag="${2:-}"
   shift 2
   setup_work "$tmp/$name"
   (
-    [[ -z "$image_tag" ]] || export RAKAZO_IMAGE_TAG="$image_tag"
+    [[ -z "$image_tag" ]] || export GBOT_IMAGE_TAG="$image_tag"
     run_install "$tmp/$name" "$@" >/dev/null 2>&1
   ) || fail "$name install failed"
-  grep -F 'docker-compose.images.yml' "$tmp/$name/curl.log" | grep -oE 'rakazo/[^/]+/infra/compose' | sort -u
+  grep -F 'docker-compose.images.yml' "$tmp/$name/curl.log" | grep -oE 'gbot/[^/]+/infra/compose' | sort -u
 }
 ref="$(download_ref untagged "")"
-[[ "$ref" == "rakazo/v0.10.0/infra/compose" ]] || fail "no pin should use the newest stable release, got: $ref"
+[[ "$ref" == "gbot/v0.10.0/infra/compose" ]] || fail "no pin should use the newest stable release, got: $ref"
 ref="$(download_ref shell-latest latest)"
-[[ "$ref" == "rakazo/v0.10.0/infra/compose" ]] || fail "latest should use the newest stable release, got: $ref"
+[[ "$ref" == "gbot/v0.10.0/infra/compose" ]] || fail "latest should use the newest stable release, got: $ref"
 setup_work "$tmp/no-release"
 if (export STUB_REFS=fail; run_install "$tmp/no-release" >"$tmp/no-release/out" 2>&1); then
   fail "latest without a readable release list should stop"
@@ -319,54 +319,54 @@ if (export STUB_REFS='0045aaaa refs/tags/v0.11.0-rc.1'; run_install "$tmp/no-sta
   fail "latest with no stable release should stop"
 fi
 ref="$(download_ref shell-pin v0.8.0)"
-[[ "$ref" == "rakazo/v0.8.0/infra/compose" ]] || fail "shell pin should use its tag, got: $ref"
+[[ "$ref" == "gbot/v0.8.0/infra/compose" ]] || fail "shell pin should use its tag, got: $ref"
 ref="$(download_ref shell-edge edge)"
-[[ "$ref" == "rakazo/main/infra/compose" ]] || fail "edge should use main, got: $ref"
+[[ "$ref" == "gbot/main/infra/compose" ]] || fail "edge should use main, got: $ref"
 ref="$(download_ref shell-custom v0.8.0-custom)"
-[[ "$ref" == "rakazo/main/infra/compose" ]] || fail "a tag that is not a release should use main, got: $ref"
+[[ "$ref" == "gbot/main/infra/compose" ]] || fail "a tag that is not a release should use main, got: $ref"
 
 # The updater pins commits, whose Compose files are at that commit. A fork's commits are not here.
 commit=0123456789abcdef0123456789abcdef01234567
 ref="$(download_ref shell-commit "sha-$commit")"
-[[ "$ref" == "rakazo/$commit/infra/compose" ]] || fail "a commit pin should use its commit, got: $ref"
-ref="$(export RAKAZO_IMAGE=ghcr.io/example/rakazo/app; download_ref fork-commit "sha-$commit")"
-[[ "$ref" == "rakazo/main/infra/compose" ]] || fail "a fork's commit pin should use main, got: $ref"
+[[ "$ref" == "gbot/$commit/infra/compose" ]] || fail "a commit pin should use its commit, got: $ref"
+ref="$(export GBOT_IMAGE=ghcr.io/example/gbot/app; download_ref fork-commit "sha-$commit")"
+[[ "$ref" == "gbot/main/infra/compose" ]] || fail "a fork's commit pin should use main, got: $ref"
 
 setup_work "$tmp/env-pin"
-printf 'RAKAZO_IMAGE_TAG=edge\nexport RAKAZO_IMAGE_TAG="v0.7.0" # pinned\r\n' >> "$tmp/env-pin/cwd/.env"
+printf 'GBOT_IMAGE_TAG=edge\nexport GBOT_IMAGE_TAG="v0.7.0" # pinned\r\n' >> "$tmp/env-pin/cwd/.env"
 run_install "$tmp/env-pin" >/dev/null 2>&1 || fail "env-pin install failed"
-grep -qF 'rakazo/v0.7.0/infra/compose/docker-compose.images.yml' "$tmp/env-pin/curl.log" ||
+grep -qF 'gbot/v0.7.0/infra/compose/docker-compose.images.yml' "$tmp/env-pin/curl.log" ||
   fail ".env pin should use its tag: $(cat "$tmp/env-pin/curl.log")"
 
 setup_work "$tmp/shell-wins"
-printf 'RAKAZO_IMAGE_TAG=v0.7.0\n' >> "$tmp/shell-wins/cwd/.env"
-(export RAKAZO_IMAGE_TAG=v0.8.0; run_install "$tmp/shell-wins" >/dev/null 2>&1) || fail "shell-wins install failed"
-grep -qF 'rakazo/v0.8.0/infra/compose/docker-compose.images.yml' "$tmp/shell-wins/curl.log" ||
+printf 'GBOT_IMAGE_TAG=v0.7.0\n' >> "$tmp/shell-wins/cwd/.env"
+(export GBOT_IMAGE_TAG=v0.8.0; run_install "$tmp/shell-wins" >/dev/null 2>&1) || fail "shell-wins install failed"
+grep -qF 'gbot/v0.8.0/infra/compose/docker-compose.images.yml' "$tmp/shell-wins/curl.log" ||
   fail "the shell should win over .env, as in Compose: $(cat "$tmp/shell-wins/curl.log")"
 
 setup_work "$tmp/env-spaces"
-printf "RAKAZO_IMAGE_TAG=v0.6.0\\nexport RAKAZO_IMAGE_TAG = 'v0.7.0'\\n" >> "$tmp/env-spaces/cwd/.env"
+printf "GBOT_IMAGE_TAG=v0.6.0\\nexport GBOT_IMAGE_TAG = 'v0.7.0'\\n" >> "$tmp/env-spaces/cwd/.env"
 run_install "$tmp/env-spaces" >/dev/null 2>&1 || fail "env-spaces install failed"
-grep -qF 'rakazo/v0.7.0/infra/compose/docker-compose.images.yml' "$tmp/env-spaces/curl.log" ||
+grep -qF 'gbot/v0.7.0/infra/compose/docker-compose.images.yml' "$tmp/env-spaces/curl.log" ||
   fail ".env pin with spaces should use its tag: $(cat "$tmp/env-spaces/curl.log")"
 
 setup_work "$tmp/shell-empty"
-printf 'RAKAZO_IMAGE_TAG=v0.7.0\n' >> "$tmp/shell-empty/cwd/.env"
-(export RAKAZO_IMAGE_TAG=; run_install "$tmp/shell-empty" >/dev/null 2>&1) || fail "shell-empty install failed"
-grep -qF 'rakazo/v0.10.0/infra/compose/docker-compose.images.yml' "$tmp/shell-empty/curl.log" ||
+printf 'GBOT_IMAGE_TAG=v0.7.0\n' >> "$tmp/shell-empty/cwd/.env"
+(export GBOT_IMAGE_TAG=; run_install "$tmp/shell-empty" >/dev/null 2>&1) || fail "shell-empty install failed"
+grep -qF 'gbot/v0.10.0/infra/compose/docker-compose.images.yml' "$tmp/shell-empty/curl.log" ||
   fail "an empty shell value should win over .env and mean latest, as in Compose: $(cat "$tmp/shell-empty/curl.log")"
 
 setup_work "$tmp/slash-mirror"
-if (export RAKAZO_DOWNLOAD_BASE=/; run_install "$tmp/slash-mirror" >"$tmp/slash-mirror/out" 2>&1); then
+if (export GBOT_DOWNLOAD_BASE=/; run_install "$tmp/slash-mirror" >"$tmp/slash-mirror/out" 2>&1); then
   fail "a mirror that trims to nothing should be rejected"
 fi
 grep -qF 'must use https' "$tmp/slash-mirror/out" || fail "a bare / mirror should be rejected: $(cat "$tmp/slash-mirror/out")"
 [[ ! -s "$tmp/slash-mirror/curl.log" ]] || fail "a rejected mirror must not download: $(cat "$tmp/slash-mirror/curl.log")"
 
 setup_work "$tmp/mirror"
-printf 'RAKAZO_IMAGE_TAG=v0.7.0\n' >> "$tmp/mirror/cwd/.env"
-(export RAKAZO_DOWNLOAD_BASE=https://mirror.example/compose; run_install "$tmp/mirror" >/dev/null 2>&1) || fail "mirror install failed"
+printf 'GBOT_IMAGE_TAG=v0.7.0\n' >> "$tmp/mirror/cwd/.env"
+(export GBOT_DOWNLOAD_BASE=https://mirror.example/compose; run_install "$tmp/mirror" >/dev/null 2>&1) || fail "mirror install failed"
 grep -qF 'https://mirror.example/compose/docker-compose.images.yml' "$tmp/mirror/curl.log" ||
-  fail "RAKAZO_DOWNLOAD_BASE should win: $(cat "$tmp/mirror/curl.log")"
+  fail "GBOT_DOWNLOAD_BASE should win: $(cat "$tmp/mirror/curl.log")"
 
 echo "ok"

@@ -1,8 +1,8 @@
-import type { PageCollectionBinding } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { CollectionActor, Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { activePageAccount, isOwnerRole, requireVisibleCollection } from "@rakazo/db";
-import { pageCollectionBindings } from "@rakazo/page-kit/compile";
+import type { PageCollectionBinding } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { CollectionActor, Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
+import { activePageAccount, isOwnerRole, requireVisibleCollection } from "@g-bot/db";
+import { pageCollectionBindings } from "@g-bot/page-kit/compile";
 
 type PageOwner = { spaceId: string; userId: string; memberUserId: string | null };
 export type PageCollectionBindings = Record<string, PageCollectionBinding>;

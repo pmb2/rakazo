@@ -3,7 +3,7 @@
 Pure Python stdlib, using page_secrets.CdpClient. Cookies are replaced cleanly per synced origin via
 CDP Storage.clearDataForOrigin + Storage.setCookies. Origin storage (localStorage and IndexedDB) is
 written inside a temporary background target whose synthetic navigation to
-`<origin>/__rakazo_hydrate__` is intercepted and fulfilled via CDP Fetch.fulfillRequest (all other
+`<origin>/__gbot_hydrate__` is intercepted and fulfilled via CDP Fetch.fulfillRequest (all other
 requests aborted), with Service Workers bypassed and evaluation isolated in a dedicated world so no
 external network traffic or page script can interfere.
 """
@@ -22,19 +22,19 @@ from urllib.parse import urlsplit
 
 import page_secrets
 
-ORIGINS_MANIFEST_FILE = ".rakazo-browser-sync-origins.json"
-HYDRATE_PATH = "/__rakazo_hydrate__"
+ORIGINS_MANIFEST_FILE = ".gbot-browser-sync-origins.json"
+HYDRATE_PATH = "/__gbot_hydrate__"
 SYNTHETIC_HTML_B64 = base64.b64encode(
-    b"<!doctype html><html><head><meta charset='utf-8'><title>rakazo</title></head><body></body></html>"
+    b"<!doctype html><html><head><meta charset='utf-8'><title>gbot</title></head><body></body></html>"
 ).decode("ascii")
 
 HYDRATE_ORIGIN_JS = r"""
 (async (payload) => {
   const expectedUrl = new URL(payload.origin);
-  if (location.origin !== expectedUrl.origin || location.pathname !== "/__rakazo_hydrate__") {
+  if (location.origin !== expectedUrl.origin || location.pathname !== "/__gbot_hydrate__") {
     return {
       ok: false,
-      error: `Origin/document mismatch: ${location.origin}${location.pathname} !== ${expectedUrl.origin}/__rakazo_hydrate__`,
+      error: `Origin/document mismatch: ${location.origin}${location.pathname} !== ${expectedUrl.origin}/__gbot_hydrate__`,
     };
   }
   const TYPED_ARRAYS = {
@@ -366,7 +366,7 @@ def _ephemeral_marker_path(port: int, ws_url: str, profile_dir: str | None) -> s
     uid = os.getuid() if hasattr(os, "getuid") else 0
     real_profile = os.path.realpath(profile_dir) if profile_dir else ""
     key = hashlib.sha256(f"{uid}:{port}:{ws_url}:{real_profile}".encode("utf-8")).hexdigest()[:24]
-    return f"/tmp/rakazo-browser-sync-rev-{key}.marker"
+    return f"/tmp/gbot-browser-sync-rev-{key}.marker"
 
 
 def _read_marker(port: int, ws_url: str, profile_dir: str | None) -> str | None:
@@ -518,7 +518,7 @@ def _hydrate_origin_storage(
         "Page.createIsolatedWorld",
         {
             "frameId": frame_id,
-            "worldName": "rakazo-hydrate",
+            "worldName": "gbot-hydrate",
             "grantUniveralAccess": False,
         },
         session_id=session_id,

@@ -1,6 +1,6 @@
-import type { Routine, RpcInput } from "@rakazo/contracts";
-import { abortableDelay, errorCode } from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
+import type { Routine, RpcInput } from "@g-bot/contracts";
+import { abortableDelay, errorCode } from "@g-bot/core";
+import { fetchFresh, writeSaved } from "@g-bot/core/query";
 import type { QueryFunction } from "@tanstack/react-query";
 import { hashKey, useQuery } from "@tanstack/react-query";
 import { useFocusEffect, useIsFocused } from "expo-router";

@@ -1,5 +1,5 @@
-import { useReplyChain } from "@rakazo/chat-ui/hooks";
-import type { Bot, Group, ThreadSnapshot } from "@rakazo/contracts";
+import { useReplyChain } from "@g-bot/chat-ui/hooks";
+import type { Bot, Group, ThreadSnapshot } from "@g-bot/contracts";
 import {
   activeThreadRuns,
   answerableAskMessageIds,
@@ -10,8 +10,8 @@ import {
   shownBotThreadId,
   userMentionTargets,
   workingRoutineName,
-} from "@rakazo/core";
-import type { GroupAvatarMember } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import type { GroupAvatarMember } from "@g-bot/ui-web";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 import type { ArtifactTarget } from "../../../lib/pages/artifact-open";

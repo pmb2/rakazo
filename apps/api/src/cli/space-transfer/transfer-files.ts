@@ -1,11 +1,11 @@
 import { lstatSync } from "node:fs";
-import type { ObjectStorage } from "@rakazo/adapter-kit";
+import type { ObjectStorage } from "@g-bot/adapter-kit";
 import {
   homeStorageMode,
   LocalAgentHomeStore,
   MEETING_TRANSCRIPT_STORAGE_PREFIX,
-} from "@rakazo/adapters";
-import { OFFICIAL_REPO_URL } from "@rakazo/core";
+} from "@g-bot/adapters";
+import { OFFICIAL_REPO_URL } from "@g-bot/core";
 import type { LocalRehearsal } from "./transfer-local.js";
 import type { Row } from "./transfer-selection.js";
 import { TransferError } from "./transfer-selection.js";

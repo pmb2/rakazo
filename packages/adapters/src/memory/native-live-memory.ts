@@ -1,6 +1,6 @@
-import type { AdapterContext, AgentRunRequest, DecisionProvider } from "@rakazo/adapter-kit";
-import { deadlineSignal, escapePromptData, redactSecrets, sliceWellFormed } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import type { AdapterContext, AgentRunRequest, DecisionProvider } from "@g-bot/adapter-kit";
+import { deadlineSignal, escapePromptData, redactSecrets, sliceWellFormed } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { redactKeptToolText } from "../integrations/connector-safety.js";
 import { isSecretTool } from "../runs/turn/tool-completion-audit.js";
 import type { MemoryPromptDocument } from "./memory-context.prompt.js";

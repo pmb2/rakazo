@@ -1,5 +1,5 @@
-import type { RealtimeVoiceSessionRequest } from "@rakazo/adapter-kit";
-import { LIVE_VOICE_LONGEST_PAUSE_MS } from "@rakazo/contracts/voice-live";
+import type { RealtimeVoiceSessionRequest } from "@g-bot/adapter-kit";
+import { LIVE_VOICE_LONGEST_PAUSE_MS } from "@g-bot/contracts/voice-live";
 import { pcmMs } from "../../../voice/pcm-duration.js";
 import { CallerLoudness, isLoud } from "../../../voice/pcm-loudness.js";
 import { hasWords, LiveTranscript } from "./live-transcript.js";

@@ -5,22 +5,22 @@ import type {
   JobPublisher,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { devSandboxTemplateDeleteJob } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { devSandboxTemplateDeleteJob } from "@g-bot/adapter-kit";
 import type {
   AppTriggerService,
   MeetingCalendarService,
   MemoryProviderResolver,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   destroyBot,
   forgetPageShareSecrets,
   removeAgentHome,
   toComputerRef,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, stoppedComputer } from "@rakazo/core";
-import type { HeldLease, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError, stoppedComputer } from "@g-bot/core";
+import type { HeldLease, PrismaClient } from "@g-bot/db";
 import {
   assertLeaseHeld,
   assertSpaceDeletable,
@@ -37,8 +37,8 @@ import {
   SPACE_DELETION_CLAIM_TIMEOUT_MS,
   SpaceDeletionInProgressError,
   withLease,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { rehomeItemsLeaving } from "./name-claims.js";
 import type { afterSpaceDeparture } from "./space-departure.js";
 

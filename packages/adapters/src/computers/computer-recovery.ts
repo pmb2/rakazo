@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
-import type { ComputerRef } from "@rakazo/adapter-kit";
-import { SandboxMemoryFullError } from "@rakazo/adapter-kit";
-import type { ComputerState } from "@rakazo/contracts";
-import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@rakazo/contracts";
-import { RELEASED_CONTROL, stoppedComputer } from "@rakazo/core";
-import type { PrismaClient, runsOnComputer, ThreadEvents } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { ComputerRef } from "@g-bot/adapter-kit";
+import { SandboxMemoryFullError } from "@g-bot/adapter-kit";
+import type { ComputerState } from "@g-bot/contracts";
+import { COMPUTER_RECOVERY_REQUIRED_ERROR } from "@g-bot/contracts";
+import { RELEASED_CONTROL, stoppedComputer } from "@g-bot/core";
+import type { PrismaClient, runsOnComputer, ThreadEvents } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { mayHaveRefusedSaveOnDisk } from "./computer-disk.js";
 import { hasLiveForeignRunLease, isAbandonedLifecycleClaim } from "./computer-execution-lease.js";
 import { announceComputerStatus } from "./computer-status-events.js";

@@ -8,16 +8,16 @@ import type {
   SandboxProvider,
   UnreferencedMachine,
   UnreferencedMachineRecords,
-} from "@rakazo/adapter-kit";
-import { machineCleanupJobKey } from "@rakazo/adapter-kit";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { machineCleanupJobKey } from "@g-bot/adapter-kit";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   asSystem,
   createDb,
   provisionMessagingIdentity,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { BoatSandboxProvider } from "../providers/computer/boat/boat-sandbox.js";
 import { BoatSimulation } from "../providers/computer/boat/boat-simulation.test-support.js";
@@ -114,7 +114,7 @@ describePostgres("machine cleanup (PostgreSQL)", () => {
   });
 
   beforeEach(async () => {
-    dataDir = await mkdtemp(path.join(tmpdir(), "rakazo-machine-cleanup-"));
+    dataDir = await mkdtemp(path.join(tmpdir(), "gbot-machine-cleanup-"));
     sandbox = new RecordingSandbox(machineCleanupRecords(jobs));
     await prisma.computerExecutionLease.deleteMany({ where: { computerId } });
     await prisma.computer.update({

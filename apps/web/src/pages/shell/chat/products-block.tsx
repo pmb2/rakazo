@@ -1,23 +1,23 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { productIllustration } from "@rakazo/chat-ui/product-art";
+import { productIllustration } from "@g-bot/chat-ui/product-art";
 import {
   markRemoteImageLoaded,
   RemoteImagesContext,
   remoteImageRenders,
   useLinkFavicon,
   useLinkPrompt,
-} from "@rakazo/chat-ui/web";
-import type { ProductItem } from "@rakazo/contracts";
+} from "@g-bot/chat-ui/web";
+import type { ProductItem } from "@g-bot/contracts";
 import {
   productLinkHref,
   productListingTarget,
   productPhotos,
   productRestockCard,
   productStoreName,
-} from "@rakazo/core";
-import { Badge, Button, buttonVariants } from "@rakazo/ui-web";
-import { cn } from "@rakazo/ui-web/lib/utils";
+} from "@g-bot/core";
+import { Badge, Button, buttonVariants } from "@g-bot/ui-web";
+import { cn } from "@g-bot/ui-web/lib/utils";
 import {
   BellIcon,
   Check,

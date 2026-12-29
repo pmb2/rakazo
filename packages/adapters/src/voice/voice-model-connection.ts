@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { normalizeOpenAiCompatibleBaseUrl, OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { findModelCredential, findModelCredentialById } from "@rakazo/db";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import { VoiceAccountError } from "@g-bot/adapter-kit";
+import { normalizeOpenAiCompatibleBaseUrl, OPENAI_COMPATIBLE_PROVIDER_ID } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { findModelCredential, findModelCredentialById } from "@g-bot/db";
 import { readModelCredential } from "../models/model-credential-read.js";
 import {
   resolveStoredModelAuth,

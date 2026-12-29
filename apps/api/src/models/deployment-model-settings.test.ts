@@ -1,5 +1,5 @@
-import type { Actor } from "@rakazo/contracts";
-import * as db from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import * as db from "@g-bot/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DeploymentModelSettingsDeps } from "./deployment-model-settings.js";
 import {
@@ -10,10 +10,10 @@ import {
 const admin: Actor = {
   userId: "admin-user",
   spaceId: "admin-space",
-  email: "admin@rakazo.test",
+  email: "admin@gbot.test",
   isDeploymentOwner: false,
 };
-const member: Actor = { ...admin, userId: "member-user", email: "member@rakazo.test" };
+const member: Actor = { ...admin, userId: "member-user", email: "member@gbot.test" };
 
 type Row = {
   deploymentModelProvider: string | null;
@@ -212,7 +212,7 @@ describe("the model an admin sets for everyone", () => {
         apiKey: "fake-admin-key",
       }),
     ).rejects.toThrow("Base URL is required");
-    vi.stubEnv("RAKAZO_MODEL_PROVIDER_ALLOWLIST", "openrouter");
+    vi.stubEnv("GBOT_MODEL_PROVIDER_ALLOWLIST", "openrouter");
     await expect(
       updateDeploymentModelSettings(deps, admin, { ...choice, apiKey: "fake-admin-key" }),
     ).rejects.toThrow("This model provider is not allowed on this server.");
@@ -248,7 +248,7 @@ describe("the model an admin sets for everyone", () => {
       modelId: null,
       keySaved: true,
     });
-    vi.stubEnv("RAKAZO_MODEL_PROVIDER_ALLOWLIST", "openrouter");
+    vi.stubEnv("GBOT_MODEL_PROVIDER_ALLOWLIST", "openrouter");
     expect(await getDeploymentModelSettings(setup({ row }).deps, admin)).toMatchObject({
       provider: null,
       modelId: null,

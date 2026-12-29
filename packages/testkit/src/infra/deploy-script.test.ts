@@ -14,7 +14,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const repoRoot = path.resolve(import.meta.dirname, "../../../..");
 const COMPOSE = "docker compose --env-file .env -f infra/compose/docker-compose.prod.yml";
-const APP_IMAGE = "ghcr.example.test/rakazo/app:local";
+const APP_IMAGE = "ghcr.example.test/gbot/app:local";
 // Lists a service's containers with the label that marks the one-off ones `compose run` starts.
 const PS = `${COMPOSE} ps --all --no-trunc --format {{.ID}} {{.Label "com.docker.compose.oneoff"}}`;
 // Each rolled service gains one new container at a time, which must pass its health check before
@@ -22,7 +22,7 @@ const PS = `${COMPOSE} ps --all --no-trunc --format {{.ID}} {{.Label "com.docker
 const RESTART_POLICIES =
   "docker inspect --format {{.Id}} {{.HostConfig.RestartPolicy.Name}} {{.State.Running}}";
 const DRAIN_SIGNAL =
-  'docker inspect --format {{index .Config.Labels "org.rakazo.run-drain-signal"}}';
+  'docker inspect --format {{index .Config.Labels "org.gbot.run-drain-signal"}}';
 const health = (name: string) =>
   `docker inspect --format {{.RestartCount}} {{.State.Status}}{{if .State.Health}} {{.State.Health.Status}}{{end}} ${name}`;
 const startOne = (service: string, scale = 2, name = `${service}-new`) => [
@@ -55,7 +55,7 @@ const rolloutSteps = (revision: string) => [
   `${RESTART_POLICIES} api-old`,
   // Only this container gets the database owner login; the old API keeps serving meanwhile.
   `${COMPOSE} config --services`,
-  `${COMPOSE} run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS= migrate`,
+  `${COMPOSE} run --rm -T -e GBOT_DEPLOYED_MIGRATIONS= migrate`,
   // The old API stops taking requests and lets its chat turns end instead of being stopped.
   `${PS} api`,
   `${RESTART_POLICIES} api-old`,
@@ -143,14 +143,14 @@ function rollout(commands: string[]) {
     .filter(
       (line) =>
         / (config|build|up|ps) /.test(`${line} `) ||
-        line.includes(" run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS=") ||
+        line.includes(" run --rm -T -e GBOT_DEPLOYED_MIGRATIONS=") ||
         /^docker (inspect|stop|rm|update|kill|wait|start) /.test(line),
     );
 }
 
 function ensureFixtureTemplate() {
   if (fixtureTemplate) return fixtureTemplate;
-  const root = mkdtempSync(path.join(os.tmpdir(), "rakazo-deploy-template-"));
+  const root = mkdtempSync(path.join(os.tmpdir(), "gbot-deploy-template-"));
   const repoTemplate = path.join(root, "repo");
   const upstream = path.join(repoTemplate, "upstream");
   const checkout = path.join(repoTemplate, "checkout with spaces");
@@ -159,7 +159,7 @@ function ensureFixtureTemplate() {
   git(upstream, "init", "-q", "-b", "main");
   const first = commit(upstream, "first");
   git(repoTemplate, "clone", "-q", upstream, checkout);
-  write(path.join(checkout, ".env"), "RAKAZO_HOST=app.example.test\n");
+  write(path.join(checkout, ".env"), "GBOT_HOST=app.example.test\n");
   // Record every privileged or network command instead of running it.
   write(path.join(bin, "sudo"), '#!/bin/bash\nexec "$@"\n', 0o755);
   write(
@@ -205,7 +205,7 @@ case "$1" in
     exit 0
     ;;
   image)
-    if [[ "$2" == ls ]]; then echo rakazo-rollback:old; fi
+    if [[ "$2" == ls ]]; then echo gbot-rollback:old; fi
     exit 0
     ;;
   inspect)
@@ -243,7 +243,7 @@ elif [[ "$*" == *" config --services" ]]; then
   [[ "$revision" == "\${NO_MIGRATE_REVISION:-}" ]] || echo migrate
   exit 0
 fi
-if [[ "$*" == *" run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS="* ]]; then
+if [[ "$*" == *" run --rm -T -e GBOT_DEPLOYED_MIGRATIONS="* ]]; then
   [[ -z "\${FAIL_MIGRATE:-}" && "$revision" != "\${NO_MIGRATE_REVISION:-}" ]] || exit 1
   exit 0
 fi
@@ -364,7 +364,7 @@ echo "/dev/fake 104857600 0 \${FREE_KB:-52428800} 0% /"
 
 function fixture() {
   const template = ensureFixtureTemplate();
-  const root = mkdtempSync(path.join(os.tmpdir(), "rakazo-deploy-"));
+  const root = mkdtempSync(path.join(os.tmpdir(), "gbot-deploy-"));
   temporaryDirectories.push(root);
   cpSync(template.repoRoot, root, { recursive: true });
   const upstream = path.join(root, "upstream");
@@ -381,8 +381,8 @@ function fixture() {
     PATH: [bin, "/usr/bin", "/bin"].join(path.delimiter),
     HOME: root,
     COMMAND_LOG: log,
-    RAKAZO_DEPLOY_DIR: checkout,
-    RAKAZO_DEPLOY_HEALTH_INTERVAL: "0",
+    GBOT_DEPLOY_DIR: checkout,
+    GBOT_DEPLOY_HEALTH_INTERVAL: "0",
   };
   return {
     upstream,
@@ -459,7 +459,7 @@ describe.concurrent("production deploy script", () => {
     const deploy = fixture();
     write(
       path.join(deploy.checkout, ".env"),
-      "RAKAZO_HOST=\"app.example.test\"\r\nRAKAZO_API_REPLICAS='1' # one\nRAKAZO_WORKER_REPLICAS=1 # one\n",
+      "GBOT_HOST=\"app.example.test\"\r\nGBOT_API_REPLICAS='1' # one\nGBOT_WORKER_REPLICAS=1 # one\n",
     );
     write(path.join(deploy.checkout, ".last-deployed-revision"), `${deploy.first}\n`);
 
@@ -483,7 +483,7 @@ describe.concurrent("production deploy script", () => {
     const deploy = fixture();
     const pinned = commit(deploy.upstream, "pinned");
     commit(deploy.upstream, "later");
-    const result = await deploy.run({ RAKAZO_DEPLOY_REVISION: pinned });
+    const result = await deploy.run({ GBOT_DEPLOY_REVISION: pinned });
     expect(result.status).toBe(0);
     expect(deploy.head()).toBe(pinned);
     expect(deploy.deployed()).toBe(pinned);
@@ -493,7 +493,7 @@ describe.concurrent("production deploy script", () => {
   it("builds, starts, records, and prunes after a healthy rollout", async () => {
     const deploy = fixture();
     const next = commit(deploy.upstream, "next");
-    const result = await deploy.run({ RAKAZO_DEPLOY_BUILD_CACHE_GB: "3" });
+    const result = await deploy.run({ GBOT_DEPLOY_BUILD_CACHE_GB: "3" });
     expect(result.status).toBe(0);
     expect(deploy.head()).toBe(next);
     expect(deploy.deployed()).toBe(next);
@@ -502,9 +502,9 @@ describe.concurrent("production deploy script", () => {
     const commands = deploy.commands().map((line) => line.split(" @ ")[0]!);
     expect(commands.slice(commands.indexOf("curl https://app.example.test/health"))).toEqual([
       "curl https://app.example.test/health",
-      "docker image ls --format {{.Repository}}:{{.Tag}} rakazo-rollback",
-      "docker rmi rakazo-rollback:old",
-      "docker tag sha256:running rakazo-rollback:running",
+      "docker image ls --format {{.Repository}}:{{.Tag}} gbot-rollback",
+      "docker rmi gbot-rollback:old",
+      "docker tag sha256:running gbot-rollback:running",
       "docker image prune --force",
       "docker builder prune --force --keep-storage 3GB",
       ...finishDraining,
@@ -528,19 +528,19 @@ describe.concurrent("production deploy script", () => {
     commit(deploy.upstream, "next");
     expect((await deploy.run({ MIGRATE_LISTED_FIRST: "1" })).status).toBe(0);
     expect(rollout(deploy.commands())).toContain(
-      `${COMPOSE} run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS= migrate`,
+      `${COMPOSE} run --rm -T -e GBOT_DEPLOYED_MIGRATIONS= migrate`,
     );
   });
 
   it("refuses malformed size settings before deploying", async () => {
     const deploy = fixture();
     commit(deploy.upstream, "next");
-    const cache = await deploy.run({ RAKAZO_DEPLOY_BUILD_CACHE_GB: "8GB" });
+    const cache = await deploy.run({ GBOT_DEPLOY_BUILD_CACHE_GB: "8GB" });
     expect(cache.status).toBe(1);
-    expect(cache.stderr).toContain("RAKAZO_DEPLOY_BUILD_CACHE_GB must be a whole number");
-    const threshold = await deploy.run({ RAKAZO_DEPLOY_MIN_FREE_GB: "08" });
+    expect(cache.stderr).toContain("GBOT_DEPLOY_BUILD_CACHE_GB must be a whole number");
+    const threshold = await deploy.run({ GBOT_DEPLOY_MIN_FREE_GB: "08" });
     expect(threshold.status).toBe(1);
-    expect(threshold.stderr).toContain("RAKAZO_DEPLOY_MIN_FREE_GB must be a whole number");
+    expect(threshold.stderr).toContain("GBOT_DEPLOY_MIN_FREE_GB must be a whole number");
     expect(deploy.commands()).toEqual([]);
     expect(deploy.head()).toBe(deploy.first);
   });
@@ -559,7 +559,7 @@ describe.concurrent("production deploy script", () => {
     commit(deploy.upstream, "next");
     const result = await deploy.run({
       FREE_KB: String(2 * 1024 * 1024),
-      RAKAZO_DEPLOY_MIN_FREE_GB: "5",
+      GBOT_DEPLOY_MIN_FREE_GB: "5",
     });
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("Only 2GB free");
@@ -629,7 +629,7 @@ describe.concurrent("production deploy script", () => {
   });
 
   describe.concurrent("with published images", () => {
-    const REGISTRY = "registry.example.test/rakazo/app";
+    const REGISTRY = "registry.example.test/gbot/app";
     const published = (revision: string) => `${REGISTRY}:sha-${revision}`;
     const commandsOf = (deploy: ReturnType<typeof fixture>) =>
       deploy.commands().map((line) => line.split(" @ ")[0]!);
@@ -643,8 +643,8 @@ describe.concurrent("production deploy script", () => {
       const result = await deploy.run({
         TEST_ARCH: arch,
         SSH_ORIGINAL_COMMAND: `deploy-main ${next}`,
-        RAKAZO_DEPLOY_REVISION: next,
-        RAKAZO_DEPLOY_IMAGE: REGISTRY,
+        GBOT_DEPLOY_REVISION: next,
+        GBOT_DEPLOY_IMAGE: REGISTRY,
       });
       expect(result.status).toBe(0);
       expect(commandsOf(deploy)).toContain(`docker pull --quiet ${REGISTRY}:${tag}-${next}`);
@@ -656,8 +656,8 @@ describe.concurrent("production deploy script", () => {
       const cloud = `${REGISTRY}:cloud-amd64-${next}`;
       const result = await deploy.run({
         SSH_ORIGINAL_COMMAND: `deploy-main ${next}`,
-        RAKAZO_DEPLOY_REVISION: next,
-        RAKAZO_DEPLOY_IMAGE: REGISTRY,
+        GBOT_DEPLOY_REVISION: next,
+        GBOT_DEPLOY_IMAGE: REGISTRY,
         MISSING_IMAGE: cloud,
       });
       expect(result.status).toBe(0);
@@ -673,7 +673,7 @@ describe.concurrent("production deploy script", () => {
     it("pulls the image published for the commit instead of building", async () => {
       const deploy = fixture();
       const next = commit(deploy.upstream, "next");
-      const result = await deploy.run({ RAKAZO_DEPLOY_IMAGE: REGISTRY });
+      const result = await deploy.run({ GBOT_DEPLOY_IMAGE: REGISTRY });
       expect(result.status).toBe(0);
       expect(deploy.deployed()).toBe(next);
       const commands = commandsOf(deploy);
@@ -689,9 +689,9 @@ describe.concurrent("production deploy script", () => {
       expect(up).toBeGreaterThan(pull);
       expect(commands.slice(commands.indexOf("curl https://app.example.test/health", up))).toEqual([
         "curl https://app.example.test/health",
-        "docker image ls --format {{.Repository}}:{{.Tag}} rakazo-rollback",
-        "docker rmi rakazo-rollback:old",
-        "docker tag sha256:running rakazo-rollback:running",
+        "docker image ls --format {{.Repository}}:{{.Tag}} gbot-rollback",
+        "docker rmi gbot-rollback:old",
+        "docker tag sha256:running gbot-rollback:running",
         "docker image prune --force",
         "docker builder prune --force --keep-storage 8GB",
         ...finishDraining,
@@ -701,7 +701,7 @@ describe.concurrent("production deploy script", () => {
     it("uses the GHCR image of the GitHub repository the checkout tracks by default", async () => {
       const deploy = fixture();
       const next = commit(deploy.upstream, "next");
-      const github = "https://github.com/Example/Rakazo.git";
+      const github = "https://github.com/Example/GBot.git";
       git(deploy.checkout, "remote", "set-url", "origin", github);
       // The deploy runs with HOME set to the fixture root, so fetches still reach the local upstream.
       write(
@@ -710,14 +710,14 @@ describe.concurrent("production deploy script", () => {
       );
       expect((await deploy.run()).status).toBe(0);
       expect(commandsOf(deploy)).toContain(
-        `docker pull --quiet ghcr.io/example/rakazo/app:sha-${next}`,
+        `docker pull --quiet ghcr.io/example/gbot/app:sha-${next}`,
       );
     });
 
     it("builds on the host, loudly, when the image cannot be pulled", async () => {
       const deploy = fixture();
       const next = commit(deploy.upstream, "next");
-      const result = await deploy.run({ RAKAZO_DEPLOY_IMAGE: REGISTRY, FAIL_PULL: "1" });
+      const result = await deploy.run({ GBOT_DEPLOY_IMAGE: REGISTRY, FAIL_PULL: "1" });
       expect(result.status).toBe(0);
       expect(result.stderr).toContain(`::warning::Could not pull ${published(next)}`);
       expect(deploy.deployed()).toBe(next);
@@ -729,7 +729,7 @@ describe.concurrent("production deploy script", () => {
     it("rolls back by retagging the previous image when production never becomes healthy", async () => {
       const deploy = fixture();
       commit(deploy.upstream, "unhealthy");
-      const result = await deploy.run({ RAKAZO_DEPLOY_IMAGE: REGISTRY, FAIL_HEALTH: "1" });
+      const result = await deploy.run({ GBOT_DEPLOY_IMAGE: REGISTRY, FAIL_HEALTH: "1" });
       expect(result.status).toBe(1);
       expect(result.stderr).toContain("did not recover");
       expect(deploy.head()).toBe(deploy.first);
@@ -742,8 +742,8 @@ describe.concurrent("production deploy script", () => {
       const deploy = fixture();
       const next = commit(deploy.upstream, "unhealthy");
       const result = await deploy.run({
-        RAKAZO_DEPLOY_IMAGE: REGISTRY,
-        RAKAZO_DEPLOY_REVISION: next,
+        GBOT_DEPLOY_IMAGE: REGISTRY,
+        GBOT_DEPLOY_REVISION: next,
         FAIL_HEALTH: "1",
         PREVIOUS_IMAGE: "",
       });
@@ -766,7 +766,7 @@ describe.concurrent("production deploy script", () => {
     expect(commands).toContain(`${COMPOSE} up -d --no-deps --wait web`);
     expect(commands).toContain(`${COMPOSE} up -d --no-deps --wait worker`);
     expect(
-      commands.filter((line) => line.includes(" run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS=")),
+      commands.filter((line) => line.includes(" run --rm -T -e GBOT_DEPLOYED_MIGRATIONS=")),
     ).toHaveLength(1);
     expect(commands.some((line) => line.includes("--scale"))).toBe(false);
   });
@@ -795,22 +795,22 @@ describe.concurrent("production deploy script", () => {
     // Both the failed rollout and its rollback retain the last healthy release's eligibility.
     expect(migrationCommands()).toHaveLength(2);
     for (const line of migrationCommands()) {
-      expect(line).toContain("RAKAZO_DEPLOYED_MIGRATIONS=001_add migrate");
+      expect(line).toContain("GBOT_DEPLOYED_MIGRATIONS=001_add migrate");
     }
     start = deploy.commands().length;
     expect((await deploy.run({ FAIL_HEALTH: "1" })).status).toBe(1);
     for (const line of migrationCommands()) {
-      expect(line).toContain("RAKAZO_DEPLOYED_MIGRATIONS=001_add migrate");
+      expect(line).toContain("GBOT_DEPLOYED_MIGRATIONS=001_add migrate");
     }
     commit(deploy.upstream, "release-c");
     start = deploy.commands().length;
     expect((await deploy.run()).status).toBe(0);
-    expect(migrationCommands()[0]).toContain("RAKAZO_DEPLOYED_MIGRATIONS=001_add migrate");
+    expect(migrationCommands()[0]).toContain("GBOT_DEPLOYED_MIGRATIONS=001_add migrate");
 
     commit(deploy.upstream, "release-d");
     start = deploy.commands().length;
     expect((await deploy.run()).status).toBe(0);
-    expect(migrationCommands()[0]).toContain("RAKAZO_DEPLOYED_MIGRATIONS=001_add,002_drop migrate");
+    expect(migrationCommands()[0]).toContain("GBOT_DEPLOYED_MIGRATIONS=001_add,002_drop migrate");
   });
 
   it("starts no new container and keeps the old one serving when migrations fail", async () => {
@@ -818,7 +818,7 @@ describe.concurrent("production deploy script", () => {
     commit(deploy.upstream, "next");
     expect((await deploy.run({ FAIL_MIGRATE: "1" })).status).toBe(1);
     const commands = rollout(deploy.commands());
-    expect(commands).toContain(`${COMPOSE} run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS= migrate`);
+    expect(commands).toContain(`${COMPOSE} run --rm -T -e GBOT_DEPLOYED_MIGRATIONS= migrate`);
     expect(commands.some((line) => line.includes(" up "))).toBe(false);
     expect(commands.some((line) => line.startsWith("docker stop"))).toBe(false);
     expect(deploy.head()).toBe(deploy.first);
@@ -832,7 +832,7 @@ describe.concurrent("production deploy script", () => {
     expect(deploy.head()).toBe(deploy.first);
     const commands = rollout(deploy.commands());
     expect(
-      commands.filter((line) => line.includes(" run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS=")),
+      commands.filter((line) => line.includes(" run --rm -T -e GBOT_DEPLOYED_MIGRATIONS=")),
     ).toHaveLength(1);
     expect(commands).toContain(`${COMPOSE} up -d --wait postgres`);
     // The rollback still replaces the failed release's containers.
@@ -864,7 +864,7 @@ describe.concurrent("production deploy script", () => {
     expect((await deploy.run({ EXTRA_WORKER: "running" })).status).toBe(0);
     const commands = rollout(deploy.commands());
     const migrate = commands.indexOf(
-      `${COMPOSE} run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS= migrate`,
+      `${COMPOSE} run --rm -T -e GBOT_DEPLOYED_MIGRATIONS= migrate`,
     );
     expect(commands.slice(migrate - 6, migrate)).toEqual([
       `${RESTART_POLICIES} worker-old worker-older`,
@@ -908,7 +908,7 @@ describe.concurrent("production deploy script", () => {
     expect((await deploy.run({ EXTRA_API: "running" })).status).toBe(0);
     const commands = rollout(deploy.commands());
     const migrate = commands.indexOf(
-      `${COMPOSE} run --rm -T -e RAKAZO_DEPLOYED_MIGRATIONS= migrate`,
+      `${COMPOSE} run --rm -T -e GBOT_DEPLOYED_MIGRATIONS= migrate`,
     );
     expect(commands.slice(migrate - 5, migrate)).toEqual([
       `${RESTART_POLICIES} api-old api-older`,
@@ -963,7 +963,7 @@ describe.concurrent("production deploy script", () => {
     const deploy = fixture();
     write(
       path.join(deploy.checkout, ".env"),
-      "RAKAZO_HOST=app.example.test\nRAKAZO_API_REPLICAS=2\nRAKAZO_WORKER_REPLICAS=3\n",
+      "GBOT_HOST=app.example.test\nGBOT_API_REPLICAS=2\nGBOT_WORKER_REPLICAS=3\n",
     );
     commit(deploy.upstream, "next");
     expect((await deploy.run({ TWO_OLD: "1" })).status).toBe(0);
@@ -1004,7 +1004,7 @@ describe.concurrent("production deploy script", () => {
     const deploy = fixture();
     write(
       path.join(deploy.checkout, ".env"),
-      "RAKAZO_HOST=app.example.test\nRAKAZO_API_REPLICAS=2\n",
+      "GBOT_HOST=app.example.test\nGBOT_API_REPLICAS=2\n",
     );
     commit(deploy.upstream, "next");
     const result = await deploy.run({ TWO_OLD: "1", DRAIN_NEVER_ENDS: "1" });
@@ -1023,7 +1023,7 @@ describe.concurrent("production deploy script", () => {
     const deploy = fixture();
     write(
       path.join(deploy.checkout, ".env"),
-      "RAKAZO_HOST=app.example.test\nRAKAZO_API_REPLICAS=0\n",
+      "GBOT_HOST=app.example.test\nGBOT_API_REPLICAS=0\n",
     );
     commit(deploy.upstream, "next");
     const result = await deploy.run();
@@ -1100,7 +1100,7 @@ describe("production deploy launcher", () => {
   let later: string;
 
   beforeAll(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), "rakazo-launcher-"));
+    root = mkdtempSync(path.join(os.tmpdir(), "gbot-launcher-"));
     const upstream = path.join(root, "upstream");
     checkout = path.join(root, "checkout with spaces");
     const script = path.join("infra", "compose", "deploy-main.sh");
@@ -1110,7 +1110,7 @@ describe("production deploy launcher", () => {
     git(upstream, "add", script);
     commit(upstream, "first");
     git(root, "clone", "-q", upstream, checkout);
-    write(path.join(upstream, script), 'echo "deploy $RAKAZO_DEPLOY_REVISION $0 $*"\n');
+    write(path.join(upstream, script), 'echo "deploy $GBOT_DEPLOY_REVISION $0 $*"\n');
     git(upstream, "add", script);
     tested = commit(upstream, "tested");
     later = commit(upstream, "merged after the green run");
@@ -1124,7 +1124,7 @@ describe("production deploy launcher", () => {
       env: {
         PATH: process.env.PATH,
         HOME: root,
-        RAKAZO_DEPLOY_DIR: checkout,
+        GBOT_DEPLOY_DIR: checkout,
         ...(command === undefined ? {} : { SSH_ORIGINAL_COMMAND: command }),
       },
       encoding: "utf8",
@@ -1136,14 +1136,14 @@ describe("production deploy launcher", () => {
     const result = launch(undefined, "--flag");
     expect(result.stderr).toBe("");
     expect(result.status).toBe(0);
-    expect(result.stdout.trim()).toBe(`deploy ${later} rakazo-deploy-main --flag`);
+    expect(result.stdout.trim()).toBe(`deploy ${later} gbot-deploy-main --flag`);
   });
 
   it("deploys the commit CI tested, not a newer main", () => {
     const result = launch(`deploy-main ${tested}`);
     expect(result.stderr).toBe("");
     expect(result.status).toBe(0);
-    expect(result.stdout.trim()).toBe(`deploy ${tested} rakazo-deploy-main`);
+    expect(result.stdout.trim()).toBe(`deploy ${tested} gbot-deploy-main`);
   });
 
   it("does not roll back to an older commit than production runs", () => {
@@ -1170,7 +1170,7 @@ describe("production deploy launcher", () => {
 
   it("refuses a relative checkout path", () => {
     const result = spawnSync("/bin/bash", [launcher], {
-      env: { PATH: process.env.PATH, RAKAZO_DEPLOY_DIR: "relative" },
+      env: { PATH: process.env.PATH, GBOT_DEPLOY_DIR: "relative" },
       encoding: "utf8",
     });
     expect(result.status).toBe(1);

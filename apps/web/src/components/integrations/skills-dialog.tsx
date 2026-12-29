@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { CapabilityInstall, PluginMarketplaceEntry } from "@rakazo/contracts";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { CapabilityInstall, PluginMarketplaceEntry } from "@g-bot/contracts";
 import {
   BUILD_A_PLUGIN_DOCS_URL,
   browseSkillPacks,
@@ -10,7 +10,7 @@ import {
   SKILL_DIRECTORY_DEBOUNCE_MS,
   skillDirectoryQuery,
   skillPacks,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Badge,
   Button,
@@ -25,7 +25,7 @@ import {
   Input,
   SectionHeading,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, LayoutTemplate, Plus, Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -352,7 +352,7 @@ export function SkillsDialog({
                 skills.sh
               </SectionHeading>
               <p className="mb-2 text-body-sm text-muted-foreground">
-                <Trans>Not reviewed by Rakazo. Review the source before adding.</Trans>
+                <Trans>Not reviewed by GBot. Review the source before adding.</Trans>
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {directoryResults.map((entry) => {

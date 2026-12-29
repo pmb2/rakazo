@@ -1,7 +1,7 @@
-import type { JobPublisher, ProductAnalytics } from "@rakazo/adapter-kit";
-import { wakeRun } from "@rakazo/adapters";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { clearEndedRunState } from "@rakazo/db";
+import type { JobPublisher, ProductAnalytics } from "@g-bot/adapter-kit";
+import { wakeRun } from "@g-bot/adapters";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
+import { clearEndedRunState } from "@g-bot/db";
 
 const RUNS_NEEDING_CONTINUE = new Set(["queued", "waiting_takeover"]);
 

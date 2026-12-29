@@ -1,5 +1,5 @@
-import { createLogger, createTestSink, installLogger, monitoringUserId } from "@rakazo/logging";
-import { requestLogging } from "@rakazo/logging/hono";
+import { createLogger, createTestSink, installLogger, monitoringUserId } from "@g-bot/logging";
+import { requestLogging } from "@g-bot/logging/hono";
 import { Hono } from "hono";
 import { afterEach, describe, expect, it } from "vitest";
 import { loadEnv } from "../env.js";
@@ -31,7 +31,7 @@ function forwarded(call: { init: RequestInit } | undefined): unknown[] {
 
 describe("monitoring routes", () => {
   afterEach(() => {
-    installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] }));
+    installLogger(createLogger({ service: "gbot-api", level: "off", sinks: [] }));
   });
 
   it("parses DSNs into the envelope endpoint", () => {
@@ -49,7 +49,7 @@ describe("monitoring routes", () => {
 
   it("reads browser config from the environment", () => {
     const base = {
-      DATABASE_URL: "postgres://rakazo:rakazo@127.0.0.1:5433/rakazo",
+      DATABASE_URL: "postgres://gbot:gbot@127.0.0.1:5433/gbot",
       NODE_ENV: "test",
     };
     expect(loadEnv(base).browserMonitoring).toBeUndefined();
@@ -254,7 +254,7 @@ describe("monitoring routes", () => {
 
   it("does not report a collector outage back to that collector", async () => {
     const sink = createTestSink();
-    const logger = createLogger({ service: "rakazo-api", sinks: [sink] });
+    const logger = createLogger({ service: "gbot-api", sinks: [sink] });
     installLogger(logger);
     const failing = (async () => {
       throw new Error("connect refused");

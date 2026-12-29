@@ -1,4 +1,4 @@
-import { sanitizeJsonValue } from "@rakazo/core";
+import { sanitizeJsonValue } from "@g-bot/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { createRowId } from "../database/row-id.js";
 import { storedText } from "../database/text-sanitization.js";

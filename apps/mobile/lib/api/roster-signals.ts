@@ -1,13 +1,13 @@
-import type { SpaceChangeKind } from "@rakazo/contracts";
-import { affectsAvatarGeneration, CAPABILITY_READ_PATHS } from "@rakazo/contracts";
+import type { SpaceChangeKind } from "@g-bot/contracts";
+import { affectsAvatarGeneration, CAPABILITY_READ_PATHS } from "@g-bot/contracts";
 import {
   abortableDelay,
   isRetryableError,
   reconnectDelayMs,
   retryDelayMs,
   signalSpaceAvailabilityChange,
-} from "@rakazo/core";
-import { notificationResumeState } from "@rakazo/core/query";
+} from "@g-bot/core";
+import { notificationResumeState } from "@g-bot/core/query";
 import { useEffect, useRef } from "react";
 import { computerUpdates } from "../computers/computer-updates";
 import { invalidateWatchChat } from "../notifications/watch-chat";

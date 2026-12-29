@@ -11,6 +11,6 @@ export function miniChatBinary() {
   )
     return;
   const dir = app.isPackaged ? process.resourcesPath : path.join(app.getAppPath(), "build");
-  const binary = path.join(dir, "mini-chat", "rakazo-mini-chat");
+  const binary = path.join(dir, "mini-chat", "gbot-mini-chat");
   return existsSync(binary) ? binary : undefined;
 }

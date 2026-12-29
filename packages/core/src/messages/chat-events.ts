@@ -1,4 +1,4 @@
-import type { MessageBlock, RoutineEventChange } from "@rakazo/contracts";
+import type { MessageBlock, RoutineEventChange } from "@g-bot/contracts";
 
 type ChildStatus = Extract<MessageBlock, { kind: "child_bot" }>["status"];
 type NameParts = [before: string, after: string];

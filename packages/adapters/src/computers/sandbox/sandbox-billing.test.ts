@@ -1,6 +1,6 @@
-import type { SandboxProvider } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { billingConfiguration, planComputerSize } from "@rakazo/db";
+import type { SandboxProvider } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { billingConfiguration, planComputerSize } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { sandboxHourlyPriceMicros, sandboxHoursLeft } from "./sandbox-billing.js";
 

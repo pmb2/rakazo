@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/server";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
 import {
   changeUserTimezone,
   createReleaseFreshness,
@@ -12,9 +12,9 @@ import {
   nativeCalendarScope,
   PushSessionEndedError,
   validateCreditOfferingChoice,
-} from "@rakazo/adapters";
-import type { ActionApprovalRule, Actor, Me, SettingsScope } from "@rakazo/contracts";
-import { SpaceChangeKind, toggleStoredLab } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { ActionApprovalRule, Actor, Me, SettingsScope } from "@g-bot/contracts";
+import { SpaceChangeKind, toggleStoredLab } from "@g-bot/contracts";
 import {
   abortableDelay,
   approvalModeFromPreference,
@@ -23,8 +23,8 @@ import {
   effectiveAwayMode,
   mergeDismissedChangelogIds,
   PRODUCT_CHANGELOG,
-} from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+} from "@g-bot/core";
+import { urlSite } from "@g-bot/core/egress";
 import {
   accountPreferencesChangesScope,
   auditLogAccess,
@@ -50,8 +50,8 @@ import {
   saveAutoReviewPreference,
   vaultChangesScope,
   voicePreferenceTarget,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { aiConsentStatus, allowAiConsent, declineAiConsent } from "../account/ai-consent.js";
 import { writeAiDecision } from "../account/ai-decisions.js";
 import { desktopPresence, registerDesktopPush } from "../account/desktop-push.js";

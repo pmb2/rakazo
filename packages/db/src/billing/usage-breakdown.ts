@@ -4,9 +4,9 @@ import type {
   UsageBreakdown,
   UsageBreakdownInput,
   UsageFigure,
-} from "@rakazo/contracts";
-import { MediaModelRoleSchema, UsageBillingSourceSchema } from "@rakazo/contracts";
-import { validTimezoneOrUtc, wallClock, zonedDateTime } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { MediaModelRoleSchema, UsageBillingSourceSchema } from "@g-bot/contracts";
+import { validTimezoneOrUtc, wallClock, zonedDateTime } from "@g-bot/core";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { runAsSystem } from "../database/row-security.js";

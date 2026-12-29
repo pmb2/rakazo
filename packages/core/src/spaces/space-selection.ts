@@ -15,8 +15,8 @@ export function spaceRequestHeaders(
   spaceId?: string | null,
   expectedUserId?: string,
 ) {
-  if (expectedUserId !== undefined) headers.set("x-rakazo-expected-user-id", expectedUserId);
-  if (spaceId) headers.set("x-rakazo-space-id", spaceId);
-  else headers.delete("x-rakazo-space-id");
+  if (expectedUserId !== undefined) headers.set("x-gbot-expected-user-id", expectedUserId);
+  if (spaceId) headers.set("x-gbot-space-id", spaceId);
+  else headers.delete("x-gbot-space-id");
   return headers;
 }

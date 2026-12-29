@@ -1,4 +1,4 @@
-import type { LiveThreadMessage } from "@rakazo/core";
+import type { LiveThreadMessage } from "@g-bot/core";
 import { expect, it } from "vitest";
 import { replyChainView } from "./use-reply-chain.js";
 

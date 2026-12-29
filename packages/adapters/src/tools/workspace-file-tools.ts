@@ -4,13 +4,13 @@ import type {
   ComputerFileEntry,
   ComputerRef,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { isSandboxProviderOutage, SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import type { ComputerMode, MessageBlock } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES, attachmentSizeLabel } from "@rakazo/contracts";
-import { inferAttachmentMimeType, redactSecrets } from "@rakazo/core";
-import { PLOT_TOOL_GUIDE, searchChartCatalog } from "@rakazo/core/plot-catalog";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { isSandboxProviderOutage, SandboxFileTooLargeError } from "@g-bot/adapter-kit";
+import type { ComputerMode, MessageBlock } from "@g-bot/contracts";
+import { ATTACHMENT_MAX_BYTES, attachmentSizeLabel } from "@g-bot/contracts";
+import { inferAttachmentMimeType, redactSecrets } from "@g-bot/core";
+import { PLOT_TOOL_GUIDE, searchChartCatalog } from "@g-bot/core/plot-catalog";
+import { getLogger } from "@g-bot/logging";
 import {
   displayBotWorkspacePath,
   resolveBotWorkspacePath,

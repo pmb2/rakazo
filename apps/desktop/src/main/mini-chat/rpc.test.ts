@@ -22,8 +22,8 @@ it("sends a scoped oRPC envelope with the app session and no redirects", async (
       expect(init.headers).toMatchObject({
         origin,
         "content-type": "application/json",
-        "x-rakazo-space-id": "space-1",
-        "x-rakazo-expected-user-id": "user-1",
+        "x-gbot-space-id": "space-1",
+        "x-gbot-expected-user-id": "user-1",
       });
       expect(await request.json()).toEqual({ json: input });
       return Response.json({ json: result });
@@ -38,8 +38,8 @@ it("streams notifications before EOF and aborts the underlying session request",
   const session = new AbortController();
   const rpc = createMiniRpc(origin, async (url, init) => {
     expect(url).toBe(`${origin}/rpc/notifications/subscribe`);
-    expect(new Headers(init.headers).has("x-rakazo-space-id")).toBe(false);
-    expect(new Headers(init.headers).has("x-rakazo-expected-user-id")).toBe(false);
+    expect(new Headers(init.headers).has("x-gbot-space-id")).toBe(false);
+    expect(new Headers(init.headers).has("x-gbot-expected-user-id")).toBe(false);
     expect(init.signal).toBe(session.signal);
     const stream = new ReadableStream({
       start(controller) {

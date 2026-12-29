@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { cn, Skeleton } from "@rakazo/ui-web";
+import type { MessageBlock } from "@g-bot/contracts";
+import { cn, Skeleton } from "@g-bot/ui-web";
 import type { ReactNode, Ref } from "react";
 import { BuiCard } from "../ai/primitives";
 

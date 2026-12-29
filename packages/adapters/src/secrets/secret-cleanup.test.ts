@@ -1,7 +1,7 @@
-import type { BackgroundJob } from "@rakazo/adapter-kit";
-import { SecretNotFoundError } from "@rakazo/adapter-kit";
-import type { Prisma } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { BackgroundJob } from "@g-bot/adapter-kit";
+import { SecretNotFoundError } from "@g-bot/adapter-kit";
+import type { Prisma } from "@g-bot/db";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
 import { describe, expect, it, vi } from "vitest";
 import type { SecretCleanup, SecretCleanupDeps } from "./secret-cleanup.js";
 import {

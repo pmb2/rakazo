@@ -1,6 +1,6 @@
 import type { Api, Model, ModelThinkingLevel, MutableModels } from "@earendil-works/pi-ai";
 import { clampThinkingLevel } from "@earendil-works/pi-ai";
-import { canonicalPiProviderId } from "@rakazo/contracts";
+import { canonicalPiProviderId } from "@g-bot/contracts";
 
 /** Apply provider protocol capabilities before catalog and runtime selection. */
 export function applyPiModelCompatibility(models: MutableModels): MutableModels {

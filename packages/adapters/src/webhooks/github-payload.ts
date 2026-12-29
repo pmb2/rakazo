@@ -1,4 +1,4 @@
-import { isRecord } from "@rakazo/core";
+import { isRecord } from "@g-bot/core";
 
 function asObject(value: unknown): Record<string, unknown> | undefined {
   return isRecord(value) ? value : undefined;

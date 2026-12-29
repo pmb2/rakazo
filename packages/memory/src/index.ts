@@ -11,10 +11,10 @@ import type {
   MemorySnapshot,
   MemoryStore,
   PortableFile,
-} from "@rakazo/adapter-kit";
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { assertCanChangeLockedBot, Prisma, withTransactionRetry } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { MemoryRevisionConflictError } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { assertCanChangeLockedBot, Prisma, withTransactionRetry } from "@g-bot/db";
 
 /**
  * Bot and user memory is the Space's: every member's runs read and write the same documents.

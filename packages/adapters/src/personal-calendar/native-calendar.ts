@@ -4,7 +4,7 @@ import type {
   NativeDeviceOperation as Operation,
   NativeCalendarRequest as Request,
   CalendarResponse as Response,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   CalendarResponse,
   CalendarResults,
@@ -20,11 +20,11 @@ import {
   NativeDeviceResults,
   NotesResults,
   nativeDeviceApp,
-} from "@rakazo/contracts";
-import { deadlineSignal, sanitizeJsonValue } from "@rakazo/core";
-import type { SealedBoxKey } from "@rakazo/core/node/sealed-box";
-import { createSealedBoxKey, sealTo } from "@rakazo/core/node/sealed-box";
-import type { NativeCalendarRequest, PrismaClient, RunLease, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { deadlineSignal, sanitizeJsonValue } from "@g-bot/core";
+import type { SealedBoxKey } from "@g-bot/core/node/sealed-box";
+import { createSealedBoxKey, sealTo } from "@g-bot/core/node/sealed-box";
+import type { NativeCalendarRequest, PrismaClient, RunLease, ThreadEvents } from "@g-bot/db";
 import {
   assertRunCanWriteHistory,
   JsonColumnMismatchError,
@@ -32,8 +32,8 @@ import {
   readJsonColumn,
   reportJsonColumnOnce,
   runAsSystem,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { calendarWriteKey } from "./calendar-write-key.js";
 
 type Store = Pick<PrismaClient, "run" | "nativeCalendarRequest">;

@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { newClientId } from "@rakazo/core";
+import { newClientId } from "@g-bot/core";
 import { desktopBridge } from "../platform/desktop";
 
 export type SsoResult = {
@@ -12,7 +12,7 @@ export type Begin = (
 ) => Promise<SsoResult>;
 
 export const SSO_CALLBACK_PATH = "/sso/callback";
-const SSO_CHANNEL = "rakazo-sso-oauth";
+const SSO_CHANNEL = "gbot-sso-oauth";
 export const SSO_TIMEOUT_MS = 5 * 60_000;
 let cancelActiveAttempt: (() => void) | undefined;
 

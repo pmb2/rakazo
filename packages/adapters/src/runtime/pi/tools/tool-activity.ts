@@ -1,6 +1,6 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import type { BuiltinToolName } from "@rakazo/contracts";
-import { batchActions, humanizeToolName } from "@rakazo/core";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import type { BuiltinToolName } from "@g-bot/contracts";
+import { batchActions, humanizeToolName } from "@g-bot/core";
 import { FIND_TOOL, USE_TOOL } from "../../../tools/builtin.tool-definition.js";
 import { sanitizeSensitiveText } from "../pi-runtime-errors.js";
 import { clipToolResultText } from "../pi-runtime-limits.js";

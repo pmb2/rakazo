@@ -1,5 +1,5 @@
-import type { AgentRunRequest, SemanticMemoryResult } from "@rakazo/adapter-kit";
-import { isModelImageBlock } from "@rakazo/contracts";
+import type { AgentRunRequest, SemanticMemoryResult } from "@g-bot/adapter-kit";
+import { isModelImageBlock } from "@g-bot/contracts";
 import {
   botMessageAllowsSilence,
   expandSkillReferencesInPrompt,
@@ -7,14 +7,14 @@ import {
   isCallClientNonce,
   sliceWellFormed,
   userTurnMessageForRun,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   isPartialReplyClientNonce,
   loadCurrentRunImageMessages,
   loadRunHistoryMessages,
   readMessageBlocks,
   storedMessageBlocks,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { liveMemory, ownerMemoryTurn } from "../../memory/live-memory.js";
 import { loadAgentMemory } from "../../memory/memory-context.js";
 import { latestEndedDate } from "../../memory/memory-expiry.js";

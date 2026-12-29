@@ -4,17 +4,17 @@ import type {
   MemoryCommitRequest,
   MemoryReadRequest,
   MemorySnapshot,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   MemoryRevisionConflictError,
   ModelOutputError,
   TransientModelError,
-} from "@rakazo/adapter-kit";
-import { MODEL_SIGN_IN_EXPIRED_ERROR } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { MODEL_SIGN_IN_EXPIRED_ERROR } from "@g-bot/core";
 import {
   legacyScopedToolEffectIdempotencyKey,
   toolEffectIdempotencyKey,
-} from "@rakazo/core/node/approval-effect-key";
+} from "@g-bot/core/node/approval-effect-key";
 import { describe, expect, it, vi } from "vitest";
 import type * as AutoReviewModule from "../../approvals/auto-review.js";
 import { FakeMediaGenerationProvider } from "../../media/media-generation-provider.js";

@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { artifactPreviewKind } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
+import { artifactPreviewKind } from "@g-bot/contracts";
 
 export type ImageSize = { width: number; height: number };
 

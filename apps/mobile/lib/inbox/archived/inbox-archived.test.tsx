@@ -5,8 +5,8 @@ vi.mock("../../api/session", () => ({
   currentSessionAccountGeneration: () => 0,
 }));
 
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { notifyManager } from "@tanstack/react-query";
 import type { CSSProperties, ReactNode } from "react";
 import { act, useEffect, useMemo } from "react";
@@ -105,7 +105,7 @@ vi.mock("../../api/api", () => ({
   captureApiRequestContext: async (spaceId: string | null = "space-a") => ({
     apiBase: "https://example.test",
     sessionGeneration: 0,
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-gbot-space-id": spaceId } : {},
   }),
 }));
 vi.mock("../../native/native", () => ({
@@ -305,7 +305,7 @@ describe("archived count", () => {
     mocks.rpc.mockImplementation(async (procedure, _input, options) => {
       if (procedure === "spaces/list")
         return { spaces: Object.keys(counts).map((id) => ({ id, inboxOrganizationId: id })) };
-      const spaceId = options.requestContext.headers["x-rakazo-space-id"];
+      const spaceId = options.requestContext.headers["x-gbot-space-id"];
       const [bots, groups] = counts[spaceId]!;
       const count = procedure === "bots/listArchived" ? bots : groups;
       if (count === null) throw new Error("offline");

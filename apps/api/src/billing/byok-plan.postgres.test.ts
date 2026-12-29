@@ -1,14 +1,14 @@
-import type { MediaGenerationProvider, SandboxProvider } from "@rakazo/adapter-kit";
+import type { MediaGenerationProvider, SandboxProvider } from "@g-bot/adapter-kit";
 import {
   AppStoreBillingProvider,
   AppStoreEmulator,
   BillingEmulator,
   GooglePlayBillingProvider,
   GooglePlayEmulator,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { sandboxAllowanceHours } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { sandboxAllowanceHours } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   billingAccountForOrganization,
@@ -18,7 +18,7 @@ import {
   createDb,
   planComputerSize,
   spaceHasModelAccess,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createBillingService } from "./billing.js";
 
@@ -36,7 +36,7 @@ dbTests("own-key plan", () => {
   const actor: Actor = {
     userId,
     spaceId,
-    email: `byok-${stamp}@rakazo.test`,
+    email: `byok-${stamp}@gbot.test`,
     isDeploymentOwner: false,
   };
   const provider = new BillingEmulator({ modelCredits: true, namespace: `byok-${stamp}` });

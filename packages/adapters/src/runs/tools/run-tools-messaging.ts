@@ -1,5 +1,5 @@
 import { posix } from "node:path";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
+import { ATTACHMENT_MAX_COUNT } from "@g-bot/contracts";
 import {
   BOT_MESSAGE_MAX_LENGTH,
   BOT_MESSAGE_TOO_LONG,
@@ -7,9 +7,9 @@ import {
   isQuietPeerUpdate,
   redactSecrets,
   resolveBotAddress,
-} from "@rakazo/core";
-import { isPrivateBot } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import { isPrivateBot } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import {
   connectAgent,
   messageConnectedAgent,

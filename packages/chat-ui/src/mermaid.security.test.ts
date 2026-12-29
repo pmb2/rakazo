@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import { darkTokens } from "@rakazo/ui-tokens";
+import { darkTokens } from "@g-bot/ui-tokens";
 import mermaid from "mermaid";
 import { expect, it } from "vitest";
 import { chatMermaidConfig } from "./mermaid";

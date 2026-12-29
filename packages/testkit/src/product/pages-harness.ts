@@ -1,10 +1,10 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { AdapterContext, AgentRunRequest, AgentRuntimeEvent } from "@rakazo/adapter-kit";
-import { listPiCatalog, ScriptedAgentRuntime } from "@rakazo/adapters";
-import type { createApp } from "@rakazo/api/app";
-import type { ThreadSnapshot } from "@rakazo/contracts";
+import type { AdapterContext, AgentRunRequest, AgentRuntimeEvent } from "@g-bot/adapter-kit";
+import { listPiCatalog, ScriptedAgentRuntime } from "@g-bot/adapters";
+import type { createApp } from "@g-bot/api/app";
+import type { ThreadSnapshot } from "@g-bot/contracts";
 import { afterAll, beforeAll, describe, expect, vi } from "vitest";
 import type { BotIntroHarness } from "../discard-bot-intro.js";
 import { discardBotIntroFromCreate } from "../discard-bot-intro.js";
@@ -50,8 +50,8 @@ export function usePagesHarness(onReady: (handles: PagesHandles) => void) {
   }
 
   beforeAll(async () => {
-    dataDir = mkdtempSync(path.join(tmpdir(), "rakazo-pages-"));
-    const { createApp } = await import("@rakazo/api/app");
+    dataDir = mkdtempSync(path.join(tmpdir(), "gbot-pages-"));
+    const { createApp } = await import("@g-bot/api/app");
     const handles = await createApp({
       databaseUrl: process.env.DATABASE_URL!,
       dataDir,
@@ -195,7 +195,7 @@ export async function raw(app: App, cookie: string, proc: string, body: unknown,
       "content-type": "application/json",
       cookie,
       origin: "http://127.0.0.1:5173",
-      ...(spaceId ? { "x-rakazo-space-id": spaceId } : {}),
+      ...(spaceId ? { "x-gbot-space-id": spaceId } : {}),
     },
     body: JSON.stringify({ json: body }),
   });

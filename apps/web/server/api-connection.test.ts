@@ -4,7 +4,7 @@ import http from "node:http";
 import type { AddressInfo, Socket } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { USER_DEVICE_CONNECT_PATH } from "@rakazo/contracts";
+import { USER_DEVICE_CONNECT_PATH } from "@g-bot/contracts";
 import { preview } from "vite";
 import { afterEach, describe, expect, it } from "vitest";
 import { apiProxy } from "./api-proxy.js";
@@ -42,7 +42,7 @@ async function refusingPort(onRefused: (port: number, count: number) => void) {
 }
 
 async function buildRoot() {
-  const root = await mkdtemp(path.join(tmpdir(), "rakazo-api-connection-"));
+  const root = await mkdtemp(path.join(tmpdir(), "gbot-api-connection-"));
   cleanup.push(() => rm(root, { recursive: true, force: true }));
   await mkdir(path.join(root, "dist"));
   await writeFile(path.join(root, "dist", "index.html"), "<!doctype html>");

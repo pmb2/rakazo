@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { Me } from "@rakazo/contracts";
-import { shellQuote } from "@rakazo/core";
+import type { Me } from "@g-bot/contracts";
+import { shellQuote } from "@g-bot/core";
 
 export function serverAdminCopy(setup: NonNullable<Me["serverAdminSetup"]>, email: string) {
   if (setup.role === "admin") return { title: t`You're a server admin` };
@@ -16,6 +16,6 @@ export function serverAdminCopy(setup: NonNullable<Me["serverAdminSetup"]>, emai
     instructions: setup.needsVerification
       ? t`Verify your email first. Then run this in the API container and reload Settings.`
       : t`Run this in the API container and reload Settings.`,
-    command: `${setup.standalone ? "sh /run/rakazo-secrets/start " : ""}node dist/cli/admin.js server-admin grant ${shellQuote(email)}`,
+    command: `${setup.standalone ? "sh /run/gbot-secrets/start " : ""}node dist/cli/admin.js server-admin grant ${shellQuote(email)}`,
   };
 }

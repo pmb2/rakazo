@@ -1,23 +1,23 @@
 import { createHash } from "node:crypto";
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import type { Actor, Bot } from "@rakazo/contracts";
-import { BOT_COLOR_LIST, FIRST_BOT_SPAWN_KEY } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { BotCreationLockedError, personalOrganizationSlug, runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { ProductAnalytics } from "@g-bot/adapter-kit";
+import type { Actor, Bot } from "@g-bot/contracts";
+import { BOT_COLOR_LIST, FIRST_BOT_SPAWN_KEY } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { BotCreationLockedError, personalOrganizationSlug, runAsSystem } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 
 // A deletion keeps the bot id even after a rename, so a later login cannot resurrect it.
-function rakazoId(actor: Actor) {
+function gbotId(actor: Actor) {
   return createHash("sha256")
-    .update(JSON.stringify(["rakazo", actor.spaceId, actor.userId]))
+    .update(JSON.stringify(["gbot", actor.spaceId, actor.userId]))
     .digest("hex")
     .slice(0, 32);
 }
 
-function rakazoInput(actor: Actor) {
+function gbotInput(actor: Actor) {
   return {
-    id: rakazoId(actor),
-    name: "Rakazo",
+    id: gbotId(actor),
+    name: "GBot",
     description: "",
     instructions: "",
     notifyOnFinish: true,
@@ -44,7 +44,7 @@ async function personalSpace(prisma: PrismaClient, actor: Actor) {
   });
 }
 
-type BotCreate = ReturnType<typeof rakazoInput>;
+type BotCreate = ReturnType<typeof gbotInput>;
 
 export type FirstBotDeps = {
   analytics?: ProductAnalytics;
@@ -57,7 +57,7 @@ export type FirstBotDeps = {
   promptFocus: (actor: Actor, botId: string) => Promise<void>;
 };
 
-/** Welcome a new account once. Existing accounts get Rakazo through space navigation. */
+/** Welcome a new account once. Existing accounts get GBot through space navigation. */
 export async function ensureFirstBot(
   deps: FirstBotDeps,
   actor: Actor,
@@ -65,7 +65,7 @@ export async function ensureFirstBot(
   const botId =
     (await existingFirstBot(deps.prisma, actor)) ??
     (await createFirstBot(deps, actor)) ??
-    // Another tab or device may have made Rakazo between the two reads, so its history is Rakazo.
+    // Another tab or device may have made GBot between the two reads, so its history is GBot.
     (await existingFirstBot(deps.prisma, actor));
   return { botId };
 }
@@ -91,7 +91,7 @@ async function createFirstBot(deps: FirstBotDeps, actor: Actor): Promise<string 
   if (!(await personalSpace(deps.prisma, actor))) return null;
   let bot: Bot;
   try {
-    bot = await deps.createBot(actor, rakazoInput(actor));
+    bot = await deps.createBot(actor, gbotInput(actor));
   } catch (error) {
     // The owner bars members from creating bots, so the invitee opens the Space as it is.
     if (error instanceof BotCreationLockedError) return null;
@@ -106,13 +106,13 @@ async function createFirstBot(deps: FirstBotDeps, actor: Actor): Promise<string 
   // that is already committed, so a concurrent call cannot leave both openers. A bot that is
   // only found is left as it is, since whoever created it greets it.
   await bestEffort("first bot intro run", deps.introduce(actor, bot));
-  // A failed card leaves Rakazo usable; the person can type to it.
+  // A failed card leaves GBot usable; the person can type to it.
   await bestEffort("first bot focus prompt", deps.promptFocus(actor, bot.id));
   return bot.id;
 }
 
 /**
- * Whether the person has chatted before. Rakazo welcomes a new account, not a new Space: a chat in
+ * Whether the person has chatted before. GBot welcomes a new account, not a new Space: a chat in
  * any Space the person made means they have been here before, so a Space or organization they add
  * later starts empty.
  * A request sees only its own Space, so this one read looks past it, and only at

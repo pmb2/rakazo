@@ -1,15 +1,15 @@
 import { createHash, createHmac } from "node:crypto";
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { taskCallbackJob } from "@rakazo/adapter-kit";
-import type { PublicTask, TaskCallbackBody } from "@rakazo/contracts";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { taskCallbackJob } from "@g-bot/adapter-kit";
+import type { PublicTask, TaskCallbackBody } from "@g-bot/contracts";
 import {
   TASK_CALLBACK_DELIVERY_HEADER,
   TASK_CALLBACK_SIGNATURE_HEADER,
   taskSettled,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { isEgressRefused } from "../network/network-address.js";
 import type { SafeWebFetchOptions } from "../web/web-ssrf.js";
 import { assertSafeWebUrl, fetchSafeHttpRequest } from "../web/web-ssrf.js";
@@ -57,7 +57,7 @@ export async function assertCallbackUrl(
 
 /** The key every callback secret is derived from, so no callback secret is stored. */
 export function taskCallbackRootKey(encryptionKey: string): string {
-  return createHmac("sha256", encryptionKey).update("rakazo:task-callback:v1").digest("hex");
+  return createHmac("sha256", encryptionKey).update("gbot:task-callback:v1").digest("hex");
 }
 
 /**

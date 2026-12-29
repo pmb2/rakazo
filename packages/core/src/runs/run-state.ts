@@ -1,4 +1,4 @@
-import type { RunStatus, RunTrigger, ThreadMessage } from "@rakazo/contracts";
+import type { RunStatus, RunTrigger, ThreadMessage } from "@g-bot/contracts";
 
 export const LIVE_HELPER_PREFIX = "subagent:";
 export const HELPER_LABELS = {

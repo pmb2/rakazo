@@ -1,6 +1,6 @@
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { cancelResponseBody, MCP_SOURCE_PRESETS } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { ConnectionSetupError } from "@g-bot/contracts";
+import { cancelResponseBody, MCP_SOURCE_PRESETS } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import type { z } from "zod";
 import type { RemoteTransportDependencies, RemoteUrlPolicy } from "../mcp/remote-mcp.js";
 import { assertSafeRemoteUrl, createSafeRemoteFetch } from "../mcp/remote-mcp.js";

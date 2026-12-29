@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { LiveMemoryNote, LiveMemoryUpdate } from "@rakazo/adapter-kit";
+import type { LiveMemoryNote, LiveMemoryUpdate } from "@g-bot/adapter-kit";
 import { memoryHttpRequest } from "../../../memory/memory-http.js";
 import type { LocalServiceConnection } from "../../../network/local-service-endpoint.js";
 import { fetchLocalService } from "../../../network/local-service-endpoint.js";

@@ -7,8 +7,8 @@ import {
   voiceDeploymentConnectionSupported,
   voiceDeploymentModelSupported,
   voiceTranscriptionUsageUnit,
-} from "@rakazo/adapters";
-import { MIN_VOICE_API_KEY_LENGTH } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import { MIN_VOICE_API_KEY_LENGTH } from "@g-bot/contracts";
 import { z } from "zod";
 
 /** How long one live hold covers where the billing configuration sets no longest hold for speech. */

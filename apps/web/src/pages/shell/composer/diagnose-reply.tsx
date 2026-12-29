@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { FEEDBACK_ISSUE_URL } from "@rakazo/contracts";
+import { FEEDBACK_ISSUE_URL } from "@g-bot/contracts";
 import {
   Button,
   buttonVariants,
@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   useCopyText,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useSpaceQueries } from "../../../lib/query/query";
 

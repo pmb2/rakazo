@@ -1,8 +1,8 @@
 import { ph, t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/native";
-import { errorCode, errorStatus } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { ChatMarkdown } from "@g-bot/chat-ui/native";
+import { errorCode, errorStatus } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import type { ReactNode } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";

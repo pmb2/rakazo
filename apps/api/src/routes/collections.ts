@@ -1,4 +1,4 @@
-import { emitCollectionRecordChanges } from "@rakazo/adapters";
+import { emitCollectionRecordChanges } from "@g-bot/adapters";
 import {
   archiveCollection,
   archiveCollectionRecord,
@@ -10,7 +10,7 @@ import {
   listCollections,
   saveCollectionRecord,
   updateCollection,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { requireSpaceMembership } from "../content/space-membership.js";
 import type { RouterContext } from "./context.js";
 

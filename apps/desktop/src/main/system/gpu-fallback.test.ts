@@ -15,7 +15,7 @@ describe("GPU crash fallback", () => {
   const tempDirs: string[] = [];
 
   function tempDir() {
-    const dir = mkdtempSync(path.join(os.tmpdir(), "rakazo-gpu-fallback-"));
+    const dir = mkdtempSync(path.join(os.tmpdir(), "gbot-gpu-fallback-"));
     tempDirs.push(dir);
     return dir;
   }

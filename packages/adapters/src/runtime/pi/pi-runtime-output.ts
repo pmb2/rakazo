@@ -1,12 +1,12 @@
 import type { Agent } from "@earendil-works/pi-agent-core";
 import type { AssistantMessage, Message } from "@earendil-works/pi-ai";
-import { ModelOutputError } from "@rakazo/adapter-kit";
+import { ModelOutputError } from "@g-bot/adapter-kit";
 import {
   MISSING_TOOL_FINAL_RESPONSE_ERROR,
   MODEL_OUTPUT_CUT_ERROR,
   MODEL_RETRY_ACTIVITY,
   modelFallbackFailure,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { isTerminatingReplyResult, terminatingReplyText } from "../../approvals/approval-effect.js";
 import {
   CUT_REPLY_CONTINUATION_PROMPT,

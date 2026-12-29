@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import * as Clipboard from "expo-clipboard";
 import { act, createElement } from "react";
 import type { Root } from "react-dom/client";

@@ -8,8 +8,8 @@ import type {
   TranscriptContext,
 } from "@earendil-works/pi-ai";
 import { createProvider, lazyStream } from "@earendil-works/pi-ai";
-import type { ModelCatalogEntry } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
+import type { ModelCatalogEntry } from "@g-bot/contracts";
+import { ConnectionSetupError } from "@g-bot/contracts";
 import type { PersonalCliAccessCheck } from "../../../cli-models/personal-access.js";
 import type { ProbedCliModels } from "../../../runtime/acp/acp-probe.js";
 import { catalogModelServesAgents, listPiCatalog } from "../../../runtime/pi/models/pi-models.js";
@@ -26,7 +26,7 @@ const DEFAULT_MAX_TOKENS = 32_000;
 const CLAUDE_CODE_DISPLAY_NAME = "Claude Code (CLI)";
 const CLAUDE_CODE_HINT = "Claude Code (local CLI)";
 const CLAUDE_CODE_BILLING =
-  "Uses your local Claude Code CLI sign-in and Claude plan. Rakazo does not pay.";
+  "Uses your local Claude Code CLI sign-in and Claude plan. GBot does not pay.";
 
 interface ClaudeCodeProviderOptions {
   modelId?: string;
@@ -45,7 +45,7 @@ export function claudeCodeModel(id: string, models: Models): Model<Api> {
     reasoning: card?.reasoning ?? true,
     ...(card?.thinkingLevelMap ? { thinkingLevelMap: card.thinkingLevelMap } : {}),
     input: card?.input ?? ["text", "image"],
-    // Usage counts against the operator's own Claude plan, so Rakazo prices nothing: with no
+    // Usage counts against the operator's own Claude plan, so GBot prices nothing: with no
     // positive rate, normalizePiUsage records the cost as unknown (null) rather than free.
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: card?.contextWindow ?? DEFAULT_CONTEXT_WINDOW,
@@ -135,7 +135,7 @@ export function claudeCodeProvider(
   const assertAllowed = async () => {
     const refusal = options.accessCheck
       ? await options.accessCheck()
-      : "Claude Code runs only inside the Rakazo API and worker.";
+      : "Claude Code runs only inside the GBot API and worker.";
     if (refusal) throw new Error(refusal);
   };
   const stream = (
@@ -153,7 +153,7 @@ export function claudeCodeProvider(
     auth: {
       apiKey: {
         name: "Claude Code sign-in on this server",
-        // The CLI signs its own requests; Rakazo has no credential to resolve.
+        // The CLI signs its own requests; GBot has no credential to resolve.
         resolve: async () => ({ auth: {}, source: "claude auth login" }),
       },
     },

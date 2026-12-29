@@ -1,5 +1,5 @@
 // @vitest-environment ctrl-dom
-import { lightTokens } from "@rakazo/ui-tokens";
+import { lightTokens } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";

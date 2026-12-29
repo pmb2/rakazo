@@ -5,7 +5,7 @@ import { expect, it } from "vitest";
 import { readMiniChatPreferences, writeMiniChatPreference } from "./preferences.js";
 
 it("defaults to manual chat, respects the old switch and saves preview consent separately", async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), "rakazo-menu-"));
+  const dir = await mkdtemp(path.join(tmpdir(), "gbot-menu-"));
   try {
     const manual = { enabled: true, previews: false };
     expect(await readMiniChatPreferences(dir)).toEqual(manual);

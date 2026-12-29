@@ -2,8 +2,8 @@
 import { realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { createDb, modelCreditCapStatus, runAsSystem, setModelCreditCap } from "@rakazo/db";
+import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@g-bot/adapters";
+import { createDb, modelCreditCapStatus, runAsSystem, setModelCreditCap } from "@g-bot/db";
 import { loadEnv } from "../env.js";
 
 export async function runModelCreditCap(

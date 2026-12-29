@@ -12,7 +12,7 @@ type OnConnection = (error: Error | null, socket: Socket) => void;
  * is stopping refuses connections while another one behind the same address takes them. Nothing of
  * a request is sent before its connection opens, so no request can arrive twice.
  *
- * Not `retry` from `@rakazo/core`: Vite's config loads this file, and Node cannot resolve that
+ * Not `retry` from `@g-bot/core`: Vite's config loads this file, and Node cannot resolve that
  * module's own imports there.
  */
 export function connectToApi(open: () => Socket, onConnection: OnConnection, failures = 0): void {

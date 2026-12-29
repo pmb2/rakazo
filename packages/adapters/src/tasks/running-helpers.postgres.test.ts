@@ -1,4 +1,4 @@
-import { createThreadEvents, finishQueryTiming, withQueryTiming } from "@rakazo/db";
+import { createThreadEvents, finishQueryTiming, withQueryTiming } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   fakeJobs,

@@ -6,9 +6,9 @@ import type {
   NavLink,
   SwitchableAccount,
   WorkspaceAppDescriptor,
-} from "@rakazo/contracts";
-import { MAX_SIGNED_IN_ACCOUNTS } from "@rakazo/contracts";
-import { accountDisplay } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { MAX_SIGNED_IN_ACCOUNTS } from "@g-bot/contracts";
+import { accountDisplay } from "@g-bot/core";
 import {
   InputGroup,
   InputGroupAddon,
@@ -16,7 +16,7 @@ import {
   InputGroupInput,
   Sidebar,
   TooltipProvider,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { Search, SlidersHorizontal } from "lucide-react";
 import type { ReactNode, Ref, UIEvent } from "react";
 import { lazy, Suspense, useEffect, useState } from "react";

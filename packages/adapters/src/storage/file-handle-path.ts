@@ -1,6 +1,6 @@
 import { mkdir, readlink, rename } from "node:fs/promises";
 import path from "node:path";
-import { ClientError } from "@rakazo/core";
+import { ClientError } from "@g-bot/core";
 import type { LibraryHandle } from "koffi";
 import koffi from "koffi";
 import {

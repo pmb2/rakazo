@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import net from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { swayMessage, swayReader } from "./linux.js";
 import { lineReader, startPointTrigger } from "./point-trigger.js";
@@ -54,24 +54,24 @@ describe("startPointTrigger", () => {
       desktop: "hyprland",
       env: { XDG_RUNTIME_DIR: dir, HYPRLAND_INSTANCE_SIGNATURE: "sig" },
       pid: 4242,
-      command: "rakazo --point-ask",
+      command: "gbot --point-ask",
       accelerator: () => (enabled ? "Control+Alt+Space" : null),
       activate: () => void presses++,
       hyprctl: async (request) => runs.push(request),
     });
     const socket = await hypr.first;
-    await vi.waitFor(() => expect(runs).toEqual(["/eval rakazo_point = 4242"]));
+    await vi.waitFor(() => expect(runs).toEqual(["/eval gbot_point = 4242"]));
 
-    socket.write("activewindow>>firefox,Page\ncustom>>rakazo:other\ncustom>>rakazo:poi");
+    socket.write("activewindow>>firefox,Page\ncustom>>gbot:other\ncustom>>gbot:poi");
     socket.write("nt-ask\n");
     await vi.waitFor(() => expect(presses).toBe(1));
 
     enabled = false;
-    socket.write("custom>>rakazo:point-ask\nconfigreloaded>>\n");
-    await vi.waitFor(() => expect(runs[1]).toBe("/eval rakazo_point = 4242"));
+    socket.write("custom>>gbot:point-ask\nconfigreloaded>>\n");
+    await vi.waitFor(() => expect(runs[1]).toBe("/eval gbot_point = 4242"));
     expect(presses).toBe(1);
     trigger?.stop();
-    expect(runs[2]).toBe("/eval rakazo_point = nil");
+    expect(runs[2]).toBe("/eval gbot_point = nil");
   });
 
   it("binds the shortcut in Sway while running and hands it back to the launch command on quit", async () => {
@@ -82,13 +82,13 @@ describe("startPointTrigger", () => {
     let presses = 0;
     const press = swayMessage(
       0x80000005,
-      JSON.stringify({ change: "run", binding: { command: "nop rakazo:point-ask" } }),
+      JSON.stringify({ change: "run", binding: { command: "nop gbot:point-ask" } }),
     );
     const trigger = startPointTrigger({
       desktop: "sway",
       env: { SWAYSOCK: file },
       pid: 1,
-      command: "rakazo --point-ask",
+      command: "gbot --point-ask",
       accelerator: () => accelerator,
       activate: () => {
         presses++;
@@ -120,10 +120,10 @@ describe("startPointTrigger", () => {
     expect(presses).toBe(1);
     expect(swayCommands(sway.received)).toEqual([
       [2, '["binding","workspace"]'],
-      [0, "bindsym --no-warn Ctrl+Alt+space nop rakazo:point-ask"],
+      [0, "bindsym --no-warn Ctrl+Alt+space nop gbot:point-ask"],
       [0, "unbindsym --no-warn Ctrl+Alt+space"],
-      [0, "bindsym --no-warn Super+p nop rakazo:point-ask"],
-      [0, "bindsym --no-warn Super+p exec rakazo --point-ask"],
+      [0, "bindsym --no-warn Super+p nop gbot:point-ask"],
+      [0, "bindsym --no-warn Super+p exec gbot --point-ask"],
     ]);
   });
 });

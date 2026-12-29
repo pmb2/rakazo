@@ -4,7 +4,7 @@ import { privateProfile } from "../../../cli-models/cli-process.js";
 import type { AcpAgentDescriptor } from "../../../runtime/acp/acp-agent.js";
 import { MISTRAL_VIBE_CLI_PROVIDER_ID } from "./provider-id.js";
 
-const PROFILE_DIRECTORY = ".rakazo-mistral-vibe";
+const PROFILE_DIRECTORY = ".gbot-mistral-vibe";
 
 export const MISTRAL_VIBE_SIGN_IN_COMMAND = `VIBE_HOME="$HOME/${PROFILE_DIRECTORY}" vibe-acp --setup`;
 
@@ -40,7 +40,7 @@ const SHARED_PROFILE_FILES = [
 ] as const;
 
 /**
- * The turn's config: the profile's model settings, Rakazo's system prompt, and a tool filter that
+ * The turn's config: the profile's model settings, GBot's system prompt, and a tool filter that
  * allows only the tool server's tools (or disables all tools when a turn carries none).
  */
 async function mistralVibeConfig(profileConfig: string, toolServer: string): Promise<string> {
@@ -52,7 +52,7 @@ async function mistralVibeConfig(profileConfig: string, toolServer: string): Pro
   );
   return stringify({
     ...kept,
-    system_prompt_id: "rakazo",
+    system_prompt_id: "gbot",
     include_project_context: false,
     include_commit_signature: false,
     enable_mcp: true,
@@ -89,7 +89,7 @@ async function copyProfileFileIfPresent(profile: string, home: string, filename:
  * Mistral Vibe reads its config, prompts and auth from `VIBE_HOME`, so each turn gets a home of
  * its own: the profile's model settings, the turn's system prompt, a link to the profile's session
  * logs so a chat's next turn can resume, and an empty `AGENTS_HOME` so global skills stay out. The
- * operator signs in once with `vibe-acp --setup` as the user that runs the Rakazo worker.
+ * operator signs in once with `vibe-acp --setup` as the user that runs the GBot worker.
  */
 export const mistralVibeAgent: AcpAgentDescriptor = {
   id: MISTRAL_VIBE_CLI_PROVIDER_ID,
@@ -97,8 +97,8 @@ export const mistralVibeAgent: AcpAgentDescriptor = {
   command: "vibe-acp",
   acceptsImages: true,
   notInstalled:
-    "Mistral Vibe is not installed on this server. Install it for the user that runs the Rakazo worker.",
-  signIn: `Run \`${MISTRAL_VIBE_SIGN_IN_COMMAND}\` as the user that runs the Rakazo worker.`,
+    "Mistral Vibe is not installed on this server. Install it for the user that runs the GBot worker.",
+  signIn: `Run \`${MISTRAL_VIBE_SIGN_IN_COMMAND}\` as the user that runs the GBot worker.`,
   async launch({ files, instructions, toolServer, env }) {
     const profile = await privateProfile(PROFILE_DIRECTORY, "Mistral Vibe");
     const home = join(files, "vibe-home");
@@ -115,7 +115,7 @@ export const mistralVibeAgent: AcpAgentDescriptor = {
     await writeFile(join(home, "config.toml"), await mistralVibeConfig(config, toolServer), {
       mode: 0o600,
     });
-    await writeFile(join(home, "prompts", "rakazo.md"), instructions ? `${instructions}\n` : "", {
+    await writeFile(join(home, "prompts", "gbot.md"), instructions ? `${instructions}\n` : "", {
       mode: 0o600,
     });
 

@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import { useCompatibleModelDiscovery } from "@rakazo/chat-ui/model-discovery";
-import { useModelConnectionFields } from "@rakazo/chat-ui/model-fields";
-import type { ModelApiProtocol, ModelHeaderRow } from "@rakazo/contracts";
+import { useListSearch } from "@g-bot/chat-ui/hooks";
+import { useCompatibleModelDiscovery } from "@g-bot/chat-ui/model-discovery";
+import { useModelConnectionFields } from "@g-bot/chat-ui/model-fields";
+import type { ModelApiProtocol, ModelHeaderRow } from "@g-bot/contracts";
 import {
   compatibleEndpointPresets,
   matchCompatibleEndpointPreset,
@@ -14,7 +14,7 @@ import {
   OPENAI_COMPATIBLE_PROVIDER_ID,
   providerDisplayName,
   savedCompatibleEndpointMatches,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   compatibleConnectionReady,
   compatibleModelRows,
@@ -31,8 +31,8 @@ import {
   sameCompatibleModelEndpoint,
   sanitizeModelConnectionError,
   savedCompatibleModelIds,
-} from "@rakazo/core";
-import { localizeModelEntry, modelApiKeyAdvice } from "@rakazo/i18n/model-provider";
+} from "@g-bot/core";
+import { localizeModelEntry, modelApiKeyAdvice } from "@g-bot/i18n/model-provider";
 import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -651,7 +651,7 @@ export default function ModelConnection() {
     credential?.authKind !== "oauth" ||
     credential.reconnectRequired ||
     Boolean(credential.signInExpiresAt);
-  const deviceCodeInstructions = t`In your browser, sign in and paste this code when asked. Then return to Rakazo.`;
+  const deviceCodeInstructions = t`In your browser, sign in and paste this code when asked. Then return to GBot.`;
   const catalogConnectionControls =
     !isOpenAiCompatible && selected ? (
       <>
@@ -869,7 +869,7 @@ export default function ModelConnection() {
         ) : null}
         {selected.auth === "oauth" && !subscriptionSignIn ? (
           <Text style={styles.secondary}>
-            {t`This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider.`}
+            {t`This subscription sign-in is not available in GBot yet. Use a deployment credential or choose another provider.`}
           </Text>
         ) : null}
       </>

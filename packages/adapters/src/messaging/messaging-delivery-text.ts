@@ -1,11 +1,11 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   chatAppAskText,
   chatAppCardText,
   chatAppTakeoverText,
   pageLinksAsTitles,
   productTextLines,
-} from "@rakazo/core";
+} from "@g-bot/core";
 
 export type PageLinker = (page: { id: string; title: string }) => string;
 

@@ -5,7 +5,7 @@ import type {
   VaultCsv,
   VaultKind,
   VaultRevealed,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   isIdentityConfirmationRequired,
   parseVaultCsv,
@@ -13,10 +13,10 @@ import {
   VAULT_IMPORT_FILE_LIMIT,
   VAULT_KINDS,
   vaultKind,
-} from "@rakazo/contracts";
-import { vaultBotsChoosable } from "@rakazo/core";
-import { fetchFresh, writeSaved } from "@rakazo/core/query";
-import { vaultSaveNotice } from "@rakazo/i18n/vault";
+} from "@g-bot/contracts";
+import { vaultBotsChoosable } from "@g-bot/core";
+import { fetchFresh, writeSaved } from "@g-bot/core/query";
+import { vaultSaveNotice } from "@g-bot/i18n/vault";
 import {
   Button,
   DropdownMenu,
@@ -27,7 +27,7 @@ import {
   ListSearchInput,
   SectionHeading,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, FileUp, Plus } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";

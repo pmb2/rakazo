@@ -1,11 +1,11 @@
-import type { ConnectorCall, ConnectorTool } from "@rakazo/adapter-kit";
-import type { batchActions } from "@rakazo/core";
+import type { ConnectorCall, ConnectorTool } from "@g-bot/adapter-kit";
+import type { batchActions } from "@g-bot/core";
 import {
   connectorKindFromToolName,
   connectorToolRequiresApproval,
   featuredConnectorProvidersMatch,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { CATALOG_LOAD, CATALOG_SEARCH } from "../../tools/lazy-tool-catalog.js";
 import type { RunContext } from "../assembly/run-context.js";
 

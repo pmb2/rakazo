@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { appContract, RpcOutput, Space } from "@rakazo/contracts";
-import { USER_DEVICE_PATH } from "@rakazo/contracts";
-import { planComputerStart } from "@rakazo/db";
+import type { appContract, RpcOutput, Space } from "@g-bot/contracts";
+import { USER_DEVICE_PATH } from "@g-bot/contracts";
+import { planComputerStart } from "@g-bot/db";
 import { expect, it } from "vitest";
 import { asSystem } from "../system-db.js";
 import type { Actor, App, AppHandles, Bot } from "./authorization-harness.js";
@@ -34,7 +34,7 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("only offers supported browsers and applies the Space choice to existing computers", async () => {
-    const cookie = await signup(app, `browser-choice-${stamp}@rakazo.test`, "Owner");
+    const cookie = await signup(app, `browser-choice-${stamp}@gbot.test`, "Owner");
     const owner = await rpc<Actor>(app, cookie, "me");
     const bot = await rpc<Bot>(app, cookie, "bots/create", botInput("Browser"), owner.spaceId);
     const { computerId } = await db.bot.findUniqueOrThrow({ where: { id: bot.id } });
@@ -65,7 +65,7 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("hides a bot's browser routing setting when its paired computer is revoked", async () => {
-    const cookie = await signup(app, `browser-egress-${stamp}@rakazo.test`, "Owner");
+    const cookie = await signup(app, `browser-egress-${stamp}@gbot.test`, "Owner");
     const owner = await rpc<Actor>(app, cookie, "me");
     const bot = await rpc<Bot>(app, cookie, "bots/create", botInput("Browser"), owner.spaceId);
     const device = await db.userDevice.create({
@@ -106,7 +106,7 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("settles a routine run, its task and its attempt when stopped", async () => {
-    const cookie = await signup(app, `routine-stop-${stamp}@rakazo.test`, "Owner");
+    const cookie = await signup(app, `routine-stop-${stamp}@gbot.test`, "Owner");
     const actor = await rpc<Actor>(app, cookie, "me");
     const bot = await rpc<Bot>(app, cookie, "bots/create", botInput("Research"), actor.spaceId);
     const routine = await rpc<{ id: string }>(
@@ -167,8 +167,8 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("keeps another member's routine test run keys apart from a send's", async () => {
-    const owner = await signup(app, `routine-keys-owner-${stamp}@rakazo.test`, "Owner");
-    const peer = await signup(app, `routine-keys-peer-${stamp}@rakazo.test`, "Peer");
+    const owner = await signup(app, `routine-keys-owner-${stamp}@gbot.test`, "Owner");
+    const peer = await signup(app, `routine-keys-peer-${stamp}@gbot.test`, "Peer");
     const ownerActor = await rpc<Actor>(app, owner, "me");
     const peerActor = await rpc<Actor>(app, peer, "me");
     const space = await db.space.findUniqueOrThrow({ where: { id: ownerActor.spaceId } });
@@ -255,8 +255,8 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("batches routine mentions with the same space and archive isolation as per-bot reads", async () => {
-    const owner = await signup(app, `routine-mentions-owner-${stamp}@rakazo.test`, "Owner");
-    const peer = await signup(app, `routine-mentions-peer-${stamp}@rakazo.test`, "Peer");
+    const owner = await signup(app, `routine-mentions-owner-${stamp}@gbot.test`, "Owner");
+    const peer = await signup(app, `routine-mentions-peer-${stamp}@gbot.test`, "Peer");
     const ownerActor = await rpc<Actor>(app, owner, "me");
     const peerActor = await rpc<Actor>(app, peer, "me");
     const space = await db.space.findUniqueOrThrow({ where: { id: ownerActor.spaceId } });
@@ -1058,7 +1058,7 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("refuses cart reads and writes for the chat shown before a mode switch", async () => {
-    const cookie = await signup(app, `cart-mode-${stamp}@rakazo.test`, "Owner");
+    const cookie = await signup(app, `cart-mode-${stamp}@gbot.test`, "Owner");
     const { id: botId } = await rpc<Bot>(app, cookie, "bots/create", botInput("Shopper"));
     const cartTarget = async () => ({
       botId,
@@ -1109,10 +1109,10 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("prevents one user from reading or mutating another user's resources", async () => {
-    const owner = await signup(app, `owner-authz-${stamp}@rakazo.test`, "Authorization Owner");
+    const owner = await signup(app, `owner-authz-${stamp}@gbot.test`, "Authorization Owner");
     const intruder = await signup(
       app,
-      `intruder-authz-${stamp}@rakazo.test`,
+      `intruder-authz-${stamp}@gbot.test`,
       "Authorization Intruder",
     );
     const ownerActor = await rpc<Actor>(app, owner, "me");
@@ -1454,8 +1454,8 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("hands a device's push token to the account that registers it last", async () => {
-    const first = await signup(app, `push-first-${stamp}@rakazo.test`, "Push First");
-    const second = await signup(app, `push-second-${stamp}@rakazo.test`, "Push Second");
+    const first = await signup(app, `push-first-${stamp}@gbot.test`, "Push First");
+    const second = await signup(app, `push-second-${stamp}@gbot.test`, "Push Second");
     const firstUser = (await rpc<Actor>(app, first, "me")).userId;
     const secondUser = (await rpc<Actor>(app, second, "me")).userId;
     const device = "ExponentPushToken[shared-device]";
@@ -1479,7 +1479,7 @@ describeAuthorization("API authorization and resource isolation", () => {
   const emptyBody = { method: "POST", body: "" };
 
   it("ends the session when an older phone app signs out with an empty body", async () => {
-    const phone = await phoneSession(app, `phone-sign-out-${stamp}@rakazo.test`);
+    const phone = await phoneSession(app, `phone-sign-out-${stamp}@gbot.test`);
     const signedOut = await app.request("/api/auth/sign-out", {
       ...emptyBody,
       headers: { ...phone.headers, "content-type": "application/json", "content-length": "0" },
@@ -1489,7 +1489,7 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("accepts the deletion-code request older apps send with no body", async () => {
-    const phone = await phoneSession(app, `phone-deletion-code-${stamp}@rakazo.test`);
+    const phone = await phoneSession(app, `phone-deletion-code-${stamp}@gbot.test`);
     const response = await app.request("/api/auth/request-account-deletion", {
       ...emptyBody,
       headers: { ...phone.headers, "content-length": "0" },
@@ -1499,7 +1499,7 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("still rejects a malformed auth body", async () => {
-    const phone = await phoneSession(app, `phone-malformed-${stamp}@rakazo.test`);
+    const phone = await phoneSession(app, `phone-malformed-${stamp}@gbot.test`);
     const response = await app.request("/api/auth/sign-out", {
       method: "POST",
       headers: { ...phone.headers, "content-type": "application/json" },
@@ -1510,7 +1510,7 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("marks account and RPC replies as not cacheable, including errors", async () => {
-    const email = `phone-no-store-${stamp}@rakazo.test`;
+    const email = `phone-no-store-${stamp}@gbot.test`;
     const phone = await phoneSession(app, email);
     const rpc = (path: string, headers: Record<string, string>) =>
       app.request(`/rpc/${path}`, {
@@ -1521,7 +1521,7 @@ describeAuthorization("API authorization and resource isolation", () => {
     const signIn = (password: string) =>
       app.request("/api/auth/sign-in/email", {
         method: "POST",
-        headers: { "content-type": "application/json", origin: "rakazo://" },
+        headers: { "content-type": "application/json", origin: "gbot://" },
         body: JSON.stringify({ email, password }),
       });
     const responses = {
@@ -1534,7 +1534,7 @@ describeAuthorization("API authorization and resource isolation", () => {
         body: "{}",
       }),
       me: await rpc("me", phone.headers),
-      signedOutMe: await rpc("me", { origin: "rakazo://" }),
+      signedOutMe: await rpc("me", { origin: "gbot://" }),
       unknownProcedure: await rpc("not-a-procedure", phone.headers),
     };
 
@@ -1557,8 +1557,8 @@ describeAuthorization("API authorization and resource isolation", () => {
   });
 
   it("uses the bearer session over another account's session cookie", async () => {
-    const a = await phoneSession(app, `phone-cookie-a-${stamp}@rakazo.test`);
-    const b = await phoneSession(app, `phone-cookie-b-${stamp}@rakazo.test`);
+    const a = await phoneSession(app, `phone-cookie-a-${stamp}@gbot.test`);
+    const b = await phoneSession(app, `phone-cookie-b-${stamp}@gbot.test`);
     const both = { ...b.headers, cookie: a.cookie, "content-type": "application/json" };
     const me = () =>
       app.request("/rpc/me", { method: "POST", headers: both, body: JSON.stringify({ json: {} }) });

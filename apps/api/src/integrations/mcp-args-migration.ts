@@ -1,8 +1,8 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { lockMcpOAuthMaterial, persistPreparedSecret } from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
-import { serverSecretOwner } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import { lockMcpOAuthMaterial, persistPreparedSecret } from "@g-bot/adapters";
+import type { PrismaClient } from "@g-bot/db";
+import { serverSecretOwner } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { McpSecretMaterial } from "./mcp-material.js";
 import { legacyMcpArgs } from "./mcp-material.js";
 

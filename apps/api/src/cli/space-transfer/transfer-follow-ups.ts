@@ -1,5 +1,5 @@
-import { RoutineSubscriptionsSchema } from "@rakazo/contracts";
-import type { PoolClient } from "@rakazo/db";
+import { RoutineSubscriptionsSchema } from "@g-bot/contracts";
+import type { PoolClient } from "@g-bot/db";
 import type { FollowUps } from "./transfer-bundle.js";
 import type { Row, TransferScope } from "./transfer-selection.js";
 import { quote } from "./transfer-selection.js";

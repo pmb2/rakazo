@@ -3,8 +3,8 @@ import type {
   LoginFieldInput,
   MessageReaction,
   ThreadMessage,
-} from "@rakazo/contracts";
-import type { FoldedTranscript } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { FoldedTranscript } from "@g-bot/core";
 import type { RpcClient } from "../../../lib/query/rpc";
 
 export type RetryTarget = (

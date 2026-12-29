@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { release, userInfo } from "node:os";
 import path from "node:path";
-import { forkNode } from "@rakazo/core/node/node-process";
+import { forkNode } from "@g-bot/core/node/node-process";
 import { DEFAULT_LOCAL_WEB_URL } from "../../setup/setup-config.js";
 import { runDocker } from "../docker-cli.js";
 import { stackExists } from "../docker-move.js";
@@ -21,7 +21,7 @@ export async function createHost(resourcesPath: string): Promise<Host | null> {
   if (!bundle?.download || !/^\d+\.\d+\.\d+$/.test(bundle.version)) return null;
   const user = userInfo();
   if (user.uid === 0) return null;
-  const dir = stackDir(path.join(user.homedir, "Library", "Application Support", "Rakazo"));
+  const dir = stackDir(path.join(user.homedir, "Library", "Application Support", "GBot"));
   if (stackExists(dir, existsSync).dockerStack && !existsSync(path.join(dir, DOCKER_IMPORTED)))
     return null;
   // An older Electron host may predate the directory lock. Never reclaim a

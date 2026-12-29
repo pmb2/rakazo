@@ -7,8 +7,8 @@ import {
 import { marketingEdge } from "./src/marketing-edge";
 
 const VARY_HEADER = "Accept, Accept-Encoding";
-const APEX_ORIGIN = "https://rakazo.com";
-const WWW_HOST = "www.rakazo.com";
+const APEX_ORIGIN = "https://gbot.backus.agency";
+const WWW_HOST = "www.gbot.backus.agency";
 
 export const config = {
   matcher: ["/((?!api|_astro|.*\\..*).*)", "/sitemap.xml"],

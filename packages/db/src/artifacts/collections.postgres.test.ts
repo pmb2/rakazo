@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { ListCollectionRecordsInput } from "@rakazo/contracts";
+import { ListCollectionRecordsInput } from "@g-bot/contracts";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { provisionMessagingIdentity } from "../messaging/messaging.js";
 import type { PrismaClient } from "../database/client.js";

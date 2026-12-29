@@ -7,8 +7,8 @@ import type {
   TeamChatMessageKind,
   TeamChatSendRequest,
   TeamChatSendResult,
-} from "@rakazo/adapter-kit";
-import { sanitizeMessagingLabel } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { sanitizeMessagingLabel } from "@g-bot/core";
 
 /** Map a Chat SDK inbound message into a team-chat event, or null if empty. */
 export function toTeamChatInbound(event: MessagingInboundMessage): TeamChatInboundMessage | null {

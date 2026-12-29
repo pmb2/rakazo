@@ -1,5 +1,5 @@
-import { buildTrustedOrigins } from "@rakazo/auth";
-import { SERVER_BUILD_HEADER } from "@rakazo/contracts";
+import { buildTrustedOrigins } from "@g-bot/auth";
+import { SERVER_BUILD_HEADER } from "@g-bot/contracts";
 import type { MiddlewareHandler } from "hono";
 import { cors } from "hono/cors";
 import type { AppEnv } from "../env.js";
@@ -16,9 +16,9 @@ type OriginEnv = Pick<AppEnv, "webOrigin" | "apiUrl" | "authUrl"> & {
  * The loopback entries are the Expo web dev server, trusted only outside production.
  */
 export function mobileAuthOrigins(nodeEnv: string | undefined) {
-  if (nodeEnv === "production") return ["rakazo://"];
+  if (nodeEnv === "production") return ["gbot://"];
   return [
-    "rakazo://",
+    "gbot://",
     "http://localhost:8081",
     "http://127.0.0.1:8081",
     "http://localhost:19006",
@@ -28,7 +28,7 @@ export function mobileAuthOrigins(nodeEnv: string | undefined) {
 
 export function isTrustedOrigin(origin: string, env: OriginEnv) {
   if (!origin) return true;
-  if (origin.startsWith("rakazo://")) return true;
+  if (origin.startsWith("gbot://")) return true;
   return new Set(trustedRequestOrigins(env)).has(origin);
 }
 

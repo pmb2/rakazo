@@ -4,7 +4,7 @@ import type {
   SignupSurveySource,
   SignupSurveyTeamSize,
   SignupWalkthroughStep,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   SIGNUP_SURVEY_SOURCE_MAX,
   SIGNUP_SURVEY_TEAM_SIZE_CHOICES,
@@ -12,9 +12,9 @@ import {
   signupSurveyAsksTeamSize,
   signupSurveySourceValue,
   signupWalkthrough,
-} from "@rakazo/contracts";
-import { signupSourceChoices, signupUseChoices } from "@rakazo/i18n/signup-survey";
-import { typeScale } from "@rakazo/ui-tokens";
+} from "@g-bot/contracts";
+import { signupSourceChoices, signupUseChoices } from "@g-bot/i18n/signup-survey";
+import { typeScale } from "@g-bot/ui-tokens";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useContext, useState } from "react";
 import {
@@ -103,11 +103,11 @@ function ClassicSignupSurvey() {
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.questionTitle}>{t`Welcome to Rakazo`}</Text>
+        <Text style={styles.questionTitle}>{t`Welcome to GBot`}</Text>
         <SettingsGroup>
           <ClassicChoiceRow
             choices={uses}
-            label={t`How will you use Rakazo?`}
+            label={t`How will you use GBot?`}
             onChange={setUse}
             value={use}
           />
@@ -147,9 +147,9 @@ function ClassicSignupSurvey() {
             />
           ) : null}
         </SettingsGroup>
-        <SettingsGroup label={t`What do you most want Rakazo to help with?`}>
+        <SettingsGroup label={t`What do you most want GBot to help with?`}>
           <TextInput
-            accessibilityLabel={t`What do you most want Rakazo to help with?`}
+            accessibilityLabel={t`What do you most want GBot to help with?`}
             maxLength={2000}
             multiline
             onChangeText={setReason}
@@ -405,7 +405,7 @@ function WalkthroughSignupSurvey() {
 
           {currentStep === "use" ? (
             <View style={styles.questionBlock}>
-              <Text style={styles.questionTitle}>{t`How will you use Rakazo?`}</Text>
+              <Text style={styles.questionTitle}>{t`How will you use GBot?`}</Text>
               <View style={styles.optionsList}>
                 {uses.map((choice) => (
                   <OptionCard
@@ -471,10 +471,10 @@ function WalkthroughSignupSurvey() {
           {currentStep === "reason" ? (
             <View style={styles.questionBlock}>
               <Text style={styles.questionTitle}>
-                {t`What do you most want Rakazo to help with?`}
+                {t`What do you most want GBot to help with?`}
               </Text>
               <TextInput
-                accessibilityLabel={t`What do you most want Rakazo to help with?`}
+                accessibilityLabel={t`What do you most want GBot to help with?`}
                 autoFocus
                 maxLength={2000}
                 multiline

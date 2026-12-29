@@ -1,4 +1,4 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 import { isApprovalAskBlock } from "../runs/action-approval.js";
 
 type InteractiveCardState = "pending" | "answered" | "expired" | "dismissed" | "ended";

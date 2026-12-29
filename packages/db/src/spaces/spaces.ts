@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { ClientError, displayName } from "@rakazo/core";
+import { ClientError, displayName } from "@g-bot/core";
 import {
   lockWorkspaceSetup,
   seedSpaceMemory,

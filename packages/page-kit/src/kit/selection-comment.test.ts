@@ -14,7 +14,7 @@ it("keeps whole emoji at the selection and fallback section limits", () => {
     window.getSelection()!.selectAllChildren(host);
     document.querySelector<HTMLButtonElement>(".rk-selection-comment")!.click();
     expect(post).toHaveBeenCalledWith(
-      { type: "rakazo-page:comment", section: prefix, text: quote + "…" },
+      { type: "gbot-page:comment", section: prefix, text: quote + "…" },
       "*",
     );
   } finally {

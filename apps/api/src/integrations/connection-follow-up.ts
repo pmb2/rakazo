@@ -1,5 +1,5 @@
-import type { Actor } from "@rakazo/contracts";
-import type { Prisma } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import type { Prisma } from "@g-bot/db";
 
 /** Record a hidden turn in the same transaction that resolves the connection card. */
 export async function queueConnectionFollowUp(

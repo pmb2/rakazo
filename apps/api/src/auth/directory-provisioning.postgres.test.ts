@@ -2,10 +2,10 @@ import { createHmac, randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { FakeSandboxProvider } from "@rakazo/adapters";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { FakeSandboxProvider } from "@g-bot/adapters";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   bootstrapUserSpace,
@@ -18,8 +18,8 @@ import {
   personalOrganizationSlug,
   reserveBotEmailSend,
   SharedOrganizationError,
-} from "@rakazo/db";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppHandles } from "../app.js";
 import { createApp } from "../app.js";
@@ -52,7 +52,7 @@ describePostgres("directory provisioning over SCIM (PostgreSQL)", () => {
   };
 
   beforeAll(async () => {
-    dataDir = await mkdtemp(join(tmpdir(), "rakazo-directory-"));
+    dataDir = await mkdtemp(join(tmpdir(), "gbot-directory-"));
     handles = await createApp({
       databaseUrl: databaseUrl!,
       dataDir,
@@ -504,7 +504,7 @@ describePostgres("directory provisioning over SCIM (PostgreSQL)", () => {
     expect((await scim("POST", "/Users", userResource(email, "invited"))).status).toBe(201);
     const previous = getLogger();
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-api", sinks: [sink] }));
     try {
       expect((await signInWithCode(email)).status).toBe(200);
     } finally {

@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import type { ContractRouterClient } from "@orpc/contract";
-import type { AppContract, ThreadMessagePage, ThreadSnapshot } from "@rakazo/contracts";
+import type { AppContract, ThreadMessagePage, ThreadSnapshot } from "@g-bot/contracts";
 import {
   createRefreshCoalescer,
   isRetryableError,
@@ -12,7 +12,7 @@ import {
   reconcileRefreshedThread,
   reduceThreadSnapshot,
   runThreadSubscription,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { MiniChatAction, MiniChatUpdate } from "./protocol.js";
 import { readThread } from "./rpc.js";
 import type { RowCache } from "./transcript.js";

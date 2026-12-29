@@ -1,6 +1,6 @@
-import type { UsageBreakdown, UsageFigure } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { readRoutineRunHealth, readUsageBreakdown, usageWindowStart } from "@rakazo/db";
+import type { UsageBreakdown, UsageFigure } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { readRoutineRunHealth, readUsageBreakdown, usageWindowStart } from "@g-bot/db";
 import type { RunSource } from "../runs/assembly/run-context.js";
 import type { FleetRun } from "../tools/fleet-tools.js";
 import { resolveBot } from "../tools/fleet-tools.js";

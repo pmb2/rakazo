@@ -1,6 +1,6 @@
 # Desktop performance benchmarks
 
-Rakazo measures the production Vite renderer inside a packaged Electron directory build against a
+GBot measures the production Vite renderer inside a packaged Electron directory build against a
 disposable Postgres database, the scripted agent runtime, and the fake sandbox. No provider account
 or production data is used.
 
@@ -81,7 +81,7 @@ To test web or desktop locally against a simulated slow backend (e.g. 1 s RTT on
 `/api` call while keeping live streams open):
 
 ```sh
-RAKAZO_DEV_API_DELAY_MS=1000 pnpm dev
+GBOT_DEV_API_DELAY_MS=1000 pnpm dev
 ```
 
 ## Mobile
@@ -103,7 +103,7 @@ uses the next port).
 Build a Release simulator app pointed at the printed URL, then sign in with **Password**:
 
 ```sh
-EXPO_PUBLIC_API_URL=<printed URL> pnpm --filter @rakazo/mobile exec expo run:ios --configuration Release
+EXPO_PUBLIC_API_URL=<printed URL> pnpm --filter @g-bot/mobile exec expo run:ios --configuration Release
 ```
 
 Simulators run on a remote Mac. The API listens on loopback only, so run the stack on that Mac, or

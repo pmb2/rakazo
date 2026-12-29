@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { PendingVideo } from "@rakazo/contracts";
-import { Spinner } from "@rakazo/ui-web";
+import type { PendingVideo } from "@g-bot/contracts";
+import { Spinner } from "@g-bot/ui-web";
 
 /** Placeholder frames shown in the thread while background `generate_video` jobs are still running. */
 export function PendingVideoCards({ videos }: { videos?: readonly PendingVideo[] }) {

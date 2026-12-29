@@ -1,5 +1,5 @@
 import { PassThrough } from "node:stream";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { expect, it } from "vitest";
 import type { Host } from "./protocol.js";
 import { serveHost } from "./protocol.js";

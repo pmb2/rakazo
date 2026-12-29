@@ -42,10 +42,10 @@ const onSetup = queuedSignal("desktop.pointAskSettings.open");
 
 const miniChat =
   process.platform === "darwin" &&
-  process.argv.includes("--rakazo-mini-chat") &&
+  process.argv.includes("--gbot-mini-chat") &&
   ["https:", "http:"].includes(window.location?.protocol);
 if (miniChat) {
-  const spaceKey = "rakazo:space-id";
+  const spaceKey = "gbot:space-id";
   const reportSpace = () => {
     let spaceId = null;
     try {
@@ -58,13 +58,13 @@ if (miniChat) {
     });
   };
   window.addEventListener("DOMContentLoaded", reportSpace, { once: true });
-  window.addEventListener("rakazo:space-selected", reportSpace);
+  window.addEventListener("gbot:space-selected", reportSpace);
   window.addEventListener("storage", (event) => {
     if (event.key === spaceKey || event.key === null) reportSpace();
   });
 }
 
-contextBridge.exposeInMainWorld("rakazoDesktop", {
+contextBridge.exposeInMainWorld("gbotDesktop", {
   ...(miniChat && {
     previewReply: (threadId, body, kind, sound) =>
       ipcRenderer.invoke("desktop.miniChat.alert", threadId, body, kind, sound),
@@ -141,7 +141,7 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
     update: (config) => ipcRenderer.invoke("desktop.phoneAccess.update", config),
   },
   // Only builds signed for push should advertise it to the server.
-  ...(process.platform === "darwin" && process.argv.includes("--rakazo-desktop-push")
+  ...(process.platform === "darwin" && process.argv.includes("--gbot-desktop-push")
     ? {
         push: {
           token: () => ipcRenderer.invoke("desktop.push.token"),
@@ -162,7 +162,7 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
       }
     : {}),
   // The Mac's own apps answer through a macOS helper.
-  ...(process.platform === "darwin" && process.argv.includes("--rakazo-mac-apps")
+  ...(process.platform === "darwin" && process.argv.includes("--gbot-mac-apps")
     ? {
         macApps: {
           cancel: (id) => ipcRenderer.invoke("desktop.macApps.cancel", id),
@@ -172,7 +172,7 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
       }
     : {}),
   // Main starts the window with this argument where it can install pages as apps.
-  ...(process.argv.includes("--rakazo-page-apps")
+  ...(process.argv.includes("--gbot-page-apps")
     ? {
         pageApps: {
           install: (input) => ipcRenderer.invoke("desktop.pageApps.install", input),
@@ -182,7 +182,7 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
         },
       }
     : {}),
-  ...(process.argv.includes("--rakazo-point-ask")
+  ...(process.argv.includes("--gbot-point-ask")
     ? {
         pointAsk: {
           state: () => ipcRenderer.invoke("desktop.pointAsk.state"),
@@ -220,8 +220,8 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
     cancel: (url) => ipcRenderer.invoke("desktop.oauth.cancel", url),
     onCallback: subscribePayload("desktop.oauth.callback"),
   },
-  // Main starts the window with this argument where the OS hands rakazo:// links back to this app.
-  ...(process.argv.includes("--rakazo-sso-browser")
+  // Main starts the window with this argument where the OS hands gbot:// links back to this app.
+  ...(process.argv.includes("--gbot-sso-browser")
     ? {
         sso: {
           prepare: () => ipcRenderer.invoke("desktop.sso.prepare"),
@@ -235,7 +235,7 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
     : {}),
   mcpBrowser: {
     clear: (serverId) => ipcRenderer.invoke("desktop.mcpBrowser.clear", serverId),
-    ...(process.argv.includes("--rakazo-sso-browser")
+    ...(process.argv.includes("--gbot-sso-browser")
       ? {
           open: (serverId, authorizationUrl, sessionId) =>
             ipcRenderer.invoke("desktop.mcpBrowser.open", serverId, authorizationUrl, sessionId),
@@ -248,7 +248,7 @@ contextBridge.exposeInMainWorld("rakazoDesktop", {
 
 // The bundled offline recovery page loads in the app window over file://; remote pages never see this bridge.
 if (typeof window !== "undefined" && window.location?.protocol === "file:") {
-  contextBridge.exposeInMainWorld("rakazoOffline", {
+  contextBridge.exposeInMainWorld("gbotOffline", {
     platform: process.platform,
     state: () => ipcRenderer.invoke("desktop.offline.state"),
     retry: () => ipcRenderer.invoke("desktop.offline.retry"),

@@ -1,5 +1,5 @@
-import type { ComputerRef, SandboxProvider } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+import type { ComputerRef, SandboxProvider } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
 import { sandboxKindCapabilities } from "./sandbox/sandbox-kind-capabilities.js";
 
 export const DEFAULT_SANDBOX_IDLE_MS = 10 * 60 * 1000;

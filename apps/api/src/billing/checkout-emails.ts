@@ -1,6 +1,6 @@
-import type { PrismaClient } from "@rakazo/db";
-import { extendByokTrialCheckout } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { PrismaClient } from "@g-bot/db";
+import { extendByokTrialCheckout } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import {
   CHECKOUT_HELP_EMAIL_DELAY_MS,

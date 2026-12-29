@@ -33,7 +33,7 @@ for (const [platform, nativeWindowFrame, controls] of [
       ? await test.step("Web baseline without a desktop bridge", async () => {
           await page.goto(fixturePath);
           await expect(heading).toBeVisible();
-          expect(await page.evaluate(() => window.rakazoDesktop)).toBeUndefined();
+          expect(await page.evaluate(() => window.gbotDesktop)).toBeUndefined();
           await expect(header.getByRole("button")).toHaveCount(0);
           await expect(spacer).toHaveCount(0);
           const layout = await headingLayout(heading);
@@ -45,7 +45,7 @@ for (const [platform, nativeWindowFrame, controls] of [
 
     await page.addInitScript(
       ({ platform, nativeWindowFrame }) => {
-        Object.defineProperty(window, "rakazoDesktop", {
+        Object.defineProperty(window, "gbotDesktop", {
           value: {
             platform,
             nativeWindowFrame,
@@ -73,7 +73,7 @@ for (const [platform, nativeWindowFrame, controls] of [
     }
     if (webLayout) {
       await test.step(`${platform} native frame matches the Web heading bounds`, async () => {
-        expect(await page.evaluate(() => window.rakazoDesktop?.nativeWindowFrame)).toBe(true);
+        expect(await page.evaluate(() => window.gbotDesktop?.nativeWindowFrame)).toBe(true);
         const nativeLayout = await headingLayout(heading);
         expect(nativeLayout.leadingGap).toBe(0);
         expect(nativeLayout.headingX).toBe(webLayout.headingX);

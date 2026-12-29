@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
-import type { OutboxEvent, OutboxState } from "@rakazo/core";
+import type { OutboxEvent, OutboxState } from "@g-bot/core";
 import {
   createOutboxState,
   reduceOutbox,
   resolveComposerSendPlan,
   unmatchedSends,
   waitingOutboxAttempts,
-} from "@rakazo/core";
-import type { Step } from "@rakazo/core/node/test-model";
-import { field, modelGraph } from "@rakazo/core/node/test-model";
+} from "@g-bot/core";
+import type { Step } from "@g-bot/core/node/test-model";
+import { field, modelGraph } from "@g-bot/core/node/test-model";
 import type { Value } from "tla-ts";
 import { it, vi } from "vitest";
 import { outboxDisk } from "./outbox-disk";

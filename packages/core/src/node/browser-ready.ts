@@ -58,7 +58,7 @@ export function browserReadyCommand(
     // A browser that outlives SIGKILL still holds the profile: a second one must not open it.
     '        browser_matches "$hung" && break',
     '        date +%s >"$restarted_file"',
-    "        echo RAKAZO_BROWSER_RESTARTED=unresponsive",
+    "        echo GBOT_BROWSER_RESTARTED=unresponsive",
     "        launch_browser",
     "        deadline=$((SECONDS + 20))",
     "      fi",
@@ -82,8 +82,8 @@ export function browserReadyCommand(
     `  exit ${screenNotReadyExit}`,
     "fi",
     // A failed launch must leave the saved profile available to the next attempt.
-    `if [[ -f ${profile}/.rakazo-return-profile && ! -x "${optionalBrowserCache}/active/chromium" ]]; then`,
-    `  rm -f ${profile}/.rakazo-return-profile`,
+    `if [[ -f ${profile}/.gbot-return-profile && ! -x "${optionalBrowserCache}/active/chromium" ]]; then`,
+    `  rm -f ${profile}/.gbot-return-profile`,
     "fi",
   ];
 }

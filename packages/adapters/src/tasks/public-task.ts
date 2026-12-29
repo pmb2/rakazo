@@ -1,7 +1,7 @@
-import type { MessageBlock, PublicTask, TaskStatus } from "@rakazo/contracts";
-import { isToolQuestionOpen } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { safeIsSpaceOwner, storedMessageBlocks } from "@rakazo/db";
+import type { MessageBlock, PublicTask, TaskStatus } from "@g-bot/contracts";
+import { isToolQuestionOpen } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { safeIsSpaceOwner, storedMessageBlocks } from "@g-bot/db";
 
 const RUN_TASK_STATUS: Record<string, TaskStatus> = {
   queued: "working",

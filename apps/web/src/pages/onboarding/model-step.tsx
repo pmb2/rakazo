@@ -4,7 +4,7 @@ import {
   modelMark,
   modelOptionKey,
   parseModelOptionKey,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Button,
   Disclosure,
@@ -16,7 +16,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { SparklesIcon } from "lucide-react";
 import { useState } from "react";
 import { CreditAmountSelect } from "../../components/billing/PlanControls";
@@ -32,7 +32,7 @@ import { ChatModelPicker } from "../shell/chat/chat-model-picker";
 import type { OnboardingModel } from "./use-onboarding-model";
 import { CREDITS_OPTION } from "./use-onboarding-model";
 
-const CUSTOM_MODEL_OPTION = "__rakazo_custom_model__";
+const CUSTOM_MODEL_OPTION = "__gbot_custom_model__";
 
 export function ModelStep({
   model,
@@ -107,7 +107,7 @@ export function ModelStep({
       {starterCredits ? (
         <p className="mt-3 text-body text-muted-foreground">
           <Trans>
-            Use your own AI account or API key. You can also try Rakazo with free starter credits,
+            Use your own AI account or API key. You can also try GBot with free starter credits,
             then connect your AI or buy more credits.
           </Trans>
         </p>
@@ -298,7 +298,7 @@ export function ModelStep({
         <div className="mt-6 space-y-3">
           <p className="text-body text-muted-foreground">
             <Trans>
-              Your plan requires your own AI. Rakazo credits are billed immediately and your current
+              Your plan requires your own AI. GBot credits are billed immediately and your current
               plan won’t renew.
             </Trans>
           </p>

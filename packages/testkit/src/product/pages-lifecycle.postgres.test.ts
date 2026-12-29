@@ -1,9 +1,9 @@
 import { createHash, randomBytes } from "node:crypto";
-import { EncryptedSecretStore } from "@rakazo/adapters";
-import type { PageDetail, PageSummary, ThreadSnapshot } from "@rakazo/contracts";
-import { SHARED_PAGE_PATH_PREFIX } from "@rakazo/contracts";
-import { deletePageShareSecrets } from "@rakazo/db";
-import { pageViewerCode } from "@rakazo/page-kit/compile";
+import { EncryptedSecretStore } from "@g-bot/adapters";
+import type { PageDetail, PageSummary, ThreadSnapshot } from "@g-bot/contracts";
+import { SHARED_PAGE_PATH_PREFIX } from "@g-bot/contracts";
+import { deletePageShareSecrets } from "@g-bot/db";
+import { pageViewerCode } from "@g-bot/page-kit/compile";
 import { expect, it, vi } from "vitest";
 import type { App, PagesHandles } from "./pages-harness.js";
 import { describePages, me, page, raw, signup, usePagesHarness } from "./pages-harness.js";
@@ -18,7 +18,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   );
 
   it("saves, edits and guards pages through the bot's save_page", async () => {
-    const cookie = await signup(app, `pages-${stamp}@rakazo.test`, "Page Owner");
+    const cookie = await signup(app, `pages-${stamp}@gbot.test`, "Page Owner");
     const bot = await createBot(app, cookie, "Reporter");
     const save = (args: unknown, botId = bot.id, as = cookie) =>
       sendAndWait(app, as, botId, { text: `call save_page with ${JSON.stringify(args)}` });
@@ -96,7 +96,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
     expect(await lastResult(bot.id)).toMatchObject({ version: 3, source: page("Fourth") });
 
     // Another account cannot read or write it by id.
-    const otherCookie = await signup(app, `pages-other-${stamp}@rakazo.test`, "Other");
+    const otherCookie = await signup(app, `pages-other-${stamp}@gbot.test`, "Other");
     const intruder = await createBot(app, otherCookie, "Intruder");
     await save({ pageId, source: page("Stolen") }, intruder.id, otherCookie);
     expect(await lastResult(intruder.id)).toMatchObject({ error: expect.any(String) });
@@ -167,7 +167,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("keeps a page to the bot that made it, in any of its chats, and to its group", async () => {
-    const cookie = await signup(app, `pages-scope-${stamp}@rakazo.test`, "Scope Owner");
+    const cookie = await signup(app, `pages-scope-${stamp}@gbot.test`, "Scope Owner");
     const maker = await createBot(app, cookie, "Maker");
     const other = await createBot(app, cookie, "Other");
     const save = (botId: string, args: unknown) =>
@@ -234,7 +234,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("shows a routine's new page once and refreshes it each run without a new card", async () => {
-    const cookie = await signup(app, `pages-routine-${stamp}@rakazo.test`, "Routine Owner");
+    const cookie = await signup(app, `pages-routine-${stamp}@gbot.test`, "Routine Owner");
     const bot = await createBot(app, cookie, "Refresher");
     const routine = await rpc<{ id: string }>(app, cookie, "routines/create", {
       botId: bot.id,
@@ -290,7 +290,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("lists, renames, pins, shares and removes pages only for their owner", async () => {
-    const cookie = await signup(app, `pages-lib-${stamp}@rakazo.test`, "Library Owner");
+    const cookie = await signup(app, `pages-lib-${stamp}@gbot.test`, "Library Owner");
     const bot = await createBot(app, cookie, "Librarian");
     const other = await createBot(app, cookie, "Other bot");
     const ids: string[] = [];
@@ -396,7 +396,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
     ).toBe(1);
 
     // Another account sees none of it and can change none of it.
-    const otherCookie = await signup(app, `pages-lib-other-${stamp}@rakazo.test`, "Outsider");
+    const otherCookie = await signup(app, `pages-lib-other-${stamp}@gbot.test`, "Outsider");
     expect(await rpc(app, otherCookie, "pages/list", {})).toEqual({ items: [], nextCursor: null });
     for (const [proc, body] of [
       ["pages/get", { pageId: middle }],
@@ -429,7 +429,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("keeps one live link under racing share changes and deletes it with the page's group", async () => {
-    const cookie = await signup(app, `pages-race-${stamp}@rakazo.test`, "Race Owner");
+    const cookie = await signup(app, `pages-race-${stamp}@gbot.test`, "Race Owner");
     const userId = (await me(app, cookie)).id;
     const bot = await createBot(app, cookie, "Racer");
     const partner = await createBot(app, cookie, "Partner");
@@ -496,7 +496,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("hands cleanup the link a swap commits while its pages' links are being deleted", async () => {
-    const cookie = await signup(app, `pages-swap-delete-${stamp}@rakazo.test`, "Swap Owner");
+    const cookie = await signup(app, `pages-swap-delete-${stamp}@gbot.test`, "Swap Owner");
     const owner = await rpc<{ userId: string; spaceId: string }>(app, cookie, "me");
     const sealed = (ciphertext: string) =>
       db().secret.create({
@@ -550,7 +550,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("deletes a deleted bot's own pages and their links, and leaves its group's pages", async () => {
-    const cookie = await signup(app, `pages-bot-gone-${stamp}@rakazo.test`, "Bot Owner");
+    const cookie = await signup(app, `pages-bot-gone-${stamp}@gbot.test`, "Bot Owner");
     const userId = (await me(app, cookie)).id;
     const bot = await createBot(app, cookie, "Leaving");
     const partner = await createBot(app, cookie, "Staying");
@@ -587,7 +587,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("shows a page a bot saved while answering another bot in that bot's history", async () => {
-    const cookie = await signup(app, `pages-peer-${stamp}@rakazo.test`, "Peer Owner");
+    const cookie = await signup(app, `pages-peer-${stamp}@gbot.test`, "Peer Owner");
     const asker = await createBot(app, cookie, "Asker");
     const builder = await createBot(app, cookie, "Builder");
     const args = { title: "Peer report", source: page("Peer report") };
@@ -611,13 +611,13 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("ends a member's shared pages while they are out of the Space, with their account, and any link whose sealed token is gone", async () => {
-    const ownerCookie = await signup(app, `pages-host-${stamp}@rakazo.test`, "Space Host");
+    const ownerCookie = await signup(app, `pages-host-${stamp}@gbot.test`, "Space Host");
     const host = await rpc<{ userId: string; spaceId: string }>(app, ownerCookie, "me");
     const space = await db().space.findUniqueOrThrow({
       where: { id: host.spaceId },
       select: { organizationId: true },
     });
-    const leaverCookie = await signup(app, `pages-leaver-${stamp}@rakazo.test`, "Leaver");
+    const leaverCookie = await signup(app, `pages-leaver-${stamp}@gbot.test`, "Leaver");
     const leaver = await rpc<{ userId: string }>(app, leaverCookie, "me");
     // The leaver joins the host's Space and shares a page there.
     await db().member.create({
@@ -687,7 +687,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("keeps a page from a co-member of its Space and from its owner's other Space", async () => {
-    const ownerCookie = await signup(app, `pages-cospace-${stamp}@rakazo.test`, "Space Owner");
+    const ownerCookie = await signup(app, `pages-cospace-${stamp}@gbot.test`, "Space Owner");
     const owner = await rpc<{ userId: string; spaceId: string }>(app, ownerCookie, "me");
     const space = await db().space.findUniqueOrThrow({
       where: { id: owner.spaceId },
@@ -708,7 +708,7 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
         },
       },
     });
-    const memberCookie = await signup(app, `pages-cospace-member-${stamp}@rakazo.test`, "Member");
+    const memberCookie = await signup(app, `pages-cospace-member-${stamp}@gbot.test`, "Member");
     const member = await rpc<{ userId: string }>(app, memberCookie, "me");
     await db().member.deleteMany({ where: { userId: member.userId } });
     await db().member.create({
@@ -752,13 +752,13 @@ describePages("pages: lifecycle, ownership, and sharing", () => {
   });
 
   it("forgets every member's page links when the owner deletes their shared space", async () => {
-    const ownerCookie = await signup(app, `pages-space-owner-${stamp}@rakazo.test`, "Owner");
+    const ownerCookie = await signup(app, `pages-space-owner-${stamp}@gbot.test`, "Owner");
     const shared = await rpc<{ id: string }>(app, ownerCookie, "spaces/create", { name: "Crew" });
     const { organizationId } = await db().space.findUniqueOrThrow({
       where: { id: shared.id },
       select: { organizationId: true },
     });
-    const memberCookie = await signup(app, `pages-space-member-${stamp}@rakazo.test`, "Member");
+    const memberCookie = await signup(app, `pages-space-member-${stamp}@gbot.test`, "Member");
     const member = await rpc<{ userId: string }>(app, memberCookie, "me");
     await db().member.create({
       data: {

@@ -4,17 +4,17 @@ import type {
   AppTriggerDescriptor,
   AppTriggerProvider,
   NormalizedAppTriggerEvent,
-} from "@rakazo/adapter-kit";
-import type { AppTriggerRoutineSubscription } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { AppTriggerRoutineSubscription } from "@g-bot/contracts";
 import {
   AppTriggerConfigSchema,
   appTriggerConfigHash,
   RoutineSubscriptionsSchema,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { readJsonColumn, runAsSystem, runAsTenant } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { readJsonColumn, runAsSystem, runAsTenant } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { AppTriggerRegistry } from "../providers/triggers/configured.js";
 import { EncryptedSecretStore } from "../secrets/secrets.js";
 
@@ -54,7 +54,7 @@ export class AppTriggerService {
   ) {
     this.encryption = new EncryptedSecretStore(options.encryptionKey);
     this.oauthStateKey = createHmac("sha256", options.encryptionKey)
-      .update("rakazo:app-trigger-oauth-state:v1")
+      .update("gbot:app-trigger-oauth-state:v1")
       .digest();
   }
 

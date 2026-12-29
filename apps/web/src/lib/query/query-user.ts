@@ -19,7 +19,7 @@ export function notifyQueryUserChange(userId: string | null): number {
   cachedUserId = userId;
   if (!userId && typeof window !== "undefined") {
     try {
-      window.localStorage.removeItem("rakazo:billing-open-user");
+      window.localStorage.removeItem("gbot:billing-open-user");
     } catch {
       // Ignore storage failures in private mode.
     }

@@ -1,6 +1,6 @@
 import { createRouterClient } from "@orpc/server";
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
 import { describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";

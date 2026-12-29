@@ -1,4 +1,4 @@
-import type { Space, SpaceNavigation } from "@rakazo/contracts";
+import type { Space, SpaceNavigation } from "@g-bot/contracts";
 import {
   claimSpaceDeletionForMember,
   deleteClaimedSpaceForMember,
@@ -8,7 +8,7 @@ import {
   runAsSystem,
   runAsTenant,
   withLease,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { expect, it, vi } from "vitest";
 import { asSystem } from "../system-db.js";
 import type {
@@ -37,7 +37,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("keeps the Better Auth organization routes closed to product sessions", async () => {
-    const cookie = await signup(app, `org-routes-${stamp}@rakazo.test`, "Org Routes");
+    const cookie = await signup(app, `org-routes-${stamp}@gbot.test`, "Org Routes");
     const actor = await rpc<Actor>(app, cookie, "me");
     const marker = await rpc<Space>(app, cookie, "spaces/create", { name: "Marker" });
 
@@ -70,7 +70,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("blocks bot creation after space deletion is claimed", async () => {
-    const cookie = await signup(app, `space-race-${stamp}@rakazo.test`, "Space Race");
+    const cookie = await signup(app, `space-race-${stamp}@gbot.test`, "Space Race");
     const actor = await rpc<Actor>(app, cookie, "me");
     const space = await rpc<Space>(app, cookie, "spaces/create", { name: "Concurrent" });
     await asSystem(handles.prisma).computer.create({
@@ -176,7 +176,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("keeps a space claimed after ambiguous sandbox teardown failure", async () => {
-    const cookie = await signup(app, `space-teardown-${stamp}@rakazo.test`, "Teardown");
+    const cookie = await signup(app, `space-teardown-${stamp}@gbot.test`, "Teardown");
     const actor = await rpc<Actor>(app, cookie, "me");
     const space = await rpc<Space>(app, cookie, "spaces/create", { name: "Teardown" });
     await asSystem(handles.prisma).computer.create({
@@ -234,7 +234,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("times out a hung sandbox teardown without unblocking the space", async () => {
-    const cookie = await signup(app, `space-deadline-${stamp}@rakazo.test`, "Deadline");
+    const cookie = await signup(app, `space-deadline-${stamp}@gbot.test`, "Deadline");
     const actor = await rpc<Actor>(app, cookie, "me");
     const space = await rpc<Space>(app, cookie, "spaces/create", { name: "Deadline" });
     await asSystem(handles.prisma).computer.create({
@@ -287,7 +287,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("keeps compatible headers encrypted and out of DTOs across reconnects", async () => {
-    const cookie = await signup(app, `model-headers-${stamp}@rakazo.test`, "Model Headers");
+    const cookie = await signup(app, `model-headers-${stamp}@gbot.test`, "Model Headers");
     const actor = await rpc<Actor>(app, cookie, "me");
     const connection = {
       provider: "openai-compatible",
@@ -327,7 +327,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("validates custom thinking against the saved connection capability", async () => {
-    const cookie = await signup(app, `custom-thinking-${stamp}@rakazo.test`, "Custom Thinking");
+    const cookie = await signup(app, `custom-thinking-${stamp}@gbot.test`, "Custom Thinking");
     const bot = await rpc<Bot>(app, cookie, "bots/create", botInput("Thinking Bot"));
     const connection = {
       provider: "openai-compatible",
@@ -377,7 +377,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("validates per-bot model overrides against connected providers and catalog", async () => {
-    const cookie = await signup(app, `bot-model-${stamp}@rakazo.test`, "Bot Model");
+    const cookie = await signup(app, `bot-model-${stamp}@gbot.test`, "Bot Model");
     const bot = await rpc<
       Bot & {
         modelProvider: string | null;
@@ -435,7 +435,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("binds a new default to the space preference credential, not a newer unused duplicate", async () => {
-    const cookie = await signup(app, `model-duplicates-${stamp}@rakazo.test`, "Model Duplicates");
+    const cookie = await signup(app, `model-duplicates-${stamp}@gbot.test`, "Model Duplicates");
     const actor = await rpc<Actor>(app, cookie, "me");
     const olderSecret = await db.secret.create({
       data: {
@@ -498,7 +498,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("never hands out session tokens and asks for the password before account deletion", async () => {
-    const email = `sessions-${stamp}@rakazo.test`;
+    const email = `sessions-${stamp}@gbot.test`;
     const cookie = await signup(app, email, "Sessions");
     const second = await app.request("/api/auth/sign-in/email", {
       method: "POST",
@@ -530,7 +530,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("refuses an activity log export that another site started with the browser's cookies", async () => {
-    const owner = await signup(app, `audit-origin-${stamp}@rakazo.test`, "Audit Origin Owner");
+    const owner = await signup(app, `audit-origin-${stamp}@gbot.test`, "Audit Origin Owner");
     const account = await rpc<Actor>(app, owner, "me");
     const { organizationId } = await db.space.findUniqueOrThrow({
       where: { id: account.spaceId },
@@ -545,10 +545,10 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
 
     // A navigation or an embedded element sends cookies with no Origin and no custom Space header
     // (and browsers omit Fetch Metadata altogether on plain-HTTP LAN installs).
-    const withSpace = { cookie: owner, "x-rakazo-space-id": account.spaceId };
+    const withSpace = { cookie: owner, "x-gbot-space-id": account.spaceId };
     const refused: Record<string, string>[] = [
       { cookie: owner },
-      { cookie: owner, "x-rakazo-space-id": "   " },
+      { cookie: owner, "x-gbot-space-id": "   " },
       { ...withSpace, origin: "https://another.example.test" },
       { ...withSpace, "sec-fetch-site": "Cross-Site" },
       { ...withSpace, "sec-fetch-site": " same-site " },
@@ -578,7 +578,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
     expect(await exports()).toBe(6);
 
     // A bearer token is not something a browser attaches on its own, and needs no Space header.
-    const phone = await phoneSession(app, `audit-origin-phone-${stamp}@rakazo.test`);
+    const phone = await phoneSession(app, `audit-origin-phone-${stamp}@gbot.test`);
     const bearer = await exportLog({
       authorization: phone.headers.authorization,
       origin: "https://another.example.test",
@@ -589,8 +589,8 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("shows an organization's whole audit log to its owners and admins, a member only their own, past deleted spaces", async () => {
-    const owner = await signup(app, `audit-owner-${stamp}@rakazo.test`, "Audit Owner");
-    const outsider = await signup(app, `audit-outsider-${stamp}@rakazo.test`, "Audit Outsider");
+    const owner = await signup(app, `audit-owner-${stamp}@gbot.test`, "Audit Owner");
+    const outsider = await signup(app, `audit-outsider-${stamp}@gbot.test`, "Audit Outsider");
     const account = await rpc<Actor>(app, owner, "me");
     const space = await rpc<Space>(app, owner, "spaces/create", { name: "Client A" });
     await rpc(app, owner, "spaces/remove", { spaceId: space.id });
@@ -605,7 +605,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
     expect(actions(await rpc<Page>(app, outsider, "audit/events", { spaceId: space.id }))).toEqual(
       [],
     );
-    const ownerExportHeaders = { cookie: owner, "x-rakazo-space-id": account.spaceId };
+    const ownerExportHeaders = { cookie: owner, "x-gbot-space-id": account.spaceId };
     const exported = await app.request("/api/audit-events/export", {
       headers: ownerExportHeaders,
     });
@@ -645,7 +645,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("refuses an audit log filter or cursor with a NUL byte, before recording an export", async () => {
-    const owner = await signup(app, `audit-nul-${stamp}@rakazo.test`, "Audit NUL Owner");
+    const owner = await signup(app, `audit-nul-${stamp}@gbot.test`, "Audit NUL Owner");
     const account = await rpc<Actor>(app, owner, "me");
     const { organizationId } = await db.space.findUniqueOrThrow({
       where: { id: account.spaceId },
@@ -654,7 +654,7 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
       db.auditEvent.count({ where: { organizationId, action: "audit_log.exported" } });
 
     const refused = await app.request("/api/audit-events/export?action=a%00b", {
-      headers: { cookie: owner, "x-rakazo-space-id": account.spaceId },
+      headers: { cookie: owner, "x-gbot-space-id": account.spaceId },
     });
     expect(refused.status).toBe(400);
     expect(await refused.text()).toBe("Invalid filter");
@@ -668,8 +668,8 @@ describeAuthorization("API authorization: space deletion, models, and audit", ()
   });
 
   it("denies server administration to every app account, including a stored former owner", async () => {
-    const formerOwner = await signup(app, `former-owner-${stamp}@rakazo.test`, "Test Account");
-    const other = await signup(app, `ordinary-${stamp}@rakazo.test`, "Other Account");
+    const formerOwner = await signup(app, `former-owner-${stamp}@gbot.test`, "Test Account");
+    const other = await signup(app, `ordinary-${stamp}@gbot.test`, "Other Account");
     const account = await rpc<Actor>(app, formerOwner, "me");
     await handles.prisma.deploymentSettings.update({
       where: { id: "default" },

@@ -120,7 +120,7 @@ describe("desktop session permissions", () => {
     expect(policy.check("notifications", { embeddingOrigin: url }, null)).toBe(false);
   });
 
-  it.each(["rakazo-model-oauth", "rakazo-mcp-oauth"])(
+  it.each(["gbot-model-oauth", "gbot-mcp-oauth"])(
     "allows %s navigation without granting permissions to its popup",
     (name) => {
       const policy = policyFixture();

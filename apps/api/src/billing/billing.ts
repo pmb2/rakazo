@@ -9,24 +9,24 @@ import type {
   RealtimeFanout,
   SandboxProvider,
   StoreBillingProvider,
-} from "@rakazo/adapter-kit";
-import { BillingCheckoutCompletedError, BillingCustomerNotFoundError } from "@rakazo/adapter-kit";
-import type { Experiments } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import { BillingCheckoutCompletedError, BillingCustomerNotFoundError } from "@g-bot/adapter-kit";
+import type { Experiments } from "@g-bot/adapters";
 import {
   sandboxDisplayedHourMicros,
   sandboxHoursLeft,
   sandboxKindCapabilities,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   BillingClient,
   BillingStatus,
   ByokInterval,
   ByokTier,
-} from "@rakazo/contracts";
-import { INVITED_TRIAL_WEEKS, TRIAL_DAYS, usdToCredits } from "@rakazo/contracts";
-import { ClientError, retry } from "@rakazo/core";
-import type { BillingAccount, PrismaClient } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { INVITED_TRIAL_WEEKS, TRIAL_DAYS, usdToCredits } from "@g-bot/contracts";
+import { ClientError, retry } from "@g-bot/core";
+import type { BillingAccount, PrismaClient } from "@g-bot/db";
 import {
   activeFreeByokTier,
   billingAccountForOrganization,
@@ -62,8 +62,8 @@ import {
   unexpiredCreditAccount,
   unexpiredCreditBalance,
   usedUpKindLimits,
-} from "@rakazo/db";
-import { bestEffort, getLogger, runWithLogContext } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger, runWithLogContext } from "@g-bot/logging";
 import { applyAccessGrants, grantCreditCode } from "../auth/access-grants.js";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import { activateByokPlan } from "./activate-byok-plan.js";

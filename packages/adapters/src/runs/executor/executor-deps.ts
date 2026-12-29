@@ -21,9 +21,9 @@ import type {
   SecretStore,
   TransactionalEmailProvider,
   WebProvider,
-} from "@rakazo/adapter-kit";
-import type { IntegrationCatalogResult, LabFeature, McpSourcePreset } from "@rakazo/contracts";
-import type { PrismaClient, RunLease, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import type { IntegrationCatalogResult, LabFeature, McpSourcePreset } from "@g-bot/contracts";
+import type { PrismaClient, RunLease, ThreadEvents } from "@g-bot/db";
 import type { Experiments } from "../../analytics/experiments.js";
 import type {
   CloudAgentConnection,

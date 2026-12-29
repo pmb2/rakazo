@@ -1,5 +1,5 @@
-import { BOT_TEMPLATES } from "@rakazo/core";
-import { botTemplateCopy } from "@rakazo/i18n/bot-template-copy";
+import { BOT_TEMPLATES } from "@g-bot/core";
+import { botTemplateCopy } from "@g-bot/i18n/bot-template-copy";
 import { afterEach, describe, expect, it } from "vitest";
 import { resetI18nForTests } from "../i18n/i18n";
 

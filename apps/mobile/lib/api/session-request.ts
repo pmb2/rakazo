@@ -3,7 +3,7 @@ import {
   MAX_RPC_RESPONSE_BYTES,
   readBoundedJsonResponse,
   withAbort,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { errorText } from "./user-error";
 export const RPC_TIMEOUT_MS = 8000;
 export let clientBuild: { headers: () => Record<string, string>; onUpdateRequired: () => void } = {
@@ -38,7 +38,7 @@ export async function requestAsSession<T>(
         credentials: "omit",
         headers: {
           "content-type": "application/json",
-          origin: "rakazo://",
+          origin: "gbot://",
           authorization: `Bearer ${record.token}`,
           ...clientBuild.headers(),
           ...record.headers,
@@ -85,7 +85,7 @@ export async function sessionRpc<T = unknown>(
   const result = await requestAsSession<SessionRpcResult<T>>(
     {
       ...record,
-      headers: { ...record.headers, ...(spaceId ? { "x-rakazo-space-id": spaceId } : {}) },
+      headers: { ...record.headers, ...(spaceId ? { "x-gbot-space-id": spaceId } : {}) },
     },
     `/rpc/${proc}`,
     JSON.stringify({ json: body }),

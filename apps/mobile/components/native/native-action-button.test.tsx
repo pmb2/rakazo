@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import { tokensForAppearance } from "@rakazo/ui-tokens";
+import { tokensForAppearance } from "@g-bot/ui-tokens";
 import type { CSSProperties, ReactNode } from "react";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";

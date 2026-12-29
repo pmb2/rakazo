@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { useVoiceIdLookup } from "@rakazo/chat-ui/voice-settings";
-import type { VoiceInfo } from "@rakazo/contracts";
+import { useVoiceIdLookup } from "@g-bot/chat-ui/voice-settings";
+import type { VoiceInfo } from "@g-bot/contracts";
 import { Text, TextInput, View } from "react-native";
 import { DisclosureRow } from "../../components/models/model-connection-fields";
 import { NativeActionButton } from "../../components/native/native-action-button";

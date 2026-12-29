@@ -28,7 +28,7 @@ final class WatchCallAudio {
   private static let activateEvery = 20.0
   /// The end of an interruption is not always announced.
   private static let retryInterruptedEvery = 3.0
-  private static let log = Logger(subsystem: "com.rakazo.app", category: "WatchCallAudio")
+  private static let log = Logger(subsystem: "com.gbot.app", category: "WatchCallAudio")
 
   var onCapture: ((Data) -> Void)?
   var onDrained: (() -> Void)?

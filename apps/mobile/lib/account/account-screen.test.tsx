@@ -2,10 +2,10 @@
 
 import "../bots/avatar-animation.test-support";
 import "../composer/composer-disk.test-support";
-import type { AccountSecurity } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { avatarSetRequest } from "@rakazo/i18n/avatar-set-request";
-import { tokensForAppearance } from "@rakazo/ui-tokens";
+import type { AccountSecurity } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
+import { avatarSetRequest } from "@g-bot/i18n/avatar-set-request";
+import { tokensForAppearance } from "@g-bot/ui-tokens";
 import { notifyManager } from "@tanstack/react-query";
 import * as SecureStore from "expo-secure-store";
 import type { ReactNode } from "react";
@@ -338,7 +338,7 @@ vi.mock("../api/api", async (importOriginal) => ({
   captureApiRequestContext: async (spaceId: string | null = "space-1") => ({
     apiBase: "http://127.0.0.1:3100",
     sessionGeneration: currentSessionGeneration(),
-    headers: spaceId ? { "x-rakazo-space-id": spaceId } : {},
+    headers: spaceId ? { "x-gbot-space-id": spaceId } : {},
   }),
 }));
 vi.mock("../platform/app-foreground", () => ({ useAppForeground: () => true }));
@@ -520,7 +520,7 @@ it("copies a standalone admin command only after the operator chooses Copy", asy
   const buttons = vi.mocked(Alert.alert).mock.lastCall?.[2];
   await act(async () => buttons?.find((button) => button.text === "Copy command")?.onPress?.());
   expect(account.copy).toHaveBeenCalledWith(
-    "sh /run/rakazo-secrets/start node dist/cli/admin.js server-admin grant 'tester@example.test'",
+    "sh /run/gbot-secrets/start node dist/cli/admin.js server-admin grant 'tester@example.test'",
   );
 });
 
@@ -755,7 +755,7 @@ it("saves an Original choice even when the saved style is absent", async () => {
 });
 
 it("puts the bot style back and releases it when the save fails", async () => {
-  account.me = { ...account.me, botAvatarSet: "rakazo" };
+  account.me = { ...account.me, botAvatarSet: "gbot" };
   const { screen } = await renderAccount(General);
   const { saving } = holdPreferenceSave();
   await act(async () => botStyleButton(screen).click());
@@ -766,7 +766,7 @@ it("puts the bot style back and releases it when the save fails", async () => {
   await act(async () => saving.reject(new Error("offline")));
   await act(flush);
   expect(Alert.alert).toHaveBeenCalledWith("Couldn't update bot style");
-  expect(botStyleButton(screen, "rakazo").dataset.state).toBe("on");
+  expect(botStyleButton(screen, "gbot").dataset.state).toBe("on");
   expect(String(botStyleButton(screen).disabled)).toBe("false");
 });
 
@@ -801,7 +801,7 @@ async function renderAccount(Screen: () => ReactNode = Account) {
 
 it("navigates to sign-in while a silent server still owes the sign-out delivery", async () => {
   const actual = await vi.importActual<typeof ApiAuth>("../auth/api-auth");
-  const store = new Map<string, string>([["rakazo.session_token", "session-token"]]);
+  const store = new Map<string, string>([["gbot.session_token", "session-token"]]);
   vi.mocked(SecureStore.getItemAsync).mockImplementation(async (key) => store.get(key) ?? null);
   vi.mocked(SecureStore.setItemAsync).mockImplementation(async (key, value) => {
     store.set(key, value);
@@ -822,8 +822,8 @@ it("navigates to sign-in while a silent server still owes the sign-out delivery"
 
     // The screen leaves before the request timeout fires; the device is signed out.
     expect(replaceWithSignIn).toHaveBeenCalled();
-    expect(store.has("rakazo.session_token")).toBe(false);
-    expect(JSON.parse(store.get("rakazo.pending_sign_out") ?? "[]")).toHaveLength(1);
+    expect(store.has("gbot.session_token")).toBe(false);
+    expect(JSON.parse(store.get("gbot.pending_sign_out") ?? "[]")).toHaveLength(1);
 
     // The delivery still runs: it times out and the record waits for retry.
     await vi.advanceTimersByTimeAsync(8_000);
@@ -831,7 +831,7 @@ it("navigates to sign-in while a silent server still owes the sign-out delivery"
       "http://127.0.0.1:3100/api/auth/sign-out",
       expect.anything(),
     );
-    expect(JSON.parse(store.get("rakazo.pending_sign_out") ?? "[]")).toHaveLength(1);
+    expect(JSON.parse(store.get("gbot.pending_sign_out") ?? "[]")).toHaveLength(1);
   } finally {
     vi.useRealTimers();
   }
@@ -846,7 +846,7 @@ it("switches to another signed-in account with one tap on its row", async () => 
     leftAt: 1,
   };
   vi.mocked(SecureStore.getItemAsync).mockImplementation(async (key) =>
-    key === "rakazo.parked_accounts" ? JSON.stringify([other]) : null,
+    key === "gbot.parked_accounts" ? JSON.stringify([other]) : null,
   );
   await loadParkedAccounts();
   try {
@@ -877,12 +877,12 @@ it("offers a store update beside the version only when one is available", async 
 
 it("offers rating the app only on store builds", async () => {
   const view = await renderAccount();
-  expect(view.button("Rate Rakazo")).toBeUndefined();
+  expect(view.button("Rate GBot")).toBeUndefined();
   act(() => root?.unmount());
 
-  storeReview.url = "https://apps.apple.com/app/rakazo/id6801531099?action=write-review";
+  storeReview.url = "https://apps.apple.com/app/gbot/id6801531099?action=write-review";
   const rateable = await renderAccount();
-  await rateable.press("Rate Rakazo");
+  await rateable.press("Rate GBot");
   expect(storeReview.open).toHaveBeenCalled();
 });
 

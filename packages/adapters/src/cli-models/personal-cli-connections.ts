@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
-import type { ModelCatalogEntry, ThinkingLevel } from "@rakazo/contracts";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { ModelCatalogEntry, ThinkingLevel } from "@g-bot/contracts";
+import { ConnectionSetupError } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import { resolveDeploymentModel } from "../models/deployment-model.js";
 import {
   assertModelProviderAllowed,
@@ -87,7 +87,7 @@ export function isPersonalCliHostEligible(): boolean {
   return (
     !existsSync("/.dockerenv") &&
     !existsSync("/run/.containerenv") &&
-    process.env.RAKAZO_LOOPBACK_HOST !== "host.docker.internal"
+    process.env.GBOT_LOOPBACK_HOST !== "host.docker.internal"
   );
 }
 
@@ -97,7 +97,7 @@ export function personalCliHostRefusal(descriptor: Pick<PersonalCliDescriptor, "
 
 /**
  * Catalog entries for personal local CLI providers available on this install. Stays empty on
- * hosted Rakazo (model credit billing enabled), multi-user servers, and Docker containers without
+ * hosted GBot (model credit billing enabled), multi-user servers, and Docker containers without
  * the CLI.
  */
 export async function personalCliCatalogEntries(deps: {

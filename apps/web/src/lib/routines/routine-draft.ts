@@ -7,7 +7,7 @@ import type {
   RoutineSubscription,
   RoutineWatch,
   RoutineWatchInput,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   McpRoutineEventSchema,
   RESTOCK_VARIANT_MAX,
@@ -16,17 +16,17 @@ import {
   ROUTINE_WATCH_DEFAULT_MINUTES,
   RoutineWatchSchema,
   routineEventTriggers,
-} from "@rakazo/contracts";
-import type { RoutineDraft } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { RoutineDraft } from "@g-bot/core";
 import {
   defaultArmRunAtLocal,
   draftFromRoutine,
   emptyRoutineDraft,
   routineEventTriggered,
   routineNeedsOneShotArm,
-} from "@rakazo/core";
-import type { AppTriggerDraft, SpaceEventDraft } from "@rakazo/core/routine-presets";
-import { buildRoutineEventFilters, buildRoutineSubscriptions } from "@rakazo/core/routine-presets";
+} from "@g-bot/core";
+import type { AppTriggerDraft, SpaceEventDraft } from "@g-bot/core/routine-presets";
+import { buildRoutineEventFilters, buildRoutineSubscriptions } from "@g-bot/core/routine-presets";
 import { modelOptionKey } from "../models/model-catalog";
 
 /** Core's `ROUTINE_DEFAULT_NAME` and `ROUTINE_DEFAULT_PROMPT`, translated. */
@@ -34,7 +34,7 @@ export function routineDefaults(): { name: string; prompt: string } {
   return { name: t`Routine`, prompt: t`Check in.` };
 }
 
-export type { AppTriggerDraft } from "@rakazo/core/routine-presets";
+export type { AppTriggerDraft } from "@g-bot/core/routine-presets";
 export { routineNeedsOneShotArm };
 
 export type RoutineDraftState = RoutineDraft & {

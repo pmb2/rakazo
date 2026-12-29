@@ -1,5 +1,5 @@
 import path from "node:path";
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@g-bot/logging";
 import type { BrowserWindowConstructorOptions, Session } from "electron";
 import { app, BrowserWindow, shell } from "electron";
 import { appWindowTargets, isPointPage, pointAskWindow } from "../desktop-state.js";
@@ -8,7 +8,7 @@ import { pointWindows } from "../windows/app-lifetime.js";
 import { COMPOSER_SIZE, FRAME_INSET } from "./point-geometry.js";
 
 let opened = 0;
-const POINT_ASK_WINDOW_ARGUMENT = "--rakazo-point-ask";
+const POINT_ASK_WINDOW_ARGUMENT = "--gbot-point-ask";
 
 export function floatingWindow(
   options: BrowserWindowConstructorOptions,
@@ -57,7 +57,7 @@ export function openPointAskWindow(targetUrl: string, session: Session) {
     {
       ...COMPOSER_SIZE,
       hasShadow: FRAME_INSET === 0,
-      title: `Rakazo Point and Ask ${++opened}`,
+      title: `GBot Point and Ask ${++opened}`,
       roundedCorners: true,
       webPreferences: { session, additionalArguments: [POINT_ASK_WINDOW_ARGUMENT] },
     },

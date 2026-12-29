@@ -3,7 +3,7 @@ import {
   useProviderConnectDraft,
   useProviderGrant,
   useProviderLoginDraft,
-} from "@rakazo/chat-ui/settings";
+} from "@g-bot/chat-ui/settings";
 /**
  * The sheets of Settings → Vault's credential providers. They load only once one opens, so a
  * deployment without a provider never loads them.
@@ -18,10 +18,10 @@ import type {
   ProviderGrant,
   ProviderLogin,
   ProviderSharing,
-} from "@rakazo/contracts";
-import { isIdentityConfirmationRequired, neverAnswered } from "@rakazo/contracts";
-import { siteHost } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/contracts";
+import { isIdentityConfirmationRequired, neverAnswered } from "@g-bot/contracts";
+import { siteHost } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";

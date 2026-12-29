@@ -1,5 +1,5 @@
-import type { AgentUsage } from "@rakazo/adapter-kit";
-import { customerPriceUsd } from "@rakazo/db";
+import type { AgentUsage } from "@g-bot/adapter-kit";
+import { customerPriceUsd } from "@g-bot/db";
 import { z } from "zod";
 import {
   modelProviderAllowed,

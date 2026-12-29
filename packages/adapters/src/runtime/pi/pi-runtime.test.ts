@@ -1,4 +1,4 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
 import { describe, expect, it } from "vitest";
 import { agentToolDefinitions, redactAskUserDetailInMessage } from "./tools/pi-runtime-tools.js";
 import { connectorStepNames, describeToolActivity } from "./tools/tool-activity.js";
@@ -76,7 +76,7 @@ describe("describeToolActivity", () => {
     expect(describeToolActivity("create_space", { name: "Customer support" })).toBe(
       "Creating space: Customer support",
     );
-    expect(describeToolActivity("web_search", { query: "rakazo agents" })).toBe(
+    expect(describeToolActivity("web_search", { query: "gbot agents" })).toBe(
       "Searching the web",
     );
     expect(describeToolActivity("web_fetch", { url: "https://example.com" })).toBe(

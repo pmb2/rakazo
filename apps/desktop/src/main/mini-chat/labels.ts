@@ -8,7 +8,7 @@ export function miniChatLabels() {
     send: t("Send"),
     loading: t("Loading…"),
     older: t("Load more"),
-    open: t("Open Rakazo"),
+    open: t("Open GBot"),
     retry: t("Retry"),
     unread: t("Unread"),
     typing: t("Working…"),

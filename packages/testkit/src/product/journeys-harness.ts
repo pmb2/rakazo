@@ -6,8 +6,8 @@ import {
   DestinationEmulator,
   FakeComposioClient,
   listPiCatalog,
-} from "@rakazo/adapters";
-import type { createApp } from "@rakazo/api/app";
+} from "@g-bot/adapters";
+import type { createApp } from "@g-bot/api/app";
 import { afterAll, beforeAll, describe, vi } from "vitest";
 import type { BotIntroHarness } from "../discard-bot-intro.js";
 import { discardBotIntroFromCreate } from "../discard-bot-intro.js";
@@ -117,8 +117,8 @@ export function useJourneysHarness(onReady: (handles: JourneysHandles) => void) 
   const stamp = Date.now();
 
   beforeAll(async () => {
-    dataDir = mkdtempSync(path.join(tmpdir(), "rakazo-journey-"));
-    const { createApp } = await import("@rakazo/api/app");
+    dataDir = mkdtempSync(path.join(tmpdir(), "gbot-journey-"));
+    const { createApp } = await import("@g-bot/api/app");
     const handles = await createApp({
       modelConnectionFetch: createModelConnectionFixtureFetch(listPiCatalog()),
       databaseUrl: process.env.DATABASE_URL!,

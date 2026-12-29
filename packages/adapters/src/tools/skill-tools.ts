@@ -1,4 +1,4 @@
-import type { SkillRecord, SkillSource } from "@rakazo/core";
+import type { SkillRecord, SkillSource } from "@g-bot/core";
 import {
   buildSkillMd,
   ClientError,
@@ -10,8 +10,8 @@ import {
   parseSkillMd,
   renameRoutineSkillMentions,
   routineSkillMentionSequence,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   AVAILABILITY_SELECT,
   agentListFilters,
@@ -23,8 +23,8 @@ import {
   personalOrOrganizationItemIn,
   runAsSystemInTransaction,
   spaceAvailability,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { MAX_SKILL_FILES, MAX_SKILL_FILES_BYTES } from "../integrations/plugin-connectors.js";
 import { BUILTIN_AGENT_SKILLS } from "./builtin-skills.prompt.js";
 

@@ -1,4 +1,4 @@
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { bestEffort } from "@g-bot/logging/best-effort";
 
 export function createDevicePreference<T>({
   key,

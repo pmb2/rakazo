@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 
 const FEEDBACK_REPORTS_PER_HOUR = 5;
 const HOUR_MS = 60 * 60 * 1000;

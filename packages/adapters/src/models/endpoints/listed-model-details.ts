@@ -2,7 +2,7 @@ import {
   ModelSettingsSchema,
   modelOutputLeavesInputRoom,
   ThinkingLevelSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import * as z from "zod";
 import { INVALID, parseReasoningEfforts, parseSupportsImages } from "./codex-model-fields.js";
 

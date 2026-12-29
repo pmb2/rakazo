@@ -1,6 +1,6 @@
-import { MemoryRevisionConflictError } from "@rakazo/adapter-kit";
-import { HistoryReadInputSchema, HistorySearchInputSchema } from "@rakazo/contracts";
-import { locationSecrets } from "@rakazo/core";
+import { MemoryRevisionConflictError } from "@g-bot/adapter-kit";
+import { HistoryReadInputSchema, HistorySearchInputSchema } from "@g-bot/contracts";
+import { locationSecrets } from "@g-bot/core";
 import { describe, expect, it, vi } from "vitest";
 import { MAX_RECALLED_MEMORY_CHARS } from "../../memory/recalled-memory.js";
 import { RememberInputSchema } from "../../tools/builtin-conversation.tool-definition.js";

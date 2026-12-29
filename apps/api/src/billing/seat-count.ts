@@ -1,14 +1,14 @@
-import type { BillingProvider, BillingSubscriptionStatus } from "@rakazo/adapter-kit";
-import { SEAT_JOB_PREFIX, SEAT_SYNC_TASK } from "@rakazo/adapter-kit";
-import { GraphileJobWorkerHost, holdsBillingSubscription } from "@rakazo/adapters";
-import { createRefreshCoalescer, settleWithTimeout } from "@rakazo/core";
-import type { BillingAccount, Pool, PrismaClient } from "@rakazo/db";
+import type { BillingProvider, BillingSubscriptionStatus } from "@g-bot/adapter-kit";
+import { SEAT_JOB_PREFIX, SEAT_SYNC_TASK } from "@g-bot/adapter-kit";
+import { GraphileJobWorkerHost, holdsBillingSubscription } from "@g-bot/adapters";
+import { createRefreshCoalescer, settleWithTimeout } from "@g-bot/core";
+import type { BillingAccount, Pool, PrismaClient } from "@g-bot/db";
 import {
   createListenerPool,
   DatabaseOutage,
   organizationSeatCount,
   retryWhileDatabaseUnavailable,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { BillingService } from "./billing.js";
 import { withSeatLease } from "./checkout-lease.js";
 
@@ -138,7 +138,7 @@ export async function startSeatWorker(
   if (!pool || !billing) return;
   // Graphile needs a session for LISTEN, which a transaction pooler cannot provide.
   const listenerPool = directUrl
-    ? createListenerPool(directUrl, "rakazo-api-seat-listener")
+    ? createListenerPool(directUrl, "gbot-api-seat-listener")
     : undefined;
   const host = new GraphileJobWorkerHost(pool, {
     listenerPool,

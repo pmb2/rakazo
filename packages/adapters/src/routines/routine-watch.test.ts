@@ -2,9 +2,9 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { encodeLoginSecret, RoutineWatchSchema } from "@rakazo/contracts";
-import { installAuditEventStore, PRIVATE_CHAT_COMPUTER_OFF } from "@rakazo/db";
-import * as Logging from "@rakazo/logging";
+import { encodeLoginSecret, RoutineWatchSchema } from "@g-bot/contracts";
+import { installAuditEventStore, PRIVATE_CHAT_COMPUTER_OFF } from "@g-bot/db";
+import * as Logging from "@g-bot/logging";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { ComputerBusyError, provisionComputer } from "../computers/computer-lifecycle.js";
 import { InstalledConnectorProvider } from "../integrations/installed-connectors.js";
@@ -1386,7 +1386,7 @@ describe("tickRoutineWatch on a computer", () => {
           },
         },
         // Present on purpose: a vm must not switch to this shell.
-        shell: { platform: "win32", shell: "powershell.exe", home: "C:\\Users\\rakazo" },
+        shell: { platform: "win32", shell: "powershell.exe", home: "C:\\Users\\gbot" },
       },
     );
     await checkRoutineWatch(deps, routine);
@@ -1867,11 +1867,11 @@ describe("tickRoutineWatch on a computer", () => {
     const command = "gh api user";
     const shells = [
       {
-        shell: { platform: "win32", shell: "powershell.exe", home: "C:\\Users\\rakazo" },
+        shell: { platform: "win32", shell: "powershell.exe", home: "C:\\Users\\gbot" },
         argv: ["powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", command],
       },
       {
-        shell: { platform: "linux", shell: "/bin/bash", home: "/home/rakazo" },
+        shell: { platform: "linux", shell: "/bin/bash", home: "/home/gbot" },
         argv: ["/bin/bash", "-lc", command],
       },
     ];
@@ -1912,7 +1912,7 @@ describe("tickRoutineWatch on a computer", () => {
       { kind: "command", command },
       { stdout: "3\n" },
       { id: "computer-1", scope: "team", kind: "desktop" },
-      { shell: { platform: "win32", shell: "powershell.exe", home: "C:\\Users\\rakazo" } },
+      { shell: { platform: "win32", shell: "powershell.exe", home: "C:\\Users\\gbot" } },
     );
     deps.commandRefusal = protectedComputerLifecycleRefusal;
     await checkRoutineWatch(deps, routine);
@@ -1965,7 +1965,7 @@ describe("tickRoutineWatch on a computer", () => {
     const { deps, routine, updateMany } = setupComputer(
       { kind: "files", paths: ["a", "b"] },
       {
-        stdout: "/home/rakazo/bots/bot-1/b/x.txt\t1\t5.25\n",
+        stdout: "/home/gbot/bots/bot-1/b/x.txt\t1\t5.25\n",
         stderr: "find: a: Permission denied",
         code: 1,
       },
@@ -2126,8 +2126,8 @@ describe("tickRoutineWatch on a computer", () => {
 describe("watchFolder", () => {
   // A team computer refuses "." as a bot path, which failed every files watch live.
   it("is the bot's own folder on a team computer and the workspace on a private one", () => {
-    expect(watchFolder("team", "bot-1")).toBe("/home/rakazo/bots/bot-1");
-    expect(watchFolder("dedicated", "bot-1")).toBe("/home/rakazo");
+    expect(watchFolder("team", "bot-1")).toBe("/home/gbot/bots/bot-1");
+    expect(watchFolder("dedicated", "bot-1")).toBe("/home/gbot");
   });
 });
 
@@ -2181,12 +2181,12 @@ describe("toolResultText", () => {
 
 describe("file watch boundaries", () => {
   it("allows normalized team paths inside the bot folder", () => {
-    expect(resolveWatchPath("team", "bot-1", "/home/rakazo/bots/bot-1/inbox/../notes")).toBe(
-      "/home/rakazo/bots/bot-1/notes",
+    expect(resolveWatchPath("team", "bot-1", "/home/gbot/bots/bot-1/inbox/../notes")).toBe(
+      "/home/gbot/bots/bot-1/notes",
     );
-    expect(resolveWatchPath("team", "bot-1", "notes")).toBe("/home/rakazo/bots/bot-1/notes");
+    expect(resolveWatchPath("team", "bot-1", "notes")).toBe("/home/gbot/bots/bot-1/notes");
   });
-  it.each(["/etc", "../bot-2", "/home/rakazo/bots/bot-1/../../shared", "shared/../../other"])(
+  it.each(["/etc", "../bot-2", "/home/gbot/bots/bot-1/../../shared", "shared/../../other"])(
     "refuses team escape %s",
     (path) => {
       expect(() => resolveWatchPath("team", "bot-1", path)).toThrow("inside the bot's folder");

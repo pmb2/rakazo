@@ -4,15 +4,15 @@ import {
   loadRunOrigin,
   returnHelperOutcome,
   startBackgroundHelper,
-} from "@rakazo/adapters";
-import type { ThreadSnapshot } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { ThreadSnapshot } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   answerableAskMessageIds,
   settleRunSubagents,
   stuckWorkStatusMessages,
-} from "@rakazo/core";
-import { createThreadEvents, createThreadMessage, runAsSystem } from "@rakazo/db";
+} from "@g-bot/core";
+import { createThreadEvents, createThreadMessage, runAsSystem } from "@g-bot/db";
 import { expect, it } from "vitest";
 import type { App, Bot, JourneysHandles, Me, Snap } from "./journeys-harness.js";
 import {
@@ -42,7 +42,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
   });
 
   it("13: a subagent shows up in the parent thread without creating a bot", async () => {
-    const cookie = await signup(app, `subagent-j-${stamp}@rakazo.test`, "Subagent");
+    const cookie = await signup(app, `subagent-j-${stamp}@gbot.test`, "Subagent");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -58,7 +58,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
 
   async function newChief(label: string) {
     const slug = label.toLowerCase().replaceAll(" ", "-");
-    const cookie = await signup(app, `${slug}-j-${stamp}@rakazo.test`, label);
+    const cookie = await signup(app, `${slug}-j-${stamp}@gbot.test`, label);
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -425,7 +425,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
       matchKind: "tool",
       matchValue: "web_fetch",
     });
-    await startHelper(cookie, bot.id, "fetch https://helper-approval.rakazo.test/venues");
+    await startHelper(cookie, bot.id, "fetch https://helper-approval.gbot.test/venues");
     const helper = await waitForHelper(bot.id, "waiting_input");
     const snapshot = await rpc<ThreadSnapshot>(app, cookie, "threads/get", { botId: bot.id });
     const approval = snapshot.messages.find(
@@ -495,7 +495,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
       matchKind: "tool",
       matchValue: "web_fetch",
     });
-    await startHelper(cookie, bot.id, "fetch https://helper-stop.rakazo.test/venues");
+    await startHelper(cookie, bot.id, "fetch https://helper-stop.gbot.test/venues");
     const helper = await waitForHelper(bot.id, "waiting_input");
     const snapshot = await rpc<Snap>(app, cookie, "threads/get", { botId: bot.id });
     const approval = snapshot.messages.find((message) => message.runId === helper.id);
@@ -639,7 +639,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
   });
 
   it("13i: a group chat delegates and receives the result in that group", async () => {
-    const cookie = await signup(app, `background-group-j-${stamp}@rakazo.test`, "Background Group");
+    const cookie = await signup(app, `background-group-j-${stamp}@gbot.test`, "Background Group");
     const [bot, peer] = await Promise.all(
       ["Chief", "Peer"].map((name) =>
         rpc<Bot>(app, cookie, "bots/create", {
@@ -697,7 +697,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
       app,
       cookie,
       group.id,
-      "@Chief delegate to a helper: fetch https://group-approval.rakazo.test/notes",
+      "@Chief delegate to a helper: fetch https://group-approval.gbot.test/notes",
       bot!.id,
     );
     const waiting = await waitForHelper(bot!.id, "waiting_input", groupThread.id);
@@ -799,7 +799,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
   );
 
   it("14: this-mac is refused unless the sandbox is docker", async () => {
-    const cookie = await signup(app, `host-j-${stamp}@rakazo.test`, "Host");
+    const cookie = await signup(app, `host-j-${stamp}@gbot.test`, "Host");
     const me = await rpc<Me>(app, cookie, "me");
     expect(me.canChooseHostComputer).toBe(false);
     await prisma.deploymentSettings.update({
@@ -814,7 +814,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
   });
 
   it("15: ask, answer, stop, follow-up, and clientNonce stay consistent", async () => {
-    const cookie = await signup(app, `ask-j-${stamp}@rakazo.test`, "Ask");
+    const cookie = await signup(app, `ask-j-${stamp}@gbot.test`, "Ask");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -918,7 +918,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
   });
 
   it("15b: a free-text chat message answers a waiting ask", async () => {
-    const cookie = await signup(app, `ask-freetext-j-${stamp}@rakazo.test`, "Ask Free");
+    const cookie = await signup(app, `ask-freetext-j-${stamp}@gbot.test`, "Ask Free");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -970,7 +970,7 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
   });
 
   it("15c: a bare stop message ends the work like Stop, and is an ordinary message when idle", async () => {
-    const cookie = await signup(app, `stop-msg-j-${stamp}@rakazo.test`, "Stop Ada");
+    const cookie = await signup(app, `stop-msg-j-${stamp}@gbot.test`, "Stop Ada");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -1057,8 +1057,8 @@ describeJourneys("required product journeys: subagents and chat flow", () => {
   });
 
   it("16: routine test-run and plugin connect/revoke", async () => {
-    const ada = await signup(app, `plug-j-${stamp}@rakazo.test`, "Plug Ada");
-    const bob = await signup(app, `plug-bob-j-${stamp}@rakazo.test`, "Plug Bob");
+    const ada = await signup(app, `plug-j-${stamp}@gbot.test`, "Plug Ada");
+    const bob = await signup(app, `plug-bob-j-${stamp}@gbot.test`, "Plug Bob");
     const bot = await rpc<Bot>(app, ada, "bots/create", {
       name: "Chief",
       title: "",

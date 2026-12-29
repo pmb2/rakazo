@@ -118,7 +118,7 @@ suite("meeting and call holds (PostgreSQL)", () => {
     });
     await system.space.create({ data: { id: spaceId, organizationId, name: "General" } });
     await system.user.create({
-      data: { id: userId, name: "Hold", email: `${userId}@rakazo.test`, emailVerified: true },
+      data: { id: userId, name: "Hold", email: `${userId}@gbot.test`, emailVerified: true },
     });
     const bot = await system.bot.create({
       data: {

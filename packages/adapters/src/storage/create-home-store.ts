@@ -1,6 +1,6 @@
-import type { WorkspaceExportLimits } from "@rakazo/adapter-kit";
-import type { Pool, PrismaClient } from "@rakazo/db";
-import { contentEncryptionOf } from "@rakazo/db";
+import type { WorkspaceExportLimits } from "@g-bot/adapter-kit";
+import type { Pool, PrismaClient } from "@g-bot/db";
+import { contentEncryptionOf } from "@g-bot/db";
 import { createObjectStorage } from "./create-object-storage.js";
 import { createRemoteDiskProvider } from "./create-remote-disk.js";
 import { LocalAgentHomeStore } from "./home.js";

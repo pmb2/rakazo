@@ -1,12 +1,12 @@
-import type { ModelApiProtocol, ModelHeaderRow } from "@rakazo/contracts";
+import type { ModelApiProtocol, ModelHeaderRow } from "@g-bot/contracts";
 import {
   ModelHeaderRowsSchema,
   modelHeadersInput,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   ORGANIZATION_MODEL_API_KEY_MIN_LENGTH,
   OrganizationModelConnectInputSchema,
-} from "@rakazo/contracts";
-import { compatibleServerUrlInput, sameCompatibleModelEndpoint } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { compatibleServerUrlInput, sameCompatibleModelEndpoint } from "@g-bot/core";
 import { useState } from "react";
 
 const emptyDraft = {

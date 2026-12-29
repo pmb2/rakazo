@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { BillingSubscriptionSnapshot, BillingSubscriptionStatus } from "@rakazo/adapter-kit";
-import type { StorePlanTerms } from "@rakazo/contracts";
+import type { BillingSubscriptionSnapshot, BillingSubscriptionStatus } from "@g-bot/adapter-kit";
+import type { StorePlanTerms } from "@g-bot/contracts";
 
 /**
  * Builds the billing snapshot shared by Google Play and App Store subscriptions.

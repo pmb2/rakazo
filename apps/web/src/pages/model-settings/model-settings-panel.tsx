@@ -1,20 +1,20 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ModelCredential, ModelSettings, ModelTestResult } from "@rakazo/contracts";
+import type { ModelCredential, ModelSettings, ModelTestResult } from "@g-bot/contracts";
 import {
   MAX_MODEL_CONTEXT_WINDOW,
   MAX_MODEL_MAX_TOKENS,
   OPENAI_COMPATIBLE_PROVIDER_ID,
-} from "@rakazo/contracts";
-import type { ModelSettingsFields as Fields } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ModelSettingsFields as Fields } from "@g-bot/core";
 import {
   modelCapabilitiesConfigurable,
   modelHasOwnSettings,
   modelSettingsDefaults,
   modelSettingsForm,
-} from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { modelProtocolOverrides, modelTestMessage } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
+import { modelProtocolOverrides, modelTestMessage } from "@g-bot/i18n/model-provider";
+import { thinkingLevelLabel } from "@g-bot/i18n/thinking-level";
 import {
   Button,
   Field,
@@ -23,7 +23,7 @@ import {
   ModelSettingsFields,
   OptionSelect,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { ConfirmDialog } from "../../components/ConfirmDialog";

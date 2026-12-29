@@ -1,5 +1,5 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { DevSandboxSizeSchema } from "@rakazo/contracts";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import { DevSandboxSizeSchema } from "@g-bot/contracts";
 
 export const DEV_SANDBOX_TOOL = "sandbox";
 const DEV_SANDBOX_SIZE_OPTIONS = [...DevSandboxSizeSchema.options];

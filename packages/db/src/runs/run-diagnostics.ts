@@ -1,10 +1,10 @@
-import { BUILTIN_TOOL_NAMES, RunStatus } from "@rakazo/contracts";
+import { BUILTIN_TOOL_NAMES, RunStatus } from "@g-bot/contracts";
 import {
   formatCompactDuration,
   normalizeRunError,
   PERSON_RUN_TRIGGERS,
   POPULAR_MODEL_PROVIDER_IDS,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { z } from "zod";
 import type { PrismaClient } from "../database/client.js";
 import { readJsonColumn } from "../database/json-column.js";
@@ -79,7 +79,7 @@ export async function readRunDiagnostics(
   ]);
   const timing = runTimingFields(run);
   const lines = [
-    `Rakazo · ${run.createdAt.toISOString()}`,
+    `GBot · ${run.createdAt.toISOString()}`,
     `Status: ${RunStatus.safeParse(run.status).data ?? "unknown"} · Attempts: ${run._count.attempts}`,
   ];
   const provider = POPULAR_MODEL_PROVIDER_IDS.find((id) => id === run.modelProvider);

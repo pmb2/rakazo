@@ -1,4 +1,4 @@
-import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@rakazo/contracts";
+import type { IntegrationCatalogResult, IntegrationCatalogSurface } from "@g-bot/contracts";
 import { describe, expect, it } from "vitest";
 import {
   addedMcpEndpoints,
@@ -92,7 +92,7 @@ describe("mcpSourcePresetsFor", () => {
   const ids = (webOrigin: string) => mcpSourcePresetsFor(webOrigin).map(({ id }) => id);
 
   it("offers Postiz MCP OAuth where approved and Postiz Public API on ordinary self-hosts", () => {
-    const hosted = mcpSourcePresetsFor("https://app.rakazo.com");
+    const hosted = mcpSourcePresetsFor("https://app.gbot.backus.agency");
     expect(hosted.find(({ id }) => id === "postiz")).toMatchObject({
       name: "Postiz",
       url: "https://api.postiz.com/mcp-oauth-dynamic",
@@ -104,7 +104,7 @@ describe("mcpSourcePresetsFor", () => {
     expect(loopback.map(({ id }) => id)).toContain("postiz");
     expect(loopback.map(({ id }) => id)).not.toContain("postiz-api");
 
-    const selfHosted = mcpSourcePresetsFor("https://rakazo.self-hosted.example");
+    const selfHosted = mcpSourcePresetsFor("https://gbot.self-hosted.example");
     expect(selfHosted.map(({ id }) => id)).not.toContain("postiz");
     const postizApi = selfHosted.find(({ id }) => id === "postiz-api");
     expect(postizApi).toMatchObject({
@@ -164,7 +164,7 @@ describe("mcpSourcePresetsFor", () => {
       result("Linear", [{ kind: "mcp", source: "https://mcp.linear.app/mcp", auth: oauth }]),
     ];
 
-    const selfHosted = filterCatalogResultsForOrigin(catalog, "https://rakazo.self-hosted.example");
+    const selfHosted = filterCatalogResultsForOrigin(catalog, "https://gbot.self-hosted.example");
     expect(catalogMcpServers(selfHosted)).toEqual([
       { name: "Linear", source: "https://mcp.linear.app/mcp", auth: oauth },
     ]);
@@ -179,7 +179,7 @@ describe("mcpSourcePresetsFor", () => {
 
     // Hosted and loopback deployments keep the approved OAuth MCP discovery surfaces.
     expect(
-      catalogMcpServers(filterCatalogResultsForOrigin(catalog, "https://app.rakazo.com")).map(
+      catalogMcpServers(filterCatalogResultsForOrigin(catalog, "https://app.gbot.backus.agency")).map(
         ({ source }) => source,
       ),
     ).toContain("https://api.postiz.com/mcp-oauth-dynamic");
@@ -191,13 +191,13 @@ describe("mcpSourcePresetsFor", () => {
   });
 
   it("leaves out an aggregator the deployment already runs as its integration provider", () => {
-    expect(ids("https://rakazo.self-hosted.example")).toContain("composio");
+    expect(ids("https://gbot.self-hosted.example")).toContain("composio");
     expect(
-      mcpSourcePresetsFor("https://rakazo.self-hosted.example", ["composio"]).map(({ id }) => id),
+      mcpSourcePresetsFor("https://gbot.self-hosted.example", ["composio"]).map(({ id }) => id),
     ).not.toContain("composio");
-    expect(ids("https://rakazo.self-hosted.example")).toContain("treg");
+    expect(ids("https://gbot.self-hosted.example")).toContain("treg");
     expect(
-      mcpSourcePresetsFor("https://rakazo.self-hosted.example", ["treg"]).map(({ id }) => id),
+      mcpSourcePresetsFor("https://gbot.self-hosted.example", ["treg"]).map(({ id }) => id),
     ).not.toContain("treg");
   });
 });

@@ -7,8 +7,8 @@ import type {
   ElicitResult,
 } from "@modelcontextprotocol/sdk/types.js";
 import { ElicitRequestSchema, ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
-import type { ToolAsk } from "@rakazo/adapter-kit";
-import type { ToolQuestion, ToolQuestionField } from "@rakazo/contracts";
+import type { ToolAsk } from "@g-bot/adapter-kit";
+import type { ToolQuestion, ToolQuestionField } from "@g-bot/contracts";
 import {
   TOOL_QUESTION_DESCRIPTION_MAX,
   TOOL_QUESTION_FIELDS_MAX,
@@ -16,9 +16,9 @@ import {
   TOOL_QUESTION_MESSAGE_MAX,
   TOOL_QUESTION_OPTIONS_MAX,
   TOOL_QUESTION_TEXT_MAX,
-} from "@rakazo/contracts";
-import { isRecord } from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { isRecord } from "@g-bot/core";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { ToleratedCallToolResultSchema } from "./mcp-output-schema.js";
 import { mcpRequestDecoration } from "./mcp-request-protocol.js";
 

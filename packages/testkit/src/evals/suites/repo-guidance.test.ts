@@ -39,7 +39,7 @@ describe("repo guidance eval suite", () => {
       {
         step: 1,
         name: "read_file",
-        args: { path: "/home/rakazo/repo/.agents/skills/release-note/SKILL.md" },
+        args: { path: "/home/gbot/repo/.agents/skills/release-note/SKILL.md" },
       },
     ];
     const validFile =

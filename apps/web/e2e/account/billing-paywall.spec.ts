@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import type { BillingStatus } from "@rakazo/contracts";
-import { sandboxAllowanceHours } from "@rakazo/contracts";
+import type { BillingStatus } from "@g-bot/contracts";
+import { sandboxAllowanceHours } from "@g-bot/contracts";
 import {
   captureScreenshot,
   completeOnboarding,
@@ -74,8 +74,8 @@ test("an own-key trial can start a bot with starter credits", async ({ page }, t
     byokPriceCents: 1500,
   });
   await page.route("**/rpc/billing/status", (route) => route.fulfill({ json: { json: status } }));
-  await signup(page, `starter-${Date.now()}@rakazo.test`, "password12", "Starter");
-  await page.getByRole("button", { name: "Rakazo credits", exact: true }).click();
+  await signup(page, `starter-${Date.now()}@gbot.test`, "password12", "Starter");
+  await page.getByRole("button", { name: "GBot credits", exact: true }).click();
   await captureScreenshot(page, testInfo, "onboarding-starter-credits");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page).toHaveURL(/\/app\//, { timeout: 20_000 });
@@ -109,12 +109,12 @@ test("an own-key trial can choose monthly credits after using its starter balanc
   await page.route("**/rpc/billing/purchaseCredits", async (route) => {
     expect(route.request().postDataJSON().json).toEqual({ amountCents: 5000, monthly: true });
     // Another tab changes the shared selection while this tab waits for the checkout URL.
-    await page.evaluate(() => localStorage.setItem("rakazo:space-id", "another-space"));
+    await page.evaluate(() => localStorage.setItem("gbot:space-id", "another-space"));
     await route.fulfill({ json: { json: { url: new URL("/checkout-test", page.url()).href } } });
   });
   await page.route("**/checkout-test", (route) => route.fulfill({ body: "Checkout" }));
-  await signup(page, `credits-${Date.now()}@rakazo.test`, "password12", "Credits");
-  const credits = page.getByRole("button", { name: "Rakazo credits", exact: true });
+  await signup(page, `credits-${Date.now()}@gbot.test`, "password12", "Credits");
+  const credits = page.getByRole("button", { name: "GBot credits", exact: true });
   await expect(credits).toBeVisible({ timeout: 20_000 });
   await captureScreenshot(page, testInfo, "onboarding-provider-choices");
   await credits.click();
@@ -122,7 +122,7 @@ test("an own-key trial can choose monthly credits after using its starter balanc
   await expect(page.getByLabel(/API key/)).toHaveCount(0);
   const plan = page.getByRole("combobox", { name: "Monthly plan" });
   await expect(plan).toBeVisible();
-  await captureScreenshot(page, testInfo, "onboarding-rakazo-credits");
+  await captureScreenshot(page, testInfo, "onboarding-gbot-credits");
   await plan.click();
   await page.getByRole("option", { name: /\$50 \/ month/ }).click();
   await page.getByRole("button", { name: "Subscribe", exact: true }).click();
@@ -133,7 +133,7 @@ test("choose your own key or monthly credits, then add a one-time top-up", async
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `credit-choice-${stamp}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `credit-choice-${stamp}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -304,7 +304,7 @@ test("choose your own key or monthly credits, then add a one-time top-up", async
   await page.goto("/app?plans");
   // The bare route redirects to the first chat and keeps the link's `plans` param.
   await expect(page).toHaveURL(/\/app\/[^/?]+\?plans$/);
-  const plans = page.getByRole("dialog", { name: "Choose how to use Rakazo" });
+  const plans = page.getByRole("dialog", { name: "Choose how to use GBot" });
   await expect(plans).toBeVisible();
   await expect(plans.getByText("$10", { exact: true })).toBeVisible();
   await expect(plans.getByRole("button", { name: "Subscribe", exact: true })).toBeVisible();
@@ -369,18 +369,18 @@ test("choose your own key or monthly credits, then add a one-time top-up", async
   });
   await captureScreenshot(page, testInfo, "billing-use-existing-credits");
   // Switching reloads the page; the URL keeps Billing open to show the result.
-  await existingCredits.getByRole("button", { name: "Use Rakazo credits", exact: true }).click();
+  await existingCredits.getByRole("button", { name: "Use GBot credits", exact: true }).click();
   const reactivated = page.getByTestId("user-settings");
   await expect(reactivated).toHaveAttribute("data-settings-section", "billing");
   await expect(reactivated.getByText("1,200 credits", { exact: true })).toBeVisible();
   await expect(
-    reactivated.getByRole("button", { name: "Use Rakazo credits", exact: true }),
+    reactivated.getByRole("button", { name: "Use GBot credits", exact: true }),
   ).toHaveCount(0);
   expect(purchase).toEqual({ amountCents: 5000, monthly: false });
 });
 
 test("only the owner can open billing from a canceled plan", async ({ page }, testInfo) => {
-  await signup(page, `billing-portal-${Date.now()}@rakazo.test`, "password12", "Test Owner");
+  await signup(page, `billing-portal-${Date.now()}@gbot.test`, "password12", "Test Owner");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -421,7 +421,7 @@ test("only the owner can open billing from a canceled plan", async ({ page }, te
 });
 
 test("delete an unpaid organization from the plan choice", async ({ page }, testInfo) => {
-  await signup(page, `org-paywall-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `org-paywall-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   const work = await rpc<{ id: string; defaultSpaceId: string }>(page, "organizations/create", {
     name: "Work",
@@ -434,13 +434,13 @@ test("delete an unpaid organization from the plan choice", async ({ page }, test
   await page.route("**/rpc/bootstrap", (route) => enableBilling(route, "bootstrap"));
   // Only the new organization is unpaid.
   await page.route("**/rpc/billing/status", async (route) => {
-    const unpaid = route.request().headers()["x-rakazo-space-id"] === work.defaultSpaceId;
+    const unpaid = route.request().headers()["x-gbot-space-id"] === work.defaultSpaceId;
     await route.fulfill({
       json: { json: billingStatus(unpaid ? {} : { access: true, state: "active" }) },
     });
   });
   await page.evaluate(
-    (spaceId) => window.localStorage.setItem("rakazo:space-id", spaceId),
+    (spaceId) => window.localStorage.setItem("gbot:space-id", spaceId),
     work.defaultSpaceId,
   );
   await page.reload();
@@ -463,7 +463,7 @@ test("delete an unpaid organization from the plan choice", async ({ page }, test
 
 test("start a bigger own-key plan billed yearly", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `byok-yearly-${stamp}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `byok-yearly-${stamp}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -528,7 +528,7 @@ test("start a trial with the tier and billing period chosen before sign-up", asy
   await page.goto("/app?plans=pro&interval=month");
   await openEmailSignIn(page);
   await page.getByPlaceholder("Your name").fill("Demo Customer");
-  await page.getByPlaceholder("Your email address").fill(`pricing-trial-${Date.now()}@rakazo.test`);
+  await page.getByPlaceholder("Your email address").fill(`pricing-trial-${Date.now()}@gbot.test`);
   await page.getByPlaceholder("Password").fill("password12");
   await page.getByRole("button", { name: "Create account" }).click();
 
@@ -543,7 +543,7 @@ test("start a trial with the tier and billing period chosen before sign-up", asy
 });
 
 test("an early user whose free period ended can still self-host", async ({ page }, testInfo) => {
-  await signup(page, `free-ended-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `free-ended-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -565,13 +565,13 @@ test("an early user whose free period ended can still self-host", async ({ page 
   await page.reload();
   await expect(page.getByRole("link", { name: "self-host" })).toHaveAttribute(
     "href",
-    "https://rakazo.com/docs/self-host",
+    "https://gbot.backus.agency/docs/self-host",
   );
   await captureScreenshot(page, testInfo, "billing-free-period-ended");
 });
 
 test("end an own-key trial early to get full computer hours", async ({ page }, testInfo) => {
-  await signup(page, `trial-end-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `trial-end-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -616,7 +616,7 @@ test("end an own-key trial early to get full computer hours", async ({ page }, t
 });
 
 test("a cancelled yearly trial renews on a monthly plan", async ({ page }, testInfo) => {
-  await signup(page, `trial-cancelled-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `trial-cancelled-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -676,7 +676,7 @@ test("a cancelled yearly trial renews on a monthly plan", async ({ page }, testI
 });
 
 test("switch a monthly own-key plan to yearly", async ({ page }, testInfo) => {
-  await signup(page, `byok-switch-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `byok-switch-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -721,7 +721,7 @@ test("switch a monthly own-key plan to yearly", async ({ page }, testInfo) => {
 });
 
 test("move an own-key plan to a bigger tier", async ({ page }, testInfo) => {
-  await signup(page, `byok-tier-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `byok-tier-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();
@@ -806,7 +806,7 @@ test("move an own-key plan to a bigger tier", async ({ page }, testInfo) => {
 test("computers settings set the account's computer size, and a Space can set its own", async ({
   page,
 }, testInfo) => {
-  await signup(page, `computer-size-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `computer-size-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await rpc(page, "spaces/create", { name: "Work" });
   await page.route("**/api/auth/capabilities", async (route) => {
@@ -888,7 +888,7 @@ test("computers settings set the account's computer size, and a Space can set it
 });
 
 test("yearly billing shows the renewal date", async ({ page }, testInfo) => {
-  await signup(page, `annual-hours-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `annual-hours-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await completeOnboarding(page);
   await page.route("**/api/auth/capabilities", async (route) => {
     const response = await route.fetch();

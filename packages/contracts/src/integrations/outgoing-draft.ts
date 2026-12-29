@@ -192,7 +192,7 @@ export function outgoingDraftAnswer(
   );
 }
 
-export const CATALOG_APPROVAL_TOOL = "__rakazoCatalogTool";
+export const CATALOG_APPROVAL_TOOL = "__gbotCatalogTool";
 
 export function draftBatchEntry(
   args: Record<string, unknown>,

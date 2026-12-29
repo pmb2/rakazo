@@ -30,7 +30,7 @@ func allowForeground(bot: String, target: String, valid: () -> Bool) -> Bool {
   box.wantsLayer = true
   box.layer?.cornerRadius = 14
   panel.contentView = box
-  let title = NSTextField(wrappingLabelWithString: "Rakazo needs foreground control for a moment")
+  let title = NSTextField(wrappingLabelWithString: "GBot needs foreground control for a moment")
   title.font = .boldSystemFont(ofSize: 13)
   title.frame = NSRect(x: 16, y: 92, width: 328, height: 34)
   box.addSubview(title)

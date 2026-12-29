@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { BackgroundJob } from "@rakazo/adapter-kit";
+import type { BackgroundJob } from "@g-bot/adapter-kit";
 import {
   asSystem,
   createDb,
@@ -9,7 +9,7 @@ import {
   reserveCredits,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { MeetingEmulator } from "../providers/meeting/emulator/meeting-emulator.js";
 import { RecallCalendarEmulator } from "../providers/meeting/recall/calendar-emulator.js";
@@ -171,7 +171,7 @@ describe.skipIf(!databaseUrl)("meeting bot credits in PostgreSQL", () => {
       jobs,
       meetings,
       provider: emulator.provider,
-      webOrigin: "https://rakazo.example.test",
+      webOrigin: "https://gbot.example.test",
       oauthStateKey: "offline-fixture-key",
       enabled: (spaceId) => spaceId === owner.spaceId,
       buildJoin: (join) => join,

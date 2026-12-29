@@ -42,7 +42,7 @@ const processes: string[] = JSON.parse(
 // files (`shared`), while suites that alter tables, schemas, policies, or grants stay isolated
 // on their own fresh copy.
 const mutatesSharedState =
-  /vi\.(mock|doMock|resetModules)\(|globalThis\.\w+ *=[^=]|(globalThis|global|window)\[[^\]]+\] *=[^=]|process\.env(\.\w+|\[[^\]]+\]) *=[^=]|delete process\.env|defineProperty\((globalThis|global|window|document|navigator|process)|process\.chdir|\.prototype\.\w+ *=[^=]|stubEnv\(\s*["'`](RAKAZO_LOCAL_|RAKAZO_OPENAI_COMPATIBLE|PI_)|@hono\/node-server/;
+  /vi\.(mock|doMock|resetModules)\(|globalThis\.\w+ *=[^=]|(globalThis|global|window)\[[^\]]+\] *=[^=]|process\.env(\.\w+|\[[^\]]+\]) *=[^=]|delete process\.env|defineProperty\((globalThis|global|window|document|navigator|process)|process\.chdir|\.prototype\.\w+ *=[^=]|stubEnv\(\s*["'`](GBOT_LOCAL_|GBOT_OPENAI_COMPATIBLE|PI_)|@hono\/node-server/;
 const ctrlDomEnvironment = /@vitest-environment\s+ctrl-dom\b/;
 const anyVitestEnvironment = /@vitest-environment\b/;
 const mutatesDatabaseSchema =
@@ -202,7 +202,7 @@ export default defineConfig({
           include,
           exclude: [...processes, ...isolated, ...isolatedDom, ...sharedDom, ...skippedSuites],
           isolate: false,
-          ...(copyTestDatabase ? { env: { RAKAZO_REUSE_WORKER_DB: "1" } } : {}),
+          ...(copyTestDatabase ? { env: { GBOT_REUSE_WORKER_DB: "1" } } : {}),
         },
       },
     ],

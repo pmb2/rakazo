@@ -1,12 +1,12 @@
 import { ORPCError } from "@orpc/server";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
+import { VoiceAccountError } from "@g-bot/adapter-kit";
 import {
   isSpeechModelId,
   voiceCatalogEntry,
   voiceConnectionName,
   voiceProviderHasModelScopedVoices,
-} from "@rakazo/adapters";
-import type { Actor, SettingsScope, VoiceCredential } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, SettingsScope, VoiceCredential } from "@g-bot/contracts";
 import {
   findModelCredential,
   findVoicePreference,
@@ -16,8 +16,8 @@ import {
   saveVoicePreference,
   voicePreferenceTarget,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { VoiceDeps } from "./voice.js";
 import {
   loadVoiceCredential,

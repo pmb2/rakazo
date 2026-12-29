@@ -1,4 +1,4 @@
-import type { DesktopSetup } from "@rakazo/contracts";
+import type { DesktopSetup } from "@g-bot/contracts";
 import type { Session } from "electron";
 import { describe, expect, it, vi } from "vitest";
 import { installServerHeaders } from "./server-request-headers.js";
@@ -38,7 +38,7 @@ describe("server header hook", () => {
           webContentsId: frame ? 7 : -1,
           frame: frame ? { url: frame } : undefined,
           requestHeaders: {
-            "Sec-Rakazo-Native-Device": "1",
+            "Sec-GBot-Native-Device": "1",
             ...(origin ? { Origin: origin } : {}),
           },
         },
@@ -47,13 +47,13 @@ describe("server header hook", () => {
       return callback.mock.calls[0]![0].requestHeaders;
     };
     const url = `${setup.serverUrl}/rpc/threads/send`;
-    expect(send(url, setup.serverUrl)).toEqual({ "sec-rakazo-native-device": "1" });
-    expect(send(url, undefined, setup.serverUrl)).toHaveProperty("sec-rakazo-native-device", "1");
+    expect(send(url, setup.serverUrl)).toEqual({ "sec-gbot-native-device": "1" });
+    expect(send(url, undefined, setup.serverUrl)).toHaveProperty("sec-gbot-native-device", "1");
     expect(send(url, "https://other.example")).toEqual({});
     expect(send("https://other.example/rpc/threads/send", setup.serverUrl)).toEqual({});
     expect(send(url)).toEqual({});
     const pending = `${setup.serverUrl}/rpc/threads/nativeCalendarPending`;
-    expect(send(pending)).toEqual({ "sec-rakazo-native-device": "1" });
+    expect(send(pending)).toEqual({ "sec-gbot-native-device": "1" });
     remove?.();
     expect(send(pending)).toEqual({});
   });

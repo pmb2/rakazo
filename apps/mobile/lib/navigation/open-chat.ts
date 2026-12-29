@@ -10,7 +10,7 @@ import { setLeaveRestoredChat } from "./restored-chat";
 
 /** The chat on screen or under another page; null while only the chat list is open. */
 const openChat = createDevicePreference<string | null>({
-  key: "rakazo.open_chat",
+  key: "gbot.open_chat",
   parse: (raw) => raw,
   serialize: (value) => value,
 });

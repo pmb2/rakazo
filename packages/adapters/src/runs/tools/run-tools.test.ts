@@ -1,4 +1,4 @@
-import { BACKGROUND_HELPER_TRIGGER, locationSecrets } from "@rakazo/core";
+import { BACKGROUND_HELPER_TRIGGER, locationSecrets } from "@g-bot/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createApprovedEffectReplayQueue,

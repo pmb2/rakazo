@@ -1,9 +1,9 @@
-import type { CodexLiveCatalog } from "@rakazo/adapters";
-import { readPublicTask } from "@rakazo/adapters";
-import type { Actor, PageAskEvent, PageAskInput, PublicTask } from "@rakazo/contracts";
-import { AI_CONSENT_REQUIRED, PAGE_ANSWER_MAX_LENGTH, taskSettled } from "@rakazo/contracts";
-import { ClientError, deadlineSignal, pageReply } from "@rakazo/core";
-import { ChatMovedError, IsolationError } from "@rakazo/db";
+import type { CodexLiveCatalog } from "@g-bot/adapters";
+import { readPublicTask } from "@g-bot/adapters";
+import type { Actor, PageAskEvent, PageAskInput, PublicTask } from "@g-bot/contracts";
+import { AI_CONSENT_REQUIRED, PAGE_ANSWER_MAX_LENGTH, taskSettled } from "@g-bot/contracts";
+import { ClientError, deadlineSignal, pageReply } from "@g-bot/core";
+import { ChatMovedError, IsolationError } from "@g-bot/db";
 import { aiConsentStatus } from "../account/ai-consent.js";
 import { taskAnswer } from "../bot-access/openai-compat.js";
 import type { RouterDeps } from "../router.js";

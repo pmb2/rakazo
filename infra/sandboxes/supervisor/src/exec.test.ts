@@ -1,5 +1,5 @@
 import { Duplex, Readable } from "node:stream";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import type Docker from "dockerode";
 import { expect, it } from "vitest";
 import { runContainerCommand, runFileHelper, writeContainerFile } from "./exec.js";
@@ -118,7 +118,7 @@ it("finishes binary file input before reading the helper result", async () => {
     exec: async () => ({ start: async () => stream, inspect: async () => ({ ExitCode: 0 }) }),
   } as unknown as Docker.Container;
   const bytes = Buffer.from([0, 255, 42]);
-  await writeContainerFile(container, "/home/rakazo/file", bytes, new AbortController().signal);
+  await writeContainerFile(container, "/home/gbot/file", bytes, new AbortController().signal);
   expect(Buffer.concat(input)).toEqual(bytes);
 });
 

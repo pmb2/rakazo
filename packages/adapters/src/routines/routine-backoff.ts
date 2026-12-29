@@ -1,9 +1,9 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { ModelAccountError, routineWakeupJob } from "@rakazo/adapter-kit";
-import type { RunErrorKind } from "@rakazo/contracts";
-import { nextCronDateAcross, nextRoutineRunDateAcross, normalizeRunError } from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { ModelAccountError, routineWakeupJob } from "@g-bot/adapter-kit";
+import type { RunErrorKind } from "@g-bot/contracts";
+import { nextCronDateAcross, nextRoutineRunDateAcross, normalizeRunError } from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 
 /** The first account-error failure holds the routine this long; each further one doubles it. */
 const ROUTINE_ACCOUNT_BACKOFF_BASE_MS = 5 * 60_000;

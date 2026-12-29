@@ -3,9 +3,9 @@ import type {
   CommandRequest,
   ComputerRef,
   UnreferencedMachineRecords,
-} from "@rakazo/adapter-kit";
-import { trimEndChars } from "@rakazo/contracts";
-import { deadlineSignal } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { trimEndChars } from "@g-bot/contracts";
+import { deadlineSignal } from "@g-bot/core";
 import { sandboxCommandArgv } from "../../../computers/sandbox/sandbox-command-environment.js";
 import {
   isSandboxNotFoundError,
@@ -19,7 +19,7 @@ import {
   readCreateOSJson,
 } from "./createos-response.js";
 
-export const CREATEOS_WORKSPACE = "/home/desktop/rakazo-home";
+export const CREATEOS_WORKSPACE = "/home/desktop/gbot-home";
 const DEFAULT_CREATEOS_BASE_URL = "https://api.sb.createos.sh";
 const CREATEOS_INGRESS_ZONE = "sb.createos.sh";
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);

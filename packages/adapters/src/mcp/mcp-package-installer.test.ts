@@ -4,7 +4,7 @@ import * as fs from "node:fs/promises";
 import { chmod, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { hostname, tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   defaultMcpPackagesRoot,
@@ -89,14 +89,14 @@ describe("parseNpxLaunch", () => {
 
 describe("defaultMcpPackagesRoot", () => {
   it("prefers MCP_PACKAGES_DIR, then a writable DATA_DIR, then the temp dir", async () => {
-    const data = await mkdtemp(join(tmpdir(), "rakazo-data-"));
+    const data = await mkdtemp(join(tmpdir(), "gbot-data-"));
     try {
       expect(defaultMcpPackagesRoot({ MCP_PACKAGES_DIR: "/srv/pkgs", DATA_DIR: data })).toBe(
         "/srv/pkgs",
       );
       expect(defaultMcpPackagesRoot({ DATA_DIR: data })).toBe(join(data, "mcp-packages"));
       expect(defaultMcpPackagesRoot({ DATA_DIR: join(data, "missing") })).toBe(
-        join(tmpdir(), "rakazo-mcp-packages"),
+        join(tmpdir(), "gbot-mcp-packages"),
       );
     } finally {
       await rm(data, { recursive: true, force: true });
@@ -143,7 +143,7 @@ describe("ensureMcpPackage", () => {
   let log: string;
 
   beforeAll(async () => {
-    sharedBinDir = await mkdtemp(join(tmpdir(), "rakazo-mcp-installer-bin-"));
+    sharedBinDir = await mkdtemp(join(tmpdir(), "gbot-mcp-installer-bin-"));
     npm = join(sharedBinDir, "fake-npm");
     await writeFile(npm, FAKE_NPM);
     await chmod(npm, 0o755);
@@ -154,7 +154,7 @@ describe("ensureMcpPackage", () => {
   });
 
   beforeEach(async () => {
-    work = await mkdtemp(join(tmpdir(), "rakazo-mcp-installer-"));
+    work = await mkdtemp(join(tmpdir(), "gbot-mcp-installer-"));
     root = join(work, "packages");
     log = join(work, "npm.log");
   });

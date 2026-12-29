@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import type { RakazoDesktop, RakazoSetup } from "@rakazo/contracts";
+import type { GBotDesktop, GBotSetup } from "@g-bot/contracts";
 import { describe, expect, it, vi } from "vitest";
 
 function runPreload(
@@ -43,7 +43,7 @@ function runPreload(
 }
 
 describe("menu bar chat preload", () => {
-  function fixture(platform = "darwin", argv = ["--rakazo-mini-chat"], protocol = "https:") {
+  function fixture(platform = "darwin", argv = ["--gbot-mini-chat"], protocol = "https:") {
     const getItem = vi.fn<(_: string) => string | null>(() => null);
     const page = Object.assign(new EventTarget(), {
       localStorage: { getItem },
@@ -54,9 +54,9 @@ describe("menu bar chat preload", () => {
   }
 
   it.each([
-    ["linux", ["--rakazo-mini-chat"], "https:"],
+    ["linux", ["--gbot-mini-chat"], "https:"],
     ["darwin", [], "https:"],
-    ["darwin", ["--rakazo-mini-chat"], "file:"],
+    ["darwin", ["--gbot-mini-chat"], "file:"],
   ] as const)("leaves %s %j %s unmodified", (platform, argv, protocol) => {
     const { bridge, invoke, page } = fixture(platform, [...argv], protocol);
     page.dispatchEvent(new Event("DOMContentLoaded"));
@@ -65,19 +65,19 @@ describe("menu bar chat preload", () => {
   });
 
   it("reports only the selected Space on first load, same-page switches, storage changes and clear", () => {
-    const { page, getItem, invoke, bridge } = fixture("darwin", ["--rakazo-mini-chat"], "http:");
+    const { page, getItem, invoke, bridge } = fixture("darwin", ["--gbot-mini-chat"], "http:");
     expect(bridge.previewReply).toBeTypeOf("function");
     page.dispatchEvent(new Event("DOMContentLoaded"));
     getItem.mockReturnValue("space-a");
-    page.dispatchEvent(new Event("rakazo:space-selected"));
+    page.dispatchEvent(new Event("gbot:space-selected"));
     const storage = (key: string | null) =>
       page.dispatchEvent(Object.assign(new Event("storage"), { key }));
     storage("unrelated");
     getItem.mockReturnValue("space-b");
-    storage("rakazo:space-id");
+    storage("gbot:space-id");
     getItem.mockReturnValue(null);
     storage(null);
-    expect(getItem.mock.calls.map(([key]) => key)).toEqual(Array(4).fill("rakazo:space-id"));
+    expect(getItem.mock.calls.map(([key]) => key)).toEqual(Array(4).fill("gbot:space-id"));
     expect(invoke.mock.calls).toEqual(
       [null, "space-a", "space-b", null].map((id) => ["desktop.miniChat.space", id]),
     );
@@ -89,19 +89,19 @@ describe("desktop preload bridge", () => {
     "advertises native framing on non-macOS platforms (%s)",
     (platform) => {
       const { exposeInMainWorld } = runPreload("preload.cjs", {}, platform);
-      const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+      const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
       expect(bridge.nativeWindowFrame).toBe(platform !== "darwin");
     },
   );
 
   it("exposes the scoped desktop bridges", async () => {
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs", {}, "linux", [
-      "--rakazo-sso-browser",
+      "--gbot-sso-browser",
     ]);
 
     expect(exposeInMainWorld).toHaveBeenCalledTimes(1);
-    const [globalName, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
-    expect(globalName).toBe("rakazoDesktop");
+    const [globalName, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
+    expect(globalName).toBe("gbotDesktop");
     expect(bridge.platform).toBe("linux");
     expect(Object.keys(bridge).sort()).toEqual([
       "appIcon",
@@ -217,7 +217,7 @@ describe("desktop preload bridge", () => {
     });
     const off = vi.fn();
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs", { on, off });
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
     const browser = bridge.mcpBrowser!;
 
     await browser.clear("clx123abc");
@@ -244,7 +244,7 @@ describe("desktop preload bridge", () => {
     const off = vi.fn();
     const { exposeInMainWorld } = runPreload("preload.cjs", { on, off });
 
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
     const received: unknown[] = [];
     const unsubscribe = bridge.oauth.onCallback((callback) => received.push(callback));
 
@@ -262,7 +262,7 @@ describe("desktop preload bridge", () => {
   it("delivers Settings signals before and after the page subscribes without passing the IPC event", () => {
     const on = vi.fn<(channel: string, handler: (event: unknown) => void) => void>();
     const { exposeInMainWorld } = runPreload("preload.cjs", { on });
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
     const signal = on.mock.calls.find(([channel]) => channel === "desktop.settings.open")![1];
 
     signal({ sender: "ipc-event" });
@@ -284,7 +284,7 @@ describe("desktop preload bridge", () => {
     });
     const off = vi.fn();
     const { exposeInMainWorld } = runPreload("preload.cjs", { on, off });
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
 
     const received: unknown[] = [];
     const unsubscribe = bridge.menu!.onCommand((command) => received.push(command));
@@ -299,43 +299,43 @@ describe("desktop preload bridge", () => {
 
   it.each([
     ["darwin", [], false],
-    ["darwin", ["--rakazo-desktop-push"], true],
-    ["win32", ["--rakazo-desktop-push"], false],
-    ["linux", ["--rakazo-desktop-push"], false],
+    ["darwin", ["--gbot-desktop-push"], true],
+    ["win32", ["--gbot-desktop-push"], false],
+    ["linux", ["--gbot-desktop-push"], false],
   ] as const)("offers push only on opted-in macOS builds (%s, %j)", (platform, args, enabled) => {
     const { exposeInMainWorld } = runPreload("preload.cjs", {}, platform, [...args]);
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
     expect(Boolean(bridge.push)).toBe(enabled);
   });
 
   it.each(["win32", "linux"])("offers system speech only on macOS (%s)", (platform) => {
     const { exposeInMainWorld } = runPreload("preload.cjs", {}, platform);
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
     expect(bridge.speech).toBeUndefined();
   });
 
   it("offers installing pages as apps only to a window main started for it", async () => {
     const plain = runPreload("preload.cjs", {}, "darwin");
-    expect((plain.exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop])[1].pageApps).toBe(
+    expect((plain.exposeInMainWorld.mock.calls[0] as [string, GBotDesktop])[1].pageApps).toBe(
       undefined,
     );
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs", {}, "darwin", [
-      "--rakazo-page-apps",
+      "--gbot-page-apps",
     ]);
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
     await bridge.pageApps!.open("app-1");
     expect(invoke).toHaveBeenCalledWith("desktop.pageApps.open", "app-1");
   });
 
-  it("offers browser single sign-on only to a window main started where rakazo:// returns reach it", async () => {
+  it("offers browser single sign-on only to a window main started where gbot:// returns reach it", async () => {
     const plain = runPreload("preload.cjs");
-    expect((plain.exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop])[1].sso).toBe(
+    expect((plain.exposeInMainWorld.mock.calls[0] as [string, GBotDesktop])[1].sso).toBe(
       undefined,
     );
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs", {}, "linux", [
-      "--rakazo-sso-browser",
+      "--gbot-sso-browser",
     ]);
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
     await bridge.sso!.prepare();
     await bridge.sso!.open("https://provider.example.com/authorize", "nonce_1");
     expect(invoke.mock.calls).toEqual([
@@ -351,7 +351,7 @@ describe("desktop preload bridge", () => {
     });
     const off = vi.fn();
     const { invoke, exposeInMainWorld } = runPreload("preload.cjs", { on, off }, "darwin");
-    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoDesktop];
+    const [, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotDesktop];
     const speech = bridge.speech!;
 
     await speech.start("es-CL", 3);
@@ -395,17 +395,17 @@ describe("setup preload bridge", () => {
   it("offers This computer everywhere but a Snap", () => {
     const bridgeFor = (env: Record<string, string>) =>
       runPreload("setup-preload.cjs", {}, "linux", [], env).exposeInMainWorld.mock
-        .calls[0]?.[1] as RakazoSetup;
+        .calls[0]?.[1] as GBotSetup;
     expect(bridgeFor({}).thisComputer).toBe(true);
-    expect(bridgeFor({ SNAP: "/snap/rakazo/1" }).thisComputer).toBe(false);
+    expect(bridgeFor({ SNAP: "/snap/gbot/1" }).thisComputer).toBe(false);
   });
 
   it("exposes only the first-run setup operations", async () => {
     const { invoke, on, exposeInMainWorld } = runPreload("setup-preload.cjs");
 
     expect(exposeInMainWorld).toHaveBeenCalledTimes(1);
-    const [globalName, bridge] = exposeInMainWorld.mock.calls[0] as [string, RakazoSetup];
-    expect(globalName).toBe("rakazoSetup");
+    const [globalName, bridge] = exposeInMainWorld.mock.calls[0] as [string, GBotSetup];
+    expect(globalName).toBe("gbotSetup");
     expect(bridge.platform).toBe("linux");
     expect(Object.keys(bridge).sort()).toEqual([
       "locale",
@@ -450,13 +450,13 @@ describe("setup preload bridge", () => {
     const locale = { lang: "es", dir: "ltr", messages: { Continue: "Continuar" } };
     const sendSync = vi.fn(() => locale);
     const [, bridge] = runPreload("setup-preload.cjs", { sendSync }).exposeInMainWorld.mock
-      .calls[0] as [string, RakazoSetup];
+      .calls[0] as [string, GBotSetup];
     expect(sendSync).toHaveBeenCalledWith("desktop.setup.locale");
     expect(bridge.locale).toEqual(locale);
 
     const [, refused] = runPreload("setup-preload.cjs").exposeInMainWorld.mock.calls[0] as [
       string,
-      RakazoSetup,
+      GBotSetup,
     ];
     expect(refused.locale).toEqual({ lang: "en", dir: "ltr", messages: {} });
   });

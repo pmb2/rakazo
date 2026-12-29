@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { ThreadMessage } from "@rakazo/contracts";
-import { toolNameFromLabel } from "@rakazo/core";
+import type { ThreadMessage } from "@g-bot/contracts";
+import { toolNameFromLabel } from "@g-bot/core";
 
 /** Calls are recorded when they start. Name the last step without claiming it succeeded. */
 export function workingFallback(

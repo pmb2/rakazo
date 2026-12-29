@@ -1,7 +1,7 @@
-import type { BackgroundJob, JobPublisher } from "@rakazo/adapter-kit";
-import { computerSleepJob } from "@rakazo/adapter-kit";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { BackgroundJob, JobPublisher } from "@g-bot/adapter-kit";
+import { computerSleepJob } from "@g-bot/adapter-kit";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { BOOT_CLAIM_STALE_MS } from "./computer-execution-lease.js";
 import { sandboxIdleMs } from "./computer-idle-policy.js";
 import { recoverAbandonedBoot } from "./computer-recovery.js";

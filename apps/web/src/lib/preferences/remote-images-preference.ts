@@ -1,4 +1,4 @@
-import { normalizeRemoteImagesPreference, REMOTE_IMAGES_STORAGE_KEY } from "@rakazo/core";
+import { normalizeRemoteImagesPreference, REMOTE_IMAGES_STORAGE_KEY } from "@g-bot/core";
 import { createStoredPreference } from "./stored-preference";
 
 export const remoteImagesPreference = createStoredPreference({

@@ -1,5 +1,5 @@
-import type { ByokInterval } from "@rakazo/contracts";
-import { GOOGLE_PLAY_OWN_KEY } from "@rakazo/contracts";
+import type { ByokInterval } from "@g-bot/contracts";
+import { GOOGLE_PLAY_OWN_KEY } from "@g-bot/contracts";
 import type { SubscriptionOffer } from "expo-iap";
 import type { StoreOffer, StoreOffers } from "./store-purchase";
 

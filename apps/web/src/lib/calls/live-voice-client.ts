@@ -1,9 +1,9 @@
 import { t } from "@lingui/core/macro";
-import type { LiveScreenTarget, ScreenApproval } from "@rakazo/contracts/voice-live";
-import { buildLiveVoiceWsUrl, VOICE_LIVE_SAMPLE_RATE } from "@rakazo/contracts/voice-live";
-import type { LiveVoiceLinkMessage } from "@rakazo/core";
-import { bytesToBase64, LiveVoiceLink, voiceTiming } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { LiveScreenTarget, ScreenApproval } from "@g-bot/contracts/voice-live";
+import { buildLiveVoiceWsUrl, VOICE_LIVE_SAMPLE_RATE } from "@g-bot/contracts/voice-live";
+import type { LiveVoiceLinkMessage } from "@g-bot/core";
+import { bytesToBase64, LiveVoiceLink, voiceTiming } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { analyticsSurface } from "../platform/desktop.js";
 import { createSpaceRpc } from "../query/rpc.js";
 import { liveUtterance } from "./live-utterance.js";

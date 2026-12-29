@@ -1,5 +1,5 @@
-import { withReadCache } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { withReadCache } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { resolveRunMediaSources } from "../../media/media-sources.js";
 import { isMeetingChat, recentChatMeetings } from "../../meetings/meeting-chat.js";
 import { recentMeetingContext } from "../../meetings/meeting-chat.prompt.js";

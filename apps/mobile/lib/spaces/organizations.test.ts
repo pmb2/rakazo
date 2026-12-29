@@ -1,5 +1,5 @@
-import type { OrganizationList } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import type { OrganizationList } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { adoptDeletedSpaceFallback } from "../api/api-server";
 import { markNavigatorMounted } from "../navigation/navigator-mounted";

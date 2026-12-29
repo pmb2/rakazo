@@ -1,12 +1,12 @@
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { AiRecipient } from "@rakazo/contracts";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { AiRecipient } from "@g-bot/contracts";
 import {
   AI_DISCLOSURE_VERSION,
   creditOfferingFromConnectionId,
   modelRoleConnectionId,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { findModelCredential, findModelCredentialById } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { findModelCredential, findModelCredentialById } from "@g-bot/db";
 import { aiRecipient } from "./ai-consent.js";
 import { readModelCredential } from "./model-credential-read.js";
 import {

@@ -1,5 +1,5 @@
 import type { Message } from "@earendil-works/pi-ai";
-import { modelImageLimitError } from "@rakazo/core";
+import { modelImageLimitError } from "@g-bot/core";
 import type { ContextSelectionOptions } from "./context-selection.js";
 import { shortenToolResultText } from "./context-selection.js";
 import {
@@ -206,7 +206,7 @@ export function shortenResult(
   if (shortened.length >= source.length) return message;
   const result = {
     ...message,
-    rakazoShortened: true,
+    gbotShortened: true,
     content: [
       { type: "text" as const, text: shortened },
       ...message.content.filter((part) => part.type === "image"),

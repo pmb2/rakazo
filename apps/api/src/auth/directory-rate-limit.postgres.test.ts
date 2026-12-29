@@ -1,8 +1,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { FakeSandboxProvider } from "@rakazo/adapters";
-import { asSystem } from "@rakazo/db";
+import { FakeSandboxProvider } from "@g-bot/adapters";
+import { asSystem } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppHandles } from "../app.js";
 import { createApp } from "../app.js";
@@ -17,7 +17,7 @@ describePostgres("rate limits with directory provisioning on (PostgreSQL)", () =
   let dataDir: string;
 
   beforeAll(async () => {
-    dataDir = await mkdtemp(join(tmpdir(), "rakazo-directory-limit-"));
+    dataDir = await mkdtemp(join(tmpdir(), "gbot-directory-limit-"));
     // Both limiters are off outside production.
     vi.stubEnv("NODE_ENV", "production");
     handles = await createApp({

@@ -21,7 +21,7 @@ vi.mock("../../lib/query/rpc", () => ({
   }),
 }));
 vi.mock("../../lib/integrations/mcp-connect", () => ({ MCP_OAUTH_CHANNEL: "mcp-oauth" }));
-vi.mock("@rakazo/ui-web", () => ({
+vi.mock("@g-bot/ui-web", () => ({
   Button: (props: ComponentProps<"button">) => <button type="button" {...props} />,
 }));
 
@@ -82,11 +82,11 @@ it("offers a manual return button when redirecting back to a native app", async 
         </MemoryRouter>,
       ),
     );
-    expect(replace).toHaveBeenCalledWith("rakazo://mcp-oauth?code=code-3&state=mobile-session-3");
+    expect(replace).toHaveBeenCalledWith("gbot://mcp-oauth?code=code-3&state=mobile-session-3");
     const button = host.querySelector("button");
-    expect(button?.textContent).toBe("Return to Rakazo");
+    expect(button?.textContent).toBe("Return to GBot");
     await act(async () => button?.click());
-    expect(assign).toHaveBeenCalledWith("rakazo://mcp-oauth?code=code-3&state=mobile-session-3");
+    expect(assign).toHaveBeenCalledWith("gbot://mcp-oauth?code=code-3&state=mobile-session-3");
   } finally {
     await act(async () => root.unmount());
     vi.unstubAllGlobals();

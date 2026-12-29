@@ -3,7 +3,7 @@ import { connect } from "node:net";
 import {
   addScreenProxyCapability,
   openScreenCapability,
-} from "@rakazo/core/node/screen-capability";
+} from "@g-bot/core/node/screen-capability";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FakeScreenServer } from "./fake-screen.js";
 

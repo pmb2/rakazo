@@ -1,5 +1,5 @@
-import type { PublicTask } from "@rakazo/contracts";
-import { abortableDelay } from "@rakazo/core";
+import type { PublicTask } from "@g-bot/contracts";
+import { abortableDelay } from "@g-bot/core";
 import type { Client } from "./client.js";
 import { ApiError } from "./client.js";
 import { terminalText } from "./output.js";

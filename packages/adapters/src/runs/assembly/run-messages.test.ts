@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { RunHistoryWriteError } from "@rakazo/db";
+import type { MessageBlock } from "@g-bot/contracts";
+import { RunHistoryWriteError } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { ExecutorDeps } from "../executor/executor-deps.js";
 import { publishOrReplaceRunBlock, redactBlocks } from "./run-messages.js";

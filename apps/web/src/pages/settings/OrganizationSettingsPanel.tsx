@@ -1,11 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { OrganizationPolicy } from "@rakazo/contracts";
+import type { OrganizationPolicy } from "@g-bot/contracts";
 import {
   canDeleteOrganization,
   canManageOrganizationMembers,
   organizationInventoryAvailable,
-} from "@rakazo/core";
-import { organizationPolicyRows } from "@rakazo/i18n/organization-policy";
+} from "@g-bot/core";
+import { organizationPolicyRows } from "@g-bot/i18n/organization-policy";
 import {
   Button,
   DropdownMenu,
@@ -15,7 +15,7 @@ import {
   Field,
   FieldLabel,
   Input,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { MoreHorizontal } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { AuditLog } from "../../components/audit/AuditLog";

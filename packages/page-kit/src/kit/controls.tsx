@@ -1,4 +1,4 @@
-import { pageKitPalette } from "@rakazo/ui-tokens";
+import { pageKitPalette } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { hostConfirmsActions, hostMessage } from "./host-messages.js";
@@ -6,7 +6,7 @@ import { openViaHost } from "./inline.js";
 import { useWords } from "./labels.js";
 
 /** The page asks the host to put text in the chat's composer; the reader still presses Send. */
-const REPLY_MESSAGE = "rakazo-page:reply";
+const REPLY_MESSAGE = "gbot-page:reply";
 const REPLY_MAX_LENGTH = 300;
 
 /** Only hosts with a composer beside the page mark the document; public pages have none. */
@@ -25,8 +25,8 @@ function sendReply(text: string) {
   window.parent?.postMessage({ type: REPLY_MESSAGE, text }, "*");
 }
 
-const COPY_MESSAGE = "rakazo-page:copy";
-const COPIED_MESSAGE = "rakazo-page:copied";
+const COPY_MESSAGE = "gbot-page:copy";
+const COPIED_MESSAGE = "gbot-page:copied";
 /** The app copies no more than this for a page. */
 const COPY_MAX_LENGTH = 20_000;
 let copies = 0;
@@ -140,7 +140,7 @@ export function RunRoutineButton({ label, routineId }: { label: string; routineI
     <Button
       label={label}
       disabled={!available || !id}
-      onClick={() => window.parent?.postMessage({ type: "rakazo-page:run-routine", id }, "*")}
+      onClick={() => window.parent?.postMessage({ type: "gbot-page:run-routine", id }, "*")}
     />
   );
 }

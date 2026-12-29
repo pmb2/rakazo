@@ -98,7 +98,7 @@ async function tryCompletePendingDisconnect(config) {
     lastError =
       error.status === 403
         ? "Browser sync is disabled on this server. Disconnect stays pending until the server confirms revocation."
-        : "Could not reach Rakazo to finish disconnecting. Sync stays paused until revocation succeeds.";
+        : "Could not reach GBot to finish disconnecting. Sync stays paused until revocation succeeds.";
     await schedulePendingRetry();
     await updateBadge(config);
     return false;
@@ -789,7 +789,7 @@ async function handleMessage(message) {
       }
       creds = { apiUrl: parsedUrl.origin, token, spaceName: "" };
     } else {
-      throw new Error("Paste the connection code from Rakazo Settings.");
+      throw new Error("Paste the connection code from GBot Settings.");
     }
     const status = await apiRequest(creds, "/api/browser-sync/status");
     const conn = status.connection;
@@ -962,7 +962,7 @@ async function handleMessage(message) {
           lastError =
             error.status === 403
               ? "Browser sync is disabled on this server. Disconnect stays pending until the server confirms revocation."
-              : "Could not reach Rakazo to revoke this connection. Sync is paused locally — retry Disconnect when back online.";
+              : "Could not reach GBot to revoke this connection. Sync is paused locally — retry Disconnect when back online.";
           await saveConfig(pendingConfig);
           await schedulePendingRetry();
           return { ok: false, error: lastError };

@@ -1,6 +1,6 @@
-import type { AgentContextStrategy, ComputerRef } from "@rakazo/adapter-kit";
-import type { RunStatus } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER, isTerminal } from "@rakazo/core";
+import type { AgentContextStrategy, ComputerRef } from "@g-bot/adapter-kit";
+import type { RunStatus } from "@g-bot/contracts";
+import { BACKGROUND_HELPER_TRIGGER, isTerminal } from "@g-bot/core";
 import {
   accountDeactivated,
   appendEventInTransaction,
@@ -15,8 +15,8 @@ import {
   settleReleasedTakeoverCards,
   spacePaused,
   THREAD_LOCK_TRANSACTION_OPTIONS,
-} from "@rakazo/db";
-import { bestEffort, enrichLogContext, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, enrichLogContext, getLogger } from "@g-bot/logging";
 import type { ComputerExecutionLease } from "../../computers/computer-lifecycle.js";
 import {
   acquireComputerExecutionLease,

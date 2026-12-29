@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { AccountSecurity } from "@rakazo/contracts";
-import { identityConfirmationProviders } from "@rakazo/contracts";
+import type { AccountSecurity } from "@g-bot/contracts";
+import { identityConfirmationProviders } from "@g-bot/contracts";
 
 export type IdentityMethod = "sso" | "email";
 

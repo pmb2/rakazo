@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { SandboxUnresponsiveError } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import { SandboxUnresponsiveError } from "@g-bot/adapter-kit";
+import { getLogger } from "@g-bot/logging";
 
 export class InterruptedBoatDownload extends SandboxUnresponsiveError {
   constructor(readonly timeout: AbortSignal) {

@@ -5,7 +5,7 @@ import {
   provisionMessagingIdentity,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { expect, it } from "vitest";
 import { loadAgentScratchpadContext } from "./scratchpad-context.js";
 

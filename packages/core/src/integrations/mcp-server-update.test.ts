@@ -1,4 +1,4 @@
-import type { McpServer } from "@rakazo/contracts";
+import type { McpServer } from "@g-bot/contracts";
 import { describe, expect, it } from "vitest";
 import {
   mcpHeaderEditValid,

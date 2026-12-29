@@ -1,6 +1,6 @@
-import { APP_USAGE_TODAY } from "@rakazo/contracts";
-import { toolEffectIdempotencyKey } from "@rakazo/core/node/approval-effect-key";
-import { JsonColumnMismatchError, readJsonColumn, reportJsonColumnOnce } from "@rakazo/db";
+import { APP_USAGE_TODAY } from "@g-bot/contracts";
+import { toolEffectIdempotencyKey } from "@g-bot/core/node/approval-effect-key";
+import { JsonColumnMismatchError, readJsonColumn, reportJsonColumnOnce } from "@g-bot/db";
 import { approvedEffectOccurrence } from "../../approvals/approval-effect.js";
 import type { RunContext } from "../../runs/assembly/run-context.js";
 import type { ToolCall } from "../../runs/tools/run-tool-gate.js";

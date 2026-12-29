@@ -1,14 +1,14 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
 import {
   githubPayloadEvent,
   githubWorkflowValues,
   isForkCiRun,
   storedRoutinesStartedBy,
-} from "@rakazo/adapters";
-import type { EventFieldValue, RoutineEvent } from "@rakazo/core";
-import { INBOUND_ROUTINE_MAX } from "@rakazo/core";
-import { spacePaused } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { EventFieldValue, RoutineEvent } from "@g-bot/core";
+import { INBOUND_ROUTINE_MAX } from "@g-bot/core";
+import { spacePaused } from "@g-bot/db";
 import type { Hono } from "hono";
 import { readBoundedBytes } from "../http/http-body.js";
 import { githubEventMetadataPrompt } from "../messaging/inbound-delivery.prompt.js";

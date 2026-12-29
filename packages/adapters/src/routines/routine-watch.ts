@@ -8,28 +8,28 @@ import type {
   PaymentWalletProvider,
   SandboxProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { routineJobKey, routineWakeupJob } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { routineJobKey, routineWakeupJob } from "@g-bot/adapter-kit";
 import type {
   RoutineWatch,
   RoutineWatchState,
   StoredRoutineWatchState,
   WatchBinding,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ROUTINE_WATCH_MIN_MINUTES,
   RoutineWatchSchema,
   RoutineWatchStateSchema,
   StoredRoutineWatchStateSchema,
-} from "@rakazo/contracts";
-import type { ActionApprovalRule } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ActionApprovalRule } from "@g-bot/core";
 import {
   connectorKindFromToolName,
   connectorToolApprovalIdentity,
   isAbortError,
   watchToolRefusal,
-} from "@rakazo/core";
-import type { ComputerMode, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { ComputerMode, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
@@ -39,8 +39,8 @@ import {
   PRIVATE_CHAT_COMPUTER_OFF,
   parseComputerMode,
   reportJsonColumnOnce,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { privateChatComputer } from "../computers/member-computers.js";
 import { sandboxKindCapabilities } from "../computers/sandbox/sandbox-kind-capabilities.js";
 import { teamBotWorkspaceDirectory } from "../computers/screens/computer-support.js";
@@ -118,7 +118,7 @@ export {
  */
 
 /** Virtual root for validating watch paths; providers resolve the actual workspace. */
-const WORKSPACE = "/home/rakazo";
+const WORKSPACE = "/home/gbot";
 
 /** A busy or still-booting computer is tried again this soon, not counted as a failure. */
 const RETRY_AFTER_MS = 60_000;

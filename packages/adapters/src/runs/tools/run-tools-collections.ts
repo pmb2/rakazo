@@ -8,8 +8,8 @@ import {
   Id,
   IsoDate,
   UpdateCollectionInput,
-} from "@rakazo/contracts";
-import type { CollectionRecordChange } from "@rakazo/db";
+} from "@g-bot/contracts";
+import type { CollectionRecordChange } from "@g-bot/db";
 import {
   archiveCollectionRecord,
   createCollection,
@@ -23,7 +23,7 @@ import {
   summarizeCollection,
   updateCollection,
   updateWorkspaceCalendarEntry,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import * as z from "zod";
 import { emitCollectionRecordChanges } from "../../events/space-events.js";
 import type { RunContext } from "../assembly/run-context.js";

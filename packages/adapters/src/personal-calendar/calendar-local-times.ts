@@ -1,5 +1,5 @@
-import { CalendarResults } from "@rakazo/contracts";
-import { offsetDateTime } from "@rakazo/core";
+import { CalendarResults } from "@g-bot/contracts";
+import { offsetDateTime } from "@g-bot/core";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 

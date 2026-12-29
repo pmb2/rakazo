@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
-import type * as CoreModule from "@rakazo/core";
-import { runThreadSubscription } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type * as CoreModule from "@g-bot/core";
+import { runThreadSubscription } from "@g-bot/core";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
   answerCallApproval,
@@ -17,7 +17,7 @@ import { startLiveVoiceSession } from "./live-voice-client.js";
 import { speaker } from "./tts.js";
 import { invalidateVoiceConsent } from "./voice-consent.js";
 
-vi.mock("@rakazo/core", async (importOriginal) => ({
+vi.mock("@g-bot/core", async (importOriginal) => ({
   ...(await importOriginal<typeof CoreModule>()),
   runThreadSubscription: vi.fn(async () => undefined),
 }));
@@ -70,7 +70,7 @@ function stubRpcFetch(overrides: Partial<Record<string, () => Promise<Response> 
       const procedure = new URL(request.url).pathname.slice("/rpc/".length);
       sent.push([
         procedure,
-        new Headers(init?.headers ?? request.headers).get("x-rakazo-space-id"),
+        new Headers(init?.headers ?? request.headers).get("x-gbot-space-id"),
       ]);
       const custom = overrides[procedure];
       if (custom) return custom();
@@ -93,7 +93,7 @@ function stubRpcFetch(overrides: Partial<Record<string, () => Promise<Response> 
 }
 
 beforeEach(() => {
-  localStorage.setItem("rakazo:space-id", "space-x");
+  localStorage.setItem("gbot:space-id", "space-x");
   sent = [];
   currentSnapshot = baseSnapshot;
   stubRpcFetch();
@@ -131,11 +131,11 @@ it.each([
 ])(
   "keeps every thread RPC, dictation and reply speech in $label after another tab switches",
   async ({ initialStorage, spaceId, expected }) => {
-    localStorage.setItem("rakazo:space-id", initialStorage);
+    localStorage.setItem("gbot:space-id", initialStorage);
     startCall({ botId: "bot", botName: "Ada", transcribe: false, spaceId });
     await flush();
     // Another tab switches Spaces mid-call.
-    localStorage.setItem("rakazo:space-id", "space-y");
+    localStorage.setItem("gbot:space-id", "space-y");
 
     const sub = vi.mocked(runThreadSubscription).mock.calls.at(-1)![0];
     await sub.loadInitial();
@@ -219,7 +219,7 @@ it.each([
   { label: "explicit Space", spaceId: "space-x", expected: "space-x" },
   { label: "explicit default Space (null)", spaceId: null, expected: null },
 ])("speaks the bot's opening in $label", async ({ spaceId, expected }) => {
-  localStorage.setItem("rakazo:space-id", "space-y");
+  localStorage.setItem("gbot:space-id", "space-y");
   startCall({
     botId: "bot",
     botName: "Ada",
@@ -261,7 +261,7 @@ it("answers an approval card in the call's Space after another tab switches", as
   };
   startCall({ botId: "bot", botName: "Ada", transcribe: false, spaceId: "space-x" });
   await flush();
-  localStorage.setItem("rakazo:space-id", "space-y");
+  localStorage.setItem("gbot:space-id", "space-y");
   await vi.mocked(runThreadSubscription).mock.calls.at(-1)![0].loadInitial();
   const approval = getSnapshot()?.approval;
   expect(approval).toBeDefined();
@@ -291,7 +291,7 @@ it.each([
 ])(
   "pins live voice consent and session to $label even if storage switches before connect",
   async ({ initialStorage, spaceId, expected }) => {
-    localStorage.setItem("rakazo:space-id", initialStorage);
+    localStorage.setItem("gbot:space-id", initialStorage);
     const consentReady = deferred<Response>();
     stubRpcFetch({
       "aiConsent/status": () => consentReady.promise,
@@ -305,7 +305,7 @@ it.each([
       spaceId,
     });
     // Another tab switches Spaces while consent is in flight.
-    localStorage.setItem("rakazo:space-id", "space-y");
+    localStorage.setItem("gbot:space-id", "space-y");
     consentReady.resolve(Response.json({ json: { scope: "space", version: "1", recipients: [] } }));
 
     await vi.waitFor(() => expect(startLiveVoiceSession).toHaveBeenCalledOnce());
@@ -331,7 +331,7 @@ it("hangs up the first call in its own Space even if a second call starts in ano
   // Starting a second call in Space B ends the first call, whose hang-up waits for its pending send.
   startCall({ botId: "bot-b", botName: "Bea", transcribe: false, spaceId: "space-b" });
   await flush();
-  localStorage.setItem("rakazo:space-id", "space-c");
+  localStorage.setItem("gbot:space-id", "space-c");
 
   sendPending.resolve(Response.json({ json: { runId: "run-a", taskId: "task-a" } }));
   await vi.waitFor(() => expect(sent).toContainEqual(["threads/endCall", "space-a"]));

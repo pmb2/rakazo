@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Bot } from "@rakazo/contracts";
+import type { Bot } from "@g-bot/contracts";
 import {
   BotAvatar,
   Command,
@@ -9,7 +9,7 @@ import {
   CommandList,
   CommandSeparator,
   ListSearchInput,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { FolderPlus, Import, Info, Lock, Plus, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { IconTooltip } from "../../../components/IconTooltip";

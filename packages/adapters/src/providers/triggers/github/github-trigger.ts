@@ -7,8 +7,8 @@ import type {
   AppTriggerSubscriptionResult,
   AppTriggerUnsubscribeInput,
   AppTriggerWebhookOutcome,
-} from "@rakazo/adapter-kit";
-import { ClientError, isRecord } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { ClientError, isRecord } from "@g-bot/core";
 import type {
   StoredTriggerAccount,
   VerifyWebhookInput,

@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { BotAvatar, DropdownMenuCheckboxItem, DropdownMenuSeparator } from "@rakazo/ui-web";
+import type { BotAvatarSet } from "@g-bot/contracts";
+import { BotAvatar, DropdownMenuCheckboxItem, DropdownMenuSeparator } from "@g-bot/ui-web";
 import { AccessPicker } from "./access-picker";
 
 export type AgentAccess = { allBots: boolean; botIds: string[] };

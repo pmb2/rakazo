@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { McpServer, PluginPart } from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
+import type { McpServer, PluginPart } from "@g-bot/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@g-bot/contracts";
 import {
   canShareWithOrganization,
   catalogItemKey,
@@ -15,7 +15,7 @@ import {
   pluginInstallScope,
   pluginServerSetup,
   selectPluginInstall,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useQuery } from "@tanstack/react-query";
 import {
   Redirect,
