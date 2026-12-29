@@ -80,6 +80,7 @@ function fakeBot(id: string, name: string): Bot {
     instructions: "",
     color: "blue",
     notifyOnFinish: true,
+    shareConversationContext: null,
     pinned: false,
     sectionId: null,
     archivedAt: null,

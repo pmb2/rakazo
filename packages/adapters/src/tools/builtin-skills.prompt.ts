@@ -73,6 +73,25 @@ In the release notes, entries under Unreleased are not in a release yet, and a s
 
 GBot is open source; its code is at github.com/elie222/gbot.`,
   },
+  {
+    name: "Google Sign-In",
+    description: "Use your saved Google account to sign in to sites that offer it.",
+    body: `Help the user sign in to websites and apps with their Google account whenever the site offers it, instead of creating or asking for a site password.
+
+CONNECT ONCE
+A connected Google account is a saved login in the Vault whose site is https://accounts.google.com (its name is often google). If the user asks to connect Google or save their Google login, call request_secret with label "Google account", purpose "password", and credential {name:"google", origin:"https://accounts.google.com", auth:{type:"login"}}, so they type their email and password on the protected card. Never ask for a Google password in chat. If a Google login is already saved, list_secrets shows it with its username and whether authenticatorCode is available. The browser may also already be signed into Google, in which case its account chooser or profile shows the account without any fill.
+
+USE IT WHENEVER A SITE OFFERS GOOGLE SIGN-IN
+On any sign-in, sign-up or "log in to continue" page, check for Google sign-in controls first: "Continue with Google", "Sign in with Google", "Log in with Google", "Google", a Google logo button, or the same in another language, including inside a "Continue with..." list.
+When the site offers Google sign-in and either a Google login is saved or the browser is already signed into Google, choose the Google option before entering a site password. Follow the redirect or popup to accounts.google.com. If an account chooser appears, choose the account matching the saved login's username or the account the user named. If Google asks for the email, fill the saved login with browser_act fill_secret using its name and field "username"; on the password step use field "password". Finish consent or Continue to return to the site, then check the page to confirm the sign-in worked.
+If the site offers Google sign-in but no Google login is saved and the browser is not signed in, tell the user once that connecting their Google account lets you sign in to sites with Google, and offer the request_secret card above. Do not ask for their password in chat. If they decline, fall back to the site's own login.
+
+WHEN GOOGLE ASKS FOR MORE
+Use browser_act fill_code with the saved login's secret when list_secrets shows authenticatorCode. If a code went to an inbox you can read (yours or the user's connected email), read it there and fill it with fill_code. Otherwise ask the user for a one-time code with request_secret oneTimeCode and fill it. For a passkey, CAPTCHA, device prompt or other protected step, use request_takeover so the user can finish it, then continue.
+
+FALL BACK CLEANLY
+If Google sign-in is missing or fails, or the account lacks access, use a saved login for the site or ask once with request_secret for a site login. Never type a Google login into any site other than https://accounts.google.com; browser_act fill_secret enforces the saved site. Remember in memory which sites were signed in with Google and which Google username is connected. Never reveal or repeat passwords or codes.`,
+  },
 ];
 
 export const BUILTIN_AGENT_SKILLS: Array<{

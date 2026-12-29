@@ -1,5 +1,5 @@
 import type { ThreadMessage } from "@g-bot/contracts";
-import { AGENT_IMPORT_ASK_ACTION_ID, MessageBlock } from "@g-bot/contracts";
+import { AGENT_IMPORT_ASK_ACTION_ID, chatSurfaceLayout, MessageBlock } from "@g-bot/contracts";
 import {
   askOptionLetter,
   ClientError,
@@ -144,6 +144,10 @@ const BLOCK_MARKDOWN: { [K in MessageBlock["kind"]]: (block: Block<K>) => string
   card: (block) => [
     block.lines.map((line) => `✓ **${oneLine(line.k)}** → ${oneLine(line.v)}`).join("\n"),
   ],
+  a2ui: (block) => {
+    const layout = chatSurfaceLayout(block.surface);
+    return [layout.items.map((item) => item.text).join(layout.horizontal ? " | " : "\n")];
+  },
   products: (block) => [
     productTextLines(block)
       .map((line) => `- ${line}`)

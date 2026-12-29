@@ -1,5 +1,6 @@
 import type { MessageBlock, ReplyPreview } from "@g-bot/contracts";
 import {
+  chatSurfaceLayout,
   droppedTableHtmlText,
   linkLabel,
   truncateReplyQuote,
@@ -211,6 +212,10 @@ function replyBlockText(block: MessageBlock): string {
       return block.items.map((item) => item.title).join(", ");
     case "app":
       return block.server;
+    case "a2ui":
+      return chatSurfaceLayout(block.surface)
+        .items.map((item) => item.text)
+        .join("\n");
     case "point_source":
       return `${block.app}: ${block.label}`;
     case "tool_question":

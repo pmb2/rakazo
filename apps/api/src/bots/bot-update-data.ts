@@ -33,6 +33,9 @@ export function botUpdateData(
     autoSpeak: input.autoSpeak,
     speakInInternalMeetings: input.speakInInternalMeetings,
     speakInExternalMeetings: input.speakInExternalMeetings,
+    ...(input.shareConversationContext !== undefined
+      ? { shareConversationContext: input.shareConversationContext }
+      : {}),
     ...resolved.modelPatch,
     thinkingLevel: resolved.thinkingLevel,
     ...(input.teamChatAmbientEnabled !== undefined

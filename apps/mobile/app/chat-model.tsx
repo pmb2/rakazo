@@ -21,8 +21,16 @@ export default function ChatModelScreen() {
   const botRead = rpcQuery("bots/get", { botId });
   const bot = useScreenQuery(botRead);
   const me = useScreenQuery(rpcQuery("me"));
-  const catalog = useScreenQuery(rpcQuery("models/list"));
-  const credentials = useScreenQuery(rpcQuery("models/credentials"));
+  const catalog = useScreenQuery({
+    ...rpcQuery("models/list"),
+    refetchInterval: 20_000,
+    staleTime: 10_000,
+  });
+  const credentials = useScreenQuery({
+    ...rpcQuery("models/credentials"),
+    refetchInterval: 30_000,
+    staleTime: 10_000,
+  });
   const save = useSave({
     // A model pick also resets thinking; a thinking pick sends only the level.
     save: (patch: { modelKey?: string; thinkingLevel: ThinkingLevel | null }, send) =>

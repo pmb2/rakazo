@@ -233,7 +233,7 @@ function fixture({
   routinePromptPluginFree?: boolean;
   routinePromptLength?: number;
   routinePromptSnapshot?: boolean;
-  bot?: { name: string; description: string };
+  bot?: { name: string; description: string; shareConversationContext?: boolean | null };
   shutdownSignal?: AbortSignal;
 } = {}) {
   let taskPrompt = prompt;
@@ -492,6 +492,7 @@ function fixture({
         userId: botUserId,
         name: bot.name,
         description: bot.description,
+        shareConversationContext: bot.shareConversationContext ?? null,
         color: "#8B5CF6",
         notifyOnFinish: true,
         modelProvider: null,
@@ -4200,6 +4201,7 @@ describe("outbound destinations", () => {
       const recall = vi.fn(async () => ({ ok: true as const, value: [memory] }));
       const f = fixture({
         autoReview: true,
+        bot: { name: "Assistant", description: "Test assistant", shareConversationContext: true },
         memoryProvider: {
           describe: () => ({ capabilities: { recall: true, save: true, recallEachRun: true } }),
           recall,
@@ -4255,6 +4257,7 @@ describe("outbound destinations", () => {
 
   it("puts per-run recall after the kept history, so history stays a stable cached prefix", async () => {
     const f = fixture({
+      bot: { name: "Assistant", description: "Test assistant", shareConversationContext: true },
       memoryProvider: {
         describe: () => ({ capabilities: { recall: true, save: true, recallEachRun: true } }),
         recall: vi.fn(async () => ({

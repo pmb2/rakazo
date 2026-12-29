@@ -14,6 +14,7 @@ vi.mock("../../../lib/query/rpc", () => {
     bots: { update: vi.fn(), list: vi.fn(async () => []) },
     models: {
       credentials: vi.fn(async () => [{ provider: "acme", label: "Acme" }]),
+      suggested: vi.fn(async () => ({ checkedAt: "", windowDays: 14, suggestions: [] })),
       list: vi.fn(async () => [
         { provider: "acme", id: "fast", label: "Fast", thinkingLevels: ["low", "high"] },
         { provider: "acme", id: "smart", label: "Smart" },

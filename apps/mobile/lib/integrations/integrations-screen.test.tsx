@@ -280,7 +280,7 @@ beforeEach(() => {
   state.appStateListeners.clear();
   state.openURL.mockReset().mockImplementation(async () => {
     for (const listener of [...state.urlListeners]) {
-      listener({ url: "gbot://mcp-oauth?error=access_denied&state=mobile-session" });
+      listener({ url: "rakazo://mcp-oauth?error=access_denied&state=mobile-session" });
     }
   });
   queryClient.clear();
@@ -1319,7 +1319,7 @@ it("registers an OAuth MCP server and starts the existing browser callback flow"
 
   await act(async () => {
     for (const listener of [...state.urlListeners]) {
-      listener({ url: "gbot://mcp-oauth?code=code-1&state=mobile-session" });
+      listener({ url: "rakazo://mcp-oauth?code=code-1&state=mobile-session" });
     }
   });
   await settle();
@@ -1867,7 +1867,7 @@ it("shows a catalog server added while another category was open", async () => {
   await press("Security & Ops");
   await act(async () => {
     for (const listener of [...state.urlListeners]) {
-      listener({ url: "gbot://mcp-oauth?error=access_denied&state=mobile-session" });
+      listener({ url: "rakazo://mcp-oauth?error=access_denied&state=mobile-session" });
     }
   });
   await settle();

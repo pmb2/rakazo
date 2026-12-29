@@ -395,7 +395,7 @@ export async function buildTurnPrompt(
     recalledMemories,
     turnBlocks,
   } = parts.turnContext;
-  const { runModelId, runModelProvider } = parts.model;
+  const { resolved, runModelId, runModelProvider } = parts.model;
   const { attachedFilesPrompt } = parts.computer;
   const {
     callClientNonceForRun,
@@ -662,7 +662,15 @@ export async function buildTurnPrompt(
         },
       ]
     : [];
-  const runtimeHistory = [...historicalContext, ...historyWithImages, ...recalledContext];
+  // Cloud providers get no prior conversation unless the owner explicitly allows it.
+  // Local endpoints are trusted with the thread by default.
+  const resolvedBaseUrl = "baseUrl" in resolved ? resolved.baseUrl : undefined;
+  const shareConversationContext =
+    ctx.bot.shareConversationContext ?? isLocalModelEndpoint(resolvedBaseUrl);
+  const sharedHistoricalContext = shareConversationContext ? historicalContext : [];
+  const runtimeHistory = shareConversationContext
+    ? [...historicalContext, ...historyWithImages, ...recalledContext]
+    : [...historyWithImages];
   const botDirectory =
     [renderBotDirectory(parts.tools.teammates, parts.tools.strategicBuiltins), groupDirectory]
       .filter(Boolean)
@@ -675,7 +683,9 @@ export async function buildTurnPrompt(
     basePrompt,
     prompt,
     // A provider returning its first hit must not invalidate the system prefix.
-    hasHistoricalContext: historicalContext.length > 0 || parts.turnContext.semanticMemoryEnabled,
+    hasHistoricalContext:
+      sharedHistoricalContext.length + (shareConversationContext ? recalledContext.length : 0) > 0 ||
+      parts.turnContext.semanticMemoryEnabled,
     runtimeHistory,
     resumeHistoryMessageIds: resumeHistory?.representedMessageIds,
     resumeAnswerReplyContexts: resumeHistory?.answerReplyContexts,
@@ -696,4 +706,14 @@ export function previousMessageAt(
     if (!latest || message.createdAt > latest) latest = message.createdAt;
   }
   return latest;
+}
+
+function isLocalModelEndpoint(baseUrl: string | undefined): boolean {
+  if (!baseUrl) return false;
+  try {
+    const host = new URL(baseUrl).hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "::1" || host.endsWith(".local");
+  } catch {
+    return false;
+  }
 }
