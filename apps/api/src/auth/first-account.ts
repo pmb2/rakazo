@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import type { Auth } from "@rakazo/auth";
-import { checkBreachedPassword, unprovenAddressRecord } from "@rakazo/auth";
+import type { Auth } from "@g-bot/auth";
+import { checkBreachedPassword, unprovenAddressRecord } from "@g-bot/auth";
 import {
   isMessagingEmail,
   MAX_PASSWORD_LENGTH,
   MIN_FIRST_ACCOUNT_PASSWORD_LENGTH,
-} from "@rakazo/core";
-import type { Db, HeldLease } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Db, HeldLease } from "@g-bot/db";
 import {
   assertLeaseHeld,
   bootstrapUserSpace,
@@ -15,7 +15,7 @@ import {
   recordSecurityEvent,
   runAsSystem,
   withLease,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { Hono } from "hono";
 import { z } from "zod";
 import type { AppEnv } from "../env.js";
@@ -123,7 +123,7 @@ export function mountFirstAccount(
       try {
         const claim = await withLease(
           prisma,
-          "rakazo:first-account",
+          "gbot:first-account",
           { ttlMs: 30_000 },
           async (lease) => {
             const context = await auth.$context;

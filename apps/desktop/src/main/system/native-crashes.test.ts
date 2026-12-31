@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -68,7 +68,7 @@ describe("native crash metadata", () => {
     mocks.readPrivateFile.mockResolvedValue(JSON.stringify(checkpoint));
     mocks.readMinidumpMetadata.mockResolvedValueOnce({
       code: "0xc0000005",
-      location: "Rakazo.exe+0x7f6e477",
+      location: "GBot.exe+0x7f6e477",
     });
     const capture = vi.fn();
     const native = await import("./native-crashes.js");
@@ -76,13 +76,13 @@ describe("native crash metadata", () => {
     await vi.waitFor(() => expect(capture).toHaveBeenCalledTimes(1));
     expect(capture).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: "Desktop native process crashed (0xc0000005 at Rakazo.exe+0x7f6e477)",
+        message: "Desktop native process crashed (0xc0000005 at GBot.exe+0x7f6e477)",
       }),
       "desktop.startup",
       {
         "native.crash": "true",
         "crash.code": "0xc0000005",
-        "crash.location": "Rakazo.exe+0x7f6e477",
+        "crash.location": "GBot.exe+0x7f6e477",
       },
     );
   });

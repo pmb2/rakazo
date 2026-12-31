@@ -1,6 +1,6 @@
-import type { ArtifactTarget, ArtifactUploadMeta } from "@rakazo/core";
-import { uploadArtifactBytes } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { ArtifactTarget, ArtifactUploadMeta } from "@g-bot/core";
+import { uploadArtifactBytes } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { recheckSessionOnUnauthorized, withSpaceHeaders } from "../query/rpc";
 
 export type { ArtifactTarget };

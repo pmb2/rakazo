@@ -11,7 +11,7 @@ import type {
   SandboxProvider,
   SecretStore,
   TransactionalEmailProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import type {
   AppTriggerService,
   CloudAgentConnection,
@@ -50,12 +50,12 @@ import type {
   UserDeviceGateway,
   verifyModelServesAgents,
   WorkActivities,
-} from "@rakazo/adapters";
-import { computerProviderRegistry, computerSignInClient } from "@rakazo/adapters";
-import type { Auth } from "@rakazo/auth";
-import type { LabFeature, ModelCredential, NavLink } from "@rakazo/contracts";
-import { deriveKey } from "@rakazo/core/node/signed-token";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { computerProviderRegistry, computerSignInClient } from "@g-bot/adapters";
+import type { Auth } from "@g-bot/auth";
+import type { LabFeature, ModelCredential, NavLink } from "@g-bot/contracts";
+import { deriveKey } from "@g-bot/core/node/signed-token";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import type { BillingService } from "./billing/billing.js";
 import type { CreditCode } from "./billing/credit-codes.js";
 import { apiKeysRoutes } from "./bot-access/api-key-routes.js";

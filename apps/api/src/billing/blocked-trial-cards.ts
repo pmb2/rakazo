@@ -1,5 +1,5 @@
-import type { BillingProvider, BillingSubscriptionSnapshot } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { BillingProvider, BillingSubscriptionSnapshot } from "@g-bot/adapter-kit";
+import { getLogger } from "@g-bot/logging";
 
 const CARD_FUNDINGS = new Set(["credit", "debit", "prepaid", "unknown"]);
 const COUNTRY_CODE = /^[a-z]{2}$/;

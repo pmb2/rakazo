@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 
-import type { TinyAsrEvent } from "@rakazo/core";
-import { errorMessage } from "@rakazo/core";
+import type { TinyAsrEvent } from "@g-bot/core";
+import { errorMessage } from "@g-bot/core";
 
 type TinyAsrWasmExports = {
   memory: WebAssembly.Memory;

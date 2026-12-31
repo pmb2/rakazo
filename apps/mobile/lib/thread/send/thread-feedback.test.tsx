@@ -1,15 +1,15 @@
 // @vitest-environment ctrl-dom
 
-import * as core from "@rakazo/core";
+import * as core from "@g-bot/core";
 import {
   AiConsentBlocked,
   MODEL_REQUIRED_SEND_ERROR,
   reduceThreadSnapshot,
   resolveComposerSendPlan,
-} from "@rakazo/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
-import { sendRaces } from "@rakazo/core/test-send";
+} from "@g-bot/core";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
+import { sendRaces } from "@g-bot/core/test-send";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";
@@ -1534,7 +1534,7 @@ describe("scoped mobile outbox", () => {
         upload: (file, spaceId) =>
           uploadLargeAttachment(file, async () => ({
             apiBase: currentApiBase(),
-            headers: { authorization: "Bearer token", "x-rakazo-space-id": spaceId! },
+            headers: { authorization: "Bearer token", "x-gbot-space-id": spaceId! },
             sessionGeneration: currentSessionGeneration(),
           })),
         scope: () => scope,
@@ -1561,11 +1561,11 @@ describe("scoped mobile outbox", () => {
         `${currentApiBase()}/api/artifacts?botId=bot-1&mimeType=video%2Fmp4&clientNonce=${attempt.clientNonce}%3A1`,
       );
       expect(init.headers).toEqual({
-        origin: "rakazo://",
+        origin: "gbot://",
         authorization: "Bearer token",
-        "x-rakazo-space-id": "space-a",
+        "x-gbot-space-id": "space-a",
         "content-type": "application/octet-stream",
-        "x-rakazo-file-name": "clip.mp4",
+        "x-gbot-file-name": "clip.mp4",
       });
       expect(Buffer.from(init.body as Uint8Array).equals(bytes)).toBe(true);
       expect(sentThroughRpc("threads/send")[0]?.[1].artifactIds).toEqual([

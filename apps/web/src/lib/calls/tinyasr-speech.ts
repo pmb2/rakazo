@@ -1,12 +1,12 @@
-import type { TinyAsrEvent } from "@rakazo/core";
+import type { TinyAsrEvent } from "@g-bot/core";
 import {
   applyTinyAsrEvents,
   createTinyAsrTranscriptState,
   errorMessage,
   resolveTinyAsrTarget,
   TINYASR_SAMPLE_RATE,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { downloadTinyAsrPack } from "./tinyasr-cache";
 import type { TinyAsrWorkerRequest, TinyAsrWorkerResponse } from "./tinyasr-worker";
 

@@ -1,12 +1,12 @@
-import type { ByokTier } from "@rakazo/contracts";
-import { ByokTierSchema } from "@rakazo/contracts";
+import type { ByokTier } from "@g-bot/contracts";
+import { ByokTierSchema } from "@g-bot/contracts";
 import {
   activeFreeByokTier,
   byokTierName,
   FREE_BYOK_ACCOUNT_SELECT,
   hasBillingAccess,
   needsBillingPortal,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { adminEmail } from "./account-target.js";
 import type { AdminCommand, AdminContext } from "./admin-command.js";
 import { createAndApplyAdminGrant } from "./admin-grant.js";

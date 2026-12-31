@@ -1,5 +1,5 @@
-import type { Routine, RoutineEmailSenders, RoutineSubscription } from "@rakazo/contracts";
-import { subscriptionsFromLegacyRoutine } from "@rakazo/contracts";
+import type { Routine, RoutineEmailSenders, RoutineSubscription } from "@g-bot/contracts";
+import { subscriptionsFromLegacyRoutine } from "@g-bot/contracts";
 import {
   DAY_MS,
   isEndOfZonedDay,

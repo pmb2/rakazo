@@ -1,4 +1,4 @@
-import { DEFAULT_COMPUTER_SCREEN } from "@rakazo/core";
+import { DEFAULT_COMPUTER_SCREEN } from "@g-bot/core";
 import type { ComputerProviderDefinition } from "../../../computers/computer-provider-descriptor.js";
 
 /** Largest file the sandbox reads or writes in one transfer. */

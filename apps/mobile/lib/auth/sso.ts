@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { MOBILE_SSO_RETURN_URLS, SIGNUP_SURFACE_HEADER } from "@rakazo/contracts";
+import { MOBILE_SSO_RETURN_URLS, SIGNUP_SURFACE_HEADER } from "@g-bot/contracts";
 import { Platform } from "react-native";
 import { authHeaders, currentApiBase, fetchMobileJson } from "../api/api";
 import { clearSpace } from "../api/api-server";
@@ -35,7 +35,7 @@ export async function continueWithSso(
     // Any app can register this scheme, so the return carries a code only this verifier redeems.
     const attempt = await fetchMobileJson<{ verifier?: string; challenge?: string }>(
       `${apiBase}/api/auth/exact-sign-in/start`,
-      { method: "POST", headers: { origin: "rakazo://" } },
+      { method: "POST", headers: { origin: "gbot://" } },
       {},
     );
     const { verifier, challenge } = attempt.body;
@@ -56,7 +56,7 @@ export async function continueWithSso(
         method: "POST",
         headers: {
           "content-type": "application/json",
-          origin: "rakazo://",
+          origin: "gbot://",
           "x-skip-oauth-proxy": "true",
           [SIGNUP_SURFACE_HEADER]: Platform.OS,
           ...headers,
@@ -104,7 +104,7 @@ export async function continueWithSso(
     if (result.type !== "success") return false;
     const callback = new URL(result.url);
     if (
-      callback.protocol !== "rakazo:" ||
+      callback.protocol !== "gbot:" ||
       callback.host !== new URL(callbackURL).host ||
       (callback.pathname && callback.pathname !== "/")
     ) {
@@ -153,7 +153,7 @@ export async function continueWithSso(
 async function sessionUser(apiBase: string, headers: Record<string, string>): Promise<string> {
   const { response, body, invalidJson } = await fetchMobileJson<{ user?: { id?: string } }>(
     `${apiBase}/api/auth/get-session`,
-    { headers: { origin: "rakazo://", ...headers } },
+    { headers: { origin: "gbot://", ...headers } },
     {},
   );
   if (!response.ok || typeof body?.user?.id !== "string" || invalidJson)
@@ -179,7 +179,7 @@ async function exchangeCode(
     `${apiBase}/api/auth/exact-sign-in/exchange`,
     {
       method: "POST",
-      headers: { "content-type": "application/json", origin: "rakazo://" },
+      headers: { "content-type": "application/json", origin: "gbot://" },
       body: JSON.stringify({ code, verifier }),
     },
     {},

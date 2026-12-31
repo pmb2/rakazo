@@ -1,6 +1,6 @@
 {
-  "name": "Rakazo",
-  "short_name": "Rakazo",
+  "name": "GBot",
+  "short_name": "GBot",
   "description": "The open source Grok Bot alternative. Give each AI bot a job.",
   "start_url": "/",
   "display": "browser",

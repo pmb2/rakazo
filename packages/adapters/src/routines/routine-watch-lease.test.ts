@@ -1,6 +1,6 @@
-import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { AgentHomeStore, JobPublisher, SandboxProvider } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sleepComputerIfIdle } from "../computers/computer-idle.js";
 import { EXECUTION_LEASE_MS } from "../computers/computer-lifecycle.js";
@@ -330,8 +330,8 @@ function watchLeaseHarness(
       yield { type: "exit", code: 0 };
       return;
     }
-    if (request.argv[3] === "rakazo-background-probe") {
-      yield { type: "stdout", data: "rakazo-background-idle\n" };
+    if (request.argv[3] === "gbot-background-probe") {
+      yield { type: "stdout", data: "gbot-background-idle\n" };
       yield { type: "exit", code: 1 };
       return;
     }
@@ -343,7 +343,7 @@ function watchLeaseHarness(
       yield { type: "exit", code: 0 };
       return;
     }
-    if (request.argv[3] === "rakazo-coding-agent-probe") {
+    if (request.argv[3] === "gbot-coding-agent-probe") {
       yield { type: "exit", code: 1 };
       return;
     }

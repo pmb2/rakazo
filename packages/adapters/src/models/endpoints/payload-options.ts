@@ -1,5 +1,5 @@
 import type { SimpleStreamOptions } from "@earendil-works/pi-ai";
-import { isRecord } from "@rakazo/core";
+import { isRecord } from "@g-bot/core";
 
 /** Chains an `onPayload` hook that merges `entries` into a top-level object field of the request body. */
 export function withMergedPayloadField<O extends SimpleStreamOptions>(

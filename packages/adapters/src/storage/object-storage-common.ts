@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import type { ListedObject, ObjectStorage } from "@rakazo/adapter-kit";
-import { ClientError } from "@rakazo/core";
+import type { ListedObject, ObjectStorage } from "@g-bot/adapter-kit";
+import { ClientError } from "@g-bot/core";
 
 /** Upload part size: large enough that most homes are one request, small enough to hold in memory. */
 const PART_BYTES = 16 * 1024 * 1024;

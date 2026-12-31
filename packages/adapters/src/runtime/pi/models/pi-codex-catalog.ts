@@ -1,16 +1,16 @@
 import type { OAuthCredential } from "@earendil-works/pi-ai";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { ThinkingLevel } from "@rakazo/contracts";
-import { canonicalPiProviderId, ThinkingLevelSchema } from "@rakazo/contracts";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { ThinkingLevel } from "@g-bot/contracts";
+import { canonicalPiProviderId, ThinkingLevelSchema } from "@g-bot/contracts";
 import {
   ClientError,
   cancelResponseBody,
   deadlineSignal,
   isTimeoutError,
   readResponseWithin,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { CyberAccessProgram } from "../../../models/endpoints/codex-model-fields.js";
 import {
   CODEX_CLIENT_VERSION,
@@ -137,7 +137,7 @@ export async function fetchCodexCatalog(
       headers: {
         authorization: `Bearer ${accessToken}`,
         "chatgpt-account-id": accountId,
-        originator: "rakazo",
+        originator: "gbot",
         accept: "application/json",
       },
       redirect: "error",

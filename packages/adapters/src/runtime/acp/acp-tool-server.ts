@@ -4,9 +4,9 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
-import { mintToken } from "@rakazo/core/node/opaque-token";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
-import { getLogger } from "@rakazo/logging";
+import { mintToken } from "@g-bot/core/node/opaque-token";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
+import { getLogger } from "@g-bot/logging";
 
 export interface ToolServerTool {
   name: string;
@@ -26,8 +26,8 @@ export interface ToolServer {
 }
 
 /**
- * Lists this turn's Rakazo tools to the agent on a loopback-only MCP endpoint and hands every call
- * to `call`, which runs it the way Rakazo runs any tool, approvals included. A random bearer token
+ * Lists this turn's GBot tools to the agent on a loopback-only MCP endpoint and hands every call
+ * to `call`, which runs it the way GBot runs any tool, approvals included. A random bearer token
  * minted for the turn is the only way in, and the endpoint closes when the turn ends.
  */
 export async function startToolServer(

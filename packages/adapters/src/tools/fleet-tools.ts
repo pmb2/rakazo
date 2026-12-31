@@ -1,11 +1,11 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@g-bot/adapter-kit";
 import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   CreateRoutineInput,
   FLEET_WRITE_TOOL_NAMES,
   ThinkingLevelSchema,
   TimeZoneSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   asRecord,
   ClientError,
@@ -13,8 +13,8 @@ import {
   ONCE_ROUTINE_CRON,
   offsetDateTime,
   redactSecrets,
-} from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   commitBotUpdate,
   InstructionConflictError,
@@ -22,7 +22,7 @@ import {
   ModelLockedError,
   Prisma,
   readSpacePolicy,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { FleetCardSummary } from "../approvals/approval-ask.js";
 import { approvalDetailLength, MAX_APPROVAL_SUMMARY_LENGTH } from "../approvals/approval-ask.js";
 import { argumentGiven } from "../bots/update-bot-patch.js";

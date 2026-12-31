@@ -1,5 +1,5 @@
 export const message =
-  "Do not call .getReader() directly to read a bounded HTTP body. Use readResponseWithin, readResponseTextWithin, readResponsePrefix, readResponseTextPrefix, readBoundedJsonResponse, readRequestBodyBytes or readRequestBodyText from @rakazo/core. Only streaming parsers or pass-through stream wrappers belong in the baseline.";
+  "Do not call .getReader() directly to read a bounded HTTP body. Use readResponseWithin, readResponseTextWithin, readResponsePrefix, readResponseTextPrefix, readBoundedJsonResponse, readRequestBodyBytes or readRequestBodyText from @g-bot/core. Only streaming parsers or pass-through stream wrappers belong in the baseline.";
 
 export const include = ["{apps,packages,infra}/**/*.{ts,tsx,mts,cts,js,mjs,cjs}"];
 

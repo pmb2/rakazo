@@ -1,12 +1,12 @@
 import { MenuView } from "@expo/ui/community/menu";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { BillingStatus, ByokInterval } from "@rakazo/contracts";
-import { AI_PRIVACY_URL, paymentOverdue, SELF_HOST_URL } from "@rakazo/contracts";
-import { canDeleteOrganization } from "@rakazo/core";
-import { writeSaved } from "@rakazo/core/query";
-import { formatBillingAmount } from "@rakazo/i18n/billing";
-import { botColors, botEyeColor, typeScale } from "@rakazo/ui-tokens";
+import type { BillingStatus, ByokInterval } from "@g-bot/contracts";
+import { AI_PRIVACY_URL, paymentOverdue, SELF_HOST_URL } from "@g-bot/contracts";
+import { canDeleteOrganization } from "@g-bot/core";
+import { writeSaved } from "@g-bot/core/query";
+import { formatBillingAmount } from "@g-bot/i18n/billing";
+import { botColors, botEyeColor, typeScale } from "@g-bot/ui-tokens";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import type { ComponentProps, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -64,7 +64,7 @@ type SymbolName = ComponentProps<typeof NativeSymbol>["android"];
 
 /** The free offer set up on the store products. */
 const STORE_TRIAL_DAYS = 7;
-const TERMS_URL = "https://rakazo.com/terms/";
+const TERMS_URL = "https://gbot.backus.agency/terms/";
 
 // Bots carry the app's only colour, so the paywall's colour is a small crew of them.
 const CREW = [
@@ -336,13 +336,13 @@ export default function Paywall() {
           ) : null}
           {canTryCredits && !status.unifiedPlan ? (
             <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-              {t`You can try Rakazo with your credits. When they run out, connect your own AI or buy more credits.`}
+              {t`You can try GBot with your credits. When they run out, connect your own AI or buy more credits.`}
             </Text>
           ) : null}
         </View>
         <View style={styles.footer}>
           <NativeActionButton
-            label={readyToChat ? t`Start using Rakazo` : t`Connect your AI`}
+            label={readyToChat ? t`Start using GBot` : t`Connect your AI`}
             onPress={() => {
               router.back();
               if (!readyToChat) router.push("/models");
@@ -501,13 +501,13 @@ export default function Paywall() {
           ) : status.freePeriodEnded ? (
             <>
               <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-                {t`Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
+                {t`Thanks for being an early user. Running GBot in the cloud has real costs, so it's now paid. It's still free if you self-host.`}
               </Text>
               <LegalLink label={t`Self-hosting guide`} url={SELF_HOST_URL} />
             </>
           ) : !dismissible && monthlyPrice ? (
             <Text style={[styles.lead, { color: tokens.mutedForeground }]}>
-              {t`A subscription is required to use Rakazo.`}
+              {t`A subscription is required to use GBot.`}
             </Text>
           ) : null}
         </View>
@@ -538,7 +538,7 @@ export default function Paywall() {
         >
           <View style={styles.priceRow}>
             <Text style={[styles.planTitle, { color: tokens.foreground }]}>
-              {t`Rakazo Standard`}
+              {t`GBot Standard`}
             </Text>
             {planBadge ? (
               <View style={[styles.badge, { backgroundColor: tokens.primary }]}>

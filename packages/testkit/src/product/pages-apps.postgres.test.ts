@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
-import type { PageAppInstall, PageAppView, PageAskEvent, PageDetail } from "@rakazo/contracts";
+import type { PageAppInstall, PageAppView, PageAskEvent, PageDetail } from "@g-bot/contracts";
 import {
   PAGE_APP_API_PATH,
   PAGE_APP_TOKEN_PREFIX,
   SHARED_PAGE_PATH_PREFIX,
-} from "@rakazo/contracts";
-import { pageViewerCode } from "@rakazo/page-kit/compile";
+} from "@g-bot/contracts";
+import { pageViewerCode } from "@g-bot/page-kit/compile";
 import { expect, it } from "vitest";
 import type { App } from "./pages-harness.js";
 import { describePages, page, raw, signup, usePagesHarness } from "./pages-harness.js";
@@ -19,7 +19,7 @@ describePages("pages: concurrency, pagination, and page apps", () => {
   );
 
   it("lets only one of two saves built on the same version through", async () => {
-    const cookie = await signup(app, `pages-save-race-${stamp}@rakazo.test`, "Save Racer");
+    const cookie = await signup(app, `pages-save-race-${stamp}@gbot.test`, "Save Racer");
     const first = await createBot(app, cookie, "First");
     const second = await createBot(app, cookie, "Second");
     await sendAndWait(app, cookie, first.id, {
@@ -74,7 +74,7 @@ describePages("pages: concurrency, pagination, and page apps", () => {
   });
 
   it("keeps a page editable after importing an export that a save raced", async () => {
-    const cookie = await signup(app, `pages-export-race-${stamp}@rakazo.test`, "Export Racer");
+    const cookie = await signup(app, `pages-export-race-${stamp}@gbot.test`, "Export Racer");
     const bot = await createBot(app, cookie, "Builder");
     await sendAndWait(app, cookie, bot.id, {
       text: `call save_page with ${JSON.stringify({ title: "Plan", source: page("One") })}`,
@@ -120,7 +120,7 @@ describePages("pages: concurrency, pagination, and page apps", () => {
   });
 
   it("keeps a rename that lands while a bot's untitled save is in flight", async () => {
-    const cookie = await signup(app, `pages-rename-race-${stamp}@rakazo.test`, "Rename Racer");
+    const cookie = await signup(app, `pages-rename-race-${stamp}@gbot.test`, "Rename Racer");
     const bot = await createBot(app, cookie, "Builder");
     await sendAndWait(app, cookie, bot.id, {
       text: `call save_page with ${JSON.stringify({ title: "Q3 plan", source: page("One") })}`,
@@ -147,7 +147,7 @@ describePages("pages: concurrency, pagination, and page apps", () => {
   });
 
   it("pages through sidebar-pinned then unpinned pages one at a time with no gap or repeat, and finds titles", async () => {
-    const cookie = await signup(app, `pages-walk-${stamp}@rakazo.test`, "Walker");
+    const cookie = await signup(app, `pages-walk-${stamp}@gbot.test`, "Walker");
     const owner = await rpc<{ userId: string; spaceId: string }>(app, cookie, "me");
     const at = (minute: number) => new Date(Date.UTC(2026, 9, 1, 12, minute));
     const made = async (title: string, updatedAt: Date, pinPosition: number | null) =>

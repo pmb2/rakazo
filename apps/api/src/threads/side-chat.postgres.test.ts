@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { createRouterClient } from "@orpc/server";
-import type { MessageBlock } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { MessageBlock } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   clearThread,
@@ -12,7 +12,7 @@ import {
   runAsSystem,
   runAsTenant,
   storedMessageBlocks,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createOwnedArtifact } from "../content/artifacts.js";
 import type { RouterDeps } from "../router.js";

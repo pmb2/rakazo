@@ -1,6 +1,6 @@
 import type { HttpInstance } from "@larksuiteoapi/node-sdk";
-import type { MessagingSurface } from "@rakazo/adapter-kit";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { MessagingSurface } from "@g-bot/adapter-kit";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { ClientOptions as SendblueClientOptions } from "sendblue";
 import type { MessagingPlatform } from "./chat-sdk-surface.js";
 

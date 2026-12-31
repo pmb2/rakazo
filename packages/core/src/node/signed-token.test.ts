@@ -21,13 +21,13 @@ function legacySign(root: string, label: string, value: unknown) {
 
 describe("deriveKey", () => {
   it("derives the same key as an HMAC of the exact label", () => {
-    const legacy = createHmac("sha256", "root").update("rakazo:watch-live-call:v1").digest("hex");
-    expect(deriveKey("root", "rakazo:watch-live-call:v1").toString("hex")).toBe(legacy);
+    const legacy = createHmac("sha256", "root").update("gbot:watch-live-call:v1").digest("hex");
+    expect(deriveKey("root", "gbot:watch-live-call:v1").toString("hex")).toBe(legacy);
   });
 });
 
 describe("signedToken", () => {
-  const label = "rakazo:app-trigger-oauth-state:v1";
+  const label = "gbot:app-trigger-oauth-state:v1";
   const tokens = signedToken(deriveKey("root", label), schema, (value) => value.exp);
 
   it("signs byte for byte as before and verifies values issued the old way", () => {

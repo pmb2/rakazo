@@ -8,7 +8,7 @@ type SavedThread = { botId?: string; messages: unknown[] };
 function savedChats(page: Page) {
   return page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open("rakazo-local-cache");
+      const request = indexedDB.open("gbot-local-cache");
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
@@ -28,7 +28,7 @@ function savedChats(page: Page) {
 }
 
 test("a cleared chat and a bot deleted elsewhere leave no saved messages", async ({ page }) => {
-  await signup(page, `saved-chat-${Date.now()}@rakazo.test`, "password12", "Test User");
+  await signup(page, `saved-chat-${Date.now()}@gbot.test`, "password12", "Test User");
   await completeOnboarding(page);
   const cleared = await createSpaceBot(page, "Cleared");
   const deleted = await createSpaceBot(page, "Deleted");

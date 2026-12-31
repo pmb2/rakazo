@@ -3,10 +3,10 @@ import { createReadStream, createWriteStream, existsSync, globSync, statSync } f
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
-import type { createApp } from "@rakazo/api/app";
-import { errorMessage } from "@rakazo/core";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
-import type { runAsSystem as RunAsSystem } from "@rakazo/db";
+import type { createApp } from "@g-bot/api/app";
+import { errorMessage } from "@g-bot/core";
+import { loadRootEnv } from "@g-bot/core/node/load-root-env";
+import type { runAsSystem as RunAsSystem } from "@g-bot/db";
 import { TEST_BILLING_CONFIGURATION } from "../billing-configuration.js";
 import { fastTestPasswordHasher } from "../fast-password-hasher.js";
 import { createModelConnectionFixtureFetch } from "../model-connection-fixture.js";
@@ -82,7 +82,7 @@ async function main() {
     const migrationUrl = container.getConnectionUri();
     const runtimeUrl = new URL(migrationUrl);
     runtimeUrl.username = "rakazo_app";
-    runtimeUrl.password = "rakazo-test-runtime";
+    runtimeUrl.password = "gbot-test-runtime";
     const databaseUrl = runtimeUrl.toString();
     const apiPort = Number(process.env.API_PORT ?? 3110);
     // Integration starts no web server; its tests send the default web origin.
@@ -96,18 +96,18 @@ async function main() {
     process.env.WAKEUP_DRIVER = "memory";
     process.env.SANDBOX_PROVIDER = sandboxProvider;
     process.env.AGENT_RUNTIME = agentRuntime;
-    process.env.RAKAZO_LIVE_MODEL_CATALOG = "off";
+    process.env.GBOT_LIVE_MODEL_CATALOG = "off";
     process.env.BILLING_CONFIGURATION = JSON.stringify(TEST_BILLING_CONFIGURATION);
     if (!integration) {
       process.env.PHONE_CALLS_ENABLED = "true";
-      process.env.INBOUND_EMAIL_DOMAIN = "bots.rakazo.test";
+      process.env.INBOUND_EMAIL_DOMAIN = "bots.gbot.test";
       process.env.INBOUND_EMAIL_SECRET = "test-inbound-email-secret-test-32chars";
       // The offline wallet, so Settings shows Wallet and sign-in completes without a provider.
       process.env.PAYMENT_WALLET_PROVIDER = "emulator";
       process.env.MEETING_PROVIDER = "emulator";
       process.env.MEETING_SIGNING_KEY = "test-meeting-signing-key-test-32chars";
       process.env.MEETING_PUBLIC_ORIGIN = "";
-      process.env.RAKAZO_NAV_LINKS = JSON.stringify([
+      process.env.GBOT_NAV_LINKS = JSON.stringify([
         { id: "clients", label: "Clients", path: "/ext/clients/" },
       ]);
     }
@@ -142,7 +142,7 @@ async function main() {
       process.env.CI_PRISMA_GENERATED === "1" &&
       existsSync(path.resolve("packages/db/src/generated/prisma/client.ts"));
     if (!skipPrismaGenerate) {
-      await runProcess("pnpm", ["--filter", "@rakazo/db", "generate"], process.env);
+      await runProcess("pnpm", ["--filter", "@g-bot/db", "generate"], process.env);
     }
 
     const playwrightEnv = !integration
@@ -154,7 +154,7 @@ async function main() {
           VITE_DEFAULT_UI_LOCALE: "en",
         }
       : undefined;
-    // Start shard discovery after Prisma generate (some nightly specs import @rakazo/db) so it
+    // Start shard discovery after Prisma generate (some nightly specs import @g-bot/db) so it
     // overlaps migrations and API boot without racing on the generated client.
     const balancedSpecsPromise =
       playwrightEnv && shard && !e2eSpec && !e2eGrep
@@ -163,12 +163,12 @@ async function main() {
     // Avoid unhandled rejection if migrations or API boot fail before we await shard discovery.
     balancedSpecsPromise.catch(() => undefined);
 
-    const db = await import("@rakazo/db");
+    const db = await import("@g-bot/db");
     // Overlap API module transpilation/loading with schema restore and role provisioning.
     const apiModulesPromise = !integration
       ? Promise.all([
-          import("@rakazo/adapters"),
-          import("@rakazo/api/app"),
+          import("@g-bot/adapters"),
+          import("@g-bot/api/app"),
           import("@hono/node-server"),
         ])
       : null;
@@ -331,7 +331,7 @@ async function main() {
           "pnpm",
           [
             "--filter",
-            "@rakazo/web",
+            "@g-bot/web",
             "exec",
             "playwright",
             "test",
@@ -452,12 +452,12 @@ async function waitForHealth(url: string, ms: number) {
   throw new Error(`API health check failed for ${url}: ${last}`);
 }
 
-async function migrateOrRestoreSchema(migrationUrl: string, db: typeof import("@rakazo/db")) {
+async function migrateOrRestoreSchema(migrationUrl: string, db: typeof import("@g-bot/db")) {
   const schemaCachePath = process.env.CI_POSTGRES_SCHEMA_CACHE?.trim();
   const containerName = process.env.CI_POSTGRES_CONTAINER?.trim();
   const parsed = new URL(migrationUrl);
   const pgUser = decodeURIComponent(parsed.username) || "postgres";
-  const pgDb = decodeURIComponent(parsed.pathname.replace(/^\//, "")) || "rakazo";
+  const pgDb = decodeURIComponent(parsed.pathname.replace(/^\//, "")) || "gbot";
 
   if (
     schemaCachePath &&
@@ -507,7 +507,7 @@ async function migrateOrRestoreSchema(migrationUrl: string, db: typeof import("@
     migrationUrl,
     dbPackageDir: path.resolve("packages/db"),
   });
-  const adapters = await import("@rakazo/adapters");
+  const adapters = await import("@g-bot/adapters");
   await adapters.migrateJobQueue(migrationUrl);
 
   if (schemaCachePath && containerName) {

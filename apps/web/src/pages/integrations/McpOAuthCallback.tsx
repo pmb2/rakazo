@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { mcpOAuthAppReturnUrl } from "@rakazo/contracts";
-import { Button } from "@rakazo/ui-web";
+import { mcpOAuthAppReturnUrl } from "@g-bot/contracts";
+import { Button } from "@g-bot/ui-web";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { MCP_OAUTH_CHANNEL } from "../../lib/integrations/mcp-connect";
@@ -103,7 +103,7 @@ export function McpOAuthCallbackPage() {
             className="mt-5"
             onClick={() => (appReturn ? window.location.assign(appReturn) : navigate("/app"))}
           >
-            <Trans>Return to Rakazo</Trans>
+            <Trans>Return to GBot</Trans>
           </Button>
         ) : (
           <p className="mt-2 text-body text-muted-foreground">

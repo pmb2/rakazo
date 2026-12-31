@@ -2,9 +2,9 @@ import {
   canReuseMcpOAuthClient,
   GOOGLE_MCP_ENDPOINTS,
   sharedGoogleClientSource,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { mcpServerIn } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { mcpServerIn } from "@g-bot/db";
 import type { McpOAuthDefaultClients } from "./mcp-oauth-default-clients.js";
 import { defaultListsServer } from "./mcp-oauth-default-clients.js";
 import type { OAuthMaterial, PreRegisteredClient } from "./mcp-oauth-material.js";

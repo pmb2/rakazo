@@ -1,4 +1,4 @@
-import { ClientError, errorMessage } from "@rakazo/core";
+import { ClientError, errorMessage } from "@g-bot/core";
 
 function hasCause(error: unknown, matches: (current: Error) => boolean): boolean {
   for (let current: unknown = error; current instanceof Error; current = current.cause) {

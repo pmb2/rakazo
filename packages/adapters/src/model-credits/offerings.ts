@@ -1,6 +1,6 @@
-import type { AgentUsage } from "@rakazo/adapter-kit";
-import { createCachedJsonParser } from "@rakazo/core";
-import { customerPriceUsd } from "@rakazo/db";
+import type { AgentUsage } from "@g-bot/adapter-kit";
+import { createCachedJsonParser } from "@g-bot/core";
+import { customerPriceUsd } from "@g-bot/db";
 import { z } from "zod";
 import {
   modelProviderAllowed,

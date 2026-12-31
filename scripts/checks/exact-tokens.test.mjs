@@ -1,5 +1,5 @@
 // The Exact client draws with the product's tokens: `apps/exact/app.forma` (generated from
-// `@rakazo/ui-tokens`) names its corner radii, control heights and colours, and `iconRoles` its
+// `@g-bot/ui-tokens`) names its corner radii, control heights and colours, and `iconRoles` its
 // icons. A screen that writes one of those values by hand drifts from the other clients unseen,
 // so this fails on it without needing a screenshot.
 import assert from "node:assert/strict";
@@ -125,7 +125,7 @@ if (existsSync(path.join(exact, "app.forma"))) {
     );
   });
 
-  test("app.forma and the drawn icons hold the current @rakazo/ui-tokens", () => {
+  test("app.forma and the drawn icons hold the current @g-bot/ui-tokens", () => {
     const run = spawnSync(
       process.execPath,
       [path.join(exact, "tools/sync-tokens.mjs"), "--check"],

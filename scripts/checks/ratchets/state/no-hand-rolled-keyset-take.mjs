@@ -1,5 +1,5 @@
 export const message =
-  "Use `keysetTake(limit)` and `keysetPage(rows, limit, toCursor)` from @rakazo/core (packages/core/src/primitives/pagination.ts) instead of hand-rolling `take: limit + 1` and slicing.";
+  "Use `keysetTake(limit)` and `keysetPage(rows, limit, toCursor)` from @g-bot/core (packages/core/src/primitives/pagination.ts) instead of hand-rolling `take: limit + 1` and slicing.";
 
 export const include = ["{apps,packages}/*/src/**/*.{ts,tsx,mts,cts}"];
 

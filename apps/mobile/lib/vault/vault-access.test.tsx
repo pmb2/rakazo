@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import type { BotSecretMetadata, VaultUse } from "@rakazo/contracts";
+import type { BotSecretMetadata, VaultUse } from "@g-bot/contracts";
 import type { ReactNode } from "react";
 import { act, createElement } from "react";
 import type { Root } from "react-dom/client";

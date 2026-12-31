@@ -1,4 +1,4 @@
-import type { BillingConfiguration } from "@rakazo/contracts";
+import type { BillingConfiguration } from "@g-bot/contracts";
 
 const plan = (name: string, monthly: number, legacyMonthly: number, included: number) => ({
   name,

@@ -3,8 +3,8 @@ import type {
   ConnectorEvent,
   ConnectorRoute,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { isRecord } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { isRecord } from "@g-bot/core";
 import { Check, Errors } from "typebox/schema";
 import { z } from "zod";
 import { catalogIdForRoute } from "../approvals/approval-effect.js";

@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
-import { botAllowsUserComputer } from "@rakazo/contracts";
+import { botAllowsUserComputer } from "@g-bot/contracts";
 import {
   expandSkillReferencesInPrompt,
   formatSkillRunPrompt,
   promptInvokesSkill,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { advisoryLock, routineComputerLock } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { advisoryLock, routineComputerLock } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { parsePlaybook } from "../bots/teaching-session.js";
 import { listAgentSkillRecords } from "../tools/skill-tools.js";
 import { routineTaskInstructions } from "./routine-watch.js";

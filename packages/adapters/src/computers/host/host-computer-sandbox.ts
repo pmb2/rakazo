@@ -7,10 +7,10 @@ import type {
   ProcessEvent,
   SandboxProvider,
   WorkspaceDirectoryRequest,
-} from "@rakazo/adapter-kit";
-import { SandboxFileTooLargeError } from "@rakazo/adapter-kit";
-import { cancelResponseBody, deadlineSignal } from "@rakazo/core";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+} from "@g-bot/adapter-kit";
+import { SandboxFileTooLargeError } from "@g-bot/adapter-kit";
+import { cancelResponseBody, deadlineSignal } from "@g-bot/core";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
 import { describeDesktopSandbox } from "../../providers/computer/desktop/desktop-sandbox.js";
 import { shouldSkipPortableWorkspaceFile } from "../../storage/workspace-save-policy.js";
 import type {

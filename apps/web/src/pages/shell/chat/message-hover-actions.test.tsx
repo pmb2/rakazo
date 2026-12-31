@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import type { MessageReaction, ThreadMessage } from "@rakazo/contracts";
+import type { MessageReaction, ThreadMessage } from "@g-bot/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import type { Root } from "react-dom/client";

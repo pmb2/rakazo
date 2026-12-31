@@ -1,4 +1,4 @@
-import type { ModelCatalogEntry, ModelCredential } from "@rakazo/contracts";
+import type { ModelCatalogEntry, ModelCredential } from "@g-bot/contracts";
 import { describe, expect, it } from "vitest";
 import { connectedModelChoices } from "../models/model-providers.js";
 import {
@@ -607,7 +607,7 @@ describe("botModelState", () => {
         label: "Gemini (Antigravity CLI)",
         auth: "cli",
         placeholder: true,
-        cliSetup: { signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login' },
+        cliSetup: { signInCommand: 'agy acp --gemini-dir "$HOME/.gbot-antigravity" --login' },
       },
     ] as unknown as ModelCatalogEntry[];
 
@@ -619,7 +619,7 @@ describe("botModelState", () => {
       {
         provider: "antigravity-cli",
         label: "Gemini (Antigravity CLI)",
-        signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
+        signInCommand: 'agy acp --gemini-dir "$HOME/.gbot-antigravity" --login',
       },
     ]);
 

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { BackgroundJob } from "@rakazo/adapter-kit";
-import type { MessageBlock, ToolQuestion } from "@rakazo/contracts";
-import { answerToolQuestion, createDb, createThreadEvents, runAsSystem } from "@rakazo/db";
+import type { BackgroundJob } from "@g-bot/adapter-kit";
+import type { MessageBlock, ToolQuestion } from "@g-bot/contracts";
+import { answerToolQuestion, createDb, createThreadEvents, runAsSystem } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { InMemoryRealtimeFanout } from "../../notifications/realtime.js";
 import type { RunContext } from "../assembly/run-context.js";
@@ -40,7 +40,7 @@ postgres("a tool's question in a running run (PostgreSQL)", () => {
 
   beforeAll(async () => {
     run = await fixture(async () => {
-      await prisma.user.create({ data: { id: userId, name: "Asker", email: `${id}@rakazo.test` } });
+      await prisma.user.create({ data: { id: userId, name: "Asker", email: `${id}@gbot.test` } });
       await prisma.organization.create({
         data: { id: organizationId, name: "Question tests", slug: id, createdAt: new Date() },
       });

@@ -1,8 +1,8 @@
-import type { AppTriggerService } from "@rakazo/adapters";
-import { storedRoutinesStartedBy } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { INBOUND_ROUTINE_MAX } from "@rakazo/core";
-import { hasValidBearerToken } from "@rakazo/core/node/secrets-guard";
+import type { AppTriggerService } from "@g-bot/adapters";
+import { storedRoutinesStartedBy } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { INBOUND_ROUTINE_MAX } from "@g-bot/core";
+import { hasValidBearerToken } from "@g-bot/core/node/secrets-guard";
 import type { Hono } from "hono";
 import { formatWebhookPrompt } from "../messaging/inbound-delivery.prompt.js";
 import { mountAppTriggerWebhookRoutes } from "../triggers/trigger-webhook.js";

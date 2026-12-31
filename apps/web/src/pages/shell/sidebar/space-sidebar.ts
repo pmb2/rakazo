@@ -1,4 +1,4 @@
-import { chatSnoozed, chatWoke, groupBotsForSidebar, unifiedInboxGroups } from "@rakazo/core";
+import { chatSnoozed, chatWoke, groupBotsForSidebar, unifiedInboxGroups } from "@g-bot/core";
 
 type SidebarChat = {
   id: string;

@@ -5,7 +5,7 @@ import type {
   DevSandboxRef,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   DEV_SANDBOX_IDLE_TTL_SECONDS,
   devSandboxCleanupJob,
@@ -15,20 +15,20 @@ import {
   devSandboxTemplateDeleteJobKey,
   machineCleanupJobKey,
   SandboxAllowanceUsedError,
-} from "@rakazo/adapter-kit";
-import type { DevSandboxSize } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { DevSandboxSize } from "@g-bot/contracts";
 import {
   COMPUTER_ALLOWANCE_USED_ERROR,
   COMPUTER_COMMAND_OUTPUT_MAX_CHARS,
   DevSandboxSizeSchema,
   devSandboxSizesUpTo,
-} from "@rakazo/contracts";
-import { ClientError, redactSecrets } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { ClientError, redactSecrets } from "@g-bot/core";
 import {
   boundedSandboxCommandTimeoutMs,
   sandboxCommandTimeoutMs,
-} from "@rakazo/core/node/sandbox-command";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/core/node/sandbox-command";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   advisoryLock,
   allowedComputerSizes,
@@ -40,8 +40,8 @@ import {
   recordComputerRunStart,
   runAsSystem,
   withTransactionRetry,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { assertComputerTimeLeft, sandboxHourlyPriceMicros } from "../sandbox/sandbox-billing.js";
 import { observeShellCommand } from "../sandbox/shell-command-stream.js";
 

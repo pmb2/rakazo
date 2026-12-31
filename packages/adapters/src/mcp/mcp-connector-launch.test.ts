@@ -1,8 +1,8 @@
 import { chmod, mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { hostname, tmpdir } from "node:os";
 import { join } from "node:path";
-import { deferred } from "@rakazo/core/test-async";
-import { getLogger } from "@rakazo/logging";
+import { deferred } from "@g-bot/core/test-async";
+import { getLogger } from "@g-bot/logging";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_MCP_STDIO_STARTUP_TIMEOUT_MS,
@@ -109,7 +109,7 @@ describe("MCP connector managed stdio launch", () => {
   });
 
   async function createHarness() {
-    const root = await mkdtemp(join(tmpdir(), "rakazo-mcp-launch-"));
+    const root = await mkdtemp(join(tmpdir(), "gbot-mcp-launch-"));
     roots.push(root);
     let env: Record<string, string> = {};
     let args: string[] | undefined;

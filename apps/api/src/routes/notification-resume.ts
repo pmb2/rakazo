@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import type { ChangeHistoryStats, RealtimeFanout } from "@rakazo/adapter-kit";
-import type { NotificationResumeReason, SpaceChangeKind } from "@rakazo/contracts";
-import { WakeLatch } from "@rakazo/core";
-import { organizationChangesTopic, spaceChangesTopic } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { ChangeHistoryStats, RealtimeFanout } from "@g-bot/adapter-kit";
+import type { NotificationResumeReason, SpaceChangeKind } from "@g-bot/contracts";
+import { WakeLatch } from "@g-bot/core";
+import { organizationChangesTopic, spaceChangesTopic } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { HEARTBEAT_MS } from "./shared.js";
 
 export type ChangeScopes = Map<string, Set<SpaceChangeKind>>;

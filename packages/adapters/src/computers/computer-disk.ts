@@ -4,12 +4,12 @@ import type {
   ComputerRef,
   SandboxProvider,
   WorkspaceExportLimits,
-} from "@rakazo/adapter-kit";
-import { BackupGroupSchema } from "@rakazo/contracts";
-import { deadlineSignal } from "@rakazo/core";
-import type { Computer, Prisma, PrismaClient } from "@rakazo/db";
-import { readJsonColumn } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { BackupGroupSchema } from "@g-bot/contracts";
+import { deadlineSignal } from "@g-bot/core";
+import type { Computer, Prisma, PrismaClient } from "@g-bot/db";
+import { readJsonColumn } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import { DISK_NOTE_INSTRUCTION } from "./computer-disk.prompt.js";
 import { sandboxKindCapabilities } from "./sandbox/sandbox-kind-capabilities.js";

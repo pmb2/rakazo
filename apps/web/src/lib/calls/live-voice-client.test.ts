@@ -1,4 +1,4 @@
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { afterEach, expect, it, vi } from "vitest";
 import { startLiveVoiceSession } from "./live-voice-client.js";
 

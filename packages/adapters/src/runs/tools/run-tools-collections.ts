@@ -5,9 +5,9 @@ import {
   SaveCollectionRecordInput,
   UpdateCalendarEntryInput,
   UpdateCollectionInput,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { CollectionRecordChange } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { CollectionRecordChange } from "@g-bot/db";
 import {
   archiveCollectionRecord,
   createCollection,
@@ -21,7 +21,7 @@ import {
   summarizeCollection,
   updateCollection,
   updateWorkspaceCalendarEntry,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import * as z from "zod";
 import { emitCollectionRecordChanges } from "../../events/space-events.js";
 import type { RunContext } from "../assembly/run-context.js";

@@ -1,4 +1,4 @@
-import { escapePromptData } from "@rakazo/core";
+import { escapePromptData } from "@g-bot/core";
 import { localDateTime } from "../runs/assembly/current-time.prompt.js";
 
 interface LiveVoicePromptInput {

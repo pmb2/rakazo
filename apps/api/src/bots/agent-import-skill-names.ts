@@ -1,4 +1,4 @@
-import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@rakazo/contracts";
+import { BOT_INSTRUCTIONS_MAX_LENGTH } from "@g-bot/contracts";
 
 /**
  * The name each skill goes by once an import is written, for pointing instructions and routines

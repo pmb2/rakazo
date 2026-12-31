@@ -1,4 +1,4 @@
-import type { PublicTask } from "@rakazo/contracts";
+import type { PublicTask } from "@g-bot/contracts";
 import type { CliConfig } from "./config.js";
 import { readEvents } from "./sse.js";
 
@@ -95,8 +95,8 @@ export function createClient(config: CliConfig, fetchImpl: typeof fetch = fetch)
         { model: bot, stream: true, messages: [{ role: "user", content: message }] },
         true,
       );
-      const taskId = response.headers.get("x-rakazo-task-id");
-      const next = taskId && `run \`rakazo task wait ${taskId}\` for the rest`;
+      const taskId = response.headers.get("x-gbot-task-id");
+      const next = taskId && `run \`gbot task wait ${taskId}\` for the rest`;
       const stopped = `The reply stopped before it finished${next ? `; ${next}` : ""}`;
       if (!response.body) throw new ApiError(502, stopped);
       try {

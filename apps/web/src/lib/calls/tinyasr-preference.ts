@@ -1,9 +1,9 @@
-import type { LocalTranscriptionEngine } from "@rakazo/core";
+import type { LocalTranscriptionEngine } from "@g-bot/core";
 import {
   localTranscriptionPreference,
   localTranscriptionPromptedPreference,
   resolveTinyAsrTarget,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { createStoredPreference } from "../preferences/stored-preference";
 import { cachedTinyAsrPackFiles, clearTinyAsrCache, downloadTinyAsrPack } from "./tinyasr-cache";
 import { tinyAsrSupported } from "./tinyasr-speech";

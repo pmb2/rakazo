@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { act, useState } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
@@ -264,11 +264,11 @@ it("keeps the screen awake while listening and releases it once transcribing", a
   voice.transcribeClip.mockReturnValueOnce(pending.promise);
   await act(async () => toggle());
   await vi.waitFor(() => expect(voice.recordClip).toHaveBeenCalled());
-  expect(keepAwake.activateKeepAwakeAsync).toHaveBeenCalledWith("rakazo-dictation");
+  expect(keepAwake.activateKeepAwakeAsync).toHaveBeenCalledWith("gbot-dictation");
   expect(keepAwake.deactivateKeepAwake).not.toHaveBeenCalled();
   await act(async () => toggle());
   await vi.waitFor(() => expect(voice.transcribeClip).toHaveBeenCalled());
-  expect(keepAwake.deactivateKeepAwake).toHaveBeenCalledWith("rakazo-dictation");
+  expect(keepAwake.deactivateKeepAwake).toHaveBeenCalledWith("gbot-dictation");
   await finishTranscription(pending, "hello");
 });
 

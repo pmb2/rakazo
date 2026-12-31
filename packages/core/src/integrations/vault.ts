@@ -4,7 +4,7 @@ import type {
   VaultImportProblem,
   VaultKind,
   VaultPolicy,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   authenticatorKey,
   BLOCKED_ITEM_ANSWER,
@@ -15,9 +15,9 @@ import {
   LoginSecretValue,
   typedOtherSites,
   UNCHOSEN_ITEM_ANSWER,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 
-export { siteHost } from "@rakazo/contracts";
+export { siteHost } from "@g-bot/contracts";
 
 /**
  * Which fixed refusal a secret answer's server error is. Its other errors could echo the value,

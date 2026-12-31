@@ -1,5 +1,5 @@
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import { ATTACHMENT_MAX_BYTES } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./query/rpc", () => {
@@ -287,7 +287,7 @@ describe("returning web users on root", () => {
     vi.resetModules();
     vi.stubGlobal("window", {
       location: { pathname: "/" },
-      localStorage: { getItem: (key: string) => (key === "rakazo.signed-in-before" ? "1" : null) },
+      localStorage: { getItem: (key: string) => (key === "gbot.signed-in-before" ? "1" : null) },
     });
     const { peekInitialBootstrap, takeInitialBootstrap } = await import("./bootstrap");
     expect(rpc.bootstrap).toHaveBeenCalledTimes(1);

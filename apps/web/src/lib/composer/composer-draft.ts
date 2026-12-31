@@ -1,16 +1,16 @@
-import type { AgentSkillCatalogEntry } from "@rakazo/contracts";
-import type { ComposerMentionBinding, PageCitation } from "@rakazo/core";
+import type { AgentSkillCatalogEntry } from "@g-bot/contracts";
+import type { ComposerMentionBinding, PageCitation } from "@g-bot/core";
 import {
   composerDraftKey,
   createKeyedListeners,
   legacyBotDraftKey,
   validateComposerMentionBindings,
-} from "@rakazo/core";
+} from "@g-bot/core";
 
-export const COMPOSER_DRAFT_STORAGE_PREFIX = "rakazo.composerDraft.";
-const COMPOSER_BINDINGS_STORAGE_PREFIX = "rakazo.composerBindings.";
-const COMPOSER_NONCE_STORAGE_PREFIX = "rakazo.composerNonce.";
-const LEGACY_COMPOSER_SEND_STORAGE_PREFIX = "rakazo.composerSend.";
+export const COMPOSER_DRAFT_STORAGE_PREFIX = "gbot.composerDraft.";
+const COMPOSER_BINDINGS_STORAGE_PREFIX = "gbot.composerBindings.";
+const COMPOSER_NONCE_STORAGE_PREFIX = "gbot.composerNonce.";
+const LEGACY_COMPOSER_SEND_STORAGE_PREFIX = "gbot.composerSend.";
 
 // Older releases saved full send payloads. Remove them on upgrade, including chats
 // that are never opened again; only retry nonces are stored by this release.
@@ -278,7 +278,7 @@ let deletions: BroadcastChannel | undefined;
 export function syncDraftDeletions(discardAttachments: (id: string) => void) {
   let channel: BroadcastChannel;
   try {
-    channel = new BroadcastChannel("rakazo.deleted-chat");
+    channel = new BroadcastChannel("gbot.deleted-chat");
   } catch {
     // A restricted browser still handles deletions in this tab.
     return;
@@ -348,7 +348,7 @@ function forgetMemoryDrafts(): void {
   for (const { drafts } of tabDrafts) drafts.clear();
 }
 
-const DRAFT_OWNER_STORAGE_KEY = "rakazo.composerDraftOwner";
+const DRAFT_OWNER_STORAGE_KEY = "gbot.composerDraftOwner";
 // Apart from the saved owner, which another tab can change and full storage cannot record.
 let memoryDraftOwner: string | undefined;
 

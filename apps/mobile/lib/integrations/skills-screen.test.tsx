@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import type { ReactNode } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";

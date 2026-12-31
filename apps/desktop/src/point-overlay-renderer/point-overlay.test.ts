@@ -18,7 +18,7 @@ it("labels every picked element, and under it when the composer sits above", () 
   page.body.innerHTML = /<body>([\s\S]*)<script/.exec(html)![1]!;
   let show: (frame: OverlayFrame) => void = () => {};
   vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {} }));
-  vi.stubGlobal("rakazoPointOverlay", {
+  vi.stubGlobal("gbotPointOverlay", {
     onFrame: (listener: typeof show) => {
       show = listener;
     },

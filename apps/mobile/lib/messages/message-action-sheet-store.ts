@@ -1,4 +1,4 @@
-import { createListeners } from "@rakazo/core";
+import { createListeners } from "@g-bot/core";
 
 export type MessageActionSheet = {
   actions: { text: string; onPress: () => void }[];

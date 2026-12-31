@@ -7,8 +7,8 @@ import type {
   RpcOutput,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
-import { canAddModelRoleChoice, modelRoleChoiceKey } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { canAddModelRoleChoice, modelRoleChoiceKey } from "@g-bot/contracts";
 import { createListeners } from "../primitives/listeners.js";
 
 /** The same model on another connection is another row. */

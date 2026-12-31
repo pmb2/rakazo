@@ -1,7 +1,7 @@
-import { BotSecretName, botSecretSubmissionSchema } from "@rakazo/contracts";
-import { createStreamingRedactor, displayName, redactSecrets } from "@rakazo/core";
-import { runCodeKind, runLoginKind, runSecretKind, spaceIsShared } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { BotSecretName, botSecretSubmissionSchema } from "@g-bot/contracts";
+import { createStreamingRedactor, displayName, redactSecrets } from "@g-bot/core";
+import { runCodeKind, runLoginKind, runSecretKind, spaceIsShared } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import {
   completeExternalEffect,
   replaceCompletedExternalEffectResult,

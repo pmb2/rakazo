@@ -4,7 +4,7 @@ import type {
   MessagingEnvironmentValues,
   RunRuntimeEnv,
   SandboxProviderOptions,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   absoluteHttpOrigin,
   apnsVoipConfig,
@@ -19,35 +19,35 @@ import {
   sandboxProviderOptionsFromEnv,
   secretStoreOptionsFromEnv,
   webOriginFromEnv,
-} from "@rakazo/adapters";
-import type { OidcConfig, SocialAuthConfig } from "@rakazo/auth";
-import { API_KEY_RATE_LIMIT, oidcAuthorizationParams, socialAuthFromFields } from "@rakazo/auth";
-import type { MinimumClientBuilds, NavLink } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { OidcConfig, SocialAuthConfig } from "@g-bot/auth";
+import { API_KEY_RATE_LIMIT, oidcAuthorizationParams, socialAuthFromFields } from "@g-bot/auth";
+import type { MinimumClientBuilds, NavLink } from "@g-bot/contracts";
 import {
   isPrivateNetworkHost,
   parseMinimumClientBuilds,
   parseNavLinks,
   secureHttpOrigin,
-} from "@rakazo/contracts";
-import { parseCrispWebsiteId } from "@rakazo/contracts/content-security-policy";
+} from "@g-bot/contracts";
+import { parseCrispWebsiteId } from "@g-bot/contracts/content-security-policy";
 import {
   parseEnvFlag,
   positiveIntFromEnv,
   SIGNUPS_ENABLED_VALUES,
   signupsOpen,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   MAX_SANDBOX_COMMAND_TIMEOUT_MS,
   sandboxCommandTimeoutExceedsMax,
-} from "@rakazo/core/node/sandbox-command";
+} from "@g-bot/core/node/sandbox-command";
 import {
   resolveAuthSecret,
   resolveContentEncryption,
   resolveScreenProxySecret,
   resolveSupervisorToken,
-} from "@rakazo/core/node/secrets-guard";
-import { billingConfiguration } from "@rakazo/db";
-import { getLogger, monitoringPseudonymSecret } from "@rakazo/logging";
+} from "@g-bot/core/node/secrets-guard";
+import { billingConfiguration } from "@g-bot/db";
+import { getLogger, monitoringPseudonymSecret } from "@g-bot/logging";
 import type { BlockedTrialCardRule } from "./billing/blocked-trial-cards.js";
 import { parseBlockedTrialCards } from "./billing/blocked-trial-cards.js";
 import type { CreditCode } from "./billing/credit-codes.js";
@@ -77,7 +77,7 @@ export interface AppEnv
   realtimeDatabaseUrl: string;
   authSecret: string;
   authUrl: string;
-  /** Extra browser origins trusted for sign-in and CORS, from `RAKAZO_EXTRA_AUTH_ORIGINS`. */
+  /** Extra browser origins trusted for sign-in and CORS, from `GBOT_EXTRA_AUTH_ORIGINS`. */
   extraAuthOrigins: string[];
   /** `<TEAM_ID>.<bundle id>` of iOS apps that may use this domain's passkeys. */
   passkeyAppleAppIds: string[];
@@ -103,10 +103,10 @@ export interface AppEnv
   userDeviceForwardOrigin?: string;
   /** COMPUTER_SETTINGS_ENABLED=true lets Settings choose where computers run. Default off. */
   computerSettingsEnabled: boolean;
-  /** Operator menu links that frame a same-origin page (RAKAZO_NAV_LINKS). */
+  /** Operator menu links that frame a same-origin page (GBOT_NAV_LINKS). */
   navLinks?: NavLink[];
   /** Verified accounts that review plugin submissions, add stdio MCP servers, and grant access
-   * (RAKAZO_ADMIN_EMAILS), lowercased. */
+   * (GBOT_ADMIN_EMAILS), lowercased. */
   adminEmails: string[];
   /** Codes an account owner redeems once for free credits (CREDIT_CODES), keyed by code. */
   creditCodes: Map<string, CreditCode>;
@@ -117,9 +117,9 @@ export interface AppEnv
   /** Bot replies longer than this are read aloud as a summary; unset reads every reply in full. */
   voiceSummaryMinChars: number | undefined;
   sandboxSupervisorToken: string | undefined;
-  /** Opt-in private URL of the Compose updater sidecar (RAKAZO_UPDATER_URL). */
+  /** Opt-in private URL of the Compose updater sidecar (GBOT_UPDATER_URL). */
   updaterUrl: string | undefined;
-  /** Shared bearer token for the updater sidecar (RAKAZO_UPDATER_TOKEN). */
+  /** Shared bearer token for the updater sidecar (GBOT_UPDATER_TOKEN). */
   updaterToken: string | undefined;
   screenProxySecret: string;
   sandboxProvider: string;
@@ -159,7 +159,7 @@ export interface AppEnv
   gitSha: string | undefined;
   /** RELEASE_CHECK_ENABLED=false stops asking GitHub how far behind this build is. Default on. */
   releaseCheckEnabled: boolean;
-  /** Oldest client build per kind the API still serves (RAKAZO_MIN_CLIENT_BUILD). */
+  /** Oldest client build per kind the API still serves (GBOT_MIN_CLIENT_BUILD). */
   minimumClientBuilds?: MinimumClientBuilds;
   /** Browser error reporting, served to the web app at runtime. The DSN is public by design. */
   browserMonitoring:
@@ -242,7 +242,7 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
       );
   }
   for (const key of [
-    "RAKAZO_FIRST_ACCOUNT_SETUP",
+    "GBOT_FIRST_ACCOUNT_SETUP",
     "AUTH_PASSWORD_ENABLED",
     "AUTH_SOCIAL_ENABLED",
     "AUTH_BREACHED_PASSWORD_CHECK_ENABLED",
@@ -264,17 +264,17 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
   autoReviewMinConfidence(source);
   liveModelCatalogEnabled(source);
   const passwordAuth = source.AUTH_PASSWORD_ENABLED !== "false";
-  const firstAccountSetup = source.RAKAZO_FIRST_ACCOUNT_SETUP === "true";
+  const firstAccountSetup = source.GBOT_FIRST_ACCOUNT_SETUP === "true";
   if (
     firstAccountSetup &&
-    (signupsOpen(signupsEnabled) || !passwordAuth || source.RAKAZO_DESKTOP_STACK_TOKEN)
+    (signupsOpen(signupsEnabled) || !passwordAuth || source.GBOT_DESKTOP_STACK_TOKEN)
   ) {
     throw new Error(
-      "RAKAZO_FIRST_ACCOUNT_SETUP requires password sign-in and closed signups on a self-hosted server",
+      "GBOT_FIRST_ACCOUNT_SETUP requires password sign-in and closed signups on a self-hosted server",
     );
   }
   if (firstAccountSetup && !secureHttpOrigin(webOriginFromEnv(source))) {
-    throw new Error("RAKAZO_FIRST_ACCOUNT_SETUP requires HTTPS or a loopback web origin");
+    throw new Error("GBOT_FIRST_ACCOUNT_SETUP requires HTTPS or a loopback web origin");
   }
   const oidc =
     issuer && clientId && clientSecret
@@ -318,7 +318,7 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
   if (
     enrollmentOrganizationId &&
     ((!oidc && !scimBearerToken) ||
-      source.RAKAZO_DESKTOP_STACK_TOKEN ||
+      source.GBOT_DESKTOP_STACK_TOKEN ||
       !/^[a-zA-Z0-9_-]{1,128}$/.test(enrollmentOrganizationId))
   )
     throw new Error(
@@ -341,11 +341,11 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
     nodeEnv: source.NODE_ENV ?? "",
     databaseUrl: required(source, "DATABASE_URL"),
     realtimeDatabaseUrl: source.REALTIME_DATABASE_URL ?? required(source, "DATABASE_URL"),
-    desktopStackToken: optional(source.RAKAZO_DESKTOP_STACK_TOKEN),
-    desktopPhonePairing: source.RAKAZO_DESKTOP_PHONE_PAIRING === "true",
+    desktopStackToken: optional(source.GBOT_DESKTOP_STACK_TOKEN),
+    desktopPhonePairing: source.GBOT_DESKTOP_PHONE_PAIRING === "true",
     authSecret,
     authUrl: absoluteHttpOrigin(source.BETTER_AUTH_URL, runtimeEnv.webOrigin, "BETTER_AUTH_URL"),
-    extraAuthOrigins: parseExtraAuthOrigins(source.RAKAZO_EXTRA_AUTH_ORIGINS),
+    extraAuthOrigins: parseExtraAuthOrigins(source.GBOT_EXTRA_AUTH_ORIGINS),
     passkeyAppleAppIds: list(source.PASSKEY_APPLE_APP_IDS),
     passkeyAndroidCertFingerprints: androidCertFingerprints(source.PASSKEY_ANDROID_CERT_SHA256),
     passkeyAndroidPackage: androidPackage(source.PASSKEY_ANDROID_PACKAGE),
@@ -366,8 +366,8 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
     piSessionRecording: source.PI_SESSION_RECORDING === "true",
     userDeviceForwardOrigin: userDeviceForwardOrigin(source.USER_DEVICE_FORWARD_ORIGIN),
     computerSettingsEnabled: source.COMPUTER_SETTINGS_ENABLED === "true",
-    navLinks: parseNavLinks(source.RAKAZO_NAV_LINKS),
-    adminEmails: list(source.RAKAZO_ADMIN_EMAILS).map((email) => email.toLowerCase()),
+    navLinks: parseNavLinks(source.GBOT_NAV_LINKS),
+    adminEmails: list(source.GBOT_ADMIN_EMAILS).map((email) => email.toLowerCase()),
     creditCodes: parseCreditCodes(source.CREDIT_CODES),
     maxApiKeysPerAccount: positiveIntFromEnv(
       "MAX_API_KEYS_PER_ACCOUNT",
@@ -388,8 +388,8 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
     voiceSummaryMinChars: voiceSummaryMinCharsFromEnv(source.VOICE_SUMMARY_MIN_CHARS),
     sandboxSupervisorToken:
       sandboxProvider === "docker" ? resolveSupervisorToken(source) : undefined,
-    updaterUrl: updaterUrlFromEnv(source.RAKAZO_UPDATER_URL),
-    updaterToken: optional(source.RAKAZO_UPDATER_TOKEN),
+    updaterUrl: updaterUrlFromEnv(source.GBOT_UPDATER_URL),
+    updaterToken: optional(source.GBOT_UPDATER_TOKEN),
     screenProxySecret: resolveScreenProxySecret(source),
     sandboxProvider,
     cloudAgentProvider,
@@ -423,11 +423,11 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
     dubApiKey: optional(source.DUB_API_KEY),
     emailEmulator: source.EMAIL_EMULATOR === "true" && source.NODE_ENV !== "production",
     billingEmulator: source.BILLING_EMULATOR === "true" && source.NODE_ENV !== "production",
-    teamChatBotId: optional(source.TEAM_CHAT_BOT_ID) ?? optional(source.SLACK_RAKAZO_BOT_ID),
+    teamChatBotId: optional(source.TEAM_CHAT_BOT_ID) ?? optional(source.SLACK_GBOT_BOT_ID),
     port: Number(source.API_PORT ?? 3100),
-    gitSha: optional(source.GIT_SHA) ?? optional(source.RAKAZO_GIT_SHA),
+    gitSha: optional(source.GIT_SHA) ?? optional(source.GBOT_GIT_SHA),
     releaseCheckEnabled: parseEnvFlag("RELEASE_CHECK_ENABLED", source.RELEASE_CHECK_ENABLED, true),
-    minimumClientBuilds: parseMinimumClientBuilds(source.RAKAZO_MIN_CLIENT_BUILD),
+    minimumClientBuilds: parseMinimumClientBuilds(source.GBOT_MIN_CLIENT_BUILD),
     browserMonitoring: browserMonitoringFromEnv(source),
     crispWebsiteId: parseCrispWebsiteId(source.CRISP_WEBSITE_ID),
     demoAccount: demoAccountFromEnv(source),
@@ -453,7 +453,7 @@ export function parseExtraAuthOrigins(value: string | undefined): string[] {
       origins.add(url.origin);
     } catch {
       // The entry is not logged: it may carry credentials.
-      getLogger().warn("ignoring invalid RAKAZO_EXTRA_AUTH_ORIGINS entry");
+      getLogger().warn("ignoring invalid GBOT_EXTRA_AUTH_ORIGINS entry");
     }
   }
   return [...origins];
@@ -518,10 +518,10 @@ function updaterUrlFromEnv(raw: string | undefined): string | undefined {
   try {
     parsed = new URL(value);
   } catch {
-    throw new Error("RAKAZO_UPDATER_URL must be an http:// or https:// URL.");
+    throw new Error("GBOT_UPDATER_URL must be an http:// or https:// URL.");
   }
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-    throw new Error("RAKAZO_UPDATER_URL must be an http:// or https:// URL.");
+    throw new Error("GBOT_UPDATER_URL must be an http:// or https:// URL.");
   }
   return value.replace(/\/+$/, "");
 }
@@ -547,7 +547,7 @@ function androidCertFingerprints(value: string | undefined): string[] {
 }
 
 function androidPackage(value: string | undefined): string {
-  const name = optional(value) ?? "com.rakazo.app";
+  const name = optional(value) ?? "com.gbot.app";
   if (!/^[a-z]\w*(\.[a-z]\w*)+$/i.test(name)) {
     throw new Error("PASSKEY_ANDROID_PACKAGE must be an Android application ID");
   }

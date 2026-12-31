@@ -1,7 +1,7 @@
 import { area, dot, line } from "@observablehq/plot";
-import type { PlotSpec } from "@rakazo/core/plot";
-import { drawFramedPlot } from "@rakazo/core/plot";
-import { chartStyle } from "@rakazo/ui-tokens";
+import type { PlotSpec } from "@g-bot/core/plot";
+import { drawFramedPlot } from "@g-bot/core/plot";
+import { chartStyle } from "@g-bot/ui-tokens";
 import type { CSSProperties, ReactNode } from "react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PlotLayer } from "./dataviz/plot-layer.js";

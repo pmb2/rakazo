@@ -1,4 +1,4 @@
-import type { Prisma } from "@rakazo/db";
+import type { Prisma } from "@g-bot/db";
 import {
   advisoryLock,
   lockRows,
@@ -6,7 +6,7 @@ import {
   mcpServerIn,
   serverSecretIn,
   serverSecretOwner,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { McpCredentialRefusedError } from "./mcp-oauth-provider.js";
 
 type ActorRef = { spaceId: string; userId: string };

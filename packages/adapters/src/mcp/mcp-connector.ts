@@ -10,12 +10,12 @@ import type {
   ConnectorProvider,
   ConnectorTool,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { isRecord, mcpApprovalProvider, requestDeadline, withAbort } from "@rakazo/core";
-import type { McpServer, PrismaClient } from "@rakazo/db";
-import { loadUsableBotMcpServers } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { sanitizedError } from "@rakazo/logging/monitoring";
+} from "@g-bot/adapter-kit";
+import { isRecord, mcpApprovalProvider, requestDeadline, withAbort } from "@g-bot/core";
+import type { McpServer, PrismaClient } from "@g-bot/db";
+import { loadUsableBotMcpServers } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
+import { sanitizedError } from "@g-bot/logging/monitoring";
 import { catalogToolPrefix } from "../approvals/approval-effect.js";
 import {
   combineSignals,

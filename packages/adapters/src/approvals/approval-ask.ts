@@ -1,5 +1,5 @@
-import type { ConnectorTool, OutgoingDraftDescriptor, ToolBatch } from "@rakazo/adapter-kit";
-import type { AskReceipt, MessageBlock, RoutineUpdateApproval } from "@rakazo/contracts";
+import type { ConnectorTool, OutgoingDraftDescriptor, ToolBatch } from "@g-bot/adapter-kit";
+import type { AskReceipt, MessageBlock, RoutineUpdateApproval } from "@g-bot/contracts";
 import {
   ALWAYS_ALLOW_BATCH_LABEL,
   ALWAYS_ALLOW_COMMANDS_LABEL,
@@ -8,7 +8,7 @@ import {
   isValidOutgoingDraftValues,
   OutgoingDraft,
   TEAM_CHAT_RULES_MAX_LENGTH,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   batchActions,
   CARD_TITLE_ESCAPED_CHARACTERS,
@@ -21,8 +21,8 @@ import {
   sanitizeMessagingLabel,
   sliceWellFormed,
   toolAllowsStandingApproval,
-} from "@rakazo/core";
-import { urlSite } from "@rakazo/core/egress";
+} from "@g-bot/core";
+import { urlSite } from "@g-bot/core/egress";
 import { unscopedConnectorToolName } from "../integrations/connector-tool-name.js";
 import { REPLY_BUSINESS_CHAT } from "../messaging/team-chat/team-chat-tools.tool-definition.js";
 import {

@@ -1,13 +1,13 @@
-import type { ComputerRef, JobPublisher, SandboxProvider } from "@rakazo/adapter-kit";
-import { SandboxAllowanceUsedError } from "@rakazo/adapter-kit";
-import { DevSandboxSizeSchema } from "@rakazo/contracts";
-import type { ComputerTime, PrismaClient } from "@rakazo/db";
+import type { ComputerRef, JobPublisher, SandboxProvider } from "@g-bot/adapter-kit";
+import { SandboxAllowanceUsedError } from "@g-bot/adapter-kit";
+import { DevSandboxSizeSchema } from "@g-bot/contracts";
+import type { ComputerTime, PrismaClient } from "@g-bot/db";
 import {
   computerHourPriceMicros,
   computerStartFunded,
   computerTimeLeft,
   recordComputerRunStart,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { scheduleComputerBillingCheck } from "../computer-idle-schedule.js";
 import { sandboxKindCapabilities } from "./sandbox-kind-capabilities.js";
 

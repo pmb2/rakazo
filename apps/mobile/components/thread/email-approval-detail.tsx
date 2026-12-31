@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { MessageBlock } from "@rakazo/contracts";
-import { emailApprovalContent } from "@rakazo/core";
-import { fontWeight, typeScale } from "@rakazo/ui-tokens";
+import type { MessageBlock } from "@g-bot/contracts";
+import { emailApprovalContent } from "@g-bot/core";
+import { fontWeight, typeScale } from "@g-bot/ui-tokens";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useMobileTokens } from "../../lib/native/native";

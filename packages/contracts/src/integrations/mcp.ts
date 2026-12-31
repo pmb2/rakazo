@@ -274,7 +274,7 @@ export type McpDefaultOAuthClientInput = z.infer<typeof McpDefaultOAuthClientInp
  * authorization server, so the client is bound to it on first use. */
 const McpOAuthClientInput = z.object(McpOAuthClientFields).nullable().optional();
 /** A stdio server has no URL to discover from, so its client names the
- * authorization server (its issuer, e.g. https://accounts.google.com). Rakazo
+ * authorization server (its issuer, e.g. https://accounts.google.com). GBot
  * runs the OAuth flow and passes the grant through `{{oauth.*}}` env references. */
 const McpStdioOAuthClientInput = z
   .object({ ...McpOAuthClientFields, authorizationServer: McpRemoteEndpointSchema })
@@ -406,9 +406,9 @@ export type McpServerConnection =
 
 type McpServerState = Pick<McpServer, "enabled" | "health" | "oauthClientId" | "oauthStatus">;
 
-/** How the health message of a server whose sign-in Rakazo cannot perform begins. */
+/** How the health message of a server whose sign-in GBot cannot perform begins. */
 export const MCP_OAUTH_METHOD_UNSUPPORTED =
-  "This server requires an OAuth client-authentication method Rakazo does not support";
+  "This server requires an OAuth client-authentication method GBot does not support";
 
 /** Whether no sign-in could work, so none is offered. A client entered by hand is still tried. */
 export function mcpServerSignInUnsupported(server: McpServerState): boolean {

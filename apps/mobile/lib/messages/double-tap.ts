@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { isToolActivityBlock } from "@rakazo/core";
+import type { MessageBlock } from "@g-bot/contracts";
+import { isToolActivityBlock } from "@g-bot/core";
 
 type Point = { x: number; y: number; time: number };
 

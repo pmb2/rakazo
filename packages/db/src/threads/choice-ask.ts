@@ -1,6 +1,6 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { AGENT_IMPORT_ASK_ACTION_ID } from "@rakazo/contracts";
-import { ClientError, isQuestionAskBlock } from "@rakazo/core";
+import type { MessageBlock } from "@g-bot/contracts";
+import { AGENT_IMPORT_ASK_ACTION_ID } from "@g-bot/contracts";
+import { ClientError, isQuestionAskBlock } from "@g-bot/core";
 
 const CHOICE_ASK_CHECKPOINT_KIND = "choice_ask_v1";
 

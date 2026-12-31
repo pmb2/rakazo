@@ -1,6 +1,6 @@
 import { once } from "node:events";
 import { createServer } from "node:http";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 import type { HostScreen } from "../screens/host-screen.js";
 import { HOST_COMPUTER_MAX_BYTES } from "./host-computer-protocol.js";
 import { createHostComputerRunner } from "./host-computer-runner.js";

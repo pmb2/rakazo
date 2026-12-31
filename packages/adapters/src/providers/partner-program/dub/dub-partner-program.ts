@@ -1,4 +1,4 @@
-import type { PartnerProgram } from "@rakazo/adapter-kit";
+import type { PartnerProgram } from "@g-bot/adapter-kit";
 import { z } from "zod";
 import { ProviderHttpError, providerHttpJson } from "../../../network/provider-http.js";
 

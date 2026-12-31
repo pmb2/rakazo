@@ -5,8 +5,8 @@ import type {
   WebProvider,
   WebSearchHit,
   WebSearchRequest,
-} from "@rakazo/adapter-kit";
-import { withAbort } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { withAbort } from "@g-bot/core";
 import { z } from "zod";
 import type { RemoteTransportDependencies } from "../../../mcp/remote-mcp.js";
 import { callRemoteMcpTool } from "../../../mcp/remote-mcp.js";

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { AppBootstrap, BillingStatus, Me } from "@rakazo/contracts";
-import { Dialog, DialogContent } from "@rakazo/ui-web";
+import type { AppBootstrap, BillingStatus, Me } from "@g-bot/contracts";
+import { Dialog, DialogContent } from "@g-bot/ui-web";
 import type { ReactNode } from "react";
 import {
   createContext,
@@ -66,9 +66,9 @@ function gateFor(status: BillingStatus, client: RpcClient, spaceId: string | nul
   return { kind: status.access ? "open" : "paywall", status, client, spaceId };
 }
 
-const BILLING_OPEN_USER_KEY = "rakazo:billing-open-user";
+const BILLING_OPEN_USER_KEY = "gbot:billing-open-user";
 
-const PLAN_INTRO_KEY = "rakazo:plan-intro";
+const PLAN_INTRO_KEY = "gbot:plan-intro";
 
 function matchesStoredUser(key: string, userId: string | null): boolean {
   if (!userId) return false;
@@ -338,7 +338,7 @@ export function SubscriptionGate({
         // Over the app rather than replacing it, so closing keeps its state.
         <Dialog open={plansOpen} onOpenChange={setPlansOpen}>
           <DialogContent
-            aria-label={t`Choose how to use Rakazo`}
+            aria-label={t`Choose how to use GBot`}
             className="inset-0 top-0 left-0 block h-dvh max-h-none max-w-none translate-x-0 translate-y-0 overflow-y-auto rounded-none bg-background p-0 ring-0 sm:max-w-none"
           >
             <Suspense fallback={fallback}>

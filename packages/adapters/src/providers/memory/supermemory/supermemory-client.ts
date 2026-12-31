@@ -1,4 +1,4 @@
-import { errorMessage, ResponseTooLargeError, sliceWellFormed } from "@rakazo/core";
+import { errorMessage, ResponseTooLargeError, sliceWellFormed } from "@g-bot/core";
 import type { MemoryHttpResult } from "../../../memory/memory-http.js";
 import { memoryHttpRequest } from "../../../memory/memory-http.js";
 import type { LocalServiceConnection } from "../../../network/local-service-endpoint.js";

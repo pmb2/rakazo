@@ -3,8 +3,8 @@ import type {
   RealtimeVoiceEvent,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import { deferred, flush } from "@rakazo/core/test-async";
+} from "@g-bot/adapter-kit";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import type { WebSocket } from "ws";
 import { InMemoryRealtimeFanout } from "../notifications/realtime.js";

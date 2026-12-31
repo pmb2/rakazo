@@ -1,8 +1,8 @@
-import type { ModelOAuthBegin } from "@rakazo/contracts";
-import { waitForModelOAuthCompletion } from "@rakazo/core";
+import type { ModelOAuthBegin } from "@g-bot/contracts";
+import { waitForModelOAuthCompletion } from "@g-bot/core";
 import { rpc } from "../api/api";
 
-export { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@rakazo/core";
+export { cancelModelOAuthAttempt, finishModelOAuthAttempt } from "@g-bot/core";
 
 /** Polls with the caller's calls, which go to the Space that began the sign-in. */
 export async function waitForModelOAuth(

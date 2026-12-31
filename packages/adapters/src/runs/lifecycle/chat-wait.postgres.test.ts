@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import type { BackgroundJob } from "@rakazo/adapter-kit";
-import { APP_CONNECTION_FOLLOW_UP_NONCE_PREFIX, GROUP_HANDOFF_NONCE_PREFIX } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { BackgroundJob } from "@g-bot/adapter-kit";
+import { APP_CONNECTION_FOLLOW_UP_NONCE_PREFIX, GROUP_HANDOFF_NONCE_PREFIX } from "@g-bot/core";
+import { deferred } from "@g-bot/core/test-async";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   claimSteering,
@@ -14,7 +14,7 @@ import {
   provisionMessagingIdentity,
   runAsSystem,
   withQueryTiming,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { handoffToGroupBot } from "../../bots/group-handoff.js";
 import { ROUTINE_WATCH_NOTE_START } from "../../routines/routine-watch.prompt.js";
@@ -33,7 +33,7 @@ describePostgres("queued turns share a chat one at a time (PostgreSQL)", () => {
   let jobs: BackgroundJob[];
   let deps: ExecutorDeps;
   let groupMessages = 0;
-  const address = `chat-wait-${randomUUID()}@rakazo.test`;
+  const address = `chat-wait-${randomUUID()}@gbot.test`;
 
   beforeAll(async () => {
     db = createDb(url!);

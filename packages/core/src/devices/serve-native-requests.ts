@@ -1,4 +1,4 @@
-import type { CalendarResponse, NativeCalendarRequest } from "@rakazo/contracts";
+import type { CalendarResponse, NativeCalendarRequest } from "@g-bot/contracts";
 import { newClientId } from "../primitives/client-id.js";
 import { retry } from "../primitives/retry.js";
 

@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { createAuth } from "@rakazo/auth";
-import { MIN_FIRST_ACCOUNT_PASSWORD_LENGTH } from "@rakazo/core";
-import { bootstrapUserSpace, createDb, runAsSystem } from "@rakazo/db";
+import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@g-bot/adapters";
+import { createAuth } from "@g-bot/auth";
+import { MIN_FIRST_ACCOUNT_PASSWORD_LENGTH } from "@g-bot/core";
+import { bootstrapUserSpace, createDb, runAsSystem } from "@g-bot/db";
 
 function required(name: string): string {
   const value = process.env[name];

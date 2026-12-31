@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { MinimumClientBuilds } from "@rakazo/contracts";
+import type { MinimumClientBuilds } from "@g-bot/contracts";
 import {
   AnalyticsAppVersion,
   CLIENT_BUILD_HEADER,
@@ -13,8 +13,8 @@ import {
   MOBILE_APP_HEADER,
   parseClientBuild,
   SERVER_BUILD_HEADER,
-} from "@rakazo/contracts";
-import { enrichLogContext } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { enrichLogContext } from "@g-bot/logging";
 import type { MiddlewareHandler } from "hono";
 
 /**
@@ -77,7 +77,7 @@ export function clientSurfaceLogging(): MiddlewareHandler {
     const ua = c.req.header("user-agent") ?? "";
     const mobile = /^(ios|android)(?:\/(.{1,40}))?$/.exec(c.req.header(MOBILE_APP_HEADER) ?? "");
     const desktop = ua.includes("Electron/")
-      ? /\bRakazo\/(\S{1,40})(?:\s|$)/i.exec(ua)?.[1]
+      ? /\bGBot\/(\S{1,40})(?:\s|$)/i.exec(ua)?.[1]
       : undefined;
     const build = parseClientBuild(c.req.header(CLIENT_BUILD_HEADER));
     const os = mobile?.[1] ?? (c.req.header(IPAD_HEADER) === "1" ? "ios" : browserOS(ua));

@@ -3,16 +3,16 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@g-bot/adapter-kit";
 import {
   EXECUTION_LEASE_MS,
   expireComputerControl,
   FakeSandboxProvider,
   InMemoryJobQueue,
   LocalAgentHomeStore,
-} from "@rakazo/adapters";
-import { RELEASED_CONTROL } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { RELEASED_CONTROL } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { afterEach, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";

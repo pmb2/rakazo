@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 
 /** How far a signed delivery's timestamp may sit from the server clock, either way. */
 const WEBHOOK_SIGNATURE_TOLERANCE_SECONDS = 5 * 60;

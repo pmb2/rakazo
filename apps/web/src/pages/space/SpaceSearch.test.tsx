@@ -1,7 +1,7 @@
 // @vitest-environment ctrl-dom
 
-import type { SearchHit } from "@rakazo/contracts";
-import { ContextMenuContent, ContextMenuItem } from "@rakazo/ui-web";
+import type { SearchHit } from "@g-bot/contracts";
+import { ContextMenuContent, ContextMenuItem } from "@g-bot/ui-web";
 import { act, useState } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";

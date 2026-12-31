@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { createDeviceBooleanPreference } from "../composer/device-boolean-preference";
 import { createDevicePreference } from "./device-preference";
 
-export const allAccounts = createDeviceBooleanPreference("rakazo.inbox.all-accounts", false);
+export const allAccounts = createDeviceBooleanPreference("gbot.inbox.all-accounts", false);
 
 export function accountKey(account: { apiBase: string; userId: string }): string {
   return JSON.stringify([account.apiBase, account.userId]);
@@ -28,14 +28,14 @@ function parseStringList(raw: string | null): string[] {
 }
 
 export const accountOrder = createDevicePreference<readonly string[]>({
-  key: "rakazo.inbox.account-order",
+  key: "gbot.inbox.account-order",
   initialValue: [],
   parse: parseStringList,
   serialize: (keys) => (keys.length ? JSON.stringify(keys) : null),
 });
 
 export const collapsedAccounts = createDevicePreference<ReadonlySet<string>>({
-  key: "rakazo.inbox.collapsed-accounts",
+  key: "gbot.inbox.collapsed-accounts",
   initialValue: new Set<string>(),
   parse: (raw) => new Set(parseStringList(raw)),
   serialize: (keys) => (keys.size ? JSON.stringify([...keys]) : null),

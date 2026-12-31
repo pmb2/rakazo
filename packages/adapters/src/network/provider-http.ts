@@ -3,7 +3,7 @@ import {
   deadlineSignal,
   parseRetryAfter,
   readResponseTextWithin,
-} from "@rakazo/core";
+} from "@g-bot/core";
 
 const DEFAULT_PROVIDER_HTTP_MAX_BYTES = 1_000_000;
 

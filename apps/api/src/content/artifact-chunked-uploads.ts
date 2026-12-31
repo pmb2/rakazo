@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { ArtifactStore } from "@rakazo/adapter-kit";
-import { createAdapterContext } from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
+import type { ArtifactStore } from "@g-bot/adapter-kit";
+import { createAdapterContext } from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
 import {
   ARTIFACT_NAME_MAX_LENGTH,
   ATTACHMENT_UPLOAD_CHUNK_BYTES,
@@ -9,12 +9,12 @@ import {
   attachmentMaxBytes,
   attachmentSizeLabel,
   hasNoNulByte,
-} from "@rakazo/contracts";
-import { AttachmentValidationError, ClientError } from "@rakazo/core";
-import { deriveKey, signedToken } from "@rakazo/core/node/signed-token";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, runAsSystem, runAsTenant } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { AttachmentValidationError, ClientError } from "@g-bot/core";
+import { deriveKey, signedToken } from "@g-bot/core/node/signed-token";
+import type { PrismaClient } from "@g-bot/db";
+import { IsolationError, runAsSystem, runAsTenant } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { Context, Hono } from "hono";
 import { z } from "zod";
 import { allowSharedRate } from "../auth/shared-rate-limit.js";
@@ -27,7 +27,7 @@ import { assertPointUpload } from "../threads/point-chat.js";
 import { createOwnedArtifactStream, resolveOwnedAttachmentMimeType } from "./artifacts.js";
 
 const UPLOAD_TTL_MS = 2 * 60 * 60 * 1000;
-const UPLOAD_TOKEN_HEADER = "x-rakazo-upload-token";
+const UPLOAD_TOKEN_HEADER = "x-gbot-upload-token";
 const MAX_PARTS = 1_000;
 const MAX_UPLOAD_CONTROL_JSON_BYTES = 256 * 1024;
 const EXPIRED_PART_SWEEP_BATCH_SIZE = 200;
@@ -111,8 +111,8 @@ async function readJsonBody(c: Context): Promise<unknown> {
 }
 
 function uploadSigningKey(env: { encryptionKey?: string; authSecret?: string }): Buffer {
-  const root = env.encryptionKey || env.authSecret || "rakazo-local-upload-signing";
-  return deriveKey(root, "rakazo:artifact-upload:v1");
+  const root = env.encryptionKey || env.authSecret || "gbot-local-upload-signing";
+  return deriveKey(root, "gbot:artifact-upload:v1");
 }
 
 function isTerminalCompleteError(error: unknown): boolean {

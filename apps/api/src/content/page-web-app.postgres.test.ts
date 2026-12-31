@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, createDb, IsolationError } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { asSystem, createDb, IsolationError } from "@g-bot/db";
 import { Hono } from "hono";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { mountPageWebApp } from "./page-web-app.js";
@@ -16,7 +16,7 @@ describePostgres("page web app manifest and icons (PostgreSQL)", () => {
   const actorFor = (userId: string): Actor => ({
     userId,
     spaceId,
-    email: `${userId}@rakazo.test`,
+    email: `${userId}@gbot.test`,
     isDeploymentOwner: false,
   });
   let prisma: PrismaClient;
@@ -36,7 +36,7 @@ describePostgres("page web app manifest and icons (PostgreSQL)", () => {
     };
     const system = asSystem(prisma);
     await system.user.create({
-      data: { id: owner, name: owner, email: `${owner}@rakazo.test`, emailVerified: false },
+      data: { id: owner, name: owner, email: `${owner}@gbot.test`, emailVerified: false },
     });
     await system.organization.create({
       data: { id: organizationId, name: "Apps Org", slug: organizationId, createdAt: new Date() },

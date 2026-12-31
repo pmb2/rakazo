@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { PrismaClient } from "./client.js";
 import { createDb } from "./client.js";

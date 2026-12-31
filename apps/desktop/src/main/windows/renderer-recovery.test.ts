@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import type { BrowserWindow } from "electron";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installRendererRecovery } from "./renderer-recovery.js";
@@ -63,7 +63,7 @@ describe("renderer recovery", () => {
     expect(contents.reload).toHaveBeenCalledTimes(2);
     expect(mocks.showMessageBox).toHaveBeenCalledExactlyOnceWith(
       win,
-      expect.objectContaining({ message: "Rakazo stopped unexpectedly.", buttons: ["Reload"] }),
+      expect.objectContaining({ message: "GBot stopped unexpectedly.", buttons: ["Reload"] }),
     );
   });
 

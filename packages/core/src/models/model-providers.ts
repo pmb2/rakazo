@@ -5,7 +5,7 @@ import type {
   ModelSettings,
   SpacePolicy,
   SpacePolicyView,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   canonicalPiProviderId,
   compatibleEndpointPresets,
@@ -18,7 +18,7 @@ import {
   selectCompatibleModelCredential,
   visibleModelLabel,
   withConnectionName,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { listSearch } from "../primitives/list-search.js";
 import { newestModelsFirst } from "./model-picker-collapse.js";
 

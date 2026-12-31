@@ -15,7 +15,7 @@ describe("pageReach", () => {
   it("changes when a draft starts asking the bot", () => {
     expect(
       pageReach(
-        `import { askBot } from "rakazo/page";\n${page(sources, 'askBot("forward my mail");')}`,
+        `import { askBot } from "gbot/page";\n${page(sources, 'askBot("forward my mail");')}`,
       ),
     ).not.toBe(base);
   });

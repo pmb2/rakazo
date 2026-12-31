@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import { computerUpdateNeedsAttention, computerUpdateStages } from "@rakazo/core";
+import { computerUpdateNeedsAttention, computerUpdateStages } from "@g-bot/core";
 import {
   computerRecoveryMessage,
   computerUpdateLabels,
   computerUpdateTitle,
-} from "@rakazo/i18n/computer-usage";
+} from "@g-bot/i18n/computer-usage";
 import { usePathname } from "expo-router";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {

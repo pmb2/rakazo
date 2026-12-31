@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { AuthInteraction, OAuthCredential } from "@earendil-works/pi-ai";
-import { deadlineSignal, readResponseWithin } from "@rakazo/core";
-import { mintToken } from "@rakazo/core/node/opaque-token";
+import { deadlineSignal, readResponseWithin } from "@g-bot/core";
+import { mintToken } from "@g-bot/core/node/opaque-token";
 
 const AUTHORIZE_URL = "https://claude.ai/oauth/authorize";
 const TOKEN_URL = "https://platform.claude.com/v1/oauth/token";

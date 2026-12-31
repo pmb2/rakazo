@@ -1,4 +1,4 @@
-import { mintToken } from "@rakazo/core/node/opaque-token";
+import { mintToken } from "@g-bot/core/node/opaque-token";
 
 /** Long enough for the browser to start the download it was issued for. */
 export const ACCOUNT_EXPORT_TOKEN_MS = 60_000;

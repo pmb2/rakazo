@@ -3,15 +3,15 @@ import type {
   BackgroundJobPayloads,
   JobPublisher,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   CONNECTION_CLEANUP_MAX_ATTEMPTS,
   connectionCleanupJob,
   connectionCleanupJobKey,
   RetryJobLaterError,
-} from "@rakazo/adapter-kit";
-import { ClientError } from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { ClientError } from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   advisoryLock,
   connectionProviderLock,
@@ -21,8 +21,8 @@ import {
   reportJsonColumnOnce,
   runProviderTransaction,
   tryAdvisoryLock,
-} from "@rakazo/db";
-import { getLogger, unwrapJobPayload } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger, unwrapJobPayload } from "@g-bot/logging";
 import { z } from "zod";
 import { sanitizeIntegrationError } from "../providers/integration/composio/composio-connector.js";
 import type { ConnectorRegistry } from "./connector-registry.js";

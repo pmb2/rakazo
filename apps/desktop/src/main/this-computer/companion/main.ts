@@ -1,4 +1,4 @@
-import { privatePipe } from "@rakazo/core/node/node-process";
+import { privatePipe } from "@g-bot/core/node/node-process";
 import { createHost } from "./controller.js";
 import { serveHost } from "./protocol.js";
 

@@ -1,5 +1,5 @@
-import { signupSurveyPersonProperties } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import { signupSurveyPersonProperties } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import type { AdminCommand, AdminResult } from "./admin-command.js";
 import type { AnalyticsBackfillTarget } from "./analytics-backfill.js";
 import { analyticsBackfillCommand, runAnalyticsBackfill } from "./analytics-backfill.js";

@@ -3,14 +3,14 @@ import type {
   RpcInput,
   ToolQuestionDraft,
   ToolQuestionField,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   toolApprovalChoices,
   toolQuestionInitialDraft,
   toolQuestionReceipt,
   toolQuestionSentValues,
   toolQuestionShownStatus,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { useState } from "react";
 
 export type ToolAnswer = Pick<RpcInput<"threads/answerToolQuestion">, "action" | "values">;

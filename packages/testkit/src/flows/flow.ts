@@ -1,5 +1,5 @@
-import type { AdapterContext, ComputerRef, SandboxProvider } from "@rakazo/adapter-kit";
-import type { RoutineWatch } from "@rakazo/contracts";
+import type { AdapterContext, ComputerRef, SandboxProvider } from "@g-bot/adapter-kit";
+import type { RoutineWatch } from "@g-bot/contracts";
 import type { JudgeInput } from "../evals/judge.js";
 
 export type Criterion = { id: string; pass: boolean; detail?: string };

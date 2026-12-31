@@ -1,5 +1,5 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   billingConfiguration,
@@ -10,7 +10,7 @@ import {
   reconcileCreditPurchase,
   reconcileWebSearchHold,
   reserveWebSearch,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { KeylessHttpWebProvider } from "../providers/web/keyless-http/keyless-http-web.js";
 import { webWithJsonSearch } from "./json-web-search.js";
@@ -18,7 +18,7 @@ import { webWithProviderFallbacks } from "./web-fetch-fallback.js";
 import { webSearchWithCredits } from "./web-search-billing.js";
 
 const context = { signal: new AbortController().signal } as AdapterContext;
-const args = { query: "rakazo" };
+const args = { query: "gbot" };
 const HIT = [{ url: "https://example.com/", title: "Example" }];
 
 /** A JSON search API at `searchCostUsd` a search, answering with `status`. */

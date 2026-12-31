@@ -1,6 +1,6 @@
-import type { Actor, UpdateBotInput } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { botChatMutedFor } from "@rakazo/db";
+import type { Actor, UpdateBotInput } from "@g-bot/contracts";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { botChatMutedFor } from "@g-bot/db";
 
 /** The shared bot fields a settings save writes; the caller's own mute is not one of them. */
 export function botUpdateData(

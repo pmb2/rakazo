@@ -5,7 +5,7 @@ type LocalTranscriptionModelId = "system" | "tinyasr";
  * local engines (e.g. Whisper, Moonshine) can be added without changing storage or UI.
  */
 export const localTranscriptionPreference = {
-  key: "rakazo.local-transcription",
+  key: "gbot.local-transcription",
   parse: (value: string | null): LocalTranscriptionModelId =>
     value === "tinyasr" ? "tinyasr" : "system",
   serialize: (model: LocalTranscriptionModelId) => (model === "system" ? null : model),
@@ -13,7 +13,7 @@ export const localTranscriptionPreference = {
 
 /** Records that the user has already chosen between the offline model and system speech. */
 export const localTranscriptionPromptedPreference = {
-  key: "rakazo.local-transcription.prompted",
+  key: "gbot.local-transcription.prompted",
   parse: (value: string | null) => value === "1",
   serialize: (prompted: boolean) => (prompted ? "1" : null),
 };

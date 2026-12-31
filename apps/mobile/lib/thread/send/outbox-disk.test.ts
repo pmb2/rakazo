@@ -1,4 +1,4 @@
-import { resolveComposerSendPlan } from "@rakazo/core";
+import { resolveComposerSendPlan } from "@g-bot/core";
 import { beforeEach, expect, it, vi } from "vitest";
 import { hasSavedUnsentSends, OUTBOX_MAX_BYTES, outboxDisk } from "./outbox-disk";
 import { disk, files } from "./outbox-disk.test-support";

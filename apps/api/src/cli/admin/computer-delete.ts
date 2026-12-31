@@ -1,5 +1,5 @@
-import { sandboxKindCapabilities } from "@rakazo/adapters";
-import { tryRecordAuditEvent } from "@rakazo/db";
+import { sandboxKindCapabilities } from "@g-bot/adapters";
+import { tryRecordAuditEvent } from "@g-bot/db";
 import {
   DELETABLE_COMPUTER_SELECT,
   deleteUnusedComputer,

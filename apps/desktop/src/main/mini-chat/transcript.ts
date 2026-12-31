@@ -1,6 +1,6 @@
 import { toUSVString } from "node:util";
-import type { ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import { isAttachmentImageMimeType, visibleTranscriptBlock } from "@rakazo/contracts";
+import type { ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
+import { isAttachmentImageMimeType, visibleTranscriptBlock } from "@g-bot/contracts";
 import {
   activeThreadRuns,
   channelMessageSender,
@@ -16,7 +16,7 @@ import {
   replyAttachment,
   userVisibleMessages,
   withLiveStreamingProgress,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { t } from "../i18n.js";
 import type { MiniChatUpdate } from "./protocol.js";
 import { miniImageMaxCount, miniTranscriptBytes, miniTranscriptRows } from "./protocol.js";
@@ -63,7 +63,7 @@ function miniRow(message: ThreadMessage, userId: string): Row | undefined {
     if (!isDurableMessage(message)) return;
     if (!images.size) {
       const attachment = replyAttachment(message.blocks);
-      body = (attachment?.kind === "file" && attachment.name) || t("Open in Rakazo");
+      body = (attachment?.kind === "file" && attachment.name) || t("Open in GBot");
     }
   }
   const outgoing =
@@ -114,7 +114,7 @@ export function miniTranscript(
       if (!neighbor || messages.length === 0) {
         messages.push({
           id: item.row.id,
-          text: t("Open in Rakazo"),
+          text: t("Open in GBot"),
           outgoing: item.row.outgoing,
           overflow: true,
         });

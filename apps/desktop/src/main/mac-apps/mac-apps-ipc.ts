@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import path from "node:path";
-import { secureHttpOrigin } from "@rakazo/contracts/network-host";
-import { bestEffort } from "@rakazo/logging";
+import { secureHttpOrigin } from "@g-bot/contracts/network-host";
+import { bestEffort } from "@g-bot/logging";
 import { app, dialog } from "electron";
 import { desktop } from "../desktop-state.js";
 import { t } from "../i18n.js";
@@ -18,8 +18,8 @@ import { verifyMacClaim } from "./verify-claim.js";
 /** macOS only: installed builds ship the helper as an extra resource; `pnpm build` compiles it. */
 export function macAppsHelperPath() {
   return app.isPackaged
-    ? path.join(process.resourcesPath, "mac-apps", "rakazo-mac-apps")
-    : path.join(app.getAppPath(), "build", "mac-apps", "rakazo-mac-apps");
+    ? path.join(process.resourcesPath, "mac-apps", "gbot-mac-apps")
+    : path.join(app.getAppPath(), "build", "mac-apps", "gbot-mac-apps");
 }
 
 async function ask(options: Electron.MessageBoxOptions) {

@@ -4,15 +4,15 @@ import type {
   BillingSubscriptionStatus,
   StoreBillingProvider,
   StorePurchase,
-} from "@rakazo/adapter-kit";
-import { BILLING_REQUEST_TIMEOUT_MS } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { BILLING_REQUEST_TIMEOUT_MS } from "@g-bot/adapter-kit";
 import {
   APP_STORE_TOKEN_PREFIX,
   GOOGLE_PLAY_OWN_KEY,
   googlePlayPlanForBasePlan,
   googlePlaySubscriptionsUrl,
-} from "@rakazo/contracts";
-import { cancelResponseBody, readBoundedJsonResponse } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { cancelResponseBody, readBoundedJsonResponse } from "@g-bot/core";
 import { z } from "zod";
 import {
   parseStoreBillingConfig,

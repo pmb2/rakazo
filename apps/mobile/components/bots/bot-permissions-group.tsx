@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { botAllowsUserComputer, withBotUserComputer } from "@rakazo/contracts";
+import { botAllowsUserComputer, withBotUserComputer } from "@g-bot/contracts";
 import type { usePrimaryBotSettings } from "../../lib/bots/bot-setting";
 import { SettingsGroup, SettingsSwitch } from "../settings/settings-group";
 

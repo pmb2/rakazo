@@ -1,12 +1,12 @@
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
-import type { ConnectorApp } from "@rakazo/adapter-kit";
+import type { ConnectorApp } from "@g-bot/adapter-kit";
 import {
   MCP_APP_ARGUMENTS_MAX_BYTES,
   MCP_APP_HTML_MAX_BYTES,
   MCP_APP_MIME_TYPE,
   MCP_APP_RESULT_MAX_BYTES,
-} from "@rakazo/contracts";
-import { isRecord, mcpAppCsp, redactSecrets } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { isRecord, mcpAppCsp, redactSecrets } from "@g-bot/core";
 import { redactConnectorPayload } from "../integrations/connector-safety.js";
 import { isStructuredTextDuplicate } from "./mcp-structured-text.js";
 

@@ -1,4 +1,4 @@
-import type { AgentToolExecutionObserver, ConnectorCall } from "@rakazo/adapter-kit";
+import type { AgentToolExecutionObserver, ConnectorCall } from "@g-bot/adapter-kit";
 import {
   approvalEffectStatusSources,
   approvalRuleLabel,
@@ -18,11 +18,11 @@ import {
   textEditsGiven,
   toolRequiresApproval,
   toolRequiresExplicitApproval,
-} from "@rakazo/core";
-import { normalizedHttpUrl, urlSite } from "@rakazo/core/egress";
-import { approvalEffectKey, toolEffectIdempotencyKey } from "@rakazo/core/node/approval-effect-key";
-import type { Prisma } from "@rakazo/db";
-import { organizationPolicyForSpace, readJsonColumn, runSecretKind } from "@rakazo/db";
+} from "@g-bot/core";
+import { normalizedHttpUrl, urlSite } from "@g-bot/core/egress";
+import { approvalEffectKey, toolEffectIdempotencyKey } from "@g-bot/core/node/approval-effect-key";
+import type { Prisma } from "@g-bot/db";
+import { organizationPolicyForSpace, readJsonColumn, runSecretKind } from "@g-bot/db";
 import { z } from "zod";
 import type { ApprovalCardOptions } from "../../approvals/approval-ask.js";
 import {

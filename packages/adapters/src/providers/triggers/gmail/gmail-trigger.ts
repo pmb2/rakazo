@@ -7,8 +7,8 @@ import type {
   AppTriggerUnsubscribeInput,
   AppTriggerWebhookOutcome,
   NormalizedAppTriggerEvent,
-} from "@rakazo/adapter-kit";
-import { cancelResponseBody } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { cancelResponseBody } from "@g-bot/core";
 import * as z from "zod";
 import type {
   StoredTriggerAccount,

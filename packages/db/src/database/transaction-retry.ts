@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { ClientError } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { ClientError } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import type { PrismaClient } from "../generated/prisma/client.js";
 import { Prisma } from "../generated/prisma/client.js";
 

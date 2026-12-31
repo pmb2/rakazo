@@ -4,9 +4,9 @@ import type {
   PhoneStreamTarget,
   PlacePhoneCallRequest,
   TelephonyProvider,
-} from "@rakazo/adapter-kit";
-import { cancelResponseBody, deadlineSignal, readBoundedJsonResponse } from "@rakazo/core";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+} from "@g-bot/adapter-kit";
+import { cancelResponseBody, deadlineSignal, readBoundedJsonResponse } from "@g-bot/core";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 import { z } from "zod";
 import {
   observation,

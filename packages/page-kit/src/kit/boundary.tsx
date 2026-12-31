@@ -1,4 +1,4 @@
-import { errorMessage } from "@rakazo/core";
+import { errorMessage } from "@g-bot/core";
 import type { ReactNode } from "react";
 import { Component, createContext } from "react";
 

@@ -9,7 +9,7 @@ import {
 
 test("command palette switches bots and runs actions", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `cmdk-bots-${stamp}@rakazo.test`, "password12", "CmdK Bots");
+  await signup(page, `cmdk-bots-${stamp}@gbot.test`, "password12", "CmdK Bots");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
@@ -83,7 +83,7 @@ test("command palette switches bots and runs actions", async ({ page }, testInfo
 
 test("a bot named in another script stays beside its picture", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `cmdk-names-${stamp}@rakazo.test`, "password12", "CmdK Names");
+  await signup(page, `cmdk-names-${stamp}@gbot.test`, "password12", "CmdK Names");
   await completeOnboarding(page);
   const { id } = await rpc<{ id: string }>(page, "bots/create", {
     name: "مساعد السفر",

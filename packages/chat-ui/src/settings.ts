@@ -7,10 +7,10 @@ import type {
   ProviderGrant,
   ProviderSharing,
   RpcOutput,
-} from "@rakazo/contracts";
-import { itemHttpsSites, parseCreditBudget } from "@rakazo/contracts";
-import type { ExistingBotLook } from "@rakazo/core";
-import { createMessagingLinkGuard, newBotLook, reseedBotLook } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { itemHttpsSites, parseCreditBudget } from "@g-bot/contracts";
+import type { ExistingBotLook } from "@g-bot/core";
+import { createMessagingLinkGuard, newBotLook, reseedBotLook } from "@g-bot/core";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useTimeout } from "./hooks.js";
 

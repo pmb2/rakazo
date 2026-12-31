@@ -1,10 +1,10 @@
-import type { VoiceUsage } from "@rakazo/adapter-kit";
-import { VoiceAccountError } from "@rakazo/adapter-kit";
-import { VoiceProviderRefusedError } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { admitSpeech, settleSpeech } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { VoiceUsage } from "@g-bot/adapter-kit";
+import { VoiceAccountError } from "@g-bot/adapter-kit";
+import { VoiceProviderRefusedError } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { admitSpeech, settleSpeech } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { VoiceDeps } from "../calls/voice.js";
 import type { DeploymentVoice } from "./deployment-config.js";
 import { requireDeploymentVoiceConsent } from "./deployment-consent.js";

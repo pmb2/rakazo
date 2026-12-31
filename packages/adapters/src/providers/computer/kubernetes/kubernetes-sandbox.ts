@@ -14,11 +14,11 @@ import type {
   ComputerRef,
   PageBrowserCommand,
   PageBrowserResult,
-} from "@rakazo/adapter-kit";
-import { SandboxUnavailableError, SandboxUnresponsiveError } from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
-import { COMPUTER_CACHE_ENV } from "@rakazo/core/node/desktop-runtime";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { SandboxUnavailableError, SandboxUnresponsiveError } from "@g-bot/adapter-kit";
+import { deadlineSignal } from "@g-bot/core";
+import { COMPUTER_CACHE_ENV } from "@g-bot/core/node/desktop-runtime";
+import { bestEffort } from "@g-bot/logging";
 import type { RawExecEvent } from "../../../computers/sandbox/exec-computer.js";
 import {
   RawExecChannel,
@@ -32,10 +32,10 @@ import { deleteUnreferencedMachine } from "../../../computers/sandbox/sandbox-cl
 import { computerGoneError } from "../../../computers/sandbox/sandbox-errors.js";
 import { LOST_NODE_TOLERATIONS } from "./kubernetes-lost-node.js";
 
-const DEFAULT_NAMESPACE = "rakazo-sandboxes";
+const DEFAULT_NAMESPACE = "gbot-sandboxes";
 // The Compose stack's default image. Pin a digest with KUBERNETES_SANDBOX_COMPUTER_IMAGE in
 // production so every pod runs the image the API was tested against.
-const DEFAULT_COMPUTER_IMAGE = "ghcr.io/elie222/rakazo/computer:edge";
+const DEFAULT_COMPUTER_IMAGE = "ghcr.io/elie222/gbot/computer:edge";
 const DEFAULT_READY_TIMEOUT_MS = 120_000;
 const REQUEST_TIMEOUT_MS = 10_000;
 /** Ends the scan in the pod too, so a slow one cannot outlive the caller's wait. */
@@ -46,7 +46,7 @@ const MOUNTED_STOP_TIMEOUT_MS = 30_000;
 const CONTAINER_NAME = "computer";
 // Names the bot that owns a computer pod. A pod carrying another bot's value is
 // never reused or replaced.
-const BOT_ID_LABEL = "rakazo-bot-id";
+const BOT_ID_LABEL = "gbot-bot-id";
 const HOME_VOLUME = "home";
 export interface KubernetesSandboxOptions {
   namespace?: string;
@@ -62,7 +62,7 @@ export interface KubernetesSandboxOptions {
   /** `host:allowed port:blocked port`; the image starts nothing until only the first answers. */
   networkCheck?: string;
   /**
-   * Claim in the sandbox namespace that holds the Rakazo data directory. When
+   * Claim in the sandbox namespace that holds the GBot data directory. When
    * set, each Computer mounts only its own `homes/<bot id>` directory at the
    * workspace, so the home persists in place and is never copied in or out.
    * The claim's volume is ReadWriteOnce, so the pod must also be placed with
@@ -493,7 +493,7 @@ export class KubernetesSandboxProvider extends ImageComputerSandbox {
   }
 
   /**
-   * The page tools on the computer's Chrome, through the image's `rakazo-page-browser` helper.
+   * The page tools on the computer's Chrome, through the image's `gbot-page-browser` helper.
    * Exec-over-pod carries the request on stdin, so `browser_act` fills a saved login without
    * the value reaching argv. This also tells the run the page tools exist: the tool selection
    * offers them only when a provider implements `pageBrowser`.
@@ -534,7 +534,7 @@ export class KubernetesSandboxProvider extends ImageComputerSandbox {
         annotations: this.podAnnotations,
         labels: {
           ...this.podLabels,
-          "app.kubernetes.io/name": "rakazo-computer",
+          "app.kubernetes.io/name": "gbot-computer",
           [BOT_ID_LABEL]: botId,
         },
       },
@@ -552,7 +552,7 @@ export class KubernetesSandboxProvider extends ImageComputerSandbox {
             env: [
               ...Object.entries(COMPUTER_CACHE_ENV).map(([name, value]) => ({ name, value })),
               { name: "VNC_RESOLUTION", value: "1280x800" },
-              { name: "RAKAZO_NETWORK_CHECK", value: this.networkCheck },
+              { name: "GBOT_NETWORK_CHECK", value: this.networkCheck },
             ],
             ports: [{ name: "screen", containerPort: READY_PORT, protocol: "TCP" }],
             // Matches the Docker computer: no capabilities, no privilege escalation, default seccomp.
@@ -896,7 +896,7 @@ function podNameForBot(botId: string): string {
     .replaceAll(/^-+|-+$/g, "")
     .slice(0, 40);
   const hash = createHash("sha256").update(botId).digest("hex").slice(0, 12);
-  return `rakazo-${normalized || "bot"}-${hash}`;
+  return `gbot-${normalized || "bot"}-${hash}`;
 }
 
 /** The data directory holds `homes/<bot id>`; a bot id must name exactly one folder. */

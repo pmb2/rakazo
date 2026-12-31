@@ -1,4 +1,4 @@
-import type { Bot, Me } from "@rakazo/contracts";
+import type { Bot, Me } from "@g-bot/contracts";
 import type { Dispatch, SetStateAction } from "react";
 import { ComputerUpdateProgress } from "../../components/computers/ComputerUpdateProgress";
 import { HostComputerPrompt } from "./host-computer-prompt";

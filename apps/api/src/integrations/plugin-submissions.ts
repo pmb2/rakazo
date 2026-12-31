@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import type { PluginRepoFetcher } from "@rakazo/adapters";
+import type { TransactionalEmail } from "@g-bot/adapter-kit";
+import type { PluginRepoFetcher } from "@g-bot/adapters";
 import {
   assertNoMcpEndpointCredential,
   fetchAnonymousGitHubRepo,
@@ -11,14 +11,14 @@ import {
   previewPluginInstall,
   readRemoteMcpDetails,
   truncateListingDescription,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   emailLocale,
   integrationClaimConfirmEmail,
   pluginSubmissionAdminEmail,
   pluginSubmissionReceivedEmail,
   pluginSubmissionReviewedEmail,
-} from "@rakazo/auth";
+} from "@g-bot/auth";
 import type {
   ApprovedPluginAction,
   ApprovedPluginListing,
@@ -28,7 +28,7 @@ import type {
   PluginSubmissionCounts,
   PluginSubmissionReview,
   PluginSubmissionStatus,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   APPROVED_PLUGINS_PATH,
   ApprovedPluginActionSchema,
@@ -46,13 +46,13 @@ import {
   PluginSubmissionPreviewSchema,
   pluginShareImagePath,
   pluginSharePath,
-} from "@rakazo/contracts";
-import { ClientError, deadlineSignal, HOUR_MS, pluginCategory } from "@rakazo/core";
-import { hostSite, isPublicSuffix } from "@rakazo/core/egress";
-import { hashToken, mintToken } from "@rakazo/core/node/opaque-token";
-import type { PluginSubmission as PluginSubmissionRow, Prisma, PrismaClient } from "@rakazo/db";
-import { readJsonColumn } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { ClientError, deadlineSignal, HOUR_MS, pluginCategory } from "@g-bot/core";
+import { hostSite, isPublicSuffix } from "@g-bot/core/egress";
+import { hashToken, mintToken } from "@g-bot/core/node/opaque-token";
+import type { PluginSubmission as PluginSubmissionRow, Prisma, PrismaClient } from "@g-bot/db";
+import { readJsonColumn } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { Context } from "hono";
 import { Hono } from "hono";
 import { adminRecipients } from "../auth/admins.js";
@@ -63,7 +63,7 @@ import { assertMcpRemoteEndpoint } from "./mcp-servers.js";
 import { rethrowUnlessPluginSourceFailed } from "./plugin-installs.js";
 import { pluginShareBadges, renderPluginShareImage } from "./plugin-share-image.js";
 
-const PLUGIN_REGISTRY = "Rakazo";
+const PLUGIN_REGISTRY = "GBot";
 const MAX_BODY_BYTES = 32 * 1024;
 const EMAIL_WINDOW_MS = 24 * HOUR_MS;
 const SUBMISSIONS_PER_IP_PER_HOUR = 10;
@@ -129,7 +129,7 @@ function parseSubmissionEndpoint(source: string): string {
  * An approved MCP server has no repository, so it installs as a plugin made from its listing,
  * under a source of its own that pins the listing's content like a commit pins a repository's.
  */
-const LISTED_SERVER_SOURCE = "https://rakazo.com/mcp/";
+const LISTED_SERVER_SOURCE = "https://gbot.backus.agency/mcp/";
 
 function listedServerPlugin(
   row: Pick<PluginSubmissionRow, "name" | "description" | "website">,
@@ -599,7 +599,7 @@ export function pluginSubmissionRoutes(
   app.get(pluginSharePath(":id"), async (c) => {
     const plugin = await sharedPlugin(c.req.param("id"));
     if (!plugin) return c.notFound();
-    const title = escapeHtml(`${plugin.name} is now on Rakazo`);
+    const title = escapeHtml(`${plugin.name} is now on GBot`);
     const url = escapeHtml(new URL(pluginSharePath(plugin.id), deps.env.webOrigin).href);
     const image = escapeHtml(new URL(pluginShareImagePath(plugin.id), deps.env.webOrigin).href);
     const directory = escapeHtml(INTEGRATIONS_DIRECTORY_URL);

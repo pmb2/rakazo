@@ -1,4 +1,4 @@
-import { requestDeadline, withAbort } from "@rakazo/core";
+import { requestDeadline, withAbort } from "@g-bot/core";
 import * as SecureStore from "expo-secure-store";
 import {
   captureApiRequestContext,
@@ -8,8 +8,8 @@ import {
 } from "../api/api";
 import { currentSessionGeneration } from "../api/session";
 
-const LAST_BOT_KEY = "rakazo.last_bot_id";
-const LAST_BOT_SPACE_KEY = "rakazo.last_bot_space_id";
+const LAST_BOT_KEY = "gbot.last_bot_id";
+const LAST_BOT_SPACE_KEY = "gbot.last_bot_space_id";
 const READ_TIMEOUT_MS = 500;
 let writes: Promise<unknown> = Promise.resolve();
 
@@ -25,7 +25,7 @@ async function currentOwner() {
   if (!context.headers.authorization) return null;
   const { response, body, invalidJson } = await fetchMobileJson<{ user?: { id?: string } }>(
     `${context.apiBase}/api/auth/get-session`,
-    { headers: { ...context.headers, origin: "rakazo://" } },
+    { headers: { ...context.headers, origin: "gbot://" } },
     {},
   );
   if (

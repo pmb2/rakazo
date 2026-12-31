@@ -1,4 +1,4 @@
-import { settleWithTimeout } from "@rakazo/core";
+import { settleWithTimeout } from "@g-bot/core";
 
 /** Leave room to reconnect, while allowing the SDK's four-second stdio shutdown. */
 export const MCP_CLOSE_TIMEOUT_MS = 5_000;

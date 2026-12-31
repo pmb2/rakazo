@@ -6,13 +6,13 @@ import type {
   NotificationProvider,
   SandboxProvider,
   TransactionalEmailProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import type {
   ComposioProvider,
   ConnectorRegistry,
   createRunExecutor,
   RunRuntimeEnv,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   CodexCatalogCache,
   closeServerFoundation,
@@ -56,14 +56,14 @@ import {
   UserDevices,
   verifyModelServesAgents,
   withHostComputerScreen,
-} from "@rakazo/adapters";
-import type { AuthEnv } from "@rakazo/auth";
-import { createAuth, emailCopyAvailable, isBlockedAuthPath } from "@rakazo/auth";
-import type { ModelCredential } from "@rakazo/contracts";
-import { settleWithTimeout } from "@rakazo/core";
-import { encryptionKeyWarning } from "@rakazo/core/node/secrets-guard";
-import { deriveKey } from "@rakazo/core/node/signed-token";
-import type { Pool, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { AuthEnv } from "@g-bot/auth";
+import { createAuth, emailCopyAvailable, isBlockedAuthPath } from "@g-bot/auth";
+import type { ModelCredential } from "@g-bot/contracts";
+import { settleWithTimeout } from "@g-bot/core";
+import { encryptionKeyWarning } from "@g-bot/core/node/secrets-guard";
+import { deriveKey } from "@g-bot/core/node/signed-token";
+import type { Pool, PrismaClient } from "@g-bot/db";
 import {
   configureProviderTransactionPool,
   createDb,
@@ -71,16 +71,16 @@ import {
   databaseOutage,
   parsePositiveInteger,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import {
   bestEffort,
   createServiceLogger,
   getLogger,
   installLogger,
   SERVICE_NAMES,
-} from "@rakazo/logging";
-import { logRouteMiss, requestLogging } from "@rakazo/logging/hono";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@g-bot/logging";
+import { logRouteMiss, requestLogging } from "@g-bot/logging/hono";
+import { MarkdownMemoryStore } from "@g-bot/memory";
 import { Hono } from "hono";
 import { finishStalledOrganizationDeletions } from "./account/account-deletion.js";
 import { mountAccountImportRoute } from "./account/account-import-route.js";
@@ -239,7 +239,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     : createDb(env.databaseUrl, {
         poolMax: poolMax + seatListener,
         idleTimeoutMillis: parsePositiveInteger(process.env.DB_POOL_IDLE_MS, 0),
-        applicationName: "rakazo-api",
+        applicationName: "gbot-api",
         keyProvider: contentKeyProviderFromEnv(),
         encryptContent: env.contentEncryption,
         onQuerySuccess: () => databaseOutage.querySucceeded(),
@@ -273,7 +273,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
   if (!inMemoryJobs && !created.pool) {
     ownedJobPool = createPool(env.databaseUrl, {
       poolMax: parsePositiveInteger(process.env.DB_POOL_MAX, 4) + seatListener,
-      applicationName: "rakazo-api-jobs",
+      applicationName: "gbot-api-jobs",
     });
   }
   const jobPool = inMemoryJobs ? undefined : (created.pool ?? ownedJobPool);
@@ -834,7 +834,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
       forwardSecret: userDeviceSecret,
       browserEgressEnabled,
       publishSpaceChange: events.publishSpaceChange,
-      pairingSecret: deriveKey(env.encryptionKey, "rakazo:user-device-pair:v1").toString("hex"),
+      pairingSecret: deriveKey(env.encryptionKey, "gbot:user-device-pair:v1").toString("hex"),
       session: async (request) => {
         const found = await readSession(request);
         return found ? { userId: found.user.id, sessionId: found.session.id } : null;

@@ -10,7 +10,7 @@ module.exports = async ({ electronPlatformName, appOutDir, packager }) => {
   // Local builds may omit helpers unsupported by their SDK. Signed releases need all of them.
   const required = packager.config.forceCodeSigning;
   const binaries = ["speech", "point", "mac-apps", "mini-chat"]
-    .map((helper) => path.join(contents, "Resources", helper, `rakazo-${helper}`))
+    .map((helper) => path.join(contents, "Resources", helper, `gbot-${helper}`))
     .filter((file) => required || existsSync(file));
   if (!binaries.length) return;
   const architectures = execFileSync("lipo", ["-archs", path.join(contents, "MacOS", name)], {

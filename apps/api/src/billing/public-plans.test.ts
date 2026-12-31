@@ -1,4 +1,4 @@
-import { billingConfiguration } from "@rakazo/db";
+import { billingConfiguration } from "@g-bot/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { publicPlans } from "./public-plans.js";
 

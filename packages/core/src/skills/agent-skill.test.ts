@@ -1,5 +1,5 @@
-import { meetingTranscriptMessage } from "@rakazo/contracts";
-import { expectLinearTime } from "@rakazo/contracts/test-timing";
+import { meetingTranscriptMessage } from "@g-bot/contracts";
+import { expectLinearTime } from "@g-bot/contracts/test-timing";
 import { describe, expect, it } from "vitest";
 import {
   buildSkillMd,
@@ -872,7 +872,7 @@ describe("renameRoutineSkills", () => {
 
 describe("filterSkillsForBot", () => {
   const skills = [
-    { id: "builtin:Rakazo", name: "Rakazo" },
+    { id: "builtin:GBot", name: "GBot" },
     { id: "skill-1", name: "Triage" },
     { id: "skill-2", name: "Digest" },
   ];

@@ -1,4 +1,4 @@
-import { ConnectionSetupError } from "@rakazo/contracts";
+import { ConnectionSetupError } from "@g-bot/contracts";
 import { parse as parseYaml } from "yaml";
 
 /** OpenAPI documents may be published as JSON or YAML; JSON is tried first. */

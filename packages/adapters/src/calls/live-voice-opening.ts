@@ -4,9 +4,9 @@ import {
   callRequestBlock,
   callRequestClientNonce,
   userVisibleMessages,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { storedMessageBlocks } from "@g-bot/db";
 import {
   liveVoiceBotCallContext,
   liveVoiceBotCallOpening,

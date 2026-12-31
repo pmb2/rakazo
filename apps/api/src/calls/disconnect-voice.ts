@@ -1,12 +1,12 @@
 import { ORPCError } from "@orpc/server";
-import type { Actor } from "@rakazo/contracts";
+import type { Actor } from "@g-bot/contracts";
 import {
   deleteUnreferencedCredentialSecret,
   newestVoiceCredentialOrder,
   runAsSystemInTransaction,
   saveVoicePreference,
   transaction,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { VoiceDeps } from "./voice.js";
 
 const newestVoicePreferenceOrder = [

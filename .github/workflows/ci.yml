@@ -87,14 +87,14 @@ jobs:
         with:
           electron: "true"
           prisma: "true"
-          filter: "@rakazo/desktop..."
+          filter: "@g-bot/desktop..."
       - name: Cache macOS desktop helpers
         if: runner.os == 'macOS'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: apps/desktop/build
           key: mac-helpers-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/desktop/native/**', 'apps/desktop/scripts/build-helpers.mjs') }}
-      - run: pnpm --filter @rakazo/desktop build
+      - run: pnpm --filter @g-bot/desktop build
         env:
           electron_config_cache: ${{ runner.temp }}/electron-cache
       - run: >-
@@ -108,7 +108,7 @@ jobs:
           apps/desktop/src/main/this-computer/host-computer.test.ts
           ${{ runner.os == 'Windows' && 'apps/desktop/src/main/this-computer/host-screen.windows.test.ts' || '' }}
       - name: Native computer in headless Electron
-        run: pnpm --filter @rakazo/desktop exec electron ../../node_modules/vitest/vitest.mjs run --root ../.. packages/adapters/src/computers/host/host-computer.test.ts apps/desktop/src/main/this-computer/host-computer.test.ts
+        run: pnpm --filter @g-bot/desktop exec electron ../../node_modules/vitest/vitest.mjs run --root ../.. packages/adapters/src/computers/host/host-computer.test.ts apps/desktop/src/main/this-computer/host-computer.test.ts
         env:
           ELECTRON_RUN_AS_NODE: "1"
           electron_config_cache: ${{ runner.temp }}/electron-cache
@@ -133,10 +133,10 @@ jobs:
         with:
           electron: "true"
           prisma: "true"
-      - run: pnpm --filter @rakazo/web build
+      - run: pnpm --filter @g-bot/web build
         env:
-          RAKAZO_ALLOW_DEV_SECRETS: "1"
-          RAKAZO_DESKTOP_RELEASE: "1"
+          GBOT_ALLOW_DEV_SECRETS: "1"
+          GBOT_DESKTOP_RELEASE: "1"
       # The server bundle's entrypoints, built in place: the bundle itself packs pnpm's links, which
       # are junctions on Windows, and the native stack that downloads it is macOS only.
       - name: Server entrypoints
@@ -163,24 +163,24 @@ jobs:
         env:
           electron_config_cache: ${{ runner.temp }}/electron-cache
         run: |
-          pnpm --filter @rakazo/desktop build
-          pnpm --filter @rakazo/desktop exec electron-builder --win --dir --publish never
+          pnpm --filter @g-bot/desktop build
+          pnpm --filter @g-bot/desktop exec electron-builder --win --dir --publish never
       - name: Fuses and native smoke test
         working-directory: apps/desktop
         run: |
-          node scripts/verify-fuses.cjs out/win-unpacked/Rakazo.exe
-          out/win-unpacked/Rakazo.exe --native-smoke-test
+          node scripts/verify-fuses.cjs out/win-unpacked/GBot.exe
+          out/win-unpacked/GBot.exe --native-smoke-test
       - name: Postgres
         run: |
           pgbin="$(cygpath "$PGBIN")"
           "$pgbin/initdb" -D "$RUNNER_TEMP/pgdata" -U postgres --auth=trust -E UTF8 --locale=C > /dev/null
           "$pgbin/pg_ctl" -D "$RUNNER_TEMP/pgdata" -o "-p 55432 -h 127.0.0.1" -l "$RUNNER_TEMP/pg.log" -w start
-          "$pgbin/createdb" -h 127.0.0.1 -p 55432 -U postgres rakazo
+          "$pgbin/createdb" -h 127.0.0.1 -p 55432 -U postgres gbot
       - name: Server on Electron with RunAsNode off
         working-directory: apps/desktop
         env:
-          CHECK_OWNER_URL: postgres://postgres@127.0.0.1:55432/rakazo
-          CHECK_APP_URL: postgres://rakazo_app:check-password@127.0.0.1:55432/rakazo
+          CHECK_OWNER_URL: postgres://postgres@127.0.0.1:55432/gbot
+          CHECK_APP_URL: postgres://rakazo_app:check-password@127.0.0.1:55432/gbot
         run: |
           node -e '
             const fs = require("node:fs"), path = require("node:path");
@@ -207,7 +207,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: rakazo-windows-unpacked
+          name: gbot-windows-unpacked
           path: apps/desktop/out/win-unpacked
           compression-level: 1
           retention-days: 7
@@ -416,17 +416,17 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           if [[ -z "$EXPO_TOKEN" ]]; then
-            echo "Add an EXPO_TOKEN repository secret with access to the inbox-zero/rakazo Expo project." >&2
+            echo "Add an EXPO_TOKEN repository secret with access to the inbox-zero/gbot Expo project." >&2
             exit 1
           fi
 
       - uses: ./.github/actions/setup-workspace
         if: steps.ota.outputs.publish == 'true'
         with:
-          filter: "@rakazo/mobile..."
+          filter: "@g-bot/mobile..."
       - name: Verify mobile project
         if: steps.ota.outputs.publish == 'true'
-        run: pnpm --filter @rakazo/mobile check
+        run: pnpm --filter @g-bot/mobile check
       - name: Publish production update
         if: steps.ota.outputs.publish == 'true'
         working-directory: apps/mobile
@@ -502,7 +502,7 @@ jobs:
       queue: max
     environment:
       name: production
-      url: https://app.rakazo.com
+      url: https://app.gbot.backus.agency
     permissions:
       contents: read
       id-token: write
@@ -530,10 +530,10 @@ jobs:
           test -n "$SSH_PRIVATE_KEY"
           test -n "$SSH_KNOWN_HOSTS"
           install -d -m 700 "$HOME/.ssh"
-          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/rakazo-production"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/gbot-production"
           printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
-          chmod 600 "$HOME/.ssh/rakazo-production" "$HOME/.ssh/known_hosts"
-          ssh-keygen -y -f "$HOME/.ssh/rakazo-production" >/dev/null
+          chmod 600 "$HOME/.ssh/gbot-production" "$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$HOME/.ssh/gbot-production" >/dev/null
 
       - name: Deploy successful main revision
         env:
@@ -543,7 +543,7 @@ jobs:
           test -n "$SSH_HOST"
           test -n "$SSH_USER"
           ssh -F /dev/null \
-            -i "$HOME/.ssh/rakazo-production" \
+            -i "$HOME/.ssh/gbot-production" \
             -o BatchMode=yes \
             -o ConnectTimeout=15 \
             -o IdentitiesOnly=yes \

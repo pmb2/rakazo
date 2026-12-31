@@ -1,6 +1,6 @@
-import type { ProductAnalytics, RealtimeFanout } from "@rakazo/adapter-kit";
-import type { ChatAlert, MessageBlock, ProductEvent, SpaceChangeKind } from "@rakazo/contracts";
-import { STEP_SCREENSHOT_MIME_TYPES } from "@rakazo/contracts";
+import type { ProductAnalytics, RealtimeFanout } from "@g-bot/adapter-kit";
+import type { ChatAlert, MessageBlock, ProductEvent, SpaceChangeKind } from "@g-bot/contracts";
+import { STEP_SCREENSHOT_MIME_TYPES } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   callIdFromClientNonce,
@@ -11,8 +11,8 @@ import {
   QUEUE_HOLDING_RUN_STATUSES,
   sanitizeJsonValue,
   splitToolHistory,
-} from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { assertBotChatOpen } from "../bots/member-threads.js";
 import type { RosterChange, RosterSignal } from "../bots/roster-changes.js";
 import {

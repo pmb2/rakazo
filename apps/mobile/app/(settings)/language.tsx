@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { APP_LOCALE_LABELS, reportUiLocale } from "@rakazo/core";
+import { APP_LOCALE_LABELS, reportUiLocale } from "@g-bot/core";
 import { ScrollView, StyleSheet } from "react-native";
 import { SettingsGroup, SettingsRow } from "../../components/settings/settings-group";
 import { ErrorText } from "../../components/ui/error-text";

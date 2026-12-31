@@ -1,4 +1,4 @@
-import type { PageWidgetLayout } from "@rakazo/contracts";
+import type { PageWidgetLayout } from "@g-bot/contracts";
 import type { CSSProperties, ReactNode } from "react";
 import { isValidElement, useCallback, useContext, useState } from "react";
 import { isPageIcon } from "../icon-names.js";
@@ -160,8 +160,8 @@ export function Status({ tone, children }: { tone?: Tone; children?: ReactNode }
 export function WidgetPreview({ source }: { source: string }) {
   const reading = useSource(source);
   const widget = (
-    globalThis as { __rakazoPageSources?: Record<string, { widget?: PageWidgetLayout }> }
-  ).__rakazoPageSources?.[source]?.widget;
+    globalThis as { __gbotPageSources?: Record<string, { widget?: PageWidgetLayout }> }
+  ).__gbotPageSources?.[source]?.widget;
   if (!widget) return null;
   const items = widgetValues(widget, reading.value);
   return widget.layout === "list" ? <Properties items={items} /> : <Metrics metrics={items} />;

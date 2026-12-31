@@ -1,4 +1,4 @@
-import { attachmentExtensionForMimeType, inferAttachmentMimeType } from "@rakazo/core";
+import { attachmentExtensionForMimeType, inferAttachmentMimeType } from "@g-bot/core";
 
 // Constructors, not literals: an unknown property escape must fail here, not while parsing.
 const emojiSequences = (() => {

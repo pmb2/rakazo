@@ -4,7 +4,7 @@ import { captureScreenshot, completeOnboarding, signup } from "../helpers/helper
 test("sidebar search opens from its icon and closes without moving chats mid-click", async ({
   page,
 }, testInfo) => {
-  await signup(page, `sidebar-search-${Date.now()}@rakazo.test`, "password12", "Search Sample");
+  await signup(page, `sidebar-search-${Date.now()}@gbot.test`, "password12", "Search Sample");
   await completeOnboarding(page);
   const sidebar = page.locator("aside").first();
   const trigger = sidebar.getByTestId("sidebar-search-trigger");
@@ -18,7 +18,7 @@ test("sidebar search opens from its icon and closes without moving chats mid-cli
   await captureScreenshot(page, testInfo, "sidebar-search-open");
 
   // Leaving an empty field keeps the roster still, so a chat click lands.
-  const firstBot = sidebar.getByRole("button", { name: /^Rakazo/ }).first();
+  const firstBot = sidebar.getByRole("button", { name: /^GBot/ }).first();
   const before = await firstBot.boundingBox();
   await firstBot.click();
   await expect(search).toBeVisible();
@@ -63,7 +63,7 @@ test("sidebar search opens from its icon and closes without moving chats mid-cli
 test("a failed space search says so instead of No results", async ({ page }, testInfo) => {
   await signup(
     page,
-    `sidebar-search-failed-${Date.now()}@rakazo.test`,
+    `sidebar-search-failed-${Date.now()}@gbot.test`,
     "password12",
     "Search Fail",
   );
@@ -91,14 +91,14 @@ test("a failed space search says so instead of No results", async ({ page }, tes
 });
 
 test("a bot found by search can be pinned from its result", async ({ page }, testInfo) => {
-  await signup(page, `sidebar-search-pin-${Date.now()}@rakazo.test`, "password12", "Search Pin");
+  await signup(page, `sidebar-search-pin-${Date.now()}@gbot.test`, "password12", "Search Pin");
   await completeOnboarding(page);
   const sidebar = page.locator("aside").first();
   await sidebar.getByTestId("sidebar-search-trigger").click();
   const search = sidebar.getByRole("textbox", { name: "Search", exact: true });
-  await search.fill("Rakazo");
+  await search.fill("GBot");
 
-  const result = sidebar.getByRole("button", { name: /^Rakazo.*Bot/ }).first();
+  const result = sidebar.getByRole("button", { name: /^GBot.*Bot/ }).first();
   await result.click({ button: "right" });
   const pin = page.getByRole("menuitem", { name: "Pin", exact: true });
   await expect(pin).toBeVisible();
@@ -106,7 +106,7 @@ test("a bot found by search can be pinned from its result", async ({ page }, tes
   await pin.click();
 
   await search.press("Escape");
-  await expect(sidebar.locator('[data-sidebar-group="pinned"]')).toContainText("Rakazo");
+  await expect(sidebar.locator('[data-sidebar-group="pinned"]')).toContainText("GBot");
 });
 
 test("a result whose bot and text use different scripts keeps its order and its opening words", async ({
@@ -114,7 +114,7 @@ test("a result whose bot and text use different scripts keeps its order and its 
 }) => {
   await signup(
     page,
-    `sidebar-search-rtl-${Date.now()}@rakazo.test`,
+    `sidebar-search-rtl-${Date.now()}@gbot.test`,
     "password12",
     "Search Scripts",
   );

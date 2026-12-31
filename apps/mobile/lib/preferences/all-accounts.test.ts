@@ -1,4 +1,4 @@
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import * as SecureStore from "expo-secure-store";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -12,7 +12,7 @@ import {
 } from "./all-accounts";
 
 describe("multi-account inbox preferences", () => {
-  const cloud = { key: accountKey({ apiBase: "https://api.rakazo.ai", userId: "u1" }) };
+  const cloud = { key: accountKey({ apiBase: "https://api.gbot.ai", userId: "u1" }) };
   const selfHosted = { key: accountKey({ apiBase: "https://home.example.com", userId: "u2" }) };
   const work = { key: accountKey({ apiBase: "https://work.example.com", userId: "u3" }) };
 
@@ -49,7 +49,7 @@ describe("multi-account inbox preferences", () => {
     await moveAccount(keys, selfHosted.key, -1);
     expect(accountOrder.get()).toEqual([selfHosted.key, cloud.key, work.key]);
     expect(SecureStore.setItemAsync).toHaveBeenCalledWith(
-      "rakazo.inbox.account-order",
+      "gbot.inbox.account-order",
       JSON.stringify([selfHosted.key, cloud.key, work.key]),
     );
   });
@@ -58,13 +58,13 @@ describe("multi-account inbox preferences", () => {
     await toggleCollapsedAccount(cloud.key);
     expect(collapsedAccounts.get()).toEqual(new Set([cloud.key]));
     expect(SecureStore.setItemAsync).toHaveBeenCalledWith(
-      "rakazo.inbox.collapsed-accounts",
+      "gbot.inbox.collapsed-accounts",
       JSON.stringify([cloud.key]),
     );
 
     await toggleCollapsedAccount(cloud.key);
     expect(collapsedAccounts.get()).toEqual(new Set());
-    expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith("rakazo.inbox.collapsed-accounts");
+    expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith("gbot.inbox.collapsed-accounts");
   });
 
   it("loads stored choices before applying a cold-launch toggle or move", async () => {
@@ -73,8 +73,8 @@ describe("multi-account inbox preferences", () => {
     const pendingOrder = deferred<string | null>();
     const pendingCollapsed = deferred<string | null>();
     vi.mocked(freshStore.getItemAsync).mockImplementation((key: string) => {
-      if (key === "rakazo.inbox.account-order") return pendingOrder.promise;
-      if (key === "rakazo.inbox.collapsed-accounts") return pendingCollapsed.promise;
+      if (key === "gbot.inbox.account-order") return pendingOrder.promise;
+      if (key === "gbot.inbox.collapsed-accounts") return pendingCollapsed.promise;
       return Promise.resolve(null);
     });
 

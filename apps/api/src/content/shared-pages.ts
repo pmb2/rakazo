@@ -1,7 +1,7 @@
-import type { ArtifactStore } from "@rakazo/adapter-kit";
-import { SHARED_PAGE_PATH_PREFIX } from "@rakazo/contracts";
-import { MINUTE_MS } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { ArtifactStore } from "@g-bot/adapter-kit";
+import { SHARED_PAGE_PATH_PREFIX } from "@g-bot/contracts";
+import { MINUTE_MS } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import type { Context, Hono } from "hono";
 import { throttleKey, windowCounter } from "../http/window-counter.js";
 import { readSharedPage, readSharedPageImage } from "./pages.js";

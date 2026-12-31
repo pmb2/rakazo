@@ -1,6 +1,6 @@
-import { deferred } from "@rakazo/core/test-async";
-import { DatabaseOutage } from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import { deferred } from "@g-bot/core/test-async";
+import { DatabaseOutage } from "@g-bot/db";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ABANDONED_LAST_ATTEMPT_ERROR } from "./job-give-up.js";
 import {

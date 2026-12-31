@@ -5,7 +5,7 @@ import {
   isDeliveryMessage,
   plainTextFromMarkdown,
   recordedSpeech,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { businessVisibleWhere } from "../bots/business-chats.js";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";

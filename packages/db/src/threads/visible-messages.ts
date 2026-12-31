@@ -3,7 +3,7 @@ import {
   isBackgroundInputBlock,
   isBackgroundRunTrigger,
   isPeerReplyBlock,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { storedMessageBlocks } from "./message-blocks.js";
 

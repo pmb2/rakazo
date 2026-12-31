@@ -1,5 +1,5 @@
 export const message =
-  "Do not call timingSafeEqual directly or compare a bearer token with ===. Use secretEquals, or verifyHexHmac for a hex HMAC signature, from @rakazo/core/node/secret-equals: it checks length first, so a wrong-length credential is rejected instead of throwing.";
+  "Do not call timingSafeEqual directly or compare a bearer token with ===. Use secretEquals, or verifyHexHmac for a hex HMAC signature, from @g-bot/core/node/secret-equals: it checks length first, so a wrong-length credential is rejected instead of throwing.";
 
 export const include = ["{apps,packages,infra}/**/*.{ts,tsx,mts}"];
 

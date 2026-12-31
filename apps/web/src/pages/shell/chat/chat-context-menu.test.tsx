@@ -2,8 +2,8 @@
 
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import type { Bot, BotSection, Group, Space, SpaceBot } from "@rakazo/contracts";
-import { toast } from "@rakazo/ui-web";
+import type { Bot, BotSection, Group, Space, SpaceBot } from "@g-bot/contracts";
+import { toast } from "@g-bot/ui-web";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Collection, CollectionRecord } from "@rakazo/contracts";
-import { CALENDAR_COLLECTION_KIND } from "@rakazo/contracts";
-import { collectionRecordTitle, formatFieldValue } from "@rakazo/core";
+import type { Collection, CollectionRecord } from "@g-bot/contracts";
+import { CALENDAR_COLLECTION_KIND } from "@g-bot/contracts";
+import { collectionRecordTitle, formatFieldValue } from "@g-bot/core";
 import { useIsFocused, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {

@@ -1,5 +1,5 @@
 // @vitest-environment ctrl-dom
-import { UI_THEME_IDS } from "@rakazo/ui-tokens";
+import { UI_THEME_IDS } from "@g-bot/ui-tokens";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";

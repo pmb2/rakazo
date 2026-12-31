@@ -6,9 +6,9 @@ import type {
   RealtimeVoiceEvent,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import { newClientId, settleWithTimeout } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { newClientId, settleWithTimeout } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import WebSocket from "ws";
 import { VoiceProviderUnavailableError, voiceRequestError } from "./voice-http.js";
 

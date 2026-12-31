@@ -7,8 +7,8 @@ import {
   FakeComposioClient,
   FakeSandboxProvider,
   PiAgentRuntime,
-} from "@rakazo/adapters";
-import { createThreadMessage } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { createThreadMessage } from "@g-bot/db";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { discardBotIntroRun } from "../discard-bot-intro.js";
 import { sessionCookieHeader } from "../index.js";
@@ -24,7 +24,7 @@ describe.skipIf(!databaseAvailable)("offline Pi computer approval", () => {
   beforeEach(() => {
     // Use the existing compatible-endpoint capability declaration so the real
     // executor exposes computer tools without mocking its model vision gate.
-    vi.stubEnv("RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS", "offline-fixture");
+    vi.stubEnv("GBOT_OPENAI_COMPATIBLE_VISION_MODELS", "offline-fixture");
   });
 
   it.each(["allow", "deny"] as const)(
@@ -110,10 +110,10 @@ describe.skipIf(!databaseAvailable)("offline Pi computer approval", () => {
           },
         ],
       });
-      const dataDir = await mkdtemp(path.join(tmpdir(), "rakazo-computer-approval-"));
+      const dataDir = await mkdtemp(path.join(tmpdir(), "gbot-computer-approval-"));
       let stop: (() => Promise<void>) | undefined;
       try {
-        const { createApp } = await import("@rakazo/api/app");
+        const { createApp } = await import("@g-bot/api/app");
         const reuse: string[] = [];
         const handles = await createApp({
           databaseUrl: process.env.DATABASE_URL!,
@@ -144,7 +144,7 @@ describe.skipIf(!databaseAvailable)("offline Pi computer approval", () => {
           method: "POST",
           headers: { "content-type": "application/json", origin: fixtureOrigin },
           body: JSON.stringify({
-            email: `computer-approval-${randomUUID()}@rakazo.test`,
+            email: `computer-approval-${randomUUID()}@gbot.test`,
             password: "password12",
             name: "Computer approval fixture",
           }),

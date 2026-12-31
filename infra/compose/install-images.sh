@@ -13,20 +13,20 @@ setting() {
 
 # The Compose files come from the release the images run: a pinned release or commit, or for
 # `latest` (the default) the newest stable release.
-image_tag=$(setting RAKAZO_IMAGE_TAG)
-image=$(setting RAKAZO_IMAGE)
-readonly REPO_URL="https://github.com/elie222/rakazo"
-readonly OFFICIAL_IMAGE="ghcr.io/elie222/rakazo/app"
+image_tag=$(setting GBOT_IMAGE_TAG)
+image=$(setting GBOT_IMAGE)
+readonly REPO_URL="https://github.com/elie222/gbot"
+readonly OFFICIAL_IMAGE="ghcr.io/elie222/gbot/app"
 # Set on first download, since `latest` needs a network lookup that --local and --offline skip.
-download_base="${RAKAZO_DOWNLOAD_BASE:-}"
+download_base="${GBOT_DOWNLOAD_BASE:-}"
 while [[ "$download_base" == */ ]]; do
   download_base="${download_base%/}"
 done
 case "$download_base" in
   https://*) ;;
   *)
-    if [[ -n "${RAKAZO_DOWNLOAD_BASE:-}" ]]; then
-      echo "Rakazo setup failed: RAKAZO_DOWNLOAD_BASE must use https." >&2
+    if [[ -n "${GBOT_DOWNLOAD_BASE:-}" ]]; then
+      echo "GBot setup failed: GBOT_DOWNLOAD_BASE must use https." >&2
       exit 1
     fi
     ;;
@@ -51,10 +51,10 @@ prepare_only=false
 skip_existing=false
 pull_never=false
 offline=false
-if [[ "${RAKAZO_DOWNLOAD_SKIP_EXISTING:-}" == "1" ]]; then
+if [[ "${GBOT_DOWNLOAD_SKIP_EXISTING:-}" == "1" ]]; then
   skip_existing=true
 fi
-if [[ "${RAKAZO_PULL_NEVER:-}" == "1" ]]; then
+if [[ "${GBOT_PULL_NEVER:-}" == "1" ]]; then
   pull_never=true
 fi
 
@@ -91,7 +91,7 @@ cleanup() {
 trap cleanup EXIT
 
 fail() {
-  echo "Rakazo setup failed: $*" >&2
+  echo "GBot setup failed: $*" >&2
   exit 1
 }
 
@@ -241,7 +241,7 @@ curl_download() {
 # updater does. The ref listing is what `git ls-remote` reads, and needs no git or API token.
 latest_release() {
   local refs tag=""
-  refs=$(mktemp "${TMPDIR:-/tmp}/rakazo-refs.XXXXXX")
+  refs=$(mktemp "${TMPDIR:-/tmp}/gbot-refs.XXXXXX")
   if curl_download "${REPO_URL}.git/info/refs?service=git-upload-pack" "$refs"; then
     # Each advertised ref is "<length><sha> <name>", so a full tag name follows the space.
     tag=$(grep -aoE ' refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' "$refs" | sed 's|^ refs/tags/||' |
@@ -262,10 +262,10 @@ resolve_download_base() {
     ref="${BASH_REMATCH[1]}"
   elif [[ -z "$image_tag" || "$image_tag" == latest ]]; then
     ref=$(latest_release) ||
-      fail "could not find the latest release at ${REPO_URL}. Set HTTP_PROXY/HTTPS_PROXY in the shell or .env, set RAKAZO_IMAGE_TAG to a release such as v0.8.0, or pre-place the files and use --local / --offline."
+      fail "could not find the latest release at ${REPO_URL}. Set HTTP_PROXY/HTTPS_PROXY in the shell or .env, set GBOT_IMAGE_TAG to a release such as v0.8.0, or pre-place the files and use --local / --offline."
     echo "Using the Compose files from release ${ref}."
   fi
-  download_base="https://raw.githubusercontent.com/elie222/rakazo/${ref}/infra/compose"
+  download_base="https://raw.githubusercontent.com/elie222/gbot/${ref}/infra/compose"
 }
 
 download() {
@@ -333,7 +333,7 @@ create_env() {
       "SCREEN_PROXY_SECRET=")
         printf 'SCREEN_PROXY_SECRET=%s\n' "$(openssl rand -hex 32)"
         ;;
-      "SANDBOX_SUPERVISOR_TOKEN="|"RAKAZO_UPDATER_TOKEN=")
+      "SANDBOX_SUPERVISOR_TOKEN="|"GBOT_UPDATER_TOKEN=")
         printf '%s=%s\n' "${line%%=*}" "$(openssl rand -hex 32)"
         ;;
       "# COMPOSE_PROFILES=updater")
@@ -343,11 +343,11 @@ create_env() {
           printf '%s\n' "$line"
         fi
         ;;
-      "# RAKAZO_DEPLOY_DIR=/srv/rakazo")
+      "# GBOT_DEPLOY_DIR=/srv/gbot")
         if [[ "$enable_updater" == true ]]; then
-          printf 'RAKAZO_DEPLOY_DIR=%s\n' "$PWD"
+          printf 'GBOT_DEPLOY_DIR=%s\n' "$PWD"
           if [[ -n "$override_present" ]]; then
-            printf 'RAKAZO_COMPOSE_FILE=%s:%s\n' "$COMPOSE_FILE" "$OVERRIDE_FILE"
+            printf 'GBOT_COMPOSE_FILE=%s:%s\n' "$COMPOSE_FILE" "$OVERRIDE_FILE"
           fi
         else
           printf '%s\n' "$line"
@@ -409,12 +409,12 @@ validate_required_secrets() {
 services:
   api:
     environment:
-      _RAKAZO_VALIDATE_POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      _RAKAZO_VALIDATE_POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}
-      _RAKAZO_VALIDATE_BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env}
-      _RAKAZO_VALIDATE_ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
-      _RAKAZO_VALIDATE_SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:?Set SCREEN_PROXY_SECRET in .env}
-      _RAKAZO_VALIDATE_SANDBOX_SUPERVISOR_TOKEN: ${SANDBOX_SUPERVISOR_TOKEN:?Set SANDBOX_SUPERVISOR_TOKEN in .env}
+      _GBOT_VALIDATE_POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      _GBOT_VALIDATE_POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}
+      _GBOT_VALIDATE_BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env}
+      _GBOT_VALIDATE_ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+      _GBOT_VALIDATE_SCREEN_PROXY_SECRET: ${SCREEN_PROXY_SECRET:?Set SCREEN_PROXY_SECRET in .env}
+      _GBOT_VALIDATE_SANDBOX_SUPERVISOR_TOKEN: ${SANDBOX_SUPERVISOR_TOKEN:?Set SANDBOX_SUPERVISOR_TOKEN in .env}
 YAML
   then
     fail "set every required secret in .env to a non-empty value."
@@ -428,7 +428,7 @@ warn_unpassed_settings() {
   while IFS= read -r key; do
     # Deployment tooling consumes these; they are deliberately absent from container environments.
     case "$key" in
-      COMPOSE_*|RAKAZO_IMAGE_TAG_PREVIOUS|RAKAZO_COMPUTER_IMAGE_TAG_PREVIOUS) continue ;;
+      COMPOSE_*|GBOT_IMAGE_TAG_PREVIOUS|GBOT_COMPUTER_IMAGE_TAG_PREVIOUS) continue ;;
     esac
     grep -qw -e "$key" "$COMPOSE_FILE" ${override_present:+"$OVERRIDE_FILE"} || unpassed+=" $key"
   done < <(sed -nE 's/^[[:space:]]*(export[[:space:]]+)?([A-Za-z_][A-Za-z0-9_]*)=.*/\2/p' "$ENV_FILE" | sort -u)
@@ -508,7 +508,7 @@ validate_required_secrets
 warn_unpassed_settings
 
 if [[ "$prepare_only" == true ]]; then
-  echo "Rakazo files are ready. Edit .env, then run: bash install-images.sh"
+  echo "GBot files are ready. Edit .env, then run: bash install-images.sh"
   exit 0
 fi
 
@@ -542,4 +542,4 @@ else
 fi
 remove_replaced_images
 
-echo "Rakazo is starting at http://127.0.0.1:5173"
+echo "GBot is starting at http://127.0.0.1:5173"

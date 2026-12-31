@@ -1,4 +1,4 @@
-import { errorMessage } from "@rakazo/core";
+import { errorMessage } from "@g-bot/core";
 import type { AccessRefusal } from "./composio-refusals.prompt.js";
 import { ACCESS_RECOVERY } from "./composio-refusals.prompt.js";
 

@@ -1,4 +1,4 @@
-import { fontWeight, mobileRadius, typeScale } from "@rakazo/ui-tokens";
+import { fontWeight, mobileRadius, typeScale } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import type { PressableProps } from "react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";

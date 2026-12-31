@@ -11,15 +11,15 @@ import type {
 } from "@earendil-works/pi-ai";
 import { getCurrentTools } from "@earendil-works/pi-ai";
 import { AssistantMessageEventStream } from "@earendil-works/pi-ai/utils/event-stream";
-import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@rakazo/contracts";
+import { OPENAI_COMPATIBLE_PROVIDER_ID } from "@g-bot/contracts";
 import {
   cancelResponseBody,
   isAbortError,
   parseRetryAfter,
   readBoundedJsonResponse,
   requestDeadline,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import type { Dispatcher } from "undici";
 import { createNodeFetchDispatcher } from "../../../network/proxy-dispatcher.js";
 import { fetchPairedWithDispatcher, isNodeFetch } from "../../../network/undici-fetch.js";
@@ -460,7 +460,7 @@ export function reliableStreamOptions(
       sessionId,
       headers: {
         "x-opencode-session": sessionId,
-        "x-opencode-client": "rakazo",
+        "x-opencode-client": "gbot",
         ...next.headers,
       },
     };

@@ -4,7 +4,7 @@ import type {
   PhoneCallObservation,
   RealtimeFanout,
   TelephonyProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   phoneCallHangupJob,
   phoneCallHangupJobKey,
@@ -13,17 +13,17 @@ import {
   phoneCallRecoverJobKey,
   phoneCallWakeJob,
   phoneCallWakeJobKey,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import type {
   MessageBlock,
   PhoneCallEndReason,
   PhoneCallLine,
   PhoneCallStatus,
   PhoneCallTranscript,
-} from "@rakazo/contracts";
-import { abortableDelay, ClientError, deadlineSignal, sliceWellFormed } from "@rakazo/core";
-import { hashToken, mintToken } from "@rakazo/core/node/opaque-token";
-import type { HeldLease, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { abortableDelay, ClientError, deadlineSignal, sliceWellFormed } from "@g-bot/core";
+import { hashToken, mintToken } from "@g-bot/core/node/opaque-token";
+import type { HeldLease, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   advisoryLock,
   appendEventInTransaction,
@@ -40,8 +40,8 @@ import {
   settleSession,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   timedHoldEndsAt,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import { runLeaseFor } from "../runs/assembly/run-messages.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";

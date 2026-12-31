@@ -12,16 +12,16 @@ import type {
   SandboxProvider,
   TransactionalEmailProvider,
   WebProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import type {
   CloudAgentConnection,
   PluginRepoFetcher,
   PluginTextReader,
   RemoteConnectorDependencies,
   UserDeviceGateway,
-} from "@rakazo/adapters";
-import type { PrismaClient } from "@rakazo/db";
-import type { Logger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import type { PrismaClient } from "@g-bot/db";
+import type { Logger } from "@g-bot/logging";
 
 type UpgradeListener = (request: IncomingMessage, socket: Duplex, head: Buffer) => void;
 

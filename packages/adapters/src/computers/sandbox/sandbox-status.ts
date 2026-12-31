@@ -1,5 +1,5 @@
-import { deadlineSignal, withAbort } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+import { deadlineSignal, withAbort } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 
 interface SandboxStatusConfig {
   apiKey: string;

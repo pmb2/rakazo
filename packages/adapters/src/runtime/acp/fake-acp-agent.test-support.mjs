@@ -75,7 +75,7 @@ async function callTool(sessionId, name, args) {
   update(sessionId, {
     sessionUpdate: "tool_call",
     toolCallId: "call-1",
-    name: `rakazo_${name}`,
+    name: `gbot_${name}`,
     title: name,
     status: "pending",
   });
@@ -121,7 +121,7 @@ async function prompt(params) {
   if (text.includes("wrong-session-permission")) {
     const decision = await ask("session/request_permission", {
       sessionId: `${sessionId}-other`,
-      toolCall: { toolCallId: "call-5", title: "rakazo_get_weather" },
+      toolCall: { toolCallId: "call-5", title: "gbot_get_weather" },
       options: [
         { optionId: "once", kind: "allow_once", name: "Allow" },
         { optionId: "no", kind: "reject_once", name: "Reject" },
@@ -136,7 +136,7 @@ async function prompt(params) {
   if (text.includes("own-permission-prefixed")) {
     const decision = await ask("session/request_permission", {
       sessionId,
-      toolCall: { toolCallId: "call-6", title: "mcp_rakazo_get_weather" },
+      toolCall: { toolCallId: "call-6", title: "mcp_gbot_get_weather" },
       options: [
         null,
         { optionId: 123, kind: "allow_once", name: "Invalid" },
@@ -153,7 +153,7 @@ async function prompt(params) {
   if (text.includes("own-permission")) {
     const decision = await ask("session/request_permission", {
       sessionId,
-      toolCall: { toolCallId: "call-7", title: "rakazo_get_weather" },
+      toolCall: { toolCallId: "call-7", title: "gbot_get_weather" },
       options: [
         { optionId: "once", kind: "allow_once", name: "Allow" },
         { optionId: "no", kind: "reject_once", name: "Reject" },
@@ -203,7 +203,7 @@ async function prompt(params) {
     }
     return { stopReason: "end_turn" };
   }
-  // Rakazo's continuation after an approval: call the approved request as listed, as a model would.
+  // GBot's continuation after an approval: call the approved request as listed, as a model would.
   const approved = text.includes("approved the exact tool request")
     ? /^(\w+): (\{.*\})$/m.exec(text)
     : null;

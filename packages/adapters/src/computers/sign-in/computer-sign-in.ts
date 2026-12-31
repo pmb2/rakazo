@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomBytes } from "node:crypto";
-import { ClientError, cancelResponseBody, readBoundedJsonResponse } from "@rakazo/core";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+import { ClientError, cancelResponseBody, readBoundedJsonResponse } from "@g-bot/core";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 import * as z from "zod";
 import type {
   ComputerSignInDefinition,
@@ -204,7 +204,7 @@ export async function refreshComputerGrant(
   return grant === "invalid_grant" ? grant : { refreshToken, ...grant };
 }
 
-/** Ends the grant at the provider, so disconnecting in Settings removes Rakazo's access there too. */
+/** Ends the grant at the provider, so disconnecting in Settings removes GBot's access there too. */
 export async function revokeComputerGrant(
   client: ComputerSignInClient,
   grant: ComputerGrant,

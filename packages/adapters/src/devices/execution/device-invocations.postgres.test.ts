@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { APP_USAGE_TODAY } from "@rakazo/contracts";
-import { hashToken } from "@rakazo/core/node/opaque-token";
+import { APP_USAGE_TODAY } from "@g-bot/contracts";
+import { hashToken } from "@g-bot/core/node/opaque-token";
 import {
   asSystem,
   createDb,
@@ -8,7 +8,7 @@ import {
   LocalKeyProvider,
   provisionMessagingIdentity,
   runAsTenant,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { InMemoryRealtimeFanout } from "../../notifications/realtime.js";
 import type { PairedPhone } from "../registry/paired-phones.js";

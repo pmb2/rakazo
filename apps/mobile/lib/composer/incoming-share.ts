@@ -1,4 +1,4 @@
-import { createListeners } from "@rakazo/core";
+import { createListeners } from "@g-bot/core";
 import Constants from "expo-constants";
 import type { Directory } from "expo-file-system";
 import { File, Paths } from "expo-file-system";
@@ -22,10 +22,10 @@ let chosen: { generation: number; threadKey: string } | null = null;
 let expiry: ReturnType<typeof setTimeout> | undefined;
 const listeners = createListeners();
 
-const DEFAULT_IOS_SHARE_APP_GROUP = "group.com.rakazo.app";
+const DEFAULT_IOS_SHARE_APP_GROUP = "group.com.gbot.app";
 
 /** The app group where the iOS share extension copies shared files: app.json's, or the
- * self-signed build's own (app.config.ts sets extra.iosAppGroup for RAKAZO_IOS_BUNDLE_ID). */
+ * self-signed build's own (app.config.ts sets extra.iosAppGroup for GBOT_IOS_BUNDLE_ID). */
 function iosShareAppGroup(): string {
   const configured = Constants.expoConfig?.extra?.iosAppGroup;
   return typeof configured === "string" && configured.trim()

@@ -1,8 +1,8 @@
 import { setImmediate } from "node:timers/promises";
-import type { ProcessEvent } from "@rakazo/adapter-kit";
-import { SandboxCwdMissingError } from "@rakazo/adapter-kit";
-import { errorMessage, redactedRanges, redactSecrets, withAbort } from "@rakazo/core";
-import { BoundedCommandOutput, COMMAND_OUTPUT_OMITTED } from "@rakazo/core/node/sandbox-command";
+import type { ProcessEvent } from "@g-bot/adapter-kit";
+import { SandboxCwdMissingError } from "@g-bot/adapter-kit";
+import { errorMessage, redactedRanges, redactSecrets, withAbort } from "@g-bot/core";
+import { BoundedCommandOutput, COMMAND_OUTPUT_OMITTED } from "@g-bot/core/node/sandbox-command";
 import { automated } from "../../messaging/automated-messages.prompt.js";
 import { shortenPlainText } from "../../runtime/context/context-selection.js";
 import { TOOL_RESULT_TEXT_LIMIT } from "../../runtime/pi/pi-runtime-limits.js";

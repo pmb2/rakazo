@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import type { ListedBot } from "@rakazo/contracts";
+import type { ListedBot } from "@g-bot/contracts";
 import {
   createRefreshCoalescer,
   deadlineSignal,
@@ -10,8 +10,8 @@ import {
   nextChatWake,
   plainTextFromMarkdown,
   sliceWellFormed,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { miniChatError, miniChatLabels } from "./labels.js";
 import type { MiniChatPipe } from "./panel.js";
 import { loadMessageImage, loadPhoto } from "./photos.js";

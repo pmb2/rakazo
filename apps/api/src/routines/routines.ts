@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
-import { routineWakeupJob } from "@rakazo/adapter-kit";
-import type { OwnerComputerRefusal } from "@rakazo/adapters";
+import { routineWakeupJob } from "@g-bot/adapter-kit";
+import type { OwnerComputerRefusal } from "@g-bot/adapters";
 import {
   firstWatchCheck,
   ownerComputerRefusal,
@@ -12,15 +12,15 @@ import {
   routineRunModelPin,
   storedRoutineEvents,
   storedWatchFilter,
-} from "@rakazo/adapters";
-import type { Actor, CreateRoutineInput, Routine } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor, CreateRoutineInput, Routine } from "@g-bot/contracts";
 import {
   botAllowsUserComputer,
   canonicalPiProviderId,
   legacyRoutineFromSubscriptions,
   subscriptionsFromLegacyRoutine,
-} from "@rakazo/contracts";
-import type { SkillRecord } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { SkillRecord } from "@g-bot/core";
 import {
   ClientError,
   displayName,
@@ -33,8 +33,8 @@ import {
   routineScheduleDelayed,
   routineSkillSnapshot,
   WORKING_RUN_STATUSES,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   advisoryLock,
   assertBotChatOpen,
@@ -42,7 +42,7 @@ import {
   isPrivateBot,
   routineActorVisibleWhere,
   routineRunNowLock,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { RouterDeps } from "../router.js";
 import type { RouterContext } from "../routes/context.js";
 

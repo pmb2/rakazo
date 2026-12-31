@@ -11,8 +11,8 @@ import type {
   JsonSchemaValidatorResult,
   jsonSchemaValidator,
 } from "@modelcontextprotocol/sdk/validation/types.js";
-import { errorMessage, isRecord } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { errorMessage, isRecord } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { z } from "zod";
 
 const PATTERN_PREVIEW_CHARS = 160;

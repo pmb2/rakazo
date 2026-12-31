@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { BOT_COLORS, parseBotAvatarValue } from "@rakazo/contracts";
+import type { BotAvatarSet } from "@g-bot/contracts";
+import { BOT_COLORS, parseBotAvatarValue } from "@g-bot/contracts";
 import {
   ORGANIC_AVATAR_HEART_FAMILY,
   ORGANIC_AVATAR_LOOKS,
@@ -9,7 +9,7 @@ import {
   pickLeastUsed,
   resolvePersonaColorDef,
   seededLogoAvatarColor,
-} from "@rakazo/core";
+} from "@g-bot/core";
 
 export { pickLeastUsed };
 

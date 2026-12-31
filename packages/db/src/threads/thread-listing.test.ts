@@ -1,4 +1,4 @@
-import { meetingTranscriptMessage } from "@rakazo/core";
+import { meetingTranscriptMessage } from "@g-bot/core";
 import { describe, expect, it } from "vitest";
 import { previewFromBlocks, primaryActiveRun, threadRunStatus } from "./thread-listing.js";
 

@@ -73,7 +73,7 @@ function buildMinidump(options: {
 
 describe("minidump metadata extraction", () => {
   it("extracts exception code and sanitized module basename + relative offset", async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), "rakazo-dmp-"));
+    const dir = await mkdtemp(path.join(tmpdir(), "gbot-dmp-"));
     try {
       const dump = path.join(dir, "crash.dmp");
       await writeFile(
@@ -90,14 +90,14 @@ describe("minidump metadata extraction", () => {
             {
               base: 0x00007ff6a0000000n,
               size: 0x10000000,
-              path: "C:\\Users\\Alice\\AppData\\Local\\Programs\\Rakazo\\Rakazo.exe",
+              path: "C:\\Users\\Alice\\AppData\\Local\\Programs\\GBot\\GBot.exe",
             },
           ],
         }),
       );
       await expect(readMinidumpMetadata(dump)).resolves.toEqual({
         code: "0xc0000005",
-        location: "Rakazo.exe+0x7f6e477",
+        location: "GBot.exe+0x7f6e477",
       });
     } finally {
       await rm(dir, { recursive: true, force: true });
@@ -105,7 +105,7 @@ describe("minidump metadata extraction", () => {
   });
 
   it("returns only the exception code when no module matches or the basename is unsafe", async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), "rakazo-dmp-"));
+    const dir = await mkdtemp(path.join(tmpdir(), "gbot-dmp-"));
     try {
       const dump = path.join(dir, "nomod.dmp");
       await writeFile(
@@ -129,7 +129,7 @@ describe("minidump metadata extraction", () => {
   });
 
   it("returns null for non-minidump or missing files", async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), "rakazo-dmp-"));
+    const dir = await mkdtemp(path.join(tmpdir(), "gbot-dmp-"));
     try {
       const bad = path.join(dir, "not-a-dump.dmp");
       await writeFile(bad, "not a minidump");

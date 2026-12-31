@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { bestEffort } from "@g-bot/logging/best-effort";
 
 type AuthSessionResult = { type: "success"; url: string } | { type: "cancel" };
 

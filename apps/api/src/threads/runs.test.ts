@@ -1,4 +1,4 @@
-import { meetingTranscriptMessage } from "@rakazo/core";
+import { meetingTranscriptMessage } from "@g-bot/core";
 import { describe, expect, it } from "vitest";
 import { activityAlertsEnabled, activityPreview } from "./runs.js";
 

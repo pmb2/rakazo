@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { GROUP_MEMBER_MAX, GROUP_MEMBER_MIN } from "@rakazo/contracts";
-import { searchKey } from "@rakazo/core";
+import { GROUP_MEMBER_MAX, GROUP_MEMBER_MIN } from "@g-bot/contracts";
+import { searchKey } from "@g-bot/core";
 import { useState } from "react";
 import { AccessibilityInfo, Pressable, Text, TextInput, View } from "react-native";
 import type { MobileBot } from "../../lib/api/mobile-types";

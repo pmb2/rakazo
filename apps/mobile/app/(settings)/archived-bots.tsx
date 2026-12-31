@@ -136,7 +136,7 @@ function OrganizationArchive({ organizationId }: { organizationId?: string }) {
       skipSpaceAuthRecovery: true,
       requestContext: {
         ...context,
-        headers: { ...context.headers, ...(spaceId ? { "x-rakazo-space-id": spaceId } : {}) },
+        headers: { ...context.headers, ...(spaceId ? { "x-gbot-space-id": spaceId } : {}) },
       },
     };
   }

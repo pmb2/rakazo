@@ -4,9 +4,9 @@ import type {
   ConnectorEvent,
   ConnectorTool,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
-import { isVitestRuntime } from "@rakazo/core/node/test-runtime";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { isVitestRuntime } from "@g-bot/core/node/test-runtime";
+import { getLogger } from "@g-bot/logging";
 import { accountIdentityFromResponse } from "../../../integrations/account-identity.js";
 import type { AccountToolInvocation } from "../../../integrations/connector-accounts.js";
 import {

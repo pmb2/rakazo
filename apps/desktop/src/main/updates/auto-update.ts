@@ -1,6 +1,6 @@
-import type { DesktopUpdateState } from "@rakazo/contracts";
-import { errorMessage } from "@rakazo/core";
-import { createListeners } from "@rakazo/core/listeners";
+import type { DesktopUpdateState } from "@g-bot/contracts";
+import { errorMessage } from "@g-bot/core";
+import { createListeners } from "@g-bot/core/listeners";
 import { t } from "../i18n.js";
 import { reportDesktopError } from "../system/monitoring.js";
 import { SignatureUnreachableError } from "./linux-update-signature.js";
@@ -110,7 +110,7 @@ export function classifyUpdaterFailure(error: unknown): UpdaterFailure {
     return { kind: "offline", message: null };
   }
   if (READ_ONLY.some((needle) => text.includes(needle))) {
-    return { kind: "read-only", message: t("Move Rakazo to Applications to install updates.") };
+    return { kind: "read-only", message: t("Move GBot to Applications to install updates.") };
   }
   // Ahead of signatures: a full disk also leaves ditto unable to read the archive's signature.
   if (DISK_FULL.some((needle) => text.includes(needle))) {
@@ -119,7 +119,7 @@ export function classifyUpdaterFailure(error: unknown): UpdaterFailure {
   if (SIGNATURE.some((needle) => text.includes(needle))) {
     return {
       kind: "signature",
-      message: t("This update could not be verified. Reinstall Rakazo from a trusted download."),
+      message: t("This update could not be verified. Reinstall GBot from a trusted download."),
     };
   }
   return {

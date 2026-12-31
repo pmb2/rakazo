@@ -1,6 +1,6 @@
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { ThreadItem } from "@rakazo/core";
-import { reconcileThreadScrollState } from "@rakazo/core";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { ThreadItem } from "@g-bot/core";
+import { reconcileThreadScrollState } from "@g-bot/core";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type {
   FlatList,

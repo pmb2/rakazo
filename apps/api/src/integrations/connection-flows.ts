@@ -3,9 +3,9 @@ import type {
   AdapterContext,
   BackgroundJobPayloads,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
-import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@rakazo/adapter-kit";
-import type { ConnectionOwner } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import { ConnectorAuthUnavailableError, connectionCleanupJob } from "@g-bot/adapter-kit";
+import type { ConnectionOwner } from "@g-bot/adapters";
 import {
   authorizationInUse,
   CONNECTION_CLEANUP_BACKUP_MS,
@@ -23,9 +23,9 @@ import {
   providerScopeKey,
   readHostedSignIn,
   settleRevokedHostedSignIn,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { spaceToolKey } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { spaceToolKey } from "@g-bot/contracts";
 import {
   ClientError,
   connectionLabelFrom,
@@ -34,9 +34,9 @@ import {
   isAbortError,
   isTimeoutError,
   matchFeaturedConnectorId,
-} from "@rakazo/core";
-import { normalizedHttpUrl } from "@rakazo/core/egress";
-import type { Prisma } from "@rakazo/db";
+} from "@g-bot/core";
+import { normalizedHttpUrl } from "@g-bot/core/egress";
+import type { Prisma } from "@g-bot/db";
 import {
   advisoryLock,
   allowConnectedTool,
@@ -47,8 +47,8 @@ import {
   ProviderTransactionBusyError,
   recordSecurityEvent,
   runAsSystem,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { connectionCreatedEvent } from "../auth/security-audit.js";
 import type { RouterDeps } from "../router.js";
 import {

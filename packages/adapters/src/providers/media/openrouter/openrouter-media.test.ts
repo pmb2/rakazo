@@ -1,4 +1,4 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
+import type { AdapterContext } from "@g-bot/adapter-kit";
 import { describe, expect, it, vi } from "vitest";
 import { GENERATED_VIDEO_MAX_BYTES } from "../../../media/media-generation-provider.js";
 import { OpenRouterMediaGenerationProvider } from "./openrouter-media.js";

@@ -6,15 +6,15 @@ import type {
   LoginFieldInput,
   MessageBlock,
   ThreadMessage,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   dashboardMessagePlainText,
   dashboardThreadTarget,
   followStream,
   formatDashboardCardAge,
   nextDashboardCardId,
-} from "@rakazo/core";
-import { dashboardKindLabel, dashboardTriggerLabel } from "@rakazo/i18n/workspace-apps";
+} from "@g-bot/core";
+import { dashboardKindLabel, dashboardTriggerLabel } from "@g-bot/i18n/workspace-apps";
 import {
   BotAvatar,
   Button,
@@ -32,7 +32,7 @@ import {
   ToggleGroupItem,
   toast,
   WorkspaceAppIllustration,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, CheckCircle2, ChevronLeft, Inbox } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";

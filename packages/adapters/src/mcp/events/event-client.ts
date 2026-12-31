@@ -4,24 +4,24 @@ import {
   TemporarilyUnavailableError,
   TooManyRequestsError,
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { McpRoutineEvent, RoutineWatch } from "@rakazo/contracts";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import type { McpRoutineEvent, RoutineWatch } from "@g-bot/contracts";
 import {
   ConnectionSetupError,
   isLocalhostOrLoopbackIp,
   McpEventArgumentFieldSchema,
   McpRoutineEventTypeSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   cancelResponseBody,
   DAY_MS,
   deadlineSignal,
   isConnectionFailure,
   withAbort,
-} from "@rakazo/core";
-import type { McpServer, Prisma, PrismaClient } from "@rakazo/db";
-import { lockRows, mcpServerIn, serverSecretIn, usableMcpServerIn } from "@rakazo/db";
+} from "@g-bot/core";
+import type { McpServer, Prisma, PrismaClient } from "@g-bot/db";
+import { lockRows, mcpServerIn, serverSecretIn, usableMcpServerIn } from "@g-bot/db";
 import type { z } from "zod";
 import { redactConnectorPayload } from "../../integrations/connector-safety.js";
 import { isEgressRefused } from "../../network/network-address.js";

@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import { meetingTranscriptMessage } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import { meetingTranscriptMessage } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { sendThreadMessage } from "./thread-dispatch.js";
 import type { ThreadTarget } from "./thread-target.js";

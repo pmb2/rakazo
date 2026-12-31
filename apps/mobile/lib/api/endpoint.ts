@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { isPrivateNetworkHost } from "@rakazo/contracts";
-import { cancelResponseBody, readBoundedJsonResponse, withAbort } from "@rakazo/core";
+import { isPrivateNetworkHost } from "@g-bot/contracts";
+import { cancelResponseBody, readBoundedJsonResponse, withAbort } from "@g-bot/core";
 import { DEFAULT_API, LOCAL_API } from "./server-config";
 
 export const API_PROBE_TIMEOUT_MS = 8_000;
@@ -82,7 +82,7 @@ export async function probeApiBase(
       fetchImpl(`${parsed.url}/rpc/health`, {
         method: "POST",
         ...(Object.keys(headers).length ? { redirect: "error" as const } : {}),
-        headers: { ...headers, "content-type": "application/json", origin: "rakazo://" },
+        headers: { ...headers, "content-type": "application/json", origin: "gbot://" },
         body: JSON.stringify({ json: {} }),
         signal: controller.signal,
       }),
@@ -94,7 +94,7 @@ export async function probeApiBase(
       if (res.status === 502 || res.status === 503 || res.status === 504) {
         return { ok: false, error: t`The proxy at this address could not reach your computer` };
       }
-      return { ok: false, error: t`That URL did not look like a Rakazo server` };
+      return { ok: false, error: t`That URL did not look like a GBot server` };
     }
     let body: HealthResponse;
     try {
@@ -108,7 +108,7 @@ export async function probeApiBase(
       body = {};
     }
     if (body.error || body.json?.ok !== true) {
-      return { ok: false, error: t`That URL did not look like a Rakazo server` };
+      return { ok: false, error: t`That URL did not look like a GBot server` };
     }
     return parsed;
   } catch {

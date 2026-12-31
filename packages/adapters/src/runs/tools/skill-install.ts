@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { mapConcurrent } from "@rakazo/core";
+import { mapConcurrent } from "@g-bot/core";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import type { SkillOnComputer } from "../../tools/skill-tools.js";
 import type { RunContext } from "../assembly/run-context.js";
@@ -9,7 +9,7 @@ import type { ToolCall } from "./run-tool-gate.js";
 /** Relative to the bot's shell starting folder, which is the bot's own on every kind of computer. */
 const SKILLS_FOLDER = ".skills";
 /** Records which version of the skill the folder holds, so an unchanged skill is not rewritten. */
-const STAMP_FILE = ".rakazo-skill";
+const STAMP_FILE = ".gbot-skill";
 const WRITES_AT_ONCE = 8;
 
 /** The name keeps the folder readable; the id keeps skills whose names shorten alike apart. */

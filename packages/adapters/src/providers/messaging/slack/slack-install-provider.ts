@@ -1,7 +1,7 @@
-import type { MessagingInstallProvider } from "@rakazo/adapter-kit";
-import { MessagingInstallRefusedError } from "@rakazo/adapter-kit";
-import { readBoundedJsonResponse } from "@rakazo/core";
-import { verifyHexHmac } from "@rakazo/core/node/secret-equals";
+import type { MessagingInstallProvider } from "@g-bot/adapter-kit";
+import { MessagingInstallRefusedError } from "@g-bot/adapter-kit";
+import { readBoundedJsonResponse } from "@g-bot/core";
+import { verifyHexHmac } from "@g-bot/core/node/secret-equals";
 import {
   ChatSdkMessagingSurface,
   MESSAGING_WEBHOOK_MAX_BODY_BYTES,

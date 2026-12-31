@@ -1,5 +1,5 @@
 /** @jsxRuntime automatic */
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
+import type { TransactionalEmail } from "@g-bot/adapter-kit";
 import { Img, Link, Section, Text } from "react-email";
 import {
   actionEmail,
@@ -21,9 +21,9 @@ export function pluginSubmissionReceivedEmail(
   return message(
     email,
     locale,
-    say("We received your Rakazo plugin"),
+    say("We received your GBot plugin"),
     <>
-      <Text>{say("Thanks for submitting a plugin to the Rakazo marketplace.")}</Text>
+      <Text>{say("Thanks for submitting a plugin to the GBot marketplace.")}</Text>
       <Text>{say("We review every submission and will email you when it's done.")}</Text>
       <FinePrint>{say("If you did not submit a plugin, ignore this email.")}</FinePrint>
     </>,
@@ -38,7 +38,7 @@ export function integrationClaimConfirmEmail(
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
   return actionEmail(email, locale, {
-    subject: say("Confirm your Rakazo page claim"),
+    subject: say("Confirm your GBot page claim"),
     url,
     button: say("Confirm claim"),
     note: say("We review every claim once it's confirmed and will email you when it's done."),
@@ -138,7 +138,7 @@ export function pluginSubmissionReviewedEmail(
           <Text>
             {copy("prompt", {
               plugin_name: name,
-              rakazo_integration_url: submission.integrationUrl,
+              gbot_integration_url: submission.integrationUrl,
             })}
           </Text>
         </Section>
@@ -169,10 +169,10 @@ export function pluginSubmissionReviewedEmail(
     submission.email,
     locale,
     submission.claim
-      ? say("Your Rakazo page claim: {name}", { name })
+      ? say("Your GBot page claim: {name}", { name })
       : approved
-        ? say("{name} is in the Rakazo marketplace", { name })
-        : say("Your Rakazo plugin submission: {name}", { name }),
+        ? say("{name} is in the GBot marketplace", { name })
+        : say("Your GBot plugin submission: {name}", { name }),
     <>
       <Text>
         {submission.claim
@@ -180,8 +180,8 @@ export function pluginSubmissionReviewedEmail(
             ? say("Your changes to the {name} page are approved.", { name })
             : say("We couldn't approve your changes to the {name} page.", { name })
           : approved
-            ? say("{name} is now listed in the Rakazo plugin marketplace.", { name })
-            : say("We couldn't list {name} in the Rakazo plugin marketplace.", { name })}
+            ? say("{name} is now listed in the GBot plugin marketplace.", { name })
+            : say("We couldn't list {name} in the GBot plugin marketplace.", { name })}
       </Text>
       {submission.reason ? <Text>{submission.reason}</Text> : null}
     </>,

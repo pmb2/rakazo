@@ -1,11 +1,11 @@
-import type { ActionApprovalRule as StoredActionApprovalRule } from "@rakazo/contracts";
+import type { ActionApprovalRule as StoredActionApprovalRule } from "@g-bot/contracts";
 import {
   ALLOW_ANY_SITE_ANSWER,
   ANY_SITE_RULE_VALUE,
   canonicalBuiltinToolName,
   NATIVE_DEVICE_WRITES,
   parseConnectionToolRuleValue,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 
 export { isSecretAskBlock } from "../asks/ask-kind.js";
 

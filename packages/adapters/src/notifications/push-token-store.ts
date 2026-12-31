@@ -1,5 +1,5 @@
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   advisoryLock,
   pushDesktopLock,
@@ -10,8 +10,8 @@ import {
   pushVoipTokenLock,
   runAsSystem,
   withTransactionRetry,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import { EncryptedSecretStore } from "../secrets/secrets.js";
 

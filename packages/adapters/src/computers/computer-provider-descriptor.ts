@@ -3,9 +3,9 @@ import type {
   SandboxKindCapabilities,
   SandboxProvider,
   UnreferencedMachineRecords,
-} from "@rakazo/adapter-kit";
-import type { ComputerProviderDescriptor, ComputerProviderField } from "@rakazo/contracts";
-import { DEFAULT_COMPUTER_SCREEN, linuxComputerBrowsers } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import type { ComputerProviderDescriptor, ComputerProviderField } from "@g-bot/contracts";
+import { DEFAULT_COMPUTER_SCREEN, linuxComputerBrowsers } from "@g-bot/core";
 import type { KubernetesSandboxOptions } from "../providers/computer/kubernetes/kubernetes-sandbox.js";
 
 export { linuxComputerBrowsers };

@@ -179,7 +179,7 @@ export function renderAnthropicAuthorizePage(input: {
   return renderDocument(
     "Authorize Claude (Test Emulator)",
     `<h1>Authorize Claude</h1>
-    <p>Rakazo is requesting synthetic test access to a fake subscription account.</p>
+    <p>GBot is requesting synthetic test access to a fake subscription account.</p>
     <form method="POST" action="/oauth/authorize/decision">
       <input type="hidden" name="client_id" value="${escapeHtml(input.clientId)}" />
       <input type="hidden" name="redirect_uri" value="${escapeHtml(input.redirectUri)}" />
@@ -204,7 +204,7 @@ export function renderAnthropicCodePage(input: {
   return renderDocument(
     "Authorization Code (Test Emulator)",
     `<h1>Copy your authorization code</h1>
-    <p>Signed in as ${escapeHtml(input.accountEmail)}. Paste this one-time synthetic code back into Rakazo.</p>
+    <p>Signed in as ${escapeHtml(input.accountEmail)}. Paste this one-time synthetic code back into GBot.</p>
     <label for="oauth-code">Authorization code</label>
     <input id="oauth-code" class="code-box" type="text" readonly value="${escapeHtml(input.codeValue)}" />
     <div class="actions">
@@ -235,7 +235,7 @@ export function renderDeniedPage(providerLabel: string): string {
   return renderDocument(
     `Sign-in Cancelled (${providerLabel} Test Emulator)`,
     `<h1>Sign-in cancelled</h1>
-    <p>No synthetic ${escapeHtml(providerLabel)} authorization was granted. You can close this tab and return to Rakazo.</p>`,
+    <p>No synthetic ${escapeHtml(providerLabel)} authorization was granted. You can close this tab and return to GBot.</p>`,
   );
 }
 
@@ -256,7 +256,7 @@ export function renderDeviceCodePage(input: {
   return renderDocument(
     "Approve Device (ChatGPT Test Emulator)",
     `<h1>Approve sign-in code</h1>
-    <p>Enter the one-time code shown in Rakazo to authorize a synthetic ChatGPT test account.</p>
+    <p>Enter the one-time code shown in GBot to authorize a synthetic ChatGPT test account.</p>
     ${errorBlock}
     <form method="POST" action="/codex/device/decision">
       <label for="synthetic-account">Synthetic test account</label>
@@ -283,6 +283,6 @@ export function renderDeviceApprovedPage(accountEmail: string): string {
   return renderDocument(
     "Device Approved (ChatGPT Test Emulator)",
     `<h1>Device approved</h1>
-    <p>Authorized synthetic account ${escapeHtml(accountEmail)}. You can close this tab and return to Rakazo.</p>`,
+    <p>Authorized synthetic account ${escapeHtml(accountEmail)}. You can close this tab and return to GBot.</p>`,
   );
 }

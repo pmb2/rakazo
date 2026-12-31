@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { AgentSkillCatalogEntry, Bot } from "@rakazo/contracts";
-import type { BotSkillScope } from "@rakazo/core";
-import { filterSkillsForBot } from "@rakazo/core";
+import type { AgentSkillCatalogEntry, Bot } from "@g-bot/contracts";
+import type { BotSkillScope } from "@g-bot/core";
+import { filterSkillsForBot } from "@g-bot/core";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { botReadsIn } from "../../lib/bots/bot-setting";

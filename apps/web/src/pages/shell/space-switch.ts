@@ -1,4 +1,4 @@
-import { createListeners } from "@rakazo/core";
+import { createListeners } from "@g-bot/core";
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import type { NavigateFunction, NavigateOptions, To } from "react-router-dom";

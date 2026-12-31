@@ -698,7 +698,7 @@ function appleSpeech() {
   const native = fakeNative(() => {
     finals = "";
   });
-  vi.stubGlobal("expo", { modules: { RakazoAppleSpeech: native.module } });
+  vi.stubGlobal("expo", { modules: { GBotAppleSpeech: native.module } });
   return {
     recognizer: getAppleSpeechRecognizer(),
     hear: (words: string, isFinal = false) => {
@@ -712,7 +712,7 @@ function appleSpeech() {
 /** The TinyASR module reports words that are settled apart from words that may still change. */
 function tinyAsr() {
   const native = fakeNative();
-  vi.stubGlobal("expo", { modules: { RakazoTinyAsr: native.module } });
+  vi.stubGlobal("expo", { modules: { GBotTinyAsr: native.module } });
   const send = (...events: Payload[]) => native.emit("onEvents", { json: JSON.stringify(events) });
   return {
     recognizer: getTinyAsrRecognizer(),

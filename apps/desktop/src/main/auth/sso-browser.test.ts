@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { EventEmitter } from "node:events";
-import { ClientError } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { ClientError } from "@g-bot/core";
+import { deferred, flush } from "@g-bot/core/test-async";
 import type { WebContents } from "electron";
 import type { Mock } from "vitest";
 import { describe, expect, it, vi } from "vitest";
@@ -10,7 +10,7 @@ import type { ParsedSsoLink } from "../windows/deep-link.js";
 import type { SessionExchange } from "./sso-browser.js";
 import { cookieChangeFrom, createSsoHandlers, sessionExchange } from "./sso-browser.js";
 
-const ORIGIN = "https://rakazo.example";
+const ORIGIN = "https://gbot.example";
 const RETURN = `${ORIGIN}/app`;
 const AUTHORIZATION = "https://idp.example.com/authorize?state=s1&client_id=c";
 const STATE_CLEARED =
@@ -100,10 +100,10 @@ describe("cookieChangeFrom", () => {
     });
     expect(
       cookieChangeFrom(
-        "better-auth.session_token=v; Domain=rakazo.example; Expires=Fri, 01 Jan 2100 00:00:00 GMT",
+        "better-auth.session_token=v; Domain=gbot.example; Expires=Fri, 01 Jan 2100 00:00:00 GMT",
       ),
     ).toMatchObject({
-      set: { domain: "rakazo.example", secure: false, httpOnly: false, sameSite: "unspecified" },
+      set: { domain: "gbot.example", secure: false, httpOnly: false, sameSite: "unspecified" },
     });
     expect(cookieChangeFrom("better-auth.session_token=v")).toMatchObject({
       set: {
@@ -368,7 +368,7 @@ describe("desktop SSO through the browser", () => {
       page.set.mockImplementationOnce(async (cookie) => {
         handlers.cancel(page.event, nonce);
         page.get.mockResolvedValue([
-          { ...cookie, domain: "rakazo.example", value: current ? cookie.value : "newer" },
+          { ...cookie, domain: "gbot.example", value: current ? cookie.value : "newer" },
         ]);
       });
       await handlers.complete(link(nonce, { code: "code_1" }));
@@ -391,7 +391,7 @@ describe("desktop SSO through the browser", () => {
     page.set.mockImplementationOnce(async (cookie) => {
       writing.resolve();
       await resume.promise;
-      page.get.mockResolvedValueOnce([{ ...cookie, domain: "rakazo.example" }]);
+      page.get.mockResolvedValueOnce([{ ...cookie, domain: "gbot.example" }]);
     });
     const returned = handlers.complete(link(nonce, { code: "code_1" }));
     await writing.promise;
@@ -413,7 +413,7 @@ describe("desktop SSO through the browser", () => {
     const resume = deferred();
     page.set.mockImplementationOnce(async (cookie) => {
       handlers.cancel(page.event, first);
-      page.get.mockResolvedValueOnce([{ ...cookie, domain: "rakazo.example" }]);
+      page.get.mockResolvedValueOnce([{ ...cookie, domain: "gbot.example" }]);
     });
     page.remove.mockImplementationOnce(async () => {
       removing.resolve();
@@ -445,7 +445,7 @@ describe("desktop SSO through the browser", () => {
     const previous = {
       value: "previous",
       path: "/",
-      domain: "rakazo.example",
+      domain: "gbot.example",
       hostOnly: true,
       httpOnly: true,
       secure: true,

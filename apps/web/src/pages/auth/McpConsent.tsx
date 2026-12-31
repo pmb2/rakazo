@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
-import { mcpClientLabel } from "@rakazo/contracts/mcp-paths";
-import { Button, FormActions } from "@rakazo/ui-web";
+import { mcpClientLabel } from "@g-bot/contracts/mcp-paths";
+import { Button, FormActions } from "@g-bot/ui-web";
 import { useSearchParams } from "react-router-dom";
 import { useSave } from "../../lib/query/query";
 import { AuthFrame } from "./Auth";

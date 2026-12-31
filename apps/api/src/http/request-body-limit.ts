@@ -2,8 +2,8 @@ import {
   ATTACHMENT_MAX_BYTES,
   attachmentSizeLabel,
   LEGACY_RPC_ATTACHMENT_MAX_BYTES,
-} from "@rakazo/contracts";
-import { readRequestBodyBytes } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { readRequestBodyBytes } from "@g-bot/core";
 import type { Context, Hono, MiddlewareHandler } from "hono";
 import { cancelBody } from "./http-body.js";
 

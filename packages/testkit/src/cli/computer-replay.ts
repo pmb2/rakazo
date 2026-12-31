@@ -3,8 +3,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { errorMessage } from "@rakazo/core";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
+import { errorMessage } from "@g-bot/core";
+import { loadRootEnv } from "@g-bot/core/node/load-root-env";
 
 /** Offline by default. Only explicit --live --record loads a model key for a manual capture. */
 async function main() {
@@ -27,9 +27,9 @@ async function main() {
     );
   if (unknown.length)
     throw new Error(
-      "Usage: computer-replay.ts [--image=rakazo/computer:local] [--subnet=unused-private-CIDR] [--live --record=new-fixture.json]",
+      "Usage: computer-replay.ts [--image=gbot/computer:local] [--subnet=unused-private-CIDR] [--live --record=new-fixture.json]",
     );
-  const image = imageArg?.slice("--image=".length) || "rakazo/computer:local";
+  const image = imageArg?.slice("--image=".length) || "gbot/computer:local";
   let captureKey: string | undefined;
   if (live) {
     loadRootEnv();
@@ -37,7 +37,7 @@ async function main() {
     if (!captureKey) throw new Error("OPENROUTER_API_KEY is required for a live recording");
   }
   execFileSync("docker", ["image", "inspect", image], { stdio: "ignore" });
-  const directory = await mkdtemp(path.join(tmpdir(), "rakazo-computer-replay-"));
+  const directory = await mkdtemp(path.join(tmpdir(), "gbot-computer-replay-"));
   // Retain only local process/Docker discovery settings. In particular, do not
   // inherit provider, telemetry, proxy credentials, or the maintainer's data dir.
   const env: NodeJS.ProcessEnv = {};
@@ -57,7 +57,7 @@ async function main() {
   Object.assign(env, {
     RUN_COMPUTER_REPLAY_DOCKER: "1",
     DATA_DIR: path.join(directory, "data"),
-    RAKAZO_COMPUTER_IMAGE: image,
+    GBOT_COMPUTER_IMAGE: image,
     SANDBOX_SUPERVISOR_TOKEN: "computer-replay-fixture-token-32chars",
     SANDBOX_SCREEN_NETWORK: "published",
     SANDBOX_SCREEN_HOST: "127.0.0.1",

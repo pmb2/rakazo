@@ -1,5 +1,5 @@
-import type { AdapterContext } from "@rakazo/adapter-kit";
-import { isRecord } from "@rakazo/core";
+import type { AdapterContext } from "@g-bot/adapter-kit";
+import { isRecord } from "@g-bot/core";
 import { computerFileInputSchema } from "../../../integrations/computer-file-input.tool-definition.js";
 import { COMPOSIO_MULTI_EXECUTE_TOOL } from "./composio-batch.js";
 

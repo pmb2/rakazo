@@ -3,8 +3,8 @@ import type {
   DeploymentMessagingField,
   DeploymentMessagingProvider,
   MessagingStatus,
-} from "@rakazo/contracts";
-import { fetchFresh } from "@rakazo/core/query";
+} from "@g-bot/contracts";
+import { fetchFresh } from "@g-bot/core/query";
 import {
   Button,
   Dialog,
@@ -25,7 +25,7 @@ import {
   SectionHeading,
   toast,
   useCopyText,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckIcon, CopyIcon, EllipsisIcon } from "lucide-react";
 import { useId, useState } from "react";
@@ -60,7 +60,7 @@ export function DeploymentMessagingSection({
         ) : null}{" "}
         <a
           className="underline underline-offset-2"
-          href="https://github.com/elie222/rakazo/blob/main/docs/self-host-integrations.md#messaging-apps"
+          href="https://github.com/elie222/gbot/blob/main/docs/self-host-integrations.md#messaging-apps"
           target="_blank"
           rel="noopener noreferrer"
         >

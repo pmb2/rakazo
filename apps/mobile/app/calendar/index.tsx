@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { CalendarEntry } from "@rakazo/contracts";
-import { hasLab } from "@rakazo/contracts";
+import type { CalendarEntry } from "@g-bot/contracts";
+import { hasLab } from "@g-bot/contracts";
 import {
   addDaysLocal,
   entryDayKeys,
@@ -8,7 +8,7 @@ import {
   formatEntryTime,
   localDateOfDay,
   startOfDayLocal,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useQuery } from "@tanstack/react-query";
 import { useIsFocused, useRouter } from "expo-router";
 import { useMemo, useState } from "react";

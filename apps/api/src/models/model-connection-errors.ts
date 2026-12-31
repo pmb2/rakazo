@@ -1,4 +1,4 @@
-import { ClientError } from "@rakazo/core";
+import { ClientError } from "@g-bot/core";
 
 export class ModelConnectionNotFoundError extends ClientError {
   constructor() {

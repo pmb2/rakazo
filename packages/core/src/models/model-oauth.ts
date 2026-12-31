@@ -1,5 +1,5 @@
-import type { ModelOAuthSignInMode } from "@rakazo/contracts";
-import { MODEL_SIGN_IN_EXPIRED_ERROR } from "@rakazo/contracts";
+import type { ModelOAuthSignInMode } from "@g-bot/contracts";
+import { MODEL_SIGN_IN_EXPIRED_ERROR } from "@g-bot/contracts";
 import { pollUntil } from "../primitives/retry.js";
 import { isRetryableError } from "../primitives/retry-policy.js";
 import { DAY_MS } from "../primitives/time.js";

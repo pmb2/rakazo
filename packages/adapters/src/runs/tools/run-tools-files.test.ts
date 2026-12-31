@@ -1,6 +1,6 @@
-import { SandboxFileTooLargeError, SandboxProviderAccountError } from "@rakazo/adapter-kit";
-import { ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
-import { productTextLines } from "@rakazo/core";
+import { SandboxFileTooLargeError, SandboxProviderAccountError } from "@g-bot/adapter-kit";
+import { ATTACHMENT_MAX_BYTES } from "@g-bot/contracts";
+import { productTextLines } from "@g-bot/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { RunContext } from "../assembly/run-context.js";
 import type * as RunMessagesModule from "../assembly/run-messages.js";

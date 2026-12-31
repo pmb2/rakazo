@@ -1,6 +1,6 @@
-import type { AgentRunRequest, AgentRuntime } from "@rakazo/adapter-kit";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { AgentRunRequest, AgentRuntime } from "@g-bot/adapter-kit";
+import { ConnectionSetupError } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildModelConnectPlaintext, modelCredentialDto } from "../models/model-connect.js";
 import {
@@ -62,7 +62,7 @@ describe("personalCliCatalogEntries", () => {
         placeholder: true,
         images: true,
         cliSetup: {
-          signInCommand: 'agy acp --gemini-dir "$HOME/.rakazo-antigravity" --login',
+          signInCommand: 'agy acp --gemini-dir "$HOME/.gbot-antigravity" --login',
         },
       }),
       expect.objectContaining({
@@ -72,7 +72,7 @@ describe("personalCliCatalogEntries", () => {
         placeholder: true,
         images: true,
         cliSetup: {
-          signInCommand: 'KIMI_CODE_HOME="$HOME/.rakazo-kimi-code" kimi login',
+          signInCommand: 'KIMI_CODE_HOME="$HOME/.gbot-kimi-code" kimi login',
         },
       }),
       expect.objectContaining({
@@ -82,7 +82,7 @@ describe("personalCliCatalogEntries", () => {
         placeholder: true,
         images: true,
         cliSetup: {
-          signInCommand: 'VIBE_HOME="$HOME/.rakazo-mistral-vibe" vibe-acp --setup',
+          signInCommand: 'VIBE_HOME="$HOME/.gbot-mistral-vibe" vibe-acp --setup',
         },
       }),
       expect.objectContaining({
@@ -98,7 +98,7 @@ describe("personalCliCatalogEntries", () => {
     ]);
   });
 
-  it("stays unavailable on hosted Rakazo, multi-user servers, Docker containers, or when excluded by allowlist", async () => {
+  it("stays unavailable on hosted GBot, multi-user servers, Docker containers, or when excluded by allowlist", async () => {
     expect(
       await personalCliCatalogEntries({
         prisma: fakePrisma(1),
@@ -130,7 +130,7 @@ describe("personalCliCatalogEntries", () => {
       }),
     ).toEqual([]);
 
-    vi.stubEnv("RAKAZO_MODEL_PROVIDER_ALLOWLIST", "openrouter,google");
+    vi.stubEnv("GBOT_MODEL_PROVIDER_ALLOWLIST", "openrouter,google");
     expect(
       await personalCliCatalogEntries({
         prisma: fakePrisma(1),

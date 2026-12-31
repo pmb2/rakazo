@@ -1,6 +1,6 @@
-import type { Actor, UpdateBotInput } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { assertCanChangeBot, conversationModeOf } from "@rakazo/db";
+import type { Actor, UpdateBotInput } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { assertCanChangeBot, conversationModeOf } from "@g-bot/db";
 
 /**
  * Refuses a shared edit on a bot the caller only uses. A save that names only the caller's own

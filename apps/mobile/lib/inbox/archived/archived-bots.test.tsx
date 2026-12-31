@@ -6,8 +6,8 @@ vi.mock("../../api/session", () => ({
 }));
 
 import { i18n } from "@lingui/core";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred } from "@rakazo/core/test-async";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect } from "react";
 import type { Root } from "react-dom/client";
@@ -236,7 +236,7 @@ describe("archived chat read failures", () => {
         { botId: bot.id },
         expect.objectContaining({
           requestContext: expect.objectContaining({
-            headers: { "x-rakazo-space-id": bot.spaceId },
+            headers: { "x-gbot-space-id": bot.spaceId },
           }),
         }),
       );
@@ -373,7 +373,7 @@ describe("archived chat read failures", () => {
       "bots/restore",
       { botId: bot.id },
       expect.objectContaining({
-        requestContext: expect.objectContaining({ headers: { "x-rakazo-space-id": bot.spaceId } }),
+        requestContext: expect.objectContaining({ headers: { "x-gbot-space-id": bot.spaceId } }),
       }),
     );
     expect(container.textContent).toBe("No archived chats");
@@ -435,7 +435,7 @@ describe("archived chat read failures", () => {
       { groupId: group.id },
       expect.objectContaining({
         requestContext: expect.objectContaining({
-          headers: { "x-rakazo-space-id": group.spaceId },
+          headers: { "x-gbot-space-id": group.spaceId },
         }),
       }),
     );
@@ -560,7 +560,7 @@ describe("archived chat read failures", () => {
     const removal = deferred<{ ok: true }>();
     rpc.mockImplementation(async (procedure, _input, options) => {
       if (procedure === "bots/listArchived") {
-        return options.requestContext.headers["x-rakazo-space-id"] === "space-a"
+        return options.requestContext.headers["x-gbot-space-id"] === "space-a"
           ? [bot, other]
           : [];
       }
@@ -568,7 +568,7 @@ describe("archived chat read failures", () => {
       return [];
     });
     groupRpc.mockImplementation(async (_procedure, _input, options) => {
-      if (options.requestContext.headers["x-rakazo-space-id"] === "space-b")
+      if (options.requestContext.headers["x-gbot-space-id"] === "space-b")
         throw new Error("offline");
       return [group];
     });
@@ -594,7 +594,7 @@ describe("archived chat read failures", () => {
     const active = { id: "active-bot", name: "Active" };
     const context = {
       apiBase: "https://example.test",
-      headers: { "x-rakazo-space-id": "space-a" },
+      headers: { "x-gbot-space-id": "space-a" },
     };
     const removal = deferred<{ ok: true }>();
     rpc.mockResolvedValueOnce([{ id: "active-group", name: "Active group" }]);
@@ -617,7 +617,7 @@ describe("archived chat read failures", () => {
     const active = { id: "active-bot", name: "Active" };
     const context = {
       apiBase: "https://example.test",
-      headers: { "x-rakazo-space-id": "space-a" },
+      headers: { "x-gbot-space-id": "space-a" },
     };
     rpc.mockResolvedValueOnce([]);
     await confirmDeleteBot(active, vi.fn(), () => true, context);

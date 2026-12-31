@@ -1,6 +1,6 @@
 import { createStoredPreference } from "../preferences/stored-preference";
 
-export const COMPOSER_MODEL_PICKER_STORAGE_KEY = "rakazo.composerModelPicker";
+export const COMPOSER_MODEL_PICKER_STORAGE_KEY = "gbot.composerModelPicker";
 
 /** On by default; only a saved "off" hides the model in the message box. */
 export function normalizeComposerModelPicker(raw: string | null | undefined): boolean {

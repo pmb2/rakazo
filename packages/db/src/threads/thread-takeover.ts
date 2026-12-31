@@ -1,9 +1,9 @@
-import type { RealtimeFanout } from "@rakazo/adapter-kit";
+import type { RealtimeFanout } from "@g-bot/adapter-kit";
 import {
   isPendingTakeoverComputer,
   messagingChannelId,
   takeoverComputerSettledState,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { draftRecordingsOfLeaseInTransaction } from "../bots/teaching-recordings.js";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { lockRows } from "../database/row-locks.js";

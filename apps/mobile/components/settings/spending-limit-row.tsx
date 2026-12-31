@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { SpendingStatus } from "@rakazo/contracts";
-import { spendingLimitSummary } from "@rakazo/i18n/billing";
+import type { SpendingStatus } from "@g-bot/contracts";
+import { spendingLimitSummary } from "@g-bot/i18n/billing";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { dateLocaleForUi, useUiLocale } from "../../lib/i18n/i18n";

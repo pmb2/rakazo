@@ -1,5 +1,5 @@
-import type { ByokInterval, ByokTier } from "@rakazo/contracts";
-import { ByokTierSchema, DevSandboxSizeSchema } from "@rakazo/contracts";
+import type { ByokInterval, ByokTier } from "@g-bot/contracts";
+import { ByokTierSchema, DevSandboxSizeSchema } from "@g-bot/contracts";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { runAsSystem } from "../database/row-security.js";
 import {

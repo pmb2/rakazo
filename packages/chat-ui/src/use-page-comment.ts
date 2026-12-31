@@ -1,6 +1,6 @@
-import type { PageSectionAnchor } from "@rakazo/contracts";
-import type { PageCommentSubmission, PageSelection } from "@rakazo/core";
-import { pageCommentSubmission, pageCommentTarget, pageSectionChoices } from "@rakazo/core";
+import type { PageSectionAnchor } from "@g-bot/contracts";
+import type { PageCommentSubmission, PageSelection } from "@g-bot/core";
+import { pageCommentSubmission, pageCommentTarget, pageSectionChoices } from "@g-bot/core";
 import { useRef, useState } from "react";
 
 export type CommentAction =

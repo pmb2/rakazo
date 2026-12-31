@@ -1,7 +1,7 @@
-import type { RpcPath } from "@rakazo/contracts";
-import { displayIdentityResult, identitySource } from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { RpcPath } from "@g-bot/contracts";
+import { displayIdentityResult, identitySource } from "@g-bot/core";
+import { identityLabels } from "@g-bot/i18n/identity-display";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { Query, QueryClient } from "@tanstack/react-query";
 import { Directory, File, Paths } from "expo-file-system";
 import { z } from "zod";
@@ -63,11 +63,11 @@ type Schema = {
   };
 };
 
-let appContractPromise: Promise<typeof import("@rakazo/contracts/app-contract")> | undefined;
+let appContractPromise: Promise<typeof import("@g-bot/contracts/app-contract")> | undefined;
 
 /** The procedure's output schema in the shared contract, which a saved answer must still match. */
 async function outputSchema(proc: RpcPath): Promise<Schema | undefined> {
-  appContractPromise ??= import("@rakazo/contracts/app-contract");
+  appContractPromise ??= import("@g-bot/contracts/app-contract");
   let node: unknown = (await appContractPromise).appContract;
   for (const part of proc.split("/")) node = (node as Record<string, unknown> | undefined)?.[part];
   return (node as { "~orpc"?: { outputSchema?: Schema } } | undefined)?.["~orpc"]?.outputSchema;

@@ -1,4 +1,4 @@
-// What a person can do in Rakazo, and where each client has it. Areas and entries run in the order a
+// What a person can do in GBot, and where each client has it. Areas and entries run in the order a
 // daily user meets them. Places are ids, never labels:
 //   web: a route from App.tsx, `settings:<section>`, `overlay:<kind>`, `panel:<right panel>`, or a
 //        file under apps/web/src for something no route or section names.
@@ -29,7 +29,7 @@ export const areas = [
       },
       {
         id: "local-server",
-        name: "Run Rakazo on this computer",
+        name: "Run GBot on this computer",
         web: [],
         mobile: [],
         exact: ["src/auth/sign-in.contract", "logic/auth/local-host.ts"],
@@ -507,7 +507,7 @@ export const areas = [
         mobile: ["routine"],
         exact: ["route:newRoutine", "route:routine", "src/routines/routine.contract"],
         status: "partial",
-        gap: "App, Space and MCP events can trigger routines. Nested app settings and saved app conditions are preserved but cannot be edited directly. The Email trigger can claim the bot's address in the editor. The editor accepts a password or emailed code to confirm identity. Mac and iPhone can confirm with a fresh sign-in and then retry the original action. The Exact browser build still uses Rakazo web for that confirmation.",
+        gap: "App, Space and MCP events can trigger routines. Nested app settings and saved app conditions are preserved but cannot be edited directly. The Email trigger can claim the bot's address in the editor. The editor accepts a password or emailed code to confirm identity. Mac and iPhone can confirm with a fresh sign-in and then retry the original action. The Exact browser build still uses GBot web for that confirmation.",
       },
       {
         id: "routine-runs",
@@ -934,7 +934,7 @@ export const areas = [
         mobile: ["+native-intent"],
         exact: ["route:linkHome", "route:linkBot", "route:linkGroup"],
         status: "partial",
-        gap: "The web's chat and settings addresses open through the rakazo-exact scheme. The web's own https links still open the browser, and pinned links are web only.",
+        gap: "The web's chat and settings addresses open through the gbot-exact scheme. The web's own https links still open the browser, and pinned links are web only.",
       },
       {
         id: "client-updates",

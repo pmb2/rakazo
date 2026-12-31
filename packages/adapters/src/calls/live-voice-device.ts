@@ -3,9 +3,9 @@ import type {
   LiveVoiceCallMessage,
   LiveVoiceClientMessage,
   LiveVoiceServerMessage,
-} from "@rakazo/contracts/voice-live";
-import { LIVE_VOICE_ALIVE_EVERY_MS, LIVE_VOICE_SILENT_MS } from "@rakazo/contracts/voice-live";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+} from "@g-bot/contracts/voice-live";
+import { LIVE_VOICE_ALIVE_EVERY_MS, LIVE_VOICE_SILENT_MS } from "@g-bot/contracts/voice-live";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 import type { RawData, WebSocket } from "ws";
 import { audioMs } from "../voice/pcm-duration.js";
 import { CallerLoudness } from "../voice/pcm-loudness.js";

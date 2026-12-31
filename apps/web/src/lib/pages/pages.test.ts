@@ -1,4 +1,4 @@
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { describe, expect, it, vi } from "vitest";
 import { pendingVoiceConsent } from "../calls/voice-consent";
 import { askPageBot, createPageSession, readPageSource } from "./pages";

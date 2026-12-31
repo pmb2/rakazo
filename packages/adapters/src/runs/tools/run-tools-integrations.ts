@@ -1,6 +1,6 @@
-import type { ConnectorApp } from "@rakazo/adapter-kit";
-import { isBackgroundRunTrigger, redactSecrets } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { ConnectorApp } from "@g-bot/adapter-kit";
+import { isBackgroundRunTrigger, redactSecrets } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { executeCloudAgentTool } from "../../cloud-agents/cloud-agent-service.js";
 import { connectApp } from "../../integrations/connect-app.js";
 import { withAllowedConnections } from "../../integrations/connection-context.js";

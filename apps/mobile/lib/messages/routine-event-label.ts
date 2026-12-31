@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 
 export type RoutineEventBlock = Extract<MessageBlock, { kind: "routine_event" }>;
 

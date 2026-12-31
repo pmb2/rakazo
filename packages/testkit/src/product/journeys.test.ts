@@ -1,9 +1,9 @@
-import { toComputerRef } from "@rakazo/adapters";
-import { ACTIVE_RUN_STATUSES } from "@rakazo/core";
-import { openScreenCapability } from "@rakazo/core/node/screen-capability";
-import { resolveScreenProxySecret } from "@rakazo/core/node/secrets-guard";
-import { deferred } from "@rakazo/core/test-async";
-import { appendEvent, createThreadMessage, RunHistoryWriteError, runAsSystem } from "@rakazo/db";
+import { toComputerRef } from "@g-bot/adapters";
+import { ACTIVE_RUN_STATUSES } from "@g-bot/core";
+import { openScreenCapability } from "@g-bot/core/node/screen-capability";
+import { resolveScreenProxySecret } from "@g-bot/core/node/secrets-guard";
+import { deferred } from "@g-bot/core/test-async";
+import { appendEvent, createThreadMessage, RunHistoryWriteError, runAsSystem } from "@g-bot/db";
 import { expect, it, vi } from "vitest";
 import type { App, Bot, JourneysHandles, Me, Snap } from "./journeys-harness.js";
 import {
@@ -26,8 +26,8 @@ describeJourneys("required product journeys", () => {
   );
 
   it("computer updates preserve the workspace and reserve the shared computer until completion", async () => {
-    const cookie = await signup(app, `maintenance-${stamp}@rakazo.test`, "Maintenance");
-    const outsider = await signup(app, `maintenance-other-${stamp}@rakazo.test`, "Other workspace");
+    const cookie = await signup(app, `maintenance-${stamp}@gbot.test`, "Maintenance");
+    const outsider = await signup(app, `maintenance-other-${stamp}@gbot.test`, "Other workspace");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Writer",
       title: "Writer",
@@ -125,7 +125,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("switching computers answers not found when the bot is removed mid-switch", async () => {
-    const cookie = await signup(app, `switch-removed-${stamp}@rakazo.test`, "Switch removed");
+    const cookie = await signup(app, `switch-removed-${stamp}@gbot.test`, "Switch removed");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Mover",
       title: "",
@@ -166,7 +166,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("updating a computer the user has taken over hands control back first", async () => {
-    const cookie = await signup(app, `maintenance-control-${stamp}@rakazo.test`, "Maintenance");
+    const cookie = await signup(app, `maintenance-control-${stamp}@gbot.test`, "Maintenance");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Shell user",
       title: "Shell user",
@@ -196,7 +196,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("recovering a computer the user has taken over hands control back first", async () => {
-    const cookie = await signup(app, `maintenance-recover-${stamp}@rakazo.test`, "Maintenance");
+    const cookie = await signup(app, `maintenance-recover-${stamp}@gbot.test`, "Maintenance");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Shell user",
       title: "Shell user",
@@ -225,7 +225,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("resetting a computer the user has taken over hands control back first", async () => {
-    const cookie = await signup(app, `maintenance-reset-${stamp}@rakazo.test`, "Maintenance");
+    const cookie = await signup(app, `maintenance-reset-${stamp}@gbot.test`, "Maintenance");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Shell user",
       title: "Shell user",
@@ -249,7 +249,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("maintenance leaves a run waiting on control", async () => {
-    const cookie = await signup(app, `maintenance-waiting-${stamp}@rakazo.test`, "Maintenance");
+    const cookie = await signup(app, `maintenance-waiting-${stamp}@gbot.test`, "Maintenance");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -298,8 +298,8 @@ describeJourneys("required product journeys", () => {
   });
 
   it("1+2: users are isolated and workspace bots share the Team Computer", async () => {
-    const ada = await signup(app, `ada-j-${stamp}@rakazo.test`, "Ada Journey");
-    const bob = await signup(app, `bob-j-${stamp}@rakazo.test`, "Bob Journey");
+    const ada = await signup(app, `ada-j-${stamp}@gbot.test`, "Ada Journey");
+    const bob = await signup(app, `bob-j-${stamp}@gbot.test`, "Bob Journey");
 
     const adaMe = await rpc<Me>(app, ada, "me");
     const bobMe = await rpc<Me>(app, bob, "me");
@@ -481,7 +481,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("guards memory edits by revision while preserving legacy clients", async () => {
-    const cookie = await signup(app, `memory-revision-${stamp}@rakazo.test`, "Memory revisions");
+    const cookie = await signup(app, `memory-revision-${stamp}@gbot.test`, "Memory revisions");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Keeper",
       title: "Memory",
@@ -522,7 +522,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("keeps saved memory from triggering scripted run commands", async () => {
-    const cookie = await signup(app, `memory-scripted-${stamp}@rakazo.test`, "Memory fixture");
+    const cookie = await signup(app, `memory-scripted-${stamp}@gbot.test`, "Memory fixture");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Keeper",
       title: "Memory",
@@ -540,7 +540,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("clears a conversation without removing the bot, computer, memory, or routines", async () => {
-    const cookie = await signup(app, `clear-j-${stamp}@rakazo.test`, "Clear Journey");
+    const cookie = await signup(app, `clear-j-${stamp}@gbot.test`, "Clear Journey");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Keeper",
       title: "Keeps its setup",
@@ -680,7 +680,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("2b: two Team bots send at once on distinct screens", async () => {
-    const cookie = await signup(app, `parallel-j-${stamp}@rakazo.test`, "Parallel");
+    const cookie = await signup(app, `parallel-j-${stamp}@gbot.test`, "Parallel");
     const writer = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Writer",
       title: "",
@@ -734,7 +734,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("3: disconnect and reconnect from a cursor reconstructs the thread", async () => {
-    const cookie = await signup(app, `cursor-j-${stamp}@rakazo.test`, "Cursor");
+    const cookie = await signup(app, `cursor-j-${stamp}@gbot.test`, "Cursor");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -758,7 +758,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("4: takeover login then resume without exposing credentials", async () => {
-    const cookie = await signup(app, `takeover-j-${stamp}@rakazo.test`, "Takeover");
+    const cookie = await signup(app, `takeover-j-${stamp}@gbot.test`, "Takeover");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -801,7 +801,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("4d: skipping takeover resumes without treating login as done", async () => {
-    const cookie = await signup(app, `takeover-skip-j-${stamp}@rakazo.test`, "Skip Takeover");
+    const cookie = await signup(app, `takeover-skip-j-${stamp}@gbot.test`, "Skip Takeover");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -842,7 +842,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("4e: deleting a group with a run waiting on takeover frees its bot's computer", async () => {
-    const cookie = await signup(app, `takeover-group-delete-${stamp}@rakazo.test`, "Group Delete");
+    const cookie = await signup(app, `takeover-group-delete-${stamp}@gbot.test`, "Group Delete");
     const createBot = (name: string) =>
       rpc<Bot>(app, cookie, "bots/create", {
         name,
@@ -888,7 +888,7 @@ describeJourneys("required product journeys", () => {
   });
 
   it("4b: control lapses when the page stops checking in, and the bot keeps waiting", async () => {
-    const cookie = await signup(app, `takeover-expiry-j-${stamp}@rakazo.test`, "Expiry");
+    const cookie = await signup(app, `takeover-expiry-j-${stamp}@gbot.test`, "Expiry");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",

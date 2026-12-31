@@ -1,10 +1,10 @@
-import type { ByokTier, ComputerBrowser, ComputerSize } from "@rakazo/contracts";
+import type { ByokTier, ComputerBrowser, ComputerSize } from "@g-bot/contracts";
 import {
   ByokTierSchema,
   ComputerBrowserSchema,
   ComputerSizeSchema,
   computerSizesUpTo,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import type { PrismaClient } from "../database/client.js";
 import type { FreeByokTiers } from "./billing.js";
 import { activeFreeByokTier, FREE_BYOK_ACCOUNT_SELECT, hasBillingAccess } from "./billing.js";

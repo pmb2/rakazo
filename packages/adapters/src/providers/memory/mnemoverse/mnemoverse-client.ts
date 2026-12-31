@@ -1,4 +1,4 @@
-import { errorMessage, sliceWellFormed } from "@rakazo/core";
+import { errorMessage, sliceWellFormed } from "@g-bot/core";
 import { memoryHttpRequest } from "../../../memory/memory-http.js";
 
 export const MNEMOVERSE_BASE_URL = "https://core.mnemoverse.com/api/v1";

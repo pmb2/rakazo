@@ -1,16 +1,16 @@
-import type { JobPublisher } from "@rakazo/adapter-kit";
-import { routineWakeupJob } from "@rakazo/adapter-kit";
-import { isComputerAllowanceUsed } from "@rakazo/contracts";
+import type { JobPublisher } from "@g-bot/adapter-kit";
+import { routineWakeupJob } from "@g-bot/adapter-kit";
+import { isComputerAllowanceUsed } from "@g-bot/contracts";
 import {
   isOneShotRoutineCrons,
   isServerRunError,
   MODEL_CREDITS_EXHAUSTED_ERROR,
   nextCronDateAcross,
   normalizeRunError,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, Routine, ThreadEvents } from "@rakazo/db";
-import { lockRows, runAsSystem } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient, Routine, ThreadEvents } from "@g-bot/db";
+import { lockRows, runAsSystem } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { RoutineRunRef } from "./routine-backoff.js";
 import { routineHomeThreadId } from "./routine-thread.js";
 import { firstWatchCheck, postRoutineWatchMessage } from "./routine-watch.js";

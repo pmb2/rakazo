@@ -1,5 +1,5 @@
-import type { Prisma } from "@rakazo/db";
-import { appendEventInTransaction, lockRows } from "@rakazo/db";
+import type { Prisma } from "@g-bot/db";
+import { appendEventInTransaction, lockRows } from "@g-bot/db";
 
 /** Reserved provenance for recurring timer ticks; manual/event/retry runs never use it. */
 export function routineTimerNonce(routineId: string, scheduledFor: string): string {

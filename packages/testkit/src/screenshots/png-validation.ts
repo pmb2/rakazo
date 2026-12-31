@@ -1,4 +1,4 @@
-import { errorMessage } from "@rakazo/core";
+import { errorMessage } from "@g-bot/core";
 import { PNG } from "pngjs";
 
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);

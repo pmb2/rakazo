@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 
 /**
  * Fast, non-scrypt password hasher for integration and E2E test harnesses.

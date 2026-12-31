@@ -1,6 +1,6 @@
-import type { ThreadSnapshot } from "@rakazo/contracts";
-import { reconcileRefreshedThread, withAbort } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import type { ThreadSnapshot } from "@g-bot/contracts";
+import { reconcileRefreshedThread, withAbort } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { useCallback, useEffect, useRef } from "react";
 import { localCache } from "../cache/local-cache";
 import type { ChatTarget, SpaceQueries } from "../query/query";
@@ -83,7 +83,7 @@ export function prefetchThread(
     // Cold prefetches need no merge. Read the latest cache again after the import.
     const updates = !queryClient.getQueryData<ThreadSnapshot>(queryKey)?.computer
       ? undefined
-      : await bestEffort("load computer updates", import("@rakazo/core/reconcile-prefetch"));
+      : await bestEffort("load computer updates", import("@g-bot/core/reconcile-prefetch"));
     // The chat was cleared meanwhile, so this may still hold its old messages.
     if (inflightThreads.get(key) !== pending) return snap;
     const latest = queryClient.setQueryData<ThreadSnapshot>(queryKey, (existing) => {

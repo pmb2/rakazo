@@ -1,5 +1,5 @@
 import { i18n } from "@lingui/core";
-import { PLUGIN_CATEGORIES } from "@rakazo/core";
+import { PLUGIN_CATEGORIES } from "@g-bot/core";
 import { expect, it } from "vitest";
 import { pluginCategoryLabel } from "./plugin-catalog";
 

@@ -1,11 +1,11 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { LocalArtifactStore } from "@rakazo/adapters";
-import type { createApp } from "@rakazo/api/app";
-import type { RunActivityRow, SpaceNavigation } from "@rakazo/contracts";
-import { BACKGROUND_HELPER_TRIGGER } from "@rakazo/core";
-import { businessComputerSharedWithOthers } from "@rakazo/db";
+import { LocalArtifactStore } from "@g-bot/adapters";
+import type { createApp } from "@g-bot/api/app";
+import type { RunActivityRow, SpaceNavigation } from "@g-bot/contracts";
+import { BACKGROUND_HELPER_TRIGGER } from "@g-bot/core";
+import { businessComputerSharedWithOthers } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { messagingTools } from "../../../adapters/src/runs/tools/run-tools-messaging.js";
 import { pageImageSourceLabels } from "../../../adapters/src/runs/tools/run-tools-page-images.js";
@@ -40,7 +40,7 @@ describe.skipIf(!hasDb)("who sees a bot's outside chats", () => {
       method: "POST",
       headers: { "content-type": "application/json", origin },
       body: JSON.stringify({
-        email: `${name}-${stamp}@rakazo.test`,
+        email: `${name}-${stamp}@gbot.test`,
         password: "test-password-123",
         name,
       }),
@@ -56,7 +56,7 @@ describe.skipIf(!hasDb)("who sees a bot's outside chats", () => {
           "content-type": "application/json",
           cookie,
           origin,
-          ...(spaceId ? { "x-rakazo-space-id": spaceId } : {}),
+          ...(spaceId ? { "x-gbot-space-id": spaceId } : {}),
         },
         body: JSON.stringify({ json }),
       });
@@ -159,8 +159,8 @@ describe.skipIf(!hasDb)("who sees a bot's outside chats", () => {
   }
 
   beforeAll(async () => {
-    dataDir = mkdtempSync(path.join(tmpdir(), "rakazo-business-chats-"));
-    const { createApp } = await import("@rakazo/api/app");
+    dataDir = mkdtempSync(path.join(tmpdir(), "gbot-business-chats-"));
+    const { createApp } = await import("@g-bot/api/app");
     handles = await createApp({
       databaseUrl: process.env.DATABASE_URL!,
       dataDir,

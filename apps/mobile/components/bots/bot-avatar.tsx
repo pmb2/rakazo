@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
+import type { BotAvatarSet } from "@g-bot/contracts";
 
-import type { AvatarEyes, AvatarMotionMode, LogoAvatarActivity } from "@rakazo/core";
+import type { AvatarEyes, AvatarMotionMode, LogoAvatarActivity } from "@g-bot/core";
 import {
   AVATAR_LID_CLOSE,
   AVATAR_MOTION_UNITS,
@@ -26,9 +26,9 @@ import {
   SHIPPED_BOT_AVATAR_EYES,
   SHIPPED_BOT_AVATAR_VIEWBOX,
   usesLogoAvatar,
-} from "@rakazo/core";
-import { illustratedAvatar } from "@rakazo/core/illustrated-avatar";
-import { proactiveStar } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { illustratedAvatar } from "@g-bot/core/illustrated-avatar";
+import { proactiveStar } from "@g-bot/ui-tokens";
 import { memo, useSyncExternalStore } from "react";
 import { Image, Pressable, View } from "react-native";
 import Animated, {
@@ -186,12 +186,12 @@ function AvatarFace(props: BotAvatarProps) {
     );
   }
   if (usesLogoAvatar(props)) {
-    return <RakazoBotAvatar {...props} />;
+    return <GBotBotAvatar {...props} />;
   }
   return <LegacyBotAvatar {...props} />;
 }
 
-function RakazoBotAvatar(props: BotAvatarProps) {
+function GBotBotAvatar(props: BotAvatarProps) {
   if (props.frozen && !props.pokeable) {
     const {
       color,
@@ -203,7 +203,7 @@ function RakazoBotAvatar(props: BotAvatarProps) {
       isPrimary,
       motion = "static",
     } = props;
-    const resolved = botAvatarActivity({ color, avatarSet: "rakazo" }, activity);
+    const resolved = botAvatarActivity({ color, avatarSet: "gbot" }, activity);
     const working = isRunWorking(status) && resolved !== "writing" && motion !== "running";
     return (
       <View style={{ width: size, height: size }}>
@@ -219,10 +219,10 @@ function RakazoBotAvatar(props: BotAvatarProps) {
       </View>
     );
   }
-  return <LiveRakazoBotAvatar {...props} />;
+  return <LiveGBotBotAvatar {...props} />;
 }
 
-function LiveRakazoBotAvatar({
+function LiveGBotBotAvatar({
   color,
   identity,
   size = 54,
@@ -240,7 +240,7 @@ function LiveRakazoBotAvatar({
     (): LogoAvatarActivity => "idle",
   );
   const resolved = botAvatarActivity(
-    { color, avatarSet: "rakazo" },
+    { color, avatarSet: "gbot" },
     activity ??
       (composing && (liveActivity === "working" || liveActivity === "idle")
         ? "writing"

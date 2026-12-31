@@ -1,5 +1,5 @@
-import { DEFAULT_CONTEXT_STRATEGY, historyCompactJob } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+import { DEFAULT_CONTEXT_STRATEGY, historyCompactJob } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   BACKGROUND_HELPER_TRIGGER,
   containsSecret,
@@ -10,8 +10,8 @@ import {
   quietDelegatedReplyBlocks,
   redactSecrets,
   withoutLastToolStepNotes,
-} from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { resolveBotWorkspacePath } from "../../computers/screens/computer-support.js";
 import { prepareConversationRetention } from "../../memory/conversation-submission.js";
 import {

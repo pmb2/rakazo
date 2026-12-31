@@ -5,10 +5,10 @@ import type {
   ProductAnalytics,
   RealtimeFanout,
   StoreBillingProvider,
-} from "@rakazo/adapter-kit";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { BillingAccount, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { BillingAccount, PrismaClient } from "@g-bot/db";
 import {
   byokTierPriceCents,
   creditAccount,
@@ -20,7 +20,7 @@ import {
   publishOrganizationChange,
   releaseByokTrialCheckouts,
   syncBillingSnapshot,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { ScheduleLifecycleEmail } from "../email/lifecycle-email.js";
 import { byokTrialAvailable } from "./byok-terms.js";
 import { scheduleUnfinishedCheckoutEmails } from "./checkout-emails.js";

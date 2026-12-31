@@ -1,4 +1,4 @@
-import type { RunErrorKind } from "@rakazo/contracts";
+import type { RunErrorKind } from "@g-bot/contracts";
 import {
   COMPUTER_DAMAGED_ERROR,
   COMPUTER_DISK_TOO_LARGE_ERROR,
@@ -13,7 +13,7 @@ import {
   isDrainingModelInstance,
   providerQuotaResetAt,
   providerRateLimitResetAt,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import { asRecord } from "../primitives/records.js";
 import { errorMessage } from "../primitives/user-error.js";
 import { stuckWorkStatusMessages } from "./stuck-work.js";
@@ -53,15 +53,15 @@ export const MODEL_SIGN_IN_EXPIRED_ERROR =
 const MODEL_SIGN_IN_EXPIRED_SUMMARY =
   "Your model provider signed you out. Sign in again to keep using it.";
 
-/** A deployment model run while the organization has not chosen Rakazo credits. */
+/** A deployment model run while the organization has not chosen GBot credits. */
 export const HOSTED_MODEL_CREDITS_REQUIRED_ERROR =
-  "Connect your own API key in Models or choose Rakazo credits in Billing.";
+  "Connect your own API key in Models or choose GBot credits in Billing.";
 
-/** A metered model call the organization's Rakazo credits cannot cover. */
+/** A metered model call the organization's GBot credits cannot cover. */
 export const MODEL_CREDITS_EXHAUSTED_ERROR =
   "Not enough model credits. Add credits in Billing or connect your own API key.";
 
-/** A model Rakazo credits cannot price, so only the member's own key can run it. */
+/** A model GBot credits cannot price, so only the member's own key can run it. */
 export const MODEL_UNPRICED_FOR_CREDITS_ERROR =
   "This model has no reliable price. Connect your own API key to use it.";
 

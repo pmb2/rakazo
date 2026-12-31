@@ -1,6 +1,6 @@
-import type { AgentToolExecutionResult, AgentToolResultContent } from "@rakazo/adapter-kit";
-import type { AttachmentImageMimeType } from "@rakazo/contracts";
-import { getLogger } from "@rakazo/logging";
+import type { AgentToolExecutionResult, AgentToolResultContent } from "@g-bot/adapter-kit";
+import type { AttachmentImageMimeType } from "@g-bot/contracts";
+import { getLogger } from "@g-bot/logging";
 import { internalAgentToolResult } from "../approvals/approval-effect.js";
 import { imageByteDimensions } from "./image-dimensions.js";
 import { detectImageMimeType } from "./image-mime-type.js";

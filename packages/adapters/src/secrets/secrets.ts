@@ -6,10 +6,10 @@ import type {
   SecretPutOptions,
   SecretRecord,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { AES_GCM_OVERHEAD_BYTES, openAesGcm, sealAesGcm } from "@rakazo/core/node/aes-gcm";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import { AES_GCM_OVERHEAD_BYTES, openAesGcm, sealAesGcm } from "@g-bot/core/node/aes-gcm";
+import { getLogger } from "@g-bot/logging";
 import { SecretChanges } from "./secret-changes.js";
 
 const VERSION_PREFIX = "v2:";

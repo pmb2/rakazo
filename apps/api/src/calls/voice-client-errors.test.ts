@@ -1,14 +1,14 @@
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import * as adapters from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import * as adapters from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import {
   createLogger,
   createTestSink,
   getLogContext,
   installLogger,
   runWithLogContext,
-} from "@rakazo/logging";
+} from "@g-bot/logging";
 import { Hono } from "hono";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { VoiceDeps } from "./voice.js";
@@ -61,11 +61,11 @@ describe("voice HTTP routes answering a typed client error", () => {
 });
 
 describe("voice HTTP routes reporting what they answer", () => {
-  afterEach(() => installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] })));
+  afterEach(() => installLogger(createLogger({ service: "gbot-api", level: "off", sinks: [] })));
 
   async function speak(refusal: Error, signal?: AbortSignal) {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-api", sinks: [sink] }));
     const deps = {
       prisma: { spaceSettingOverride: { findUnique: vi.fn().mockRejectedValue(refusal) } },
     } as unknown as VoiceDeps;
@@ -208,11 +208,11 @@ describe("saving a voice connection linked to the model connection", () => {
 });
 
 describe("withVoiceConnection on a provider outage", () => {
-  afterEach(() => installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] })));
+  afterEach(() => installLogger(createLogger({ service: "gbot-api", level: "off", sinks: [] })));
 
   it("answers a provider that timed out as an outage to wait out, logged once as expected", async () => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-api", sinks: [sink] }));
     const timeout = new DOMException("The operation was aborted due to timeout", "TimeoutError");
     await runWithLogContext({}, async () => {
       const failure = await withVoiceConnection("voice-provider", false, () =>
@@ -229,7 +229,7 @@ describe("withVoiceConnection on a provider outage", () => {
 
   it("does not blame a linked connection for a request the caller cancelled", async () => {
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-api", sinks: [sink] }));
     const cancelled = new Error("aborted");
     await expect(
       withVoiceConnection(

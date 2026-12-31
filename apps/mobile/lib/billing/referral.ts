@@ -1,5 +1,5 @@
-import type { BillingStatus } from "@rakazo/contracts";
-import { createListeners } from "@rakazo/core";
+import type { BillingStatus } from "@g-bot/contracts";
+import { createListeners } from "@g-bot/core";
 import { useSyncExternalStore } from "react";
 
 export type Referral = NonNullable<BillingStatus["referral"]>;

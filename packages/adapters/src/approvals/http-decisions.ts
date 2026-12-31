@@ -6,10 +6,10 @@ import type {
   DecisionProviderOptions,
   DecisionRequest,
   DecisionResult,
-} from "@rakazo/adapter-kit";
-import { DecisionProviderError } from "@rakazo/adapter-kit";
-import { cancelResponseBody } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { DecisionProviderError } from "@g-bot/adapter-kit";
+import { cancelResponseBody } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { z } from "zod";
 import { estimateTextTokens, lowTextTokens } from "../runtime/context/context-selection.js";
 import { readBodyCapped } from "../web/web-ssrf.js";

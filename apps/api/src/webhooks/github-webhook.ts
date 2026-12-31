@@ -6,10 +6,10 @@ import {
   githubWorkflowValues,
   isForkCiRun,
   storedRoutinesStartedBy,
-} from "@rakazo/adapters";
-import type { EventFieldValue, RoutineEvent } from "@rakazo/core";
-import { asRecord, INBOUND_ROUTINE_MAX } from "@rakazo/core";
-import { verifyHexHmac } from "@rakazo/core/node/secret-equals";
+} from "@g-bot/adapters";
+import type { EventFieldValue, RoutineEvent } from "@g-bot/core";
+import { asRecord, INBOUND_ROUTINE_MAX } from "@g-bot/core";
+import { verifyHexHmac } from "@g-bot/core/node/secret-equals";
 import type { Hono } from "hono";
 import { githubEventMetadataPrompt } from "../messaging/inbound-delivery.prompt.js";
 import type { WebhookDeps, WebhookSecretCache } from "./webhook-inbound.js";

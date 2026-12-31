@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { recordSecurityEvent, runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { recordSecurityEvent, runAsSystem } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 
 export const MODEL_PROBE_RATE_LIMIT = {
   maxRequests: 20,

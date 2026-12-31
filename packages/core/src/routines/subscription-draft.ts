@@ -3,13 +3,13 @@ import type {
   RoutineEventFilters,
   RoutineEventWhere,
   RoutineSubscription,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   AppTriggerRoutineSubscriptionSchema,
   appTriggerConfigHash,
   SpaceEventTopicSchema,
   subscriptionsFromLegacyRoutine,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 
 export type SpaceEventDraft = {
   topic: string;

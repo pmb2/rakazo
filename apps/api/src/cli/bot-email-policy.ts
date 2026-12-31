@@ -1,8 +1,8 @@
 // Operator-only: bot-email-policy.js status <email> | limit <email> <0..1000> | replies|approvals <email> on|off | allow|deny <email> <recipient>
 
-import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@rakazo/adapters/key-provider";
-import { BotEmailRecipientSchema } from "@rakazo/contracts";
-import { createDb, lockRows, runAsSystem } from "@rakazo/db";
+import { contentKeyProviderFromEnv, unwrapEnvFromKeyManager } from "@g-bot/adapters/key-provider";
+import { BotEmailRecipientSchema } from "@g-bot/contracts";
+import { createDb, lockRows, runAsSystem } from "@g-bot/db";
 import type { CliRunResult } from "./cli-main.js";
 import { runCliMain, runCliWithDb } from "./cli-main.js";
 

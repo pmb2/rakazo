@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { plural, t } from "@lingui/core/macro";
-import type { ComputerStatus } from "@rakazo/contracts";
-import { formatFileSize } from "@rakazo/core";
+import type { ComputerStatus } from "@g-bot/contracts";
+import { formatFileSize } from "@g-bot/core";
 
 export function computerPreviewPlaceholder(
   state: string | undefined,

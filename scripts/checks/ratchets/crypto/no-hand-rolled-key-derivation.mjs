@@ -1,5 +1,5 @@
 export const message =
-  'Do not derive a purpose key with createHmac(...).update("<label>") by hand. Use deriveKey(root, label) from @rakazo/core/node/signed-token, and signedToken(key, schema, expiresAt) for a signed, expiring value.';
+  'Do not derive a purpose key with createHmac(...).update("<label>") by hand. Use deriveKey(root, label) from @g-bot/core/node/signed-token, and signedToken(key, schema, expiresAt) for a signed, expiring value.';
 
 export const include = ["{apps,packages,infra}/**/*.{ts,tsx,mts}"];
 

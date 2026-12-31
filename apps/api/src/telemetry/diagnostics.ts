@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { runTimingFields } from "@rakazo/db";
+import { runTimingFields } from "@g-bot/db";
 import type { AppEnv } from "../env.js";
 
 /*
@@ -90,7 +90,7 @@ export type DiagnosticsInput = {
 export function renderDiagnostics(input: DiagnosticsInput): string {
   const { env } = input;
   const lines = [
-    "## Rakazo diagnostics",
+    "## GBot diagnostics",
     "",
     `- Revision: ${token(env.gitSha, /^[0-9a-f]{7,40}$/) ?? "unknown"}`,
     `- Node: ${token(input.nodeVersion, /^v\d+\.\d+\.\d+$/) ?? "unknown"}`,

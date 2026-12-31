@@ -1,5 +1,5 @@
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
-import { meetingSummaryInstruction, recordedSpeech } from "@rakazo/contracts";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
+import { meetingSummaryInstruction, recordedSpeech } from "@g-bot/contracts";
 import {
   expandSkillReferencesInPrompt,
   filterSkillsForBot,
@@ -10,8 +10,8 @@ import {
   promptInvokesSkill,
   redactSecrets,
   renderBotDirectory,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { loadBotGroupDirectory } from "../../bots/group-handoff.js";
 import { parsePlaybook } from "../../bots/teaching-session.js";
 import type { RunMediaSources } from "../../media/media-sources.js";
@@ -423,8 +423,8 @@ export async function buildTurnPrompt(
     })),
   );
   const agentSkillsLine = formatSkillsCatalogInstruction(runAgentSkills);
-  const rakazoSkillAvailable = runAgentSkills.some(
-    (skill) => skill.source === "builtin" && skill.name === "Rakazo",
+  const gbotSkillAvailable = runAgentSkills.some(
+    (skill) => skill.source === "builtin" && skill.name === "GBot",
   );
   const missingImagesInstruction = missingTurnImagesInstruction(turnBlocks, currentTurnImages);
   const { routinePrompt } = parts.turnContext;
@@ -678,7 +678,7 @@ export async function buildTurnPrompt(
     pluginLine,
     taughtSkillsLine,
     agentSkillsLine,
-    rakazoSkillAvailable,
+    gbotSkillAvailable,
     taskPrompt,
     basePrompt,
     prompt,

@@ -3,8 +3,8 @@ import {
   connectedBackupOptions,
   modelConnectionNames,
   providerDisplayName,
-} from "@rakazo/contracts";
-import { botModelState, connectedModelChoices } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { botModelState, connectedModelChoices } from "@g-bot/core";
 import { afterEach, expect, it } from "vitest";
 import { messages as germanMessages } from "../locales/de/messages.po";
 import { localizeModelEntry } from "./model-provider";

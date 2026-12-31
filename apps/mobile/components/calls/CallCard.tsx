@@ -1,9 +1,9 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useCountdown, useNow } from "@rakazo/chat-ui/hooks";
-import { accountDisplay } from "@rakazo/core";
-import { timeLimitLine } from "@rakazo/i18n/billing";
-import { typeScale } from "@rakazo/ui-tokens";
+import { useCountdown, useNow } from "@g-bot/chat-ui/hooks";
+import { accountDisplay } from "@g-bot/core";
+import { timeLimitLine } from "@g-bot/i18n/billing";
+import { typeScale } from "@g-bot/ui-tokens";
 import { useQuery } from "@tanstack/react-query";
 import { AudioModule } from "expo-audio";
 import { useKeepAwake } from "expo-keep-awake";
@@ -35,7 +35,7 @@ const START_ATTEMPTS = 20;
 
 /** Fallback until the native call service owns the call. */
 function KeepCallAwake() {
-  useKeepAwake("rakazo-call", { suppressDeactivateWarnings: true });
+  useKeepAwake("gbot-call", { suppressDeactivateWarnings: true });
   return null;
 }
 

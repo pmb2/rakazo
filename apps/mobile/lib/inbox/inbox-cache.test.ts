@@ -1,5 +1,5 @@
-import type { SpaceBot } from "@rakazo/contracts";
-import { field, modelGraph } from "@rakazo/core/node/test-model";
+import type { SpaceBot } from "@g-bot/contracts";
+import { field, modelGraph } from "@g-bot/core/node/test-model";
 import { describe, expect, it } from "vitest";
 import type { MobileBot, MobileSpace } from "../api/mobile-types";
 import { accountKey } from "../preferences/all-accounts";

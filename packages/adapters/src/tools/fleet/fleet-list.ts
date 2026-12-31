@@ -1,7 +1,7 @@
-import { canonicalPiProviderId, GROUP_MEMBER_MIN } from "@rakazo/contracts";
-import { keysetPage, keysetTake } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { botChatMutedFor } from "@rakazo/db";
+import { canonicalPiProviderId, GROUP_MEMBER_MIN } from "@g-bot/contracts";
+import { keysetPage, keysetTake } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { botChatMutedFor } from "@g-bot/db";
 import { createdByWhere } from "../../bots/child-bots.js";
 import { listPiCatalog, scriptedCatalogEntry } from "../../runtime/pi/models/pi-models.js";
 import type { FleetPrepareDeps, FleetRun } from "../fleet-tools.js";

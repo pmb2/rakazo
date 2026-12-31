@@ -392,7 +392,7 @@ export class ModelOAuthEmulator {
         renderDeviceCodePage({
           accounts: CHATGPT_ACCOUNTS,
           userCode: rawCode,
-          error: "Code not found or already used. Check the code in Rakazo and try again.",
+          error: "Code not found or already used. Check the code in GBot and try again.",
         }),
         400,
       );

@@ -1,4 +1,4 @@
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@g-bot/logging";
 import { desktop } from "../desktop-state.js";
 import { handleIpc } from "../ipc/ipc.js";
 import { isManagedComputerRequest } from "./computer-access.js";

@@ -61,7 +61,7 @@ describe("native error collector privacy boundary", () => {
       "desktop.platform": "win32",
       "desktop.arch": "x64",
       "crash.code": "0xc0000005",
-      "crash.location": "Rakazo.exe+0x7f6e477",
+      "crash.location": "GBot.exe+0x7f6e477",
     };
     expect(sanitizeNativeEvent({ tags }, "desktop").tags).toEqual({ surface: "desktop", ...tags });
     expect(sanitizeNativeEvent({ tags }, "mobile").tags).toEqual({ surface: "mobile" });
@@ -72,7 +72,7 @@ describe("native error collector privacy boundary", () => {
             "desktop.platform": "freebsd",
             "desktop.arch": "riscv64",
             "crash.code": "SIGSEGV",
-            "crash.location": "C:\\Users\\Alice\\Rakazo.exe+0x10",
+            "crash.location": "C:\\Users\\Alice\\GBot.exe+0x10",
           },
         },
         "desktop",

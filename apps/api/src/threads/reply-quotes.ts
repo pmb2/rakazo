@@ -1,9 +1,9 @@
-import type { MessageBlock, ReplyQuote, ReplyQuoteInput } from "@rakazo/contracts";
-import { ClientError, replyTextWithComments, visibleTranscriptBlock } from "@rakazo/core";
-import { deriveMessageQuote } from "@rakazo/core/message-quote";
-import type { Prisma } from "@rakazo/db";
-import { storedMessageBlocks } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { MessageBlock, ReplyQuote, ReplyQuoteInput } from "@g-bot/contracts";
+import { ClientError, replyTextWithComments, visibleTranscriptBlock } from "@g-bot/core";
+import { deriveMessageQuote } from "@g-bot/core/message-quote";
+import type { Prisma } from "@g-bot/db";
+import { storedMessageBlocks } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 
 /**
  * The passages a send quotes, each checked against its message in this thread, and the text the

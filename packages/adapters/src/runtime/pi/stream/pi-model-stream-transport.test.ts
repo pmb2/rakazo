@@ -5,7 +5,7 @@ import type { AddressInfo, TcpNetConnectOpts } from "node:net";
 import net, { connect } from "node:net";
 import type { Api, Model } from "@earendil-works/pi-ai";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
-import { normalizeRunError, runFailureError } from "@rakazo/core";
+import { normalizeRunError, runFailureError } from "@g-bot/core";
 import type * as Undici from "undici";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -63,10 +63,10 @@ async function runTurn(
   retries = 0,
   options: { resetModules?: boolean } = {},
 ) {
-  vi.stubEnv("RAKAZO_LOCAL_MODELS", "example-model");
+  vi.stubEnv("GBOT_LOCAL_MODELS", "example-model");
   vi.stubEnv("MODEL_STREAM_MAX_RETRIES", String(retries));
   vi.stubEnv("MODEL_STREAM_TIMEOUT_MS", "1000");
-  vi.stubEnv("RAKAZO_LOCAL_MODELS_URL", sharedBaseUrl);
+  vi.stubEnv("GBOT_LOCAL_MODELS_URL", sharedBaseUrl);
   currentRespond = respond;
   if (options.resetModules) vi.resetModules();
   const { PiAgentRuntime } = await import("../pi-runtime.js");

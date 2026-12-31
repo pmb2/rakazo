@@ -4,7 +4,7 @@ import { privateProfile, writeFilteredTomlConfig } from "../../../cli-models/cli
 import type { AcpAgentDescriptor } from "../../../runtime/acp/acp-agent.js";
 import { KIMI_CODE_CLI_PROVIDER_ID } from "./provider-id.js";
 
-const PROFILE_DIRECTORY = ".rakazo-kimi-code";
+const PROFILE_DIRECTORY = ".gbot-kimi-code";
 
 /**
  * The profile settings a turn keeps: which models it can run and how. Everything else, such as
@@ -21,7 +21,7 @@ function kimiCodeAgentFile(instructions: string, toolServer: string): string {
   return [
     "---",
     "name: agent",
-    "description: Rakazo bot",
+    "description: GBot bot",
     "override: true",
     `tools: ["${kimiToolName(toolServer, "*")}"]`,
     "---",
@@ -32,7 +32,7 @@ function kimiCodeAgentFile(instructions: string, toolServer: string): string {
 
 /**
  * The turn's config overrides: disable telemetry and allow the tool server's tools without
- * Kimi Code asking first. Rakazo approves its own tools, and any other request stops the turn.
+ * Kimi Code asking first. GBot approves its own tools, and any other request stops the turn.
  */
 function kimiCodeConfigOverrides(toolServer: string): Record<string, unknown> {
   return {
@@ -60,7 +60,7 @@ export function kimiToolName(server: string, tool: string): string {
  * Kimi Code takes its system prompt and tool list only from its home folder, so each turn gets a
  * home of its own: the profile's model settings, a link to the profile's sign-in so refreshed
  * tokens are kept, and the turn's agent file. The operator signs in once, or adds a provider to
- * the profile's config.toml, as the user that runs the Rakazo worker.
+ * the profile's config.toml, as the user that runs the GBot worker.
  */
 export const kimiCodeAgent: AcpAgentDescriptor = {
   id: KIMI_CODE_CLI_PROVIDER_ID,
@@ -68,8 +68,8 @@ export const kimiCodeAgent: AcpAgentDescriptor = {
   command: "kimi",
   acceptsImages: true,
   notInstalled:
-    "Kimi Code is not installed on this server. Install it for the user that runs the Rakazo worker.",
-  signIn: `Run \`KIMI_CODE_HOME="$HOME/${PROFILE_DIRECTORY}" kimi login\` as the user that runs the Rakazo worker.`,
+    "Kimi Code is not installed on this server. Install it for the user that runs the GBot worker.",
+  signIn: `Run \`KIMI_CODE_HOME="$HOME/${PROFILE_DIRECTORY}" kimi login\` as the user that runs the GBot worker.`,
   async launch({ files, instructions, toolServer, env }) {
     const profile = await privateProfile(PROFILE_DIRECTORY, "Kimi Code");
     const home = join(files, "kimi-home");

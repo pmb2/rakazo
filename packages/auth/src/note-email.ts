@@ -1,4 +1,4 @@
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
+import type { TransactionalEmail } from "@g-bot/adapter-kit";
 import { emailText, greeting, unsubscribeHeaders } from "./email.js";
 import { emailCopy } from "./email-copy/deployment-copy.js";
 import type { NOTE_COPY_KEYS } from "./email-copy/email-keys.js";

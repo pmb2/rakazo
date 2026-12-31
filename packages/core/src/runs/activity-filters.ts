@@ -1,4 +1,4 @@
-import type { RunActivityRow, RunStatus } from "@rakazo/contracts";
+import type { RunActivityRow, RunStatus } from "@g-bot/contracts";
 import { searchKey } from "../primitives/search.js";
 
 export const ACTIVITY_STATUSES: readonly RunStatus[] = [

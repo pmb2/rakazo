@@ -1,8 +1,8 @@
 import type { ApnsVoipConfig } from "./apns-voip.js";
 
 /** The published app's bundle id (apps/mobile/app.json); self-built apps set their own. */
-const DEFAULT_BUNDLE_ID = "com.rakazo.app";
-const DEFAULT_ADDITIONAL_BUNDLE_IDS = "com.rakazo.exact";
+const DEFAULT_BUNDLE_ID = "com.gbot.app";
+const DEFAULT_ADDITIONAL_BUNDLE_IDS = "com.gbot.exact";
 
 export function apnsVoipConfig(
   source: Record<string, string | undefined>,
@@ -48,5 +48,5 @@ export async function createApnsActivityProvider(config: ApnsVoipConfig | undefi
 export async function createApnsDesktopProvider(config: ApnsVoipConfig | undefined) {
   if (!config) return undefined;
   const { ApnsDesktopProvider } = await import("../providers/notifications/apns/apns-desktop.js");
-  return new ApnsDesktopProvider({ ...config, bundleId: "dev.rakazo.desktop" });
+  return new ApnsDesktopProvider({ ...config, bundleId: "dev.gbot.desktop" });
 }

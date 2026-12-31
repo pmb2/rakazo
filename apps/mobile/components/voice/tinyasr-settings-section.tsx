@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { recognitionLocaleTag, resolveTinyAsrTarget } from "@rakazo/core";
+import { recognitionLocaleTag, resolveTinyAsrTarget } from "@g-bot/core";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { errorText } from "../../lib/api/user-error";

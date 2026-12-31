@@ -1,5 +1,5 @@
 import { Agent, request } from "node:http";
-import { LOCAL_SIGNUP_COOKIE, localSignupKey } from "@rakazo/core/node/local-signup";
+import { LOCAL_SIGNUP_COOKIE, localSignupKey } from "@g-bot/core/node/local-signup";
 import { PROBE_RESPONSE_LIMIT_BYTES } from "../../setup/setup-config.js";
 import { proveNativeStack } from "../stack-identity-request.js";
 
@@ -65,7 +65,7 @@ export async function localRegistration(
         req.setHeader("Cookie", `${LOCAL_SIGNUP_COOKIE}=${localSignupKey(token)}`);
         if (account) {
           req.setHeader("Content-Type", "application/json");
-          req.setHeader("x-rakazo-signup-surface", "desktop");
+          req.setHeader("x-gbot-signup-surface", "desktop");
           req.end(JSON.stringify(account));
         } else req.end();
       });

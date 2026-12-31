@@ -1,4 +1,4 @@
-import { HOUR_MS } from "@rakazo/core";
+import { HOUR_MS } from "@g-bot/core";
 /**
  * Models have no clock. Without an explicit anchor they infer "now" from training data
  * or from timestamps that happen to appear in the conversation, and then reason about

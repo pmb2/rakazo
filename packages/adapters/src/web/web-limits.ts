@@ -1,4 +1,4 @@
-import { deadlineSignal, sliceWellFormed } from "@rakazo/core";
+import { deadlineSignal, sliceWellFormed } from "@g-bot/core";
 
 export const DEFAULT_WEB_SEARCH_MAX_RESULTS = 5;
 export const MAX_WEB_SEARCH_RESULTS = 10;
@@ -59,7 +59,7 @@ export function clampMaxChars(value: unknown): number {
   return Math.min(MAX_WEB_FETCH_MAX_CHARS, Math.max(MIN_WEB_FETCH_MAX_CHARS, Math.floor(n)));
 }
 
-export const MCP_WEB_USER_AGENT = "Rakazo/0.1 (+https://github.com/elie222/rakazo; web tools)";
+export const MCP_WEB_USER_AGENT = "GBot/0.1 (+https://github.com/elie222/gbot; web tools)";
 
 export function describeMcpWebProvider(id: string, searchCostUsd?: number) {
   return {

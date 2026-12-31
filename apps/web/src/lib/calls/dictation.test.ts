@@ -1,5 +1,5 @@
-import { MAX_TRANSCRIPTION_RESPONSE_BYTES, VOICE_RESPONSE_TIMEOUT_MS } from "@rakazo/core";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { MAX_TRANSCRIPTION_RESPONSE_BYTES, VOICE_RESPONSE_TIMEOUT_MS } from "@g-bot/core";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { beginCallAnswer, beginMeetingCapture, voiceWorkInProgress } from "./call-activity";
 import {
@@ -201,7 +201,7 @@ describe("Dictation recorder fallback", () => {
     { spaceId: "space-bound", expectedSpaceId: "space-bound" },
     { spaceId: null, expectedSpaceId: null },
   ])("keeps transcription in $expectedSpaceId", async ({ spaceId, expectedSpaceId }) => {
-    const store = new Map<string, string>([["rakazo:space-id", "space-support"]]);
+    const store = new Map<string, string>([["gbot:space-id", "space-support"]]);
     const localStorage = {
       getItem: (key: string) => store.get(key) ?? null,
       setItem: (key: string, value: string) => {
@@ -244,7 +244,7 @@ describe("Dictation recorder fallback", () => {
     const onFinal = vi.fn();
     const dictation = new Dictation();
     await dictation.listen({ mode: "hold", transcribe: true, spaceId, onFinal });
-    store.set("rakazo:space-id", "space-other");
+    store.set("gbot:space-id", "space-other");
     dictation.submitHold();
     await vi.waitFor(() => expect(onFinal).toHaveBeenCalledWith("hello"));
 
@@ -253,7 +253,7 @@ describe("Dictation recorder fallback", () => {
       expect.objectContaining({ credentials: "include" }),
     );
     const headers = new Headers(fetchMock.mock.calls[0]?.[1]?.headers);
-    expect(headers.get("x-rakazo-space-id")).toBe(expectedSpaceId);
+    expect(headers.get("x-gbot-space-id")).toBe(expectedSpaceId);
     expect(headers.get("content-type")).toBe("application/json");
   });
 
@@ -1178,7 +1178,7 @@ describe("dictation engine choice", () => {
     vi.stubGlobal("window", {
       location: { href },
       webkitSpeechRecognition: class {},
-      rakazoDesktop: { platform: "darwin", speech: {} },
+      gbotDesktop: { platform: "darwin", speech: {} },
     });
     expect(callInputAvailable(false, false)).toBe(available);
   });
@@ -1186,7 +1186,7 @@ describe("dictation engine choice", () => {
   it("treats Electron as having no usable Web Speech", () => {
     vi.stubGlobal("window", {
       webkitSpeechRecognition: class {},
-      rakazoDesktop: { platform: "darwin" },
+      gbotDesktop: { platform: "darwin" },
     });
     expect(webSpeechAvailable()).toBe(false);
   });
@@ -1222,7 +1222,7 @@ describe("dictation engine choice", () => {
         },
       );
       const start = vi.fn();
-      vi.stubGlobal("window", { rakazoDesktop: { platform: "darwin", speech: { start } } });
+      vi.stubGlobal("window", { gbotDesktop: { platform: "darwin", speech: { start } } });
       const dictation = new Dictation();
       await dictation.listen({ mode, transcribe: true, onFinal: vi.fn() });
       expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledOnce();
@@ -1240,7 +1240,7 @@ describe("dictation engine choice", () => {
         start = start;
         abort() {}
       },
-      ...(host === "desktop" ? { rakazoDesktop: { platform: "darwin" } } : {}),
+      ...(host === "desktop" ? { gbotDesktop: { platform: "darwin" } } : {}),
     });
     const dictation = new Dictation();
     await dictation.listen({ mode: "hold", transcribe: true, onFinal: vi.fn() });
@@ -1314,7 +1314,7 @@ describe("Dictation web speech", () => {
 
   it("listens in the language the app is set to", async () => {
     vi.stubGlobal("localStorage", {
-      getItem: (key: string) => (key === "rakazo.uiLocale" ? "nl" : null),
+      getItem: (key: string) => (key === "gbot.uiLocale" ? "nl" : null),
       setItem: () => undefined,
       removeItem: () => undefined,
       clear: () => undefined,
@@ -1345,7 +1345,7 @@ describe("Dictation web speech", () => {
   it("keeps the app's language when the browser speaks another one", async () => {
     vi.stubGlobal("navigator", { language: "de-DE" });
     vi.stubGlobal("localStorage", {
-      getItem: (key: string) => (key === "rakazo.uiLocale" ? "es" : null),
+      getItem: (key: string) => (key === "gbot.uiLocale" ? "es" : null),
       setItem: () => undefined,
       removeItem: () => undefined,
       clear: () => undefined,
@@ -1365,7 +1365,7 @@ describe("Dictation web speech", () => {
   ])("follows browser %s as %s when the UI is English", async (browser, expected) => {
     vi.stubGlobal("navigator", { language: browser });
     vi.stubGlobal("localStorage", {
-      getItem: (key: string) => (key === "rakazo.uiLocale" ? "en" : null),
+      getItem: (key: string) => (key === "gbot.uiLocale" ? "en" : null),
       setItem: () => undefined,
       removeItem: () => undefined,
       clear: () => undefined,
@@ -1717,7 +1717,7 @@ describe("Dictation web speech", () => {
     }
     vi.stubGlobal("window", {
       webkitSpeechRecognition: FakeRecognition,
-      rakazoDesktop: { platform: "darwin" },
+      gbotDesktop: { platform: "darwin" },
     });
     const fetchMock = vi.fn(async () => Response.json({ text: "from fish" }));
     stubRecorderFallback(fetchMock);
@@ -2355,8 +2355,8 @@ it("binds the audio upload to the recording owner and Space even after a selecti
   });
   const init = fetch.mock.calls[0]![1];
   const headers = new Headers(init.headers);
-  expect(headers.get("x-rakazo-expected-user-id")).toBe("original-user");
-  expect(headers.get("x-rakazo-space-id")).toBe("original-space");
+  expect(headers.get("x-gbot-expected-user-id")).toBe("original-user");
+  expect(headers.get("x-gbot-space-id")).toBe("original-space");
   expect(JSON.parse(String(init.body))).toMatchObject({
     audioBase64: "AP+A",
     mimeType: "audio/wav",

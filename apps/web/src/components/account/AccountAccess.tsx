@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { AccountSecurity, SignInProvider } from "@rakazo/contracts";
-import { deletionConfirmed, deletionProviders } from "@rakazo/contracts";
-import { Button, Field, FieldLabel, Input } from "@rakazo/ui-web";
+import type { AccountSecurity, SignInProvider } from "@g-bot/contracts";
+import { deletionConfirmed, deletionProviders } from "@g-bot/contracts";
+import { Button, Field, FieldLabel, Input } from "@g-bot/ui-web";
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { fetchAccountSecurity, requestAccountDeletionCode } from "../../lib/auth/account-security";

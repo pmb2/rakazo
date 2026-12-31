@@ -1,4 +1,4 @@
-import { createListeners } from "@rakazo/core";
+import { createListeners } from "@g-bot/core";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import type { CollapsedSections } from "./collapsed-sections";
 import { loadCollapsedSections, saveCollapsedSections } from "./collapsed-sections";

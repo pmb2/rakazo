@@ -10,10 +10,10 @@ beforeEach(() => {
   vi.stubEnv("CONFIGURATION", undefined);
   vi.stubEnv("PLATFORM_NAME", undefined);
   vi.stubEnv("EXPO_PUBLIC_API_URL", "https://app.example.com");
-  vi.stubEnv("RAKAZO_IOS_BUNDLE_ID", undefined);
-  vi.stubEnv("RAKAZO_APPLE_TEAM_ID", undefined);
-  vi.stubEnv("RAKAZO_EXPO_PROJECT_ID", undefined);
-  vi.stubEnv("RAKAZO_EXPO_OWNER", undefined);
+  vi.stubEnv("GBOT_IOS_BUNDLE_ID", undefined);
+  vi.stubEnv("GBOT_APPLE_TEAM_ID", undefined);
+  vi.stubEnv("GBOT_EXPO_PROJECT_ID", undefined);
+  vi.stubEnv("GBOT_EXPO_OWNER", undefined);
 });
 
 afterEach(() => {
@@ -89,7 +89,7 @@ describe("mobile app config", () => {
 
   it("asks a development build to fetch the association itself in developer mode", () => {
     vi.stubEnv("EAS_BUILD_PROFILE", "development");
-    vi.stubEnv("RAKAZO_PASSKEY_DEVELOPER_MODE", "1");
+    vi.stubEnv("GBOT_PASSKEY_DEVELOPER_MODE", "1");
 
     expect(appConfig(context(config))).toEqual({
       ...config,
@@ -113,18 +113,18 @@ describe("mobile app config", () => {
   });
 
   it("moves iOS bundle ID, team ID, share app group, and EAS extensions, and detaches upstream Expo defaults when no project ID is given", () => {
-    vi.stubEnv("RAKAZO_IOS_BUNDLE_ID", "com.example.rakazo");
-    vi.stubEnv("RAKAZO_APPLE_TEAM_ID", "TEAM123456");
+    vi.stubEnv("GBOT_IOS_BUNDLE_ID", "com.example.gbot");
+    vi.stubEnv("GBOT_APPLE_TEAM_ID", "TEAM123456");
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
-      ios: { bundleIdentifier: "com.rakazo.app", supportsTablet: true },
+      ios: { bundleIdentifier: "com.gbot.app", supportsTablet: true },
       plugins: [
         "expo-router",
         [
           "expo-sharing",
           {
-            ios: { enabled: true, appGroupId: "group.com.rakazo.app" },
+            ios: { enabled: true, appGroupId: "group.com.gbot.app" },
             android: { enabled: true },
           },
         ],
@@ -138,14 +138,14 @@ describe("mobile app config", () => {
               ios: {
                 appExtensions: [
                   {
-                    targetName: "RakazoWidgets",
-                    bundleIdentifier: "com.rakazo.app.widgets",
+                    targetName: "GBotWidgets",
+                    bundleIdentifier: "com.gbot.app.widgets",
                   },
                   {
                     targetName: "expo-sharing-extension",
-                    bundleIdentifier: "com.rakazo.app.expo-sharing-extension",
+                    bundleIdentifier: "com.gbot.app.expo-sharing-extension",
                     entitlements: {
-                      "com.apple.security.application-groups": ["group.com.rakazo.app"],
+                      "com.apple.security.application-groups": ["group.com.gbot.app"],
                     },
                   },
                   {
@@ -170,7 +170,7 @@ describe("mobile app config", () => {
       slug: upstream.slug,
       android: upstream.android,
       ios: {
-        bundleIdentifier: "com.example.rakazo",
+        bundleIdentifier: "com.example.gbot",
         supportsTablet: true,
         appleTeamId: "TEAM123456",
         associatedDomains: ["webcredentials:app.example.com"],
@@ -180,28 +180,28 @@ describe("mobile app config", () => {
         [
           "expo-sharing",
           {
-            ios: { enabled: true, appGroupId: "group.com.example.rakazo" },
+            ios: { enabled: true, appGroupId: "group.com.example.gbot" },
             android: { enabled: true },
           },
         ],
       ],
       extra: {
         ...passkeys.extra,
-        iosAppGroup: "group.com.example.rakazo",
+        iosAppGroup: "group.com.example.gbot",
         eas: {
           build: {
             experimental: {
               ios: {
                 appExtensions: [
                   {
-                    targetName: "RakazoWidgets",
-                    bundleIdentifier: "com.example.rakazo.widgets",
+                    targetName: "GBotWidgets",
+                    bundleIdentifier: "com.example.gbot.widgets",
                   },
                   {
                     targetName: "expo-sharing-extension",
-                    bundleIdentifier: "com.example.rakazo.expo-sharing-extension",
+                    bundleIdentifier: "com.example.gbot.expo-sharing-extension",
                     entitlements: {
-                      "com.apple.security.application-groups": ["group.com.example.rakazo"],
+                      "com.apple.security.application-groups": ["group.com.example.gbot"],
                     },
                   },
                   {
@@ -220,12 +220,12 @@ describe("mobile app config", () => {
       updates: { enabled: false, fallbackToCacheTimeout: 0 },
     });
     expect(actual).not.toHaveProperty("owner");
-    expect(upstream.ios?.bundleIdentifier).toBe("com.rakazo.app");
+    expect(upstream.ios?.bundleIdentifier).toBe("com.gbot.app");
   });
 
   it("points push tokens and OTA updates at a self-built app's own Expo project", () => {
-    vi.stubEnv("RAKAZO_EXPO_PROJECT_ID", "own-project");
-    vi.stubEnv("RAKAZO_EXPO_OWNER", "own-owner");
+    vi.stubEnv("GBOT_EXPO_PROJECT_ID", "own-project");
+    vi.stubEnv("GBOT_EXPO_OWNER", "own-owner");
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
@@ -263,7 +263,7 @@ describe("mobile app config", () => {
       });
       expect(appConfig(context(config, projectRoot)).updates).toBeUndefined();
 
-      vi.stubEnv("RAKAZO_EXPO_PROJECT_ID", "own-project");
+      vi.stubEnv("GBOT_EXPO_PROJECT_ID", "own-project");
       expect(appConfig(context(upstream, projectRoot)).updates).toEqual({
         url: "https://u.expo.dev/own-project",
       });
@@ -272,8 +272,8 @@ describe("mobile app config", () => {
     }
   });
 
-  it("drops upstream owner when RAKAZO_EXPO_PROJECT_ID is set without RAKAZO_EXPO_OWNER", () => {
-    vi.stubEnv("RAKAZO_EXPO_PROJECT_ID", "own-project");
+  it("drops upstream owner when GBOT_EXPO_PROJECT_ID is set without GBOT_EXPO_OWNER", () => {
+    vi.stubEnv("GBOT_EXPO_PROJECT_ID", "own-project");
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
@@ -297,12 +297,12 @@ describe("mobile app config", () => {
   });
 
   it("combines self-signed iOS bundle and Expo project overrides without clobbering EAS config", () => {
-    vi.stubEnv("RAKAZO_IOS_BUNDLE_ID", "com.example.rakazo");
-    vi.stubEnv("RAKAZO_EXPO_PROJECT_ID", "own-project");
+    vi.stubEnv("GBOT_IOS_BUNDLE_ID", "com.example.gbot");
+    vi.stubEnv("GBOT_EXPO_PROJECT_ID", "own-project");
     const upstream: ExpoConfig = {
       ...config,
       owner: "upstream",
-      ios: { bundleIdentifier: "com.rakazo.app" },
+      ios: { bundleIdentifier: "com.gbot.app" },
       extra: {
         ...config.extra,
         eas: {
@@ -313,7 +313,7 @@ describe("mobile app config", () => {
                 appExtensions: [
                   {
                     targetName: "AgentNotifications",
-                    bundleIdentifier: "com.rakazo.app.notifications",
+                    bundleIdentifier: "com.gbot.app.notifications",
                   },
                 ],
               },
@@ -330,12 +330,12 @@ describe("mobile app config", () => {
       slug: upstream.slug,
       android: upstream.android,
       ios: {
-        bundleIdentifier: "com.example.rakazo",
+        bundleIdentifier: "com.example.gbot",
         associatedDomains: ["webcredentials:app.example.com"],
       },
       extra: {
         ...passkeys.extra,
-        iosAppGroup: "group.com.example.rakazo",
+        iosAppGroup: "group.com.example.gbot",
         eas: {
           projectId: "own-project",
           build: {
@@ -344,7 +344,7 @@ describe("mobile app config", () => {
                 appExtensions: [
                   {
                     targetName: "AgentNotifications",
-                    bundleIdentifier: "com.example.rakazo.notifications",
+                    bundleIdentifier: "com.example.gbot.notifications",
                   },
                 ],
               },
@@ -358,21 +358,21 @@ describe("mobile app config", () => {
   });
 
   it("rejects malformed bundle IDs, team IDs, and Expo project IDs", () => {
-    vi.stubEnv("RAKAZO_IOS_BUNDLE_ID", "not a bundle id");
+    vi.stubEnv("GBOT_IOS_BUNDLE_ID", "not a bundle id");
     expect(() => appConfig(context(config))).toThrow(
-      "RAKAZO_IOS_BUNDLE_ID must be a reverse-DNS bundle identifier.",
+      "GBOT_IOS_BUNDLE_ID must be a reverse-DNS bundle identifier.",
     );
 
-    vi.stubEnv("RAKAZO_IOS_BUNDLE_ID", undefined);
-    vi.stubEnv("RAKAZO_APPLE_TEAM_ID", "Team (ABC123)");
+    vi.stubEnv("GBOT_IOS_BUNDLE_ID", undefined);
+    vi.stubEnv("GBOT_APPLE_TEAM_ID", "Team (ABC123)");
     expect(() => appConfig(context(config))).toThrow(
-      "RAKAZO_APPLE_TEAM_ID must be a 10-character Apple Developer Team ID.",
+      "GBOT_APPLE_TEAM_ID must be a 10-character Apple Developer Team ID.",
     );
 
-    vi.stubEnv("RAKAZO_APPLE_TEAM_ID", undefined);
-    vi.stubEnv("RAKAZO_EXPO_PROJECT_ID", "https://u.expo.dev/abc");
+    vi.stubEnv("GBOT_APPLE_TEAM_ID", undefined);
+    vi.stubEnv("GBOT_EXPO_PROJECT_ID", "https://u.expo.dev/abc");
     expect(() => appConfig(context(config))).toThrow(
-      "RAKAZO_EXPO_PROJECT_ID must be an Expo project ID.",
+      "GBOT_EXPO_PROJECT_ID must be an Expo project ID.",
     );
   });
 
@@ -466,8 +466,8 @@ describe("mobile app config", () => {
       expect(appConfig(context(config))).toBe(config);
     });
 
-    it("strips iOS extensions for local dev when RAKAZO_IOS_MINIMAL=1 and rejects it on release builds", () => {
-      vi.stubEnv("RAKAZO_IOS_MINIMAL", "1");
+    it("strips iOS extensions for local dev when GBOT_IOS_MINIMAL=1 and rejects it on release builds", () => {
+      vi.stubEnv("GBOT_IOS_MINIMAL", "1");
       vi.stubEnv("EAS_BUILD_PROFILE", undefined);
       vi.stubEnv("EXPO_PUBLIC_API_URL", undefined);
       const full: ExpoConfig = {
@@ -488,7 +488,7 @@ describe("mobile app config", () => {
               experimental: {
                 ios: {
                   appExtensions: [
-                    { targetName: "RakazoWatch", bundleIdentifier: "com.rakazo.app.watchkitapp" },
+                    { targetName: "GBotWatch", bundleIdentifier: "com.gbot.app.watchkitapp" },
                   ],
                 },
               },
@@ -506,7 +506,7 @@ describe("mobile app config", () => {
 
       vi.stubEnv("EAS_BUILD_PROFILE", "production");
       vi.stubEnv("EXPO_PUBLIC_API_URL", "https://app.example.com");
-      expect(() => appConfig(context(full))).toThrow("RAKAZO_IOS_MINIMAL=1 cannot be used");
+      expect(() => appConfig(context(full))).toThrow("GBOT_IOS_MINIMAL=1 cannot be used");
     });
   });
 });

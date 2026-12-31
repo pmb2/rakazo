@@ -1,10 +1,10 @@
-import type { TinyAsrEvent } from "@rakazo/core";
+import type { TinyAsrEvent } from "@g-bot/core";
 import {
   applyTinyAsrEvents,
   createTinyAsrTranscriptState,
   formatTinyAsrWords,
   resolveTinyAsrTarget,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { SpeechRecognizer } from "./dictation";
 import { createSinceLastFinal } from "./since-last-final";
 import {
@@ -27,7 +27,7 @@ type ListenerMap = {
 };
 
 /**
- * Adapts the native `RakazoTinyAsr` Expo module to the `SpeechRecognizer` interface
+ * Adapts the native `GBotTinyAsr` Expo module to the `SpeechRecognizer` interface
  * used by `apps/mobile/lib/voice/dictation.ts`, so both composer dictation and voice
  * calls share one listening loop.
  */

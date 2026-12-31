@@ -1,8 +1,8 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { ComposioConnector, FakeComposioClient, PrismaPushTokenStore } from "@rakazo/adapters";
-import type { createApp } from "@rakazo/api/app";
+import { ComposioConnector, FakeComposioClient, PrismaPushTokenStore } from "@g-bot/adapters";
+import type { createApp } from "@g-bot/api/app";
 import { afterAll, beforeAll, describe, expect } from "vitest";
 import type { BotIntroHarness } from "../discard-bot-intro.js";
 import { discardBotIntroFromCreate } from "../discard-bot-intro.js";
@@ -59,8 +59,8 @@ export function useAuthorizationHarness(onReady: (handles: AuthorizationHandles)
   const stamp = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
   beforeAll(async () => {
-    dataDir = mkdtempSync(path.join(tmpdir(), "rakazo-authz-"));
-    const { createApp } = await import("@rakazo/api/app");
+    dataDir = mkdtempSync(path.join(tmpdir(), "gbot-authz-"));
+    const { createApp } = await import("@g-bot/api/app");
     handles = await createApp({
       databaseUrl: process.env.DATABASE_URL!,
       encryptionKey,
@@ -148,12 +148,12 @@ export async function signup(app: App, email: string, name: string) {
 export async function phoneSession(app: App, email: string) {
   const response = await app.request("/api/auth/sign-up/email", {
     method: "POST",
-    headers: { "content-type": "application/json", origin: "rakazo://" },
+    headers: { "content-type": "application/json", origin: "gbot://" },
     body: JSON.stringify({ email, password: "password12", name: "Phone" }),
   });
   const { token, user } = (await response.json()) as { token: string; user: { id: string } };
   const cookie = sessionCookieHeader(response);
-  const headers = { origin: "rakazo://", authorization: `Bearer ${token}` };
+  const headers = { origin: "gbot://", authorization: `Bearer ${token}` };
   const me = async () =>
     (
       await app.request("/rpc/me", {
@@ -178,7 +178,7 @@ export async function raw(
     headers: {
       "content-type": "application/json",
       ...(cookie ? { cookie } : {}),
-      ...(spaceId ? { "x-rakazo-space-id": spaceId } : {}),
+      ...(spaceId ? { "x-gbot-space-id": spaceId } : {}),
       origin: "http://127.0.0.1:5173",
     },
     body: JSON.stringify({ json: body ?? {} }),

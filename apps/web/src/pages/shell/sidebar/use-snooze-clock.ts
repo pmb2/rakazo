@@ -1,4 +1,4 @@
-import { useChatWakeTimer } from "@rakazo/chat-ui/hooks";
+import { useChatWakeTimer } from "@g-bot/chat-ui/hooks";
 import { useMemo } from "react";
 import { useEventListener } from "../../../lib/use-event-listener";
 

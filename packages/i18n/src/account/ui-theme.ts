@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import type { UiThemeId } from "@rakazo/ui-tokens";
-import { UI_THEME_IDS } from "@rakazo/ui-tokens";
+import type { UiThemeId } from "@g-bot/ui-tokens";
+import { UI_THEME_IDS } from "@g-bot/ui-tokens";
 
 export function uiThemeLabel(theme: UiThemeId): string {
   switch (theme) {

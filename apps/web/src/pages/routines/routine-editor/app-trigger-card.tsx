@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { POPULAR_TRIGGER_APPS, TRIGGER_APP_SITES } from "@rakazo/core";
-import { triggerConfigFields } from "@rakazo/core/routine-presets";
+import { POPULAR_TRIGGER_APPS, TRIGGER_APP_SITES } from "@g-bot/core";
+import { triggerConfigFields } from "@g-bot/core/routine-presets";
 import {
   Button,
   Field,
@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { Plug, Plus, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppLogo } from "../../../components/integrations/AppLogo";
@@ -117,7 +117,7 @@ export function useAppTriggerCatalog(enabled: boolean): AppTriggerCatalog {
 
   useEventListener(enabled ? window : null, "message", (event: MessageEvent) => {
     if (event.origin !== window.location.origin) return;
-    if ((event.data as { type?: string } | null)?.type === "rakazo:app-trigger-connected") {
+    if ((event.data as { type?: string } | null)?.type === "gbot:app-trigger-connected") {
       void refreshAccounts();
     }
   });
@@ -183,7 +183,7 @@ export function useAppTriggerCatalog(enabled: boolean): AppTriggerCatalog {
       if (data.authorizationUrl) {
         const popup = window.open(
           data.authorizationUrl,
-          "rakazo-app-trigger-oauth",
+          "gbot-app-trigger-oauth",
           "popup,width=560,height=700",
         );
         if (!popup) {

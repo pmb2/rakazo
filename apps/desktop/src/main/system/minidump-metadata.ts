@@ -1,5 +1,5 @@
 import { open } from "node:fs/promises";
-import { bestEffort } from "@rakazo/logging";
+import { bestEffort } from "@g-bot/logging";
 
 const MDMP_SIGNATURE = 0x504d444d; // "MDMP"
 const HEADER_SIZE = 32;

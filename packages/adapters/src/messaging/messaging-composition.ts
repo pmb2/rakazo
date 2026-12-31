@@ -1,5 +1,5 @@
-import type { MessagingSurface, SecretStore } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
+import type { MessagingSurface, SecretStore } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
 import { SlackInstallProvider } from "../providers/messaging/slack/slack-install-provider.js";
 import type { SecretCleanupDeps } from "../secrets/secret-cleanup.js";
 import { InstalledMessagingSurface } from "./installed-messaging-surface.js";

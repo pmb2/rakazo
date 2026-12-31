@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { ResponseTooLargeError } from "@rakazo/core";
+import { ResponseTooLargeError } from "@g-bot/core";
 import { describe, expect, it, vi } from "vitest";
 import type { PipedreamTriggersClient } from "./pipedream-trigger.js";
 import {

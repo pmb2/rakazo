@@ -1,6 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import { deferred } from "@rakazo/core/test-async";
+import { deferred } from "@g-bot/core/test-async";
 import { captureScreenshot, signup } from "../helpers/helpers";
 
 test.afterEach(async ({ page }) => {
@@ -25,7 +25,7 @@ test("onboarding cannot continue with an empty or failed model catalog", async (
     unavailable === "failed" ? route.abort() : route.fulfill({ json: { json: [] } }),
   );
   const stamp = Date.now();
-  await signup(page, `catalog-${stamp}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `catalog-${stamp}@gbot.test`, "password12", "Model setup");
 
   for (const next of ["empty", "failed"] as const) {
     if (next === "failed") {
@@ -35,7 +35,7 @@ test("onboarding cannot continue with an empty or failed model catalog", async (
     await expect(page.getByRole("heading", { name: "Connect a model" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Continue", exact: true })).toBeDisabled();
     await expect(page.getByRole("heading", { name: "Create your first bot" })).toHaveCount(0);
-    await expect(page.getByRole("combobox", { name: "Message Rakazo" })).toHaveCount(0);
+    await expect(page.getByRole("combobox", { name: "Message GBot" })).toHaveCount(0);
   }
 });
 
@@ -53,7 +53,7 @@ test("hosted compatible providers appear in onboarding and require a key", async
     return route.fulfill({ json: { json: { models: ["first-model", "second-model"] } } });
   });
   const stamp = Date.now();
-  await signup(page, `hosted-models-${stamp}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `hosted-models-${stamp}@gbot.test`, "password12", "Model setup");
   await expect(page.getByRole("heading", { name: "Connect a model" })).toBeVisible();
   const moreProviders = page.getByRole("button", { name: "More providers", exact: true });
   await expect(moreProviders).toBeVisible();
@@ -127,11 +127,11 @@ test("a rejected key can be skipped with starter credits", async ({ page }, test
       },
     }),
   );
-  await signup(page, `starter-recovery-${Date.now()}@rakazo.test`, "password12", "Model setup");
+  await signup(page, `starter-recovery-${Date.now()}@gbot.test`, "password12", "Model setup");
   await page.getByRole("button", { name: "OpenAI API", exact: true }).click();
   await page.getByLabel("API key", { exact: true }).fill("fixture-key");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  const fallback = page.getByRole("button", { name: "Try with Rakazo credits" });
+  const fallback = page.getByRole("button", { name: "Try with GBot credits" });
   await expect(fallback).toBeVisible();
   await captureScreenshot(page, testInfo, "starter-credit-recovery");
   await fallback.click();
@@ -204,7 +204,7 @@ test("a device-code sign-in shows its setup before issuing the code", async ({
       },
     });
   });
-  await signup(page, `device-code-${stamp}@rakazo.test`, "password12", "Device Code Preview");
+  await signup(page, `device-code-${stamp}@gbot.test`, "password12", "Device Code Preview");
   await page.getByRole("button", { name: "Sign in with ChatGPT", exact: true }).click();
   await expect(
     page.getByText("Turn on device code sign-in in ChatGPT security settings"),
@@ -259,7 +259,7 @@ test("a pasted-code sign-in opens its page from a click and then takes the code"
       },
     }),
   );
-  await signup(page, `paste-code-${stamp}@rakazo.test`, "password12", "Paste Code Preview");
+  await signup(page, `paste-code-${stamp}@gbot.test`, "password12", "Paste Code Preview");
   await page.getByRole("button", { name: "Claude subscription", exact: true }).click();
   await page.getByRole("button", { name: "Sign in with Claude", exact: true }).click();
   const open = page.getByRole("link", { name: "Open auth.example.test" });

@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { isServerUnreachable, isTimeoutError } from "@rakazo/core";
+import { isServerUnreachable, isTimeoutError } from "@g-bot/core";
 import { useQuery } from "@tanstack/react-query";
 import { useFocusEffect, useRouter } from "expo-router";
 import type { ReactNode } from "react";

@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
-import type { TransactionalEmail } from "@rakazo/adapter-kit";
-import { displayName, matchUiLocale, textDirectionForLocale, translate } from "@rakazo/core";
-import { webLightTokens as lightTokens, webDarkTokens } from "@rakazo/ui-tokens";
+import type { TransactionalEmail } from "@g-bot/adapter-kit";
+import { displayName, matchUiLocale, textDirectionForLocale, translate } from "@g-bot/core";
+import { webLightTokens as lightTokens, webDarkTokens } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 import {
@@ -172,7 +172,7 @@ export async function message(
                   letterSpacing: "-0.5px",
                 }}
               >
-                rakazo
+                gbot
               </Text>
             )}
             {content}
@@ -301,10 +301,10 @@ export function verificationEmail(
 ): Promise<TransactionalEmail> {
   const say = emailText(locale);
   return actionEmail(email, locale, {
-    subject: say("Verify your Rakazo email"),
+    subject: say("Verify your GBot email"),
     url,
     button: say("Verify email"),
-    note: say("Then return to Rakazo to sign in."),
+    note: say("Then return to GBot to sign in."),
     finePrint: say("This link expires in one hour. If you did not register, ignore this email."),
   });
 }
@@ -318,9 +318,9 @@ export function signInCodeEmail(
   return message(
     email,
     locale,
-    say("Your Rakazo sign-in code"),
+    say("Your GBot sign-in code"),
     <>
-      <Text>{say("Enter this code to sign in to Rakazo:")}</Text>
+      <Text>{say("Enter this code to sign in to GBot:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say("This code expires in ten minutes. If you did not request it, ignore this email.")}
@@ -338,10 +338,10 @@ export function passwordResetEmail(
   return message(
     user.email,
     locale,
-    say("Reset your Rakazo password"),
+    say("Reset your GBot password"),
     <>
       <Text>{greeting(say, user.name)}</Text>
-      <Text>{say("Reset your Rakazo password:")}</Text>
+      <Text>{say("Reset your GBot password:")}</Text>
       <Button href={resetUrl}>{say("Reset password")}</Button>
       <FinePrint>
         {say(
@@ -361,9 +361,9 @@ export function accountDeletionEmail(
   return message(
     email,
     locale,
-    say("Confirm Rakazo account deletion"),
+    say("Confirm GBot account deletion"),
     <>
-      <Text>{say("Enter this code in Rakazo to delete your account:")}</Text>
+      <Text>{say("Enter this code in GBot to delete your account:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say(
@@ -383,9 +383,9 @@ export function identityCodeEmail(
   return message(
     email,
     locale,
-    say("Your Rakazo confirmation code"),
+    say("Your GBot confirmation code"),
     <>
-      <Text>{say("Enter this code in Rakazo to confirm it's you:")}</Text>
+      <Text>{say("Enter this code in GBot to confirm it's you:")}</Text>
       <Code>{code}</Code>
       <FinePrint>
         {say("This code expires in ten minutes. If you did not request it, ignore this email.")}

@@ -1,10 +1,10 @@
-import type { Actor, ConversationMode } from "@rakazo/contracts";
+import type { Actor, ConversationMode } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   ClientError,
   WAITING_ON_USER_RUN_STATUSES,
   WORKING_RUN_STATUSES,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { lockRows } from "../database/row-locks.js";
 import { runAsSystemInTransaction } from "../database/row-security.js";

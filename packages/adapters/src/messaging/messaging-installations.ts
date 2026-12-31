@@ -4,18 +4,18 @@ import type {
   MessagingInstallationStore,
   MessagingInstallProvider,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { MessagingInstallRefusedError } from "@rakazo/adapter-kit";
-import type { Actor, MessagingInstallationSummary } from "@rakazo/contracts";
-import { mintToken } from "@rakazo/core/node/opaque-token";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { MessagingInstallRefusedError } from "@g-bot/adapter-kit";
+import type { Actor, MessagingInstallationSummary } from "@g-bot/contracts";
+import { mintToken } from "@g-bot/core/node/opaque-token";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   IsolationError,
   isSpaceMember,
   isUniqueViolation,
   ownerStillActive,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import type { SecretCleanup, SecretCleanupDeps } from "../secrets/secret-cleanup.js";
 import {

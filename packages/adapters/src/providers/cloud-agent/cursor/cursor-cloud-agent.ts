@@ -7,8 +7,8 @@ import type {
   CloudAgentReplyRequest,
   CloudAgentSnapshot,
   CloudAgentStatus,
-} from "@rakazo/adapter-kit";
-import { CloudAgentRequestRejected, CloudAgentRetryLater } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { CloudAgentRequestRejected, CloudAgentRetryLater } from "@g-bot/adapter-kit";
 import { z } from "zod";
 import { ProviderHttpError, providerHttpJson } from "../../../network/provider-http.js";
 

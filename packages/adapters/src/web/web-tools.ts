@@ -1,5 +1,5 @@
-import type { AdapterContext, WebFetchProvider, WebSearchProvider } from "@rakazo/adapter-kit";
-import { errorMessage } from "@rakazo/core";
+import type { AdapterContext, WebFetchProvider, WebSearchProvider } from "@g-bot/adapter-kit";
+import { errorMessage } from "@g-bot/core";
 import { imageToolResult } from "../media/tool-result-image.js";
 import { clampMaxChars, clampMaxResults, clampOffset } from "./web-limits.js";
 

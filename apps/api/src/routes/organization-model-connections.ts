@@ -1,5 +1,5 @@
-import { validateModelAuthAvailability } from "@rakazo/adapters";
-import { ClientError } from "@rakazo/core";
+import { validateModelAuthAvailability } from "@g-bot/adapters";
+import { ClientError } from "@g-bot/core";
 import {
   accountPreferencesChangesScope,
   lockOrganizationMembers,
@@ -8,7 +8,7 @@ import {
   organizationModelConnectionIn,
   runAsSystem,
   transaction,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { enforceModelProbeRateLimit } from "../auth/shared-rate-limit.js";
 import { createModelConnector } from "../models/model-credentials.js";
 import type { RouterContext } from "./context.js";

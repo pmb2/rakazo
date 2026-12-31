@@ -1,6 +1,6 @@
-import type { BackgroundJob, TelephonyProvider } from "@rakazo/adapter-kit";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
-import { currentDbContext } from "@rakazo/db";
+import type { BackgroundJob, TelephonyProvider } from "@g-bot/adapter-kit";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
+import { currentDbContext } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { PhoneCallService } from "./phone-call-service.js";
 

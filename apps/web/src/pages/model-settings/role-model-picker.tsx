@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useListSearch } from "@rakazo/chat-ui/hooks";
-import { canonicalPiProviderId } from "@rakazo/contracts";
-import type { ChatModelChoice, ConnectableModelProvider } from "@rakazo/core";
+import { useListSearch } from "@g-bot/chat-ui/hooks";
+import { canonicalPiProviderId } from "@g-bot/contracts";
+import type { ChatModelChoice, ConnectableModelProvider } from "@g-bot/core";
 import {
   collapseOlderModels,
   collapseVendorSections,
@@ -9,7 +9,7 @@ import {
   groupModelChoices,
   modelCatalogSearchText,
   modelMark,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Command,
   CommandEmpty,
@@ -22,7 +22,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import type { ReactElement, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ModelMarkIcon } from "../../components/models/ModelMarkIcon";

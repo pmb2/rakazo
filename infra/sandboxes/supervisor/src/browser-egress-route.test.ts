@@ -1,5 +1,5 @@
 import { Duplex, Readable, Writable } from "node:stream";
-import { resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
+import { resolveSupervisorToken } from "@g-bot/core/node/secrets-guard";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mock = vi.hoisted(() => ({ exec: vi.fn(), inspect: vi.fn(), stdin: [] as string[] }));
@@ -15,7 +15,7 @@ import { supervisorApp } from "./index.js";
 import { BROWSER_EGRESS_PROXY_CONFIGURED_EXIT } from "./supervisor-logic.js";
 
 const route = {
-  relay: "wss://rakazo.example/api/devices/browser-egress",
+  relay: "wss://gbot.example/api/devices/browser-egress",
   hosts: ["example.com"],
   ticket: "signed-ticket",
 };
@@ -24,10 +24,10 @@ function authHeaders(screen: string, lease?: string, home = "home") {
   return {
     authorization: `Bearer ${resolveSupervisorToken(process.env)}`,
     "content-type": "application/json",
-    "x-rakazo-bot-id": home,
-    "x-rakazo-space-id": "space",
-    "x-rakazo-screen-id": screen,
-    ...(lease ? { "x-rakazo-screen-lease-id": lease } : {}),
+    "x-gbot-bot-id": home,
+    "x-gbot-space-id": "space",
+    "x-gbot-screen-id": screen,
+    ...(lease ? { "x-gbot-screen-lease-id": lease } : {}),
   };
 }
 
@@ -54,13 +54,13 @@ beforeEach(() => {
   mock.inspect.mockResolvedValue({
     State: { Running: true, StartedAt: "2026-01-01T00:00:00Z" },
     Config: {
-      Labels: { "rakazo.managed": "true", "rakazo.botId": "home", "rakazo.spaceId": "space" },
+      Labels: { "gbot.managed": "true", "gbot.botId": "home", "gbot.spaceId": "space" },
     },
   });
   mock.exec.mockImplementation(async (options: { Cmd: string[] }) =>
     makeExecResult(
       0,
-      options.Cmd.includes("/usr/local/bin/rakazo-page-browser")
+      options.Cmd.includes("/usr/local/bin/gbot-page-browser")
         ? JSON.stringify({
             ok: true,
             url: "https://example.test",
@@ -94,7 +94,7 @@ describe("supervisor browser egress route", () => {
     expect(await install.json()).toEqual({ active: true });
     expect(mock.stdin.join("")).toBe(JSON.stringify({ ...route, lease: "run:2" }));
     expect(mock.exec).toHaveBeenCalledTimes(1);
-    expect(mock.exec.mock.calls[0]?.[0]?.Cmd.join(" ")).toContain("exec rakazo-browser-egress");
+    expect(mock.exec.mock.calls[0]?.[0]?.Cmd.join(" ")).toContain("exec gbot-browser-egress");
 
     mock.exec.mockClear();
     const afterInstall = await supervisorApp.request(`/computers/${id}/browser`, {
@@ -117,9 +117,9 @@ describe("supervisor browser egress route", () => {
     });
     expect(install.status).toBe(200);
     expect(await install.json()).toEqual({ active: true });
-    // First exec resets stale pre-boot runtime; second installs rakazo-browser-egress.
+    // First exec resets stale pre-boot runtime; second installs gbot-browser-egress.
     expect(mock.exec).toHaveBeenCalledTimes(2);
-    expect(mock.exec.mock.calls[1]?.[0]?.Cmd.join(" ")).toContain("exec rakazo-browser-egress");
+    expect(mock.exec.mock.calls[1]?.[0]?.Cmd.join(" ")).toContain("exec gbot-browser-egress");
 
     mock.exec.mockClear();
     const firstBrowser = await supervisorApp.request(`/computers/${id}/browser`, {
@@ -137,7 +137,7 @@ describe("supervisor browser egress route", () => {
     const badScheme = await supervisorApp.request("/computers/egress-bad-url/browser-egress", {
       method: "POST",
       headers: authHeaders("bot-a", "run:1"),
-      body: JSON.stringify({ ...route, relay: "ws://rakazo.example/api/devices/browser-egress" }),
+      body: JSON.stringify({ ...route, relay: "ws://gbot.example/api/devices/browser-egress" }),
     });
     expect(badScheme.status).toBe(400);
     expect(mock.exec).not.toHaveBeenCalled();
@@ -200,13 +200,13 @@ describe("supervisor browser egress route", () => {
       method: "DELETE",
       headers: {
         ...authHeaders("bot-a", "run:1"),
-        "x-rakazo-preserve-screen": "1",
-        "x-rakazo-browser-egress-active": "1",
+        "x-gbot-preserve-screen": "1",
+        "x-gbot-browser-egress-active": "1",
       },
     });
     expect(preSlotRelease.status).toBe(200);
     expect(mock.exec).toHaveBeenCalledTimes(1);
-    expect(mock.exec.mock.calls[0]?.[0]?.Cmd.join(" ")).toContain("rakazo-browser-egress --stop");
+    expect(mock.exec.mock.calls[0]?.[0]?.Cmd.join(" ")).toContain("gbot-browser-egress --stop");
 
     // Now allocate a screen, then warm-release with browser egress active.
     await supervisorApp.request(`/computers/${id}/browser`, {
@@ -220,13 +220,13 @@ describe("supervisor browser egress route", () => {
       method: "DELETE",
       headers: {
         ...authHeaders("bot-a", "run:2"),
-        "x-rakazo-preserve-screen": "1",
-        "x-rakazo-browser-egress-active": "1",
+        "x-gbot-preserve-screen": "1",
+        "x-gbot-browser-egress-active": "1",
       },
     });
     expect(warmRelease.status).toBe(200);
     const scripts = mock.exec.mock.calls.map((call) => call[0]?.Cmd.join(" ") ?? "");
-    expect(scripts.some((script) => script.includes("rakazo-browser-egress --stop"))).toBe(true);
+    expect(scripts.some((script) => script.includes("gbot-browser-egress --stop"))).toBe(true);
   });
 
   it("falls back to full screen teardown when retiring browser egress fails on warm release", async () => {
@@ -246,8 +246,8 @@ describe("supervisor browser egress route", () => {
       method: "DELETE",
       headers: {
         ...authHeaders("bot-a", "run:1"),
-        "x-rakazo-preserve-screen": "1",
-        "x-rakazo-browser-egress-active": "1",
+        "x-gbot-preserve-screen": "1",
+        "x-gbot-browser-egress-active": "1",
       },
     });
     expect(release.status).toBe(200);
@@ -298,6 +298,6 @@ describe("supervisor browser egress route", () => {
     });
     expect(cloudRun.status).toBe(200);
     const scripts = mock.exec.mock.calls.map((call) => call[0]?.Cmd.join(" ") ?? "");
-    expect(scripts.some((script) => script.includes("rakazo-browser-egress --stop"))).toBe(true);
+    expect(scripts.some((script) => script.includes("gbot-browser-egress --stop"))).toBe(true);
   });
 });

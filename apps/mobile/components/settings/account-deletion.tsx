@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { AccountSecurity } from "@rakazo/contracts";
-import { deletionConfirmed, deletionProviders } from "@rakazo/contracts";
+import type { AccountSecurity } from "@g-bot/contracts";
+import { deletionConfirmed, deletionProviders } from "@g-bot/contracts";
 import { useRef, useState } from "react";
 import {
   Modal,

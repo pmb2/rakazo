@@ -5,10 +5,10 @@ import type {
   RoutineEmailSenders,
   RoutineEventTrigger,
   RoutineEventWhere,
-} from "@rakazo/contracts";
-import { RESTOCK_VARIANT_MAX, ROUTINE_WATCH_MIN_MINUTES } from "@rakazo/contracts";
-import { mcpEventLabel } from "@rakazo/core/routine-presets";
-import { routineEventFieldText, routineMessageTriggerLabel } from "@rakazo/i18n/routine-event";
+} from "@g-bot/contracts";
+import { RESTOCK_VARIANT_MAX, ROUTINE_WATCH_MIN_MINUTES } from "@g-bot/contracts";
+import { mcpEventLabel } from "@g-bot/core/routine-presets";
+import { routineEventFieldText, routineMessageTriggerLabel } from "@g-bot/i18n/routine-event";
 import {
   Button,
   DropdownMenu,
@@ -21,7 +21,7 @@ import {
   OptionSelect,
   Switch,
   Textarea,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import {
   ChevronUp,
   Eye,

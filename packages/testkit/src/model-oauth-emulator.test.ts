@@ -1,4 +1,4 @@
-import { createModelOAuthLogin, PiOAuthLogins } from "@rakazo/adapters";
+import { createModelOAuthLogin, PiOAuthLogins } from "@g-bot/adapters";
 import { describe, expect, it } from "vitest";
 import { ModelOAuthEmulator } from "./model-oauth-emulator.js";
 

@@ -4,8 +4,8 @@ import type {
   AgentRunModel,
   AgentRunRequest,
   AgentRuntime,
-} from "@rakazo/adapter-kit";
-import { errorMessage } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { errorMessage } from "@g-bot/core";
 import type { TranscriptEntry } from "./flow.js";
 
 /** A card the bot is waiting on, as the person would see it. */

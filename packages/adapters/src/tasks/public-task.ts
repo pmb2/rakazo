@@ -1,13 +1,13 @@
-import type { MessageBlock, PublicTask, TaskStatus } from "@rakazo/contracts";
-import { AGENT_IMPORT_ASK_ACTION_ID } from "@rakazo/contracts";
+import type { MessageBlock, PublicTask, TaskStatus } from "@g-bot/contracts";
+import { AGENT_IMPORT_ASK_ACTION_ID } from "@g-bot/contracts";
 import {
   askOptionLetter,
   chatAppTakeoverText,
   isQuestionAskBlock,
   isToolQuestionOpen,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { safeIsSpaceOwner, storedMessageBlocks } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { safeIsSpaceOwner, storedMessageBlocks } from "@g-bot/db";
 
 const RUN_TASK_STATUS: Record<string, TaskStatus> = {
   queued: "working",

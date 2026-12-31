@@ -13,7 +13,7 @@ import type {
   ModelRoleSettings as Settings,
   SettingsScope,
   ThinkingLevel,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   backupChoiceKey,
   canAddModelRoleChoice,
@@ -26,8 +26,8 @@ import {
   roleConnectionNames,
   roleModelLabel,
   withConnectionName,
-} from "@rakazo/contracts";
-import type { ConnectableModelProvider } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ConnectableModelProvider } from "@g-bot/core";
 import {
   catalogEntryFor,
   connectableProviderKey,
@@ -45,9 +45,9 @@ import {
   organizationChoiceKey,
   organizationModelRoleState,
   sameModelRoleChoice,
-} from "@rakazo/core";
-import { localizeModelEntry } from "@rakazo/i18n/model-provider";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@g-bot/core";
+import { localizeModelEntry } from "@g-bot/i18n/model-provider";
+import { thinkingLevelLabel } from "@g-bot/i18n/thinking-level";
 import type { Href } from "expo-router";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";

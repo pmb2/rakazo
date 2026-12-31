@@ -30,7 +30,7 @@ export const clients = [
     title: "ExactBot | An AI assistant built with Expo Exact",
     stage: "macOS, iOS and web · Alpha",
     description:
-      "One codebase for Mac, iPhone and the web. ExactBot brings Rakazo to all three with Expo’s Exact framework, a Rust engine and TypeScript.",
+      "One codebase for Mac, iPhone and the web. ExactBot brings GBot to all three with Expo’s Exact framework, a Rust engine and TypeScript.",
     detail:
       "Open a side chat to ask who should review a report without interrupting the main conversation. On the project board, move a task from In progress to Complete.",
     caution: "ExactBot is in alpha. Features vary by platform.",
@@ -50,8 +50,8 @@ export const clients = [
 ];
 
 export function clientLinks(slug: string) {
-  const campaign = `utm_source=rakazo&utm_medium=website&utm_campaign=${slug}`;
-  const repository = `https://github.com/rakazobot/${slug}`;
+  const campaign = `utm_source=gbot&utm_medium=website&utm_campaign=${slug}`;
+  const repository = `https://github.com/gbotbot/${slug}`;
   return { repository, github: `${repository}?${campaign}`, app: `${APP_URL}/?${campaign}` };
 }
 
@@ -65,4 +65,4 @@ export const benchmarks = [
 export const method =
   "We switched between an empty chat and a 100-message chat on an Apple M4 Pro running macOS 27.2.1. Each figure is the median of three runs. Memory covers the client’s entire process tree. CPU time includes automation overhead.";
 export const limitations =
-  "These builds had different features and test drivers. We tested Rakazo Electron 0.34.0 and a development build of ExactBot with extra view inspection and failed billing requests. Results apply to those builds only.";
+  "These builds had different features and test drivers. We tested GBot Electron 0.34.0 and a development build of ExactBot with extra view inspection and failed billing requests. Results apply to those builds only.";

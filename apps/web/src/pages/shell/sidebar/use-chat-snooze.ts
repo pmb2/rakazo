@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Bot, Group, Space } from "@rakazo/contracts";
-import { createSnoozeQueue } from "@rakazo/core";
-import { toast } from "@rakazo/ui-web";
+import type { Bot, Group, Space } from "@g-bot/contracts";
+import { createSnoozeQueue } from "@g-bot/core";
+import { toast } from "@g-bot/ui-web";
 import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useState } from "react";
 import type { createSpaceRpc } from "../../../lib/query/rpc";

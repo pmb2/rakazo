@@ -1,5 +1,5 @@
-import type { Run, RunStatus, RunTrigger, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import { RUN_TRIGGERS } from "@rakazo/contracts";
+import type { Run, RunStatus, RunTrigger, ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
+import { RUN_TRIGGERS } from "@g-bot/contracts";
 import {
   clearQuotaWaitActivity,
   isRunTerminalEvent,

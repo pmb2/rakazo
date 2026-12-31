@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { buildSkillMd, CURATED_SKILL_PACKS } from "@rakazo/core";
+import { buildSkillMd, CURATED_SKILL_PACKS } from "@g-bot/core";
 
 type BundledCuratedSkill = {
   slug: string;
@@ -10,7 +10,7 @@ type BundledCuratedSkill = {
 };
 
 const SKILL_BODIES: Readonly<Record<string, string>> = {
-  "find-skills": `Help the user find an existing agent skill on skills.sh or create a custom one in Rakazo.
+  "find-skills": `Help the user find an existing agent skill on skills.sh or create a custom one in GBot.
 
 ## Search skills.sh
 
@@ -54,9 +54,9 @@ If no computer is available in this chat to run \`curl\` or the CLI, let the use
 Return 3-5 suitable available names with the exact domain, why it fits, registration price, renewal price, and quoted term (treat missing/null prices as unknown, never zero).`,
 };
 
-const BUNDLED_SKILL_PREFIX = "rakazo://skills/";
+const BUNDLED_SKILL_PREFIX = "gbot://skills/";
 
-/** Optional skill packs bundled with Rakazo and installed on demand from Skills -> Browse. */
+/** Optional skill packs bundled with GBot and installed on demand from Skills -> Browse. */
 const BUNDLED_CURATED_SKILLS: readonly BundledCuratedSkill[] = CURATED_SKILL_PACKS.flatMap(
   (entry) => {
     if (!entry.installedSource.startsWith(BUNDLED_SKILL_PREFIX)) return [];
@@ -75,9 +75,9 @@ const BUNDLED_CURATED_SKILLS: readonly BundledCuratedSkill[] = CURATED_SKILL_PAC
   },
 );
 
-const BUNDLED_SKILL_SOURCE = /^rakazo:\/\/skills\/([a-z0-9-]+)(?:@([a-f0-9]{40}))?$/;
+const BUNDLED_SKILL_SOURCE = /^gbot:\/\/skills\/([a-z0-9-]+)(?:@([a-f0-9]{40}))?$/;
 
-/** Resolves a `rakazo://skills/<slug>[@<sha>]` pack without contacting GitHub. */
+/** Resolves a `gbot://skills/<slug>[@<sha>]` pack without contacting GitHub. */
 export function resolveBundledSkillPack(rawSource: string): {
   files: Array<{ path: string; content: string }>;
   resolvedSha: string;

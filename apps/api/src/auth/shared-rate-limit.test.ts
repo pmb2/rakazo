@@ -1,5 +1,5 @@
-import type { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   allowSharedRate,

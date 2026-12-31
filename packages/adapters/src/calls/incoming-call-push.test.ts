@@ -49,10 +49,10 @@ describe("incoming call delivery", () => {
       previews: false,
     });
     await provider.incomingCall("user-1", call);
-    const unnamed = { ...call, botName: "Rakazo" };
+    const unnamed = { ...call, botName: "GBot" };
     expect(voip.send).toHaveBeenCalledWith("fake-voip-token", unnamed, undefined);
     const body = JSON.parse(fetch.mock.calls[0]![1]!.body as string);
-    expect(body).toMatchObject({ title: "Rakazo", data: { kind: "incoming_call", ...unnamed } });
+    expect(body).toMatchObject({ title: "GBot", data: { kind: "incoming_call", ...unnamed } });
     expect(JSON.stringify(body)).not.toContain("Caller");
   });
   it("sends VoIP only to the authenticated owner's iOS devices", async () => {

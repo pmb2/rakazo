@@ -1,6 +1,6 @@
 import { createInterface } from "node:readline";
-import { errorMessage } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import { errorMessage } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { spawnDetachedPiped, stopProcessTree } from "../../cli-models/cli-process.js";
 import { sanitizeSensitiveText } from "../pi/pi-runtime-errors.js";
 

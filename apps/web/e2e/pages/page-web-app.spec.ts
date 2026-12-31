@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import type { Collection, CollectionRecord, PageDetail, PageSummary } from "@rakazo/contracts";
+import type { Collection, CollectionRecord, PageDetail, PageSummary } from "@g-bot/contracts";
 import {
   activeBotId,
   captureScreenshot,
@@ -15,7 +15,7 @@ const title = "Packing list";
 
 async function makePackingPage(page: Page, use: string) {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `page-${use}-${Date.now()}@rakazo.test`, "password12", "App Maker");
+  await signup(page, `page-${use}-${Date.now()}@gbot.test`, "password12", "App Maker");
   await completeOnboarding(page);
   const contents =
     use === "citations"
@@ -140,7 +140,7 @@ test("a page changes the list behind it and never shares it by public link", asy
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await signup(page, `page-lists-${Date.now()}@rakazo.test`, "password12", "Deal Maker");
+  await signup(page, `page-lists-${Date.now()}@gbot.test`, "password12", "Deal Maker");
   await completeOnboarding(page);
   await createNamedBot(page, "Deal Maker");
 
@@ -218,7 +218,7 @@ export default function Deals() {
 
 test("a phone-width browser opens Lists from the account menu", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await signup(page, `phone-lists-${Date.now()}@rakazo.test`, "password12", "List Keeper");
+  await signup(page, `phone-lists-${Date.now()}@gbot.test`, "password12", "List Keeper");
   await completeOnboarding(page);
   await rpc<Collection>(page, "collections/create", {
     name: "Deals",

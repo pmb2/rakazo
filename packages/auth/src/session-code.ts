@@ -1,5 +1,5 @@
 import { createHash, randomInt } from "node:crypto";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 import type { AuthContext } from "better-auth";
 import { APIError } from "better-auth/api";
 

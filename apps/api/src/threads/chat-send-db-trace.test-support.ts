@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentRunRequest } from "@rakazo/adapter-kit";
+import type { AgentRunRequest } from "@g-bot/adapter-kit";
 import {
   createConnectorRuntime,
   createRunRuntime,
@@ -18,7 +18,7 @@ import {
   runRuntimeEnvFromProcess,
   SpaceMemoryProviderResolver,
   serializeModelSecret,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   createDb,
   createThreadEvents,
@@ -26,9 +26,9 @@ import {
   provisionMessagingIdentity,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@g-bot/db";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
+import { MarkdownMemoryStore } from "@g-bot/memory";
 import { createBillingService } from "../billing/billing.js";
 import { sendAsUser } from "./thread-send.js";
 
@@ -290,7 +290,7 @@ export async function traceChatSendDb(
   assert(Number.isInteger(dbDelayMs) && dbDelayMs >= 0 && dbDelayMs <= 2000);
   installPgQueryTrace();
 
-  const dataDir = mkdtempSync(join(tmpdir(), "rakazo-chat-db-trace-"));
+  const dataDir = mkdtempSync(join(tmpdir(), "gbot-chat-db-trace-"));
   const prevStackLimit = Error.stackTraceLimit;
   if (captureStackFrames) Error.stackTraceLimit = 50;
 

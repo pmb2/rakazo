@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { LabFeature } from "@rakazo/contracts";
-import { parseLabs, withLab } from "@rakazo/contracts";
-import { labCopy } from "@rakazo/i18n/workspace-apps";
+import type { LabFeature } from "@g-bot/contracts";
+import { parseLabs, withLab } from "@g-bot/contracts";
+import { labCopy } from "@g-bot/i18n/workspace-apps";
 import { Alert } from "react-native";
 import { SettingsGroup, SettingsSwitch } from "../../components/settings/settings-group";
 import { SettingsScreen } from "../../components/settings/settings-screen";

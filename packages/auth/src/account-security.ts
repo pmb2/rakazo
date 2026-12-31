@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { EmailRecipientRejectedError } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { runAsSystem } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { EmailRecipientRejectedError } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { runAsSystem } from "@g-bot/db";
 import type { BetterAuthPlugin } from "better-auth";
 import {
   APIError,

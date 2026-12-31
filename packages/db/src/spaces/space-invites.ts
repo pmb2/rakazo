@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { ClientError } from "@rakazo/core";
-import { hashToken, mintToken } from "@rakazo/core/node/opaque-token";
+import { ClientError } from "@g-bot/core";
+import { hashToken, mintToken } from "@g-bot/core/node/opaque-token";
 import { GUEST_ROLE } from "../billing/billing.js";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";

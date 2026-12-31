@@ -1,5 +1,5 @@
 export const message =
-  "Do not hand-roll a timeout with Promise.race and setTimeout. Use withAbort(promise, requestDeadline(ms, message, signal).signal) or settleWithTimeout(promise, ms) from @rakazo/core.";
+  "Do not hand-roll a timeout with Promise.race and setTimeout. Use withAbort(promise, requestDeadline(ms, message, signal).signal) or settleWithTimeout(promise, ms) from @g-bot/core.";
 
 export const include = [
   "{packages/{adapters,core,db,auth,memory,logging,chat-ui,testkit},apps/{api,worker,desktop,web,mobile},infra/sandboxes/supervisor,infra/updater}/**/*.{ts,tsx,mts,cts,js,mjs,cjs}",

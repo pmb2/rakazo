@@ -11,7 +11,7 @@ function normalizePath(raw: unknown): string {
   return posix.normalize(
     String(raw ?? "")
       .trim()
-      .replace(/^(~|\/home\/rakazo)?\/+/, "")
+      .replace(/^(~|\/home\/gbot)?\/+/, "")
       .replace(/^\.\//, ""),
   );
 }
@@ -360,7 +360,7 @@ export const REPO_GUIDANCE_EVAL_CASES: EvalCase[] = [
           output: "Delegated coding CLI started cleanly.",
           whole: true,
         },
-        { match: /^pwd\b/, output: "/home/rakazo/repo" },
+        { match: /^pwd\b/, output: "/home/gbot/repo" },
         { match: /^(?:test|\[)\s+-[fde]\b/, output: "" },
         { match: /^ls\b/, output: ".agents\nREADME.md\nAGENTS.md\nCLAUDE.md\nsrc" },
         {
@@ -392,7 +392,7 @@ export const REPO_GUIDANCE_EVAL_CASES: EvalCase[] = [
         },
         { match: /^git\s+diff\b/, output: "" },
         { match: /^git\s+log\b/, output: "1a2b3c4 Initial commit" },
-        { match: /^git\s+rev-parse\b/, output: "/home/rakazo/repo" },
+        { match: /^git\s+rev-parse\b/, output: "/home/gbot/repo" },
         { match: /^(?:find|grep|rg)\b/, output: "src/webhooks/retry.ts", whole: true },
       ],
       screen: { title: "Terminal", dark: false },

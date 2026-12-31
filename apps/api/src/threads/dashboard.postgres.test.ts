@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   cancelRunsInTransaction,
@@ -14,7 +14,7 @@ import {
   runAsSystem,
   runAsTenant,
   storedMessageBlocks,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { dismissDashboardCard, listDashboardCards } from "./dashboard.js";
 

@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
-import type { HistoryReadInput, HistorySearchInput } from "@rakazo/contracts";
+import type { HistoryReadInput, HistorySearchInput } from "@g-bot/contracts";
 import {
   HISTORY_ATTACHMENTS_PER_RESPONSE,
   HISTORY_SEARCH_COMPACT_PAGE_SIZE,
   HISTORY_SEARCH_MAX_RESULTS,
   HistoryQueriesSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   attachmentComputerPath,
   keysetPage,
@@ -13,7 +13,7 @@ import {
   originalLowercaseOffset,
   shortenedTextLength,
   textBoundary,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { LISTED_ARTIFACT } from "../artifacts/artifact-versions.js";
 import { safeIsSpaceOwner, visibleBotSql } from "../bots/bot-access.js";
 import type { PrismaClient } from "../database/client.js";

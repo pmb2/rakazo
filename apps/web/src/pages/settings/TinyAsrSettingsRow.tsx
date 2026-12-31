@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Button, toast } from "@rakazo/ui-web";
+import { Button, toast } from "@g-bot/ui-web";
 import { useEffect, useRef, useState } from "react";
 import { SettingsSwitchRow } from "../../components/settings/SettingsRows";
 import { recognitionLanguage } from "../../lib/calls/dictation";

@@ -1,6 +1,6 @@
 // Runs before first paint, as a file because the app's CSP blocks inline scripts.
 (() => {
-  const key = "rakazo.uiAppearance";
+  const key = "gbot.uiAppearance";
   let preference = "system";
   try {
     const stored = localStorage.getItem(key);
@@ -11,7 +11,7 @@
   const theme = preference === "system" ? (systemLight ? "light" : "dark") : preference;
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  const uiThemeKey = "rakazo.uiTheme";
+  const uiThemeKey = "gbot.uiTheme";
   const uiThemeBackgrounds = {
     default: { light: "#ffffff", dark: "#0a0a0a" },
     paper: { light: "#faf6f0", dark: "#141210" },

@@ -1,5 +1,5 @@
-import type { MessageBlock } from "@rakazo/contracts";
-import { NO_RESPONSE } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
+import { NO_RESPONSE } from "@g-bot/contracts";
 
 export { NO_RESPONSE };
 

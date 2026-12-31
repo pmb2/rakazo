@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout, useVoiceChatDuration } from "@rakazo/chat-ui/hooks";
-import type { VoiceChatGroup } from "@rakazo/core";
-import { callRequestBlock, speechFromBlocks, voiceChatSummary } from "@rakazo/core";
-import { Button, buttonVariants, Collapsible, CollapsibleContent, cn } from "@rakazo/ui-web";
+import { useTimeout, useVoiceChatDuration } from "@g-bot/chat-ui/hooks";
+import type { VoiceChatGroup } from "@g-bot/core";
+import { callRequestBlock, speechFromBlocks, voiceChatSummary } from "@g-bot/core";
+import { Button, buttonVariants, Collapsible, CollapsibleContent, cn } from "@g-bot/ui-web";
 import { ChevronDown, Phone, PhoneIncoming, PhoneMissed } from "lucide-react";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { callClock } from "../../lib/calls/call-session";

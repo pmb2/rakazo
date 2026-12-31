@@ -6,8 +6,8 @@ import {
   resolveTinyAsrTarget,
   VOICE_RESPONSE_TIMEOUT_MS,
   withAbort,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { useNavigation, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -36,7 +36,7 @@ export type ComposerDictationStatus = "idle" | "listening" | "transcribing";
 
 /** How long a session hidden during setup waits for the app to come back from a prompt. */
 const RETURN_FROM_PROMPT_MS = 1_000;
-const DICTATION_KEEP_AWAKE_TAG = "rakazo-dictation";
+const DICTATION_KEEP_AWAKE_TAG = "gbot-dictation";
 
 async function untilActive(timeoutMs?: number, signal?: AbortSignal): Promise<void> {
   if (signal?.aborted) return;

@@ -1,8 +1,8 @@
 // @vitest-environment ctrl-dom
 import { i18n } from "@lingui/core";
-import { MCP_OAUTH_CLIENT_REQUIRED } from "@rakazo/contracts";
-import type { Deferred } from "@rakazo/core/test-async";
-import { deferred, flush } from "@rakazo/core/test-async";
+import { MCP_OAUTH_CLIENT_REQUIRED } from "@g-bot/contracts";
+import type { Deferred } from "@g-bot/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect, useSyncExternalStore } from "react";
 import type { Root } from "react-dom/client";
@@ -55,7 +55,7 @@ vi.mock("../api/api", () => ({
   captureApiRequestContext: async (spaceId?: string) => ({
     apiBase: "https://app.example.test",
     sessionGeneration: 1,
-    headers: { "x-rakazo-space-id": spaceId ?? state.space },
+    headers: { "x-gbot-space-id": spaceId ?? state.space },
   }),
   rpc: (proc: string, ...args: unknown[]) =>
     proc === "marketplace/catalog" ? state.marketplace() : state.rpc(proc, ...args),
@@ -283,7 +283,7 @@ beforeEach(() => {
   state.appStateListeners.clear();
   state.openURL.mockReset().mockImplementation(async () => {
     for (const listener of [...state.urlListeners]) {
-      listener({ url: "rakazo://mcp-oauth?error=access_denied&state=mobile-session" });
+      listener({ url: "gbot://mcp-oauth?error=access_denied&state=mobile-session" });
     }
   });
   queryClient.clear();
@@ -1322,7 +1322,7 @@ it("registers an OAuth MCP server and starts the existing browser callback flow"
 
   await act(async () => {
     for (const listener of [...state.urlListeners]) {
-      listener({ url: "rakazo://mcp-oauth?code=code-1&state=mobile-session" });
+      listener({ url: "gbot://mcp-oauth?code=code-1&state=mobile-session" });
     }
   });
   await settle();
@@ -1870,7 +1870,7 @@ it("shows a catalog server added while another category was open", async () => {
   await press("Security & Ops");
   await act(async () => {
     for (const listener of [...state.urlListeners]) {
-      listener({ url: "rakazo://mcp-oauth?error=access_denied&state=mobile-session" });
+      listener({ url: "gbot://mcp-oauth?error=access_denied&state=mobile-session" });
     }
   });
   await settle();

@@ -1,5 +1,5 @@
-import { attachmentSizeLabel } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import { attachmentSizeLabel } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 
 export class ComputerAccessDeniedError extends ClientError {
   constructor() {

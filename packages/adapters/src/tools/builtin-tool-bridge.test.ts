@@ -1,4 +1,4 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
 import { describe, expect, it } from "vitest";
 import { buildApprovalContinuation } from "../runs/lifecycle/run-effects.js";
 import {

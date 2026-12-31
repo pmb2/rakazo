@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import type { AddressInfo } from "node:net";
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
+import { ConnectionSetupError } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WebSocketServer } from "ws";
 import { PRIVATE_MODEL_ENDPOINT_MESSAGE } from "../../../models/endpoints/openai-compatible-url.js";
@@ -209,12 +209,12 @@ describe("serializeOpenAiCompatibleVoiceSecret", () => {
   });
 
   it("blocks public hosts, metadata hosts, and cleartext keys to public servers", () => {
-    vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
+    vi.stubEnv("GBOT_OPENAI_COMPAT_ALLOW_PUBLIC", "0");
     expect(() => serializeAsOwner({ baseUrl: "https://speech.example.com" })).toThrow(
       /Public model endpoints are disabled/,
     );
     expect(() => serializeAsOwner({ baseUrl: "http://169.254.169.254" })).toThrow(/blocked/);
-    vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
+    vi.stubEnv("GBOT_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
     expect(() =>
       serializeAsOwner({
         baseUrl: "http://speech.example.com",
@@ -380,7 +380,7 @@ describe("serializeOpenAiCompatibleVoiceSecret", () => {
     expect(() =>
       serializeAsOwner({ baseUrl: "http://127.0.0.1:8810", sttBaseUrl: "http://169.254.169.254" }),
     ).toThrow(/blocked/);
-    vi.stubEnv("RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
+    vi.stubEnv("GBOT_OPENAI_COMPAT_ALLOW_PUBLIC", "1");
     expect(() =>
       serializeAsOwner({
         baseUrl: "http://127.0.0.1:8810",

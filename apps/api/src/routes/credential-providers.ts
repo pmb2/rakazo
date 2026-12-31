@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { StoredCatalog, StoredConnection } from "@rakazo/adapters";
+import type { StoredCatalog, StoredConnection } from "@g-bot/adapters";
 import {
   accountVaultSpaces,
   canonicalProviderOrigin,
@@ -27,22 +27,22 @@ import {
   sharedCatalogKind,
   storeBotSecret,
   vaultProvider,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   CredentialProviderConnection,
   ExternalLoginReference,
   ProviderLogin,
   SettingsScope,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   BotSecretAuth,
   CREDENTIAL_PROVIDER_LIMIT,
   encodeExternalLoginReference,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { recordSecurityEvent, runAsSystem } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { recordSecurityEvent, runAsSystem } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import type { RouterContext } from "./context.js";
 

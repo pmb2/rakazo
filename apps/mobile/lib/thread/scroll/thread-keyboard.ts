@@ -1,4 +1,4 @@
-import { useImperativeTimeout } from "@rakazo/chat-ui/hooks";
+import { useImperativeTimeout } from "@g-bot/chat-ui/hooks";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   KeyboardController,

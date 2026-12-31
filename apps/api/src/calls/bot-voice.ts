@@ -1,10 +1,10 @@
-import type { AdapterContext, VoiceProvider, VoiceSynthesizeRequest } from "@rakazo/adapter-kit";
-import { VoiceProviderRefusedError } from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { withAbort } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { IsolationError, safeIsSpaceOwner, visibleBotWhere } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, VoiceProvider, VoiceSynthesizeRequest } from "@g-bot/adapter-kit";
+import { VoiceProviderRefusedError } from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { withAbort } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { IsolationError, safeIsSpaceOwner, visibleBotWhere } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import type { DeploymentVoice } from "../voice/deployment-config.js";
 import { createVoiceCatalogCache } from "./voice-catalog-cache.js";
 

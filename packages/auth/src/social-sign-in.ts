@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@rakazo/db";
+import type { PrismaClient } from "@g-bot/db";
 import type { BetterAuthOptions } from "better-auth";
 import { getOAuthState } from "better-auth/api";
 import { sessionForAuthHook } from "./account-security.js";

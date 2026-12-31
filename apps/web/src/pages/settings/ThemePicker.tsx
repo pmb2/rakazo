@@ -1,12 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
-import { uiThemeLabel } from "@rakazo/i18n/ui-theme";
+import { uiThemeLabel } from "@g-bot/i18n/ui-theme";
 import {
   isUiThemeId,
   resolveAppearance,
   UI_THEME_PRESETS,
   webTokensForTheme,
-} from "@rakazo/ui-tokens";
-import { ToggleGroup, ToggleGroupItem } from "@rakazo/ui-web";
+} from "@g-bot/ui-tokens";
+import { ToggleGroup, ToggleGroupItem } from "@g-bot/ui-web";
 import { useEffect, useState } from "react";
 import {
   readSystemAppearance,

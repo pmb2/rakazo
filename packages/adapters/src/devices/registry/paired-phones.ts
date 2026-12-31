@@ -1,12 +1,12 @@
-import type { DeviceActionId, DevicePhone, UserPhoneSummary } from "@rakazo/contracts";
+import type { DeviceActionId, DevicePhone, UserPhoneSummary } from "@g-bot/contracts";
 import {
   DeviceActionId as DeviceActionIds,
   DeviceActions,
   PAIRED_DEVICE_KIND,
-} from "@rakazo/contracts";
-import { hashToken } from "@rakazo/core/node/opaque-token";
-import type { PrismaClient } from "@rakazo/db";
-import { recordSecurityEvent, runAsSystem } from "@rakazo/db";
+} from "@g-bot/contracts";
+import { hashToken } from "@g-bot/core/node/opaque-token";
+import type { PrismaClient } from "@g-bot/db";
+import { recordSecurityEvent, runAsSystem } from "@g-bot/db";
 
 export type PairedPhone = { id: string; userId: string; platform: string; sessionId: string };
 

@@ -1,5 +1,5 @@
 export const message =
-  "Take transaction-scoped advisory locks through `advisoryLock` or `tryAdvisoryLock` from @rakazo/db (packages/db/src/database/advisory-locks.ts), with a named key constructor that preserves its namespace and seed.";
+  "Take transaction-scoped advisory locks through `advisoryLock` or `tryAdvisoryLock` from @g-bot/db (packages/db/src/database/advisory-locks.ts), with a named key constructor that preserves its namespace and seed.";
 
 export const include = ["{apps,packages}/*/src/**/*.{ts,tsx,mts,cts}"];
 

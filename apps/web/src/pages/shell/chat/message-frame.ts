@@ -1,5 +1,5 @@
-import type { MessageBlock, ThreadMessage } from "@rakazo/contracts";
-import type { FoldedTranscript, PeerExchange } from "@rakazo/core";
+import type { MessageBlock, ThreadMessage } from "@g-bot/contracts";
+import type { FoldedTranscript, PeerExchange } from "@g-bot/core";
 import {
   groupVoiceChats,
   isOwnMessage,
@@ -7,7 +7,7 @@ import {
   separateAskAnswers,
   timeSeparatorIds,
   unreadDividerMessageId,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { messageHasVisibleBlocks } from "../../../lib/chat/tool-activity-view";
 

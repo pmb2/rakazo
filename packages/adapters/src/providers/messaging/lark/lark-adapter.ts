@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type { Readable } from "node:stream";
 import type * as LarkSdk from "@larksuiteoapi/node-sdk";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+import { ATTACHMENT_MAX_COUNT } from "@g-bot/contracts";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 import type {
   Adapter,
   AdapterPostableMessage,

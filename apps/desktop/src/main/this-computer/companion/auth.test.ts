@@ -4,8 +4,8 @@ import {
   DESKTOP_STACK_CHALLENGE_HEADER,
   DESKTOP_STACK_PROOF_HEADER,
   stackIdentityProof,
-} from "@rakazo/core/node/desktop-stack-identity";
-import { LOCAL_SIGNUP_COOKIE, localSignupKey } from "@rakazo/core/node/local-signup";
+} from "@g-bot/core/node/desktop-stack-identity";
+import { LOCAL_SIGNUP_COOKIE, localSignupKey } from "@g-bot/core/node/local-signup";
 import { expect, it } from "vitest";
 import { localRegistration } from "./auth.js";
 

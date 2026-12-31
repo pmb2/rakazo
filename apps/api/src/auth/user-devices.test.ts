@@ -1,16 +1,16 @@
 import { EventEmitter } from "node:events";
-import type { UserDeviceSocket } from "@rakazo/adapters";
+import type { UserDeviceSocket } from "@g-bot/adapters";
 import {
   USER_DEVICE_DISCONNECT_PATH,
   USER_DEVICE_FORWARD_PATH,
   UserDeviceHub,
   UserDevices,
   userDeviceForwardSecret,
-} from "@rakazo/adapters";
-import { BROWSER_EGRESS_BOTS_PATH, PAIRING_KEY_TAKEN } from "@rakazo/contracts";
-import { hashToken } from "@rakazo/core/node/opaque-token";
-import type { PrismaClient } from "@rakazo/db";
-import { installSecurityEventStore } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { BROWSER_EGRESS_BOTS_PATH, PAIRING_KEY_TAKEN } from "@g-bot/contracts";
+import { hashToken } from "@g-bot/core/node/opaque-token";
+import type { PrismaClient } from "@g-bot/db";
+import { installSecurityEventStore } from "@g-bot/db";
 import { Hono } from "hono";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { endUserDeviceSession, mountUserDeviceRoutes } from "./user-devices.js";

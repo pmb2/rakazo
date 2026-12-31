@@ -1,5 +1,5 @@
-import { ConnectionSetupError } from "@rakazo/contracts";
-import { readResponseTextPrefix } from "@rakazo/core";
+import { ConnectionSetupError } from "@g-bot/contracts";
+import { readResponseTextPrefix } from "@g-bot/core";
 import { z } from "zod";
 
 /** Tab and printable Latin-1: what `Headers` accepts, without other control characters. */

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { SemanticMemoryProvider } from "@rakazo/adapter-kit";
-import type { MemoryProviderDescriptor, ProviderSettingsField } from "@rakazo/contracts";
+import type { SemanticMemoryProvider } from "@g-bot/adapter-kit";
+import type { MemoryProviderDescriptor, ProviderSettingsField } from "@g-bot/contracts";
 
 /** One memory provider: everything the factory, Settings and tests read about it. */
 export interface MemoryProviderDefinition {
@@ -103,7 +103,7 @@ export function withNoteIndex(definition: MemoryProviderDefinition): MemoryProvi
           default: "false",
           advanced: true,
           label: "Send new durable notes for search",
-          description: "The provider keeps copies even after you edit or delete notes in Rakazo.",
+          description: "The provider keeps copies even after you edit or delete notes in GBot.",
         },
       ],
     },

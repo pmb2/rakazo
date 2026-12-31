@@ -1,4 +1,4 @@
-import { deferred, flush } from "@rakazo/core/test-async";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { createMiniChat } from "./controller.js";
 import type { MiniChatUpdate } from "./protocol.js";
@@ -271,8 +271,8 @@ it("uses the signed-in Space without a web client and pins reads and sends to th
     { botId: "a", expectedThreadId: "one", clientNonce: "n", text: "Hello" },
   ]);
   for (const req of f.requests) {
-    expect(req.headers.get("x-rakazo-space-id")).toBe("design");
-    expect(req.headers.get("x-rakazo-expected-user-id")).toBe(
+    expect(req.headers.get("x-gbot-space-id")).toBe("design");
+    expect(req.headers.get("x-gbot-expected-user-id")).toBe(
       req === f.requests[0] ? null : "viewer",
     );
   }
@@ -340,8 +340,8 @@ it("replaces a paused startup feed with an account-pinned subscription on resume
   expect(startup.signal.aborted).toBe(true);
   const live = f.calls("notifications/subscribe").at(-1)!;
   expect(live.signal.aborted).toBe(false);
-  expect(live.headers.get("x-rakazo-expected-user-id")).toBe("viewer");
-  expect(live.headers.get("x-rakazo-space-id")).toBe(first.spaceId);
+  expect(live.headers.get("x-gbot-expected-user-id")).toBe("viewer");
+  expect(live.headers.get("x-gbot-space-id")).toBe(first.spaceId);
   f.ready();
   expect(f.chat.toggle()).toBe(true);
 });
@@ -382,7 +382,7 @@ it("applies a streaming preference change to in-flight replies and later chats",
   expect(pending?.running).toBe(true);
   await f.setStreamReplies(true);
   expect(f.updates("thread").at(-1)?.messages.at(-1)?.text).toBe("First");
-  expect(f.calls("me").at(-1)?.headers.get("x-rakazo-expected-user-id")).toBe("viewer");
+  expect(f.calls("me").at(-1)?.headers.get("x-gbot-expected-user-id")).toBe("viewer");
   expect(f.calls("threads/subscribe")).toHaveLength(1);
   expect(f.calls("bots/list")).toHaveLength(1);
   const switched = await f.beginReply(travel, "Second");
@@ -665,8 +665,8 @@ function expectImageRequest(request: Request, path: string) {
   expect(request.url).toBe(`https://chat.example.test${path}`);
   expect(request.credentials).toBe("include");
   expect(request.redirect).toBe("error");
-  expect(request.headers.get("x-rakazo-space-id")).toBe("design");
-  expect(request.headers.get("x-rakazo-expected-user-id")).toBe("viewer");
+  expect(request.headers.get("x-gbot-space-id")).toBe("design");
+  expect(request.headers.get("x-gbot-expected-user-id")).toBe("viewer");
 }
 
 function withPictures() {

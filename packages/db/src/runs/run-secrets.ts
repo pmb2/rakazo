@@ -3,7 +3,7 @@ import {
   isApprovalAskBlock,
   isPendingTakeoverComputer,
   takeoverComputerSettledState,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { changeMessageBlocks, readMessageBlocks } from "../threads/message-blocks.js";
 import { clearRunTurnCheckpoints } from "./run-turn-checkpoint.js";

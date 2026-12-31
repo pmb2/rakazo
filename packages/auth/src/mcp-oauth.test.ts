@@ -1,14 +1,14 @@
 import { generateKeyPairSync, sign } from "node:crypto";
-import type { PrismaClient } from "@rakazo/db";
+import type { PrismaClient } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { Auth } from "./index.js";
 import { mcpOAuthAccess } from "./mcp-oauth.js";
 import { MCP_SCOPE } from "./mcp-oauth-config.js";
 
 const config = {
-  resource: "https://rakazo.test/mcp",
-  issuer: "https://rakazo.test",
-  consentPage: "https://rakazo.test/oauth/consent",
+  resource: "https://gbot.test/mcp",
+  issuer: "https://gbot.test",
+  consentPage: "https://gbot.test/oauth/consent",
 };
 
 function createTokenSigner() {
@@ -33,7 +33,7 @@ function createTokenSigner() {
       exp: Math.floor(Date.now() / 1000) + 300,
       sub: "user-1",
       azp: "client-1",
-      rakazo_mcp_consent: "consent-1",
+      gbot_mcp_consent: "consent-1",
       ...claims,
     });
     const signature = sign(null, Buffer.from(`${header}.${payload}`), privateKey).toString(
@@ -56,8 +56,8 @@ describe("mcpOAuthAccess authenticate", () => {
     const { auth, requestWith } = createTokenSigner();
     const userFindFirst = vi
       .fn()
-      .mockResolvedValueOnce({ email: "user@rakazo.test" })
-      .mockResolvedValueOnce({ email: "user@rakazo.test" })
+      .mockResolvedValueOnce({ email: "user@gbot.test" })
+      .mockResolvedValueOnce({ email: "user@gbot.test" })
       .mockResolvedValueOnce(null);
     const sessionFindFirst = vi.fn();
     const prisma = {
@@ -70,7 +70,7 @@ describe("mcpOAuthAccess authenticate", () => {
 
     expect(grant).toMatchObject({
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       clientId: "client-1",
     });
     expect(sessionFindFirst).not.toHaveBeenCalled();
@@ -133,7 +133,7 @@ describe("mcpOAuthAccess authenticate", () => {
     const userFindFirst = vi.fn();
     const sessionFindFirst = vi
       .fn()
-      .mockResolvedValueOnce({ user: { email: "user@rakazo.test" } })
+      .mockResolvedValueOnce({ user: { email: "user@gbot.test" } })
       .mockResolvedValueOnce(null);
     const prisma = {
       user: { findFirst: userFindFirst },
@@ -144,7 +144,7 @@ describe("mcpOAuthAccess authenticate", () => {
     const grant = await access.authenticate(requestWith({ scope: MCP_SCOPE, sid: "session-1" }));
     expect(grant).toMatchObject({
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       clientId: "client-1",
     });
     expect(userFindFirst).not.toHaveBeenCalled();
@@ -186,13 +186,13 @@ describe("mcpOAuthAccess requestRetryAfter", () => {
     } as unknown as PrismaClient;
 
     const access = mcpOAuthAccess({} as Auth, prisma, {
-      resource: "https://rakazo.test/mcp",
-      issuer: "https://rakazo.test",
-      consentPage: "https://rakazo.test/oauth/consent",
+      resource: "https://gbot.test/mcp",
+      issuer: "https://gbot.test",
+      consentPage: "https://gbot.test/oauth/consent",
     });
     const grant = {
       userId: "user-1",
-      email: "user@rakazo.test",
+      email: "user@gbot.test",
       clientId: "client-1",
       stillActive: async () => true,
     };
@@ -230,16 +230,16 @@ describe("mcpOAuthAccess requestRetryAfter", () => {
       {} as Auth,
       prisma,
       {
-        resource: "https://rakazo.test/mcp",
-        issuer: "https://rakazo.test",
-        consentPage: "https://rakazo.test/oauth/consent",
+        resource: "https://gbot.test/mcp",
+        issuer: "https://gbot.test",
+        consentPage: "https://gbot.test/oauth/consent",
       },
       240,
     );
     await expect(
       access.requestRetryAfter({
         userId: "user-1",
-        email: "user@rakazo.test",
+        email: "user@gbot.test",
         clientId: "client-1",
         stillActive: async () => true,
       }),

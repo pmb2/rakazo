@@ -4,9 +4,9 @@ import type {
   MediaGenerationInput,
   MediaGenerationProvider,
   MediaVideoJob,
-} from "@rakazo/adapter-kit";
-import { MediaGenerationError } from "@rakazo/adapter-kit";
-import { cancelResponseBody, deadlineSignal, ResponseTooLargeError } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { MediaGenerationError } from "@g-bot/adapter-kit";
+import { cancelResponseBody, deadlineSignal, ResponseTooLargeError } from "@g-bot/core";
 import { createParser } from "eventsource-parser";
 import {
   checkMediaModelId,

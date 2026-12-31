@@ -1,6 +1,6 @@
-import type { ProductEvent } from "@rakazo/contracts";
-import { hasThinkingActivityMarker, ThreadActivityPayloadSchema } from "@rakazo/contracts";
-import { isRunTerminalEvent, sanitizeJsonValue } from "@rakazo/core";
+import type { ProductEvent } from "@g-bot/contracts";
+import { hasThinkingActivityMarker, ThreadActivityPayloadSchema } from "@g-bot/contracts";
+import { isRunTerminalEvent, sanitizeJsonValue } from "@g-bot/core";
 import type { Prisma } from "../database/client.js";
 import { isRecordNotFound } from "../database/prisma-errors.js";
 import { isRunResponse } from "../runs/run-timing.js";

@@ -1,7 +1,7 @@
-import type { Actor } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { ensureUnifiedPlanAllowance } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import type { Actor } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { ensureUnifiedPlanAllowance } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { applyAccessGrants } from "../auth/access-grants.js";
 
 /** Fires the post-credit-addition hook without failing the billing call. */

@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { BOT_COLOR_LIST, signInProviders } from "@rakazo/contracts";
-import type { AuthMode } from "@rakazo/core";
+import { BOT_COLOR_LIST, signInProviders } from "@g-bot/contracts";
+import type { AuthMode } from "@g-bot/core";
 import {
   authCapabilities,
   authFlow,
@@ -10,8 +10,8 @@ import {
   MIN_PASSWORD_LENGTH,
   signupRequiresEmailVerification,
   suggestEmailCorrection,
-} from "@rakazo/core";
-import { Button, Input, Label, LogoAvatar } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { Button, Input, Label, LogoAvatar } from "@g-bot/ui-web";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -148,7 +148,7 @@ export function AuthPage({
     ) : presented && mode === "in" ? (
       <Trans>Welcome back</Trans>
     ) : mode === "in" ? (
-      <Trans>Sign in to Rakazo</Trans>
+      <Trans>Sign in to GBot</Trans>
     ) : mode === "up" ? (
       <Trans>Create your account</Trans>
     ) : (
@@ -451,7 +451,7 @@ export function AuthPage({
   }
   if (firstAccountSetup) {
     return (
-      <AuthFrame title={<Trans>Set up Rakazo</Trans>} onSubmit={submit}>
+      <AuthFrame title={<Trans>Set up GBot</Trans>} onSubmit={submit}>
         <FirstAccountSetupFields
           setupToken={setupToken}
           email={email}
@@ -867,7 +867,7 @@ export function AuthFrame({
   return (
     <div
       className="flex min-h-full flex-col bg-background text-foreground"
-      data-rakazo-surface="auth"
+      data-gbot-surface="auth"
     >
       {hasWindowChrome ? (
         <div className="app-drag flex items-center gap-2 px-5 py-[18px]">

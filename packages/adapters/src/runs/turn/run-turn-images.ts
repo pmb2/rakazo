@@ -1,12 +1,12 @@
-import type { AgentRunRequest, AgentSteeringMessage } from "@rakazo/adapter-kit";
-import type { MessageBlock } from "@rakazo/contracts";
+import type { AgentRunRequest, AgentSteeringMessage } from "@g-bot/adapter-kit";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   ATTACHMENT_MAX_BYTES,
   isAttachmentImageMimeType,
   isModelImageBlock,
   storedImageMimeType,
-} from "@rakazo/contracts";
-import { blocksToAgentHistoryText, textWithoutQuoteComments } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { blocksToAgentHistoryText, textWithoutQuoteComments } from "@g-bot/core";
 import { sandboxKindCapabilities } from "../../computers/sandbox/sandbox-kind-capabilities.js";
 import { MODEL_IMAGE_MAX_RAW_BYTES, prepareImageForModel } from "../../media/tool-result-image.js";
 import { listCurrentTurnFiles } from "../../storage/thread-artifacts.js";

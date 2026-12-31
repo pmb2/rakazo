@@ -1,6 +1,6 @@
 // Subpath imports resolve under Node's native TS loader when Vite loads apps/web/vite.config.ts.
-import { abortableDelay, requestDeadline, withAbort } from "@rakazo/core/async";
-import { cancelResponseBody } from "@rakazo/core/http-response";
+import { abortableDelay, requestDeadline, withAbort } from "@g-bot/core/async";
+import { cancelResponseBody } from "@g-bot/core/http-response";
 
 /** How long a dropped screen waits before it loads again by itself. */
 export const SCREEN_RECONNECT_DELAY_MS = 1_000;
@@ -24,7 +24,7 @@ export const SCREEN_RECONNECT_STABLE_MS = 5_000;
  * the access check (204, 403 or 503) and never passes it to the computer, so its answer can't
  * be a redirect or anything the computer wrote.
  */
-export const SCREEN_PROBE_PARAM = "rakazo_probe";
+export const SCREEN_PROBE_PARAM = "gbot_probe";
 
 /** The status-only probe for a screen URL, absolute or a path. */
 export function screenProbeUrl(url: string): string {

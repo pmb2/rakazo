@@ -1,12 +1,12 @@
-import type { HomeCacheOptions, LocalAgentHomeStore } from "@rakazo/adapters";
+import type { HomeCacheOptions, LocalAgentHomeStore } from "@g-bot/adapters";
 import {
   HOME_CACHE_SWEEP_INTERVAL_MS,
   RemoteDiskAgentHomeStore,
   sweepHomeCache,
   unwrapObjectAgentHomeStore,
-} from "@rakazo/adapters";
-import { settleWithTimeout } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import { settleWithTimeout } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { emailErrorLogger } from "../email/email.js";
 import { startPeriodicSweep } from "../http/periodic-sweep.js";
 import type { HomeRetentionDeps } from "./home-retention.js";

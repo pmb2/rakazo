@@ -1,5 +1,5 @@
-import type { IncomingBotCall } from "@rakazo/contracts";
-import { followStream } from "@rakazo/core";
+import type { IncomingBotCall } from "@g-bot/contracts";
+import { followStream } from "@g-bot/core";
 import { useEffect, useState } from "react";
 import { rpc } from "../../lib/query/rpc";
 

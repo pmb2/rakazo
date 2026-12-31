@@ -1,4 +1,4 @@
-import type { AgentHomeStore, SandboxProvider } from "@rakazo/adapter-kit";
+import type { AgentHomeStore, SandboxProvider } from "@g-bot/adapter-kit";
 import {
   createAgentHomeStore,
   createRunSandbox,
@@ -8,7 +8,7 @@ import {
   RemoteDiskAgentHomeStore,
   RunJobPublisher,
   RunStarter,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type { AdminContext } from "./admin-command.js";
 
 type AdminSandboxRuntime = {

@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import type { KeyProvider, KeyWrapContext } from "@rakazo/adapter-kit";
-import { AES_GCM_OVERHEAD_BYTES, openAesGcm, sealAesGcm } from "@rakazo/core/node/aes-gcm";
+import type { KeyProvider, KeyWrapContext } from "@g-bot/adapter-kit";
+import { AES_GCM_OVERHEAD_BYTES, openAesGcm, sealAesGcm } from "@g-bot/core/node/aes-gcm";
 
 const PREFIX = "wrapped:v1:";
 

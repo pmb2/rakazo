@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
-import { verifyPassword } from "@rakazo/auth";
-import { ClientError } from "@rakazo/core";
+import { verifyPassword } from "@g-bot/auth";
+import { ClientError } from "@g-bot/core";
 import {
   asSystem,
   bootstrapUserSpace,
@@ -9,7 +9,7 @@ import {
   installAuditEventStore,
   installSecurityEventStore,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { describe, expect, it } from "vitest";
 import { loadEnv } from "../../env.js";
 import type { PasswordResetIO } from "./account-password-reset.js";

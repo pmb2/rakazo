@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { createSecretStore, withSecretPersistence } from "@rakazo/adapters";
-import { ClientError } from "@rakazo/core";
-import { resolveEncryptionKey } from "@rakazo/core/node/secrets-guard";
+import { createSecretStore, withSecretPersistence } from "@g-bot/adapters";
+import { ClientError } from "@g-bot/core";
+import { resolveEncryptionKey } from "@g-bot/core/node/secrets-guard";
 import {
   asSystem,
   bootstrapUserSpace,
@@ -9,7 +9,7 @@ import {
   installAuditEventStore,
   installSecurityEventStore,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { Hono } from "hono";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadEnv } from "../../env.js";

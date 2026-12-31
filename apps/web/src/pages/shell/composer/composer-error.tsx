@@ -1,16 +1,16 @@
 import { i18n } from "@lingui/core";
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { computerHoursOut, creditsExhausted } from "@rakazo/contracts";
+import { computerHoursOut, creditsExhausted } from "@g-bot/contracts";
 import {
   isModelRequiredSendError,
   normalizeRunError,
   runErrorDisplay,
   runErrorOffersModelFallback,
   runErrorOffersRetry,
-} from "@rakazo/core";
-import { translateRunError } from "@rakazo/i18n/run-error";
-import { Button, Disclosure } from "@rakazo/ui-web";
+} from "@g-bot/core";
+import { translateRunError } from "@g-bot/i18n/run-error";
+import { Button, Disclosure } from "@g-bot/ui-web";
 import { FileIcon, RotateCw, X } from "lucide-react";
 import type { RefObject } from "react";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
@@ -194,7 +194,7 @@ export function ComposerError({
       : hoursOut === "cancelled_trial"
         ? t`Cancelled trials have no computer hours.`
         : hoursOut === "credits"
-          ? t`You're out of Rakazo credits, which pay for computer time.`
+          ? t`You're out of GBot credits, which pay for computer time.`
           : hoursOut === "credits_plan"
             ? t`You're out of this month's included usage, which pays for computer time.`
             : hoursOut === "plan"
@@ -263,7 +263,7 @@ export function ComposerError({
     creditsOut === "plan"
       ? t`You're out of this month's included AI usage.`
       : creditsOut === "credits"
-        ? t`You're out of Rakazo credits.`
+        ? t`You're out of GBot credits.`
         : null;
   const creditsOutAction =
     creditsOut && billing?.canManage

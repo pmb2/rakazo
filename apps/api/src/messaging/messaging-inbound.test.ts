@@ -1,24 +1,24 @@
 import { randomBytes } from "node:crypto";
-import type { BackgroundJob, QueuedAhead } from "@rakazo/adapter-kit";
+import type { BackgroundJob, QueuedAhead } from "@g-bot/adapter-kit";
 import {
   MESSAGING_INBOUND_SETTLE_MAX_ATTACHMENTS,
   MESSAGING_INBOUND_SETTLE_MAX_ATTEMPTS,
   messagingInboundSettleJobKey,
-} from "@rakazo/adapter-kit";
-import type { OutboundLane, OutboundRow } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import type { OutboundLane, OutboundRow } from "@g-bot/adapters";
 import {
   inboundDeliveryClientNonce,
   MESSAGING_DM_OUTBOUND_CAP,
   messagingWakeIdempotencyKey,
-} from "@rakazo/adapters";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+} from "@g-bot/adapters";
+import { ATTACHMENT_MAX_COUNT } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
 import {
   ChatMovedError,
   decryptText,
   SendClaimLostError,
   SpaceDeletionInProgressError,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { Mock } from "vitest";
 import { describe, expect, it, vi } from "vitest";
 import { storeInboundAttachment } from "../content/artifacts.js";
@@ -4638,7 +4638,7 @@ describe("createMessagingInboundHandler linking", () => {
     idempotencyKey: "link-ask:code-1",
     kind: "link",
     threadId: "sendblue:dm-1",
-    body: 'This connects this chat to the Rakazo account el•r@example.com and the agent "Chief". Reply YES to connect.',
+    body: 'This connects this chat to the GBot account el•r@example.com and the agent "Chief". Reply YES to connect.',
   });
 
   /** The provider took every recorded message, a moment before the person's next reply. */

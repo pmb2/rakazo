@@ -1,5 +1,5 @@
-import type { ByokTier } from "@rakazo/contracts";
-import { isOwnerRole, publishOrganizationChange } from "@rakazo/db";
+import type { ByokTier } from "@g-bot/contracts";
+import { isOwnerRole, publishOrganizationChange } from "@g-bot/db";
 import { applyAccessGrants, createAccessGrant } from "../../auth/access-grants.js";
 import { findAdminAccount } from "./account-target.js";
 import type { AdminContext } from "./admin-command.js";

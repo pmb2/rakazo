@@ -1,5 +1,5 @@
-import type { UserMentionTarget } from "@rakazo/core";
-import { fontWeight, MAX_FONT_SCALE } from "@rakazo/ui-tokens";
+import type { UserMentionTarget } from "@g-bot/core";
+import { fontWeight, MAX_FONT_SCALE } from "@g-bot/ui-tokens";
 import { Text, useWindowDimensions, View } from "react-native";
 import { BotAvatar } from "../bots/bot-avatar";
 import { NativeSymbol } from "../native/native-symbol";

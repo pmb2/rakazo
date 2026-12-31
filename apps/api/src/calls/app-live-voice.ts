@@ -5,18 +5,18 @@ import type {
   RealtimeFanout,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import type { OpenedLiveVoice, UserDeviceGateway } from "@rakazo/adapters";
+} from "@g-bot/adapter-kit";
+import type { OpenedLiveVoice, UserDeviceGateway } from "@g-bot/adapters";
 import {
   defaultLiveRate,
   LiveVoiceBridge,
   resolveModelConnectionKey,
   VoiceProviderUnavailableError,
   voiceCallModelProvider,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient, SpeechPrice, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient, SpeechPrice, ThreadEvents } from "@g-bot/db";
 import {
   admitLiveSpeech,
   largestLiveHoldSeconds,
@@ -25,8 +25,8 @@ import {
   renewLiveSpeech,
   runAsTenant,
   settleSpeech,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { assertTeachingSendAllowed } from "../bots/taught-skills.js";
 import { resolveThreadTarget } from "../threads/thread-target.js";
 import {

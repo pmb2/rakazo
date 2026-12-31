@@ -3,8 +3,8 @@ import type {
   VoiceDraftField,
   VoiceInfo,
   VoiceModelInfo,
-} from "@rakazo/contracts";
-import { OPENAI_COMPATIBLE_PROVIDER_ID, remainingVoiceDraftEdits } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { OPENAI_COMPATIBLE_PROVIDER_ID, remainingVoiceDraftEdits } from "@g-bot/contracts";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 function speechConnection(credential?: VoiceCredential) {

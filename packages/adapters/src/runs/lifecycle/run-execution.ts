@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { getHeapStatistics } from "node:v8";
-import type { BackgroundJobExecution } from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+import type { BackgroundJobExecution } from "@g-bot/adapter-kit";
+import { getLogger } from "@g-bot/logging";
 
 /** Inline media loaded into a run stays capped at 10 MiB; reserve room for 4x decoding/copying. */
 const RUN_ADMISSION_INLINE_MEDIA_BYTES = 10 * 1024 * 1024;

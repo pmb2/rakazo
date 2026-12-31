@@ -1,8 +1,8 @@
-import type { BillingByokPlan, BillingProvider } from "@rakazo/adapter-kit";
-import type { Actor, ByokPlanQuote } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { billingAccountForOrganization } from "@rakazo/db";
+import type { BillingByokPlan, BillingProvider } from "@g-bot/adapter-kit";
+import type { Actor, ByokPlanQuote } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { billingAccountForOrganization } from "@g-bot/db";
 import { subscribedByokPrice } from "./byok-terms.js";
 import { withCheckoutLease } from "./checkout-lease.js";
 

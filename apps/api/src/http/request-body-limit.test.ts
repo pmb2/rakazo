@@ -1,4 +1,4 @@
-import { LEGACY_RPC_ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
+import { LEGACY_RPC_ATTACHMENT_MAX_BYTES } from "@g-bot/contracts";
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import {

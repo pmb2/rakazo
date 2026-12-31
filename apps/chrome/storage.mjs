@@ -1,10 +1,10 @@
-export const STORAGE_KEY = "rakazoBrowserSyncConfig";
-export const ORIGINS_KEY = "rakazoBrowserSyncOrigins";
-export const HASHES_KEY = "rakazoBrowserSyncHashes";
-export const PENDING_KEY = "rakazoBrowserSyncPending";
-export const RETRY_COUNT_KEY = "rakazoBrowserSyncRetryCount";
-export const FLUSH_ALARM_NAME = "rakazo-browser-sync-flush";
-export const STORAGE_REFRESH_ALARM_NAME = "rakazo-browser-sync-storage-refresh";
+export const STORAGE_KEY = "gbotBrowserSyncConfig";
+export const ORIGINS_KEY = "gbotBrowserSyncOrigins";
+export const HASHES_KEY = "gbotBrowserSyncHashes";
+export const PENDING_KEY = "gbotBrowserSyncPending";
+export const RETRY_COUNT_KEY = "gbotBrowserSyncRetryCount";
+export const FLUSH_ALARM_NAME = "gbot-browser-sync-flush";
+export const STORAGE_REFRESH_ALARM_NAME = "gbot-browser-sync-storage-refresh";
 export const COOKIE_DEBOUNCE_MS = 1200;
 
 const STORAGE_REFRESH_PERIOD_MINUTES = 5;

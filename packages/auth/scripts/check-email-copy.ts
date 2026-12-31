@@ -4,7 +4,7 @@
 // node packages/auth/scripts/check-email-copy.ts <dir>
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { errorMessage } from "@rakazo/core";
+import { errorMessage } from "@g-bot/core";
 import { EMAIL_COPY_KEYS, EMAIL_LOCALES } from "../src/email-copy/email-keys.ts";
 import { readCopyFile } from "../src/email-copy/validate.ts";
 

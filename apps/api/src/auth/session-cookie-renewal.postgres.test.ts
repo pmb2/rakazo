@@ -1,8 +1,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DAY_MS } from "@rakazo/core";
-import { asSystem } from "@rakazo/db";
+import { DAY_MS } from "@g-bot/core";
+import { asSystem } from "@g-bot/db";
 import { expect, it } from "vitest";
 import { createApp } from "../app.js";
 
@@ -12,7 +12,7 @@ const origin = "http://127.0.0.1:5173";
 it.skipIf(!databaseUrl)(
   "sends the browser a renewed session cookie when an app request renews the session",
   async () => {
-    const dataDir = await mkdtemp(join(tmpdir(), "rakazo-session-renewal-"));
+    const dataDir = await mkdtemp(join(tmpdir(), "gbot-session-renewal-"));
     const handles = await createApp({
       databaseUrl: databaseUrl!,
       dataDir,

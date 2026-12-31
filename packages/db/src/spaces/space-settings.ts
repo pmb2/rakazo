@@ -1,5 +1,5 @@
-import type { SettingsScope, SpaceSetting } from "@rakazo/contracts";
-import { SpaceSettingSchema } from "@rakazo/contracts";
+import type { SettingsScope, SpaceSetting } from "@g-bot/contracts";
+import { SpaceSettingSchema } from "@g-bot/contracts";
 import type { Prisma, PrismaClient } from "../database/client.js";
 import { cachedRead, hasReadCache } from "../database/read-cache.js";
 import { transaction } from "../database/transaction-retry.js";

@@ -19,7 +19,7 @@ import { MISTRAL_VIBE_CLI_PROVIDER_ID } from "./provider-id.js";
 let operatorHome: string | undefined;
 
 function useTestHome(): string {
-  operatorHome = mkdtempSync(join(tmpdir(), "rakazo-mistral-vibe-test-"));
+  operatorHome = mkdtempSync(join(tmpdir(), "gbot-mistral-vibe-test-"));
   vi.stubEnv(process.platform === "win32" ? "USERPROFILE" : "HOME", operatorHome);
   return operatorHome;
 }
@@ -33,7 +33,7 @@ afterEach(() => {
 describe("mistralVibeAgent", () => {
   it("starts each turn in an isolated home that allows only the tool server's tools", async () => {
     const home = useTestHome();
-    const profile = join(home, ".rakazo-mistral-vibe");
+    const profile = join(home, ".gbot-mistral-vibe");
     mkdirSync(profile, { mode: 0o700 });
     writeFileSync(
       join(profile, "config.toml"),
@@ -59,7 +59,7 @@ describe("mistralVibeAgent", () => {
       cwd: files,
       files,
       instructions: "You are Pip.",
-      toolServer: "rakazo",
+      toolServer: "gbot",
       env: { PATH: "/usr/bin" },
     });
 
@@ -73,11 +73,11 @@ describe("mistralVibeAgent", () => {
         AGENTS_HOME: agentsHome,
       },
     });
-    expect(readFileSync(join(turnHome, "prompts", "rakazo.md"), "utf8")).toBe("You are Pip.\n");
+    expect(readFileSync(join(turnHome, "prompts", "gbot.md"), "utf8")).toBe("You are Pip.\n");
     expect(parse(readFileSync(join(turnHome, "config.toml"), "utf8"))).toEqual({
       active_model: "devstral-2",
       providers: [{ name: "mistral", api_base: "https://api.mistral.ai/v1" }],
-      system_prompt_id: "rakazo",
+      system_prompt_id: "gbot",
       include_project_context: false,
       include_commit_signature: false,
       enable_mcp: true,
@@ -92,7 +92,7 @@ describe("mistralVibeAgent", () => {
       disabled_plugins: ["*"],
       default_agent: "default",
       default_approval_policy: "ask",
-      enabled_tools: ["rakazo_*"],
+      enabled_tools: ["gbot_*"],
       disabled_tools: [],
     });
     expect(readFileSync(join(turnHome, ".env"), "utf8")).toBe("MISTRAL_API_KEY=test-key\n");
@@ -126,7 +126,7 @@ describe("mistralVibeAgent", () => {
     "refuses a profile accessible to other users",
     async () => {
       const home = useTestHome();
-      const profile = join(home, ".rakazo-mistral-vibe");
+      const profile = join(home, ".gbot-mistral-vibe");
       mkdirSync(profile);
       chmodSync(profile, 0o755);
 
@@ -143,30 +143,30 @@ describe("mistralVibeAgent", () => {
   );
 
   it("names and extracts tools the way Mistral Vibe reports them", () => {
-    expect(mistralVibeAgent.toolCallName("rakazo", "get_weather")).toBe("rakazo_get_weather");
+    expect(mistralVibeAgent.toolCallName("gbot", "get_weather")).toBe("gbot_get_weather");
     expect(
       mistralVibeAgent.reportedToolName?.({
         sessionUpdate: "tool_call",
         title: "Weather lookup",
-        _meta: { tool_name: "rakazo_get_weather", effect_kind: "tool" },
+        _meta: { tool_name: "gbot_get_weather", effect_kind: "tool" },
       }),
-    ).toBe("rakazo_get_weather");
+    ).toBe("gbot_get_weather");
     expect(
       mistralVibeAgent.reportedToolName?.({
         sessionUpdate: "tool_call_update",
         title: "done",
-        _meta: { tool_name: "rakazo_get_weather" },
+        _meta: { tool_name: "gbot_get_weather" },
       }),
-    ).toBe("rakazo_get_weather");
+    ).toBe("gbot_get_weather");
     expect(
       mistralVibeAgent.reportedToolName?.({ sessionUpdate: "tool_call_update", title: "done" }),
     ).toBeUndefined();
     expect(
       mistralVibeAgent.reportedToolName?.({
         sessionUpdate: "tool_call",
-        title: "rakazo_get_weather",
+        title: "gbot_get_weather",
       }),
-    ).toBe("rakazo_get_weather");
+    ).toBe("gbot_get_weather");
   });
 
   it("is a deployment model the operator configures with the CLI's own sign-in", () => {

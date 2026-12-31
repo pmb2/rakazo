@@ -1,9 +1,9 @@
-import type { ProductAnalytics } from "@rakazo/adapter-kit";
-import { BillingEmulator, InMemoryRealtimeFanout } from "@rakazo/adapters";
-import type { Actor, AnalyticsEvent, AnalyticsPersonProperties } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
-import type { PrismaClient } from "@rakazo/db";
-import { billingAccountForOrganization, createBillingAccount, createDb } from "@rakazo/db";
+import type { ProductAnalytics } from "@g-bot/adapter-kit";
+import { BillingEmulator, InMemoryRealtimeFanout } from "@g-bot/adapters";
+import type { Actor, AnalyticsEvent, AnalyticsPersonProperties } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
+import type { PrismaClient } from "@g-bot/db";
+import { billingAccountForOrganization, createBillingAccount, createDb } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   BILLING_RETURN_PATH,
@@ -26,10 +26,10 @@ describePostgres("billing service (PostgreSQL)", () => {
   const owner: Actor = {
     userId: ownerId,
     spaceId,
-    email: `${ownerId}@rakazo.test`,
+    email: `${ownerId}@gbot.test`,
     isDeploymentOwner: false,
   };
-  const member: Actor = { ...owner, userId: memberId, email: `${memberId}@rakazo.test` };
+  const member: Actor = { ...owner, userId: memberId, email: `${memberId}@gbot.test` };
   const emulator = new BillingEmulator();
   const events: Array<[string, AnalyticsEvent]> = [];
   const people: Array<[string, AnalyticsPersonProperties]> = [];
@@ -61,7 +61,7 @@ describePostgres("billing service (PostgreSQL)", () => {
     const createdAt = new Date();
     for (const id of [ownerId, memberId]) {
       await prisma.user.create({
-        data: { id, name: id, email: `${id}@rakazo.test`, emailVerified: false },
+        data: { id, name: id, email: `${id}@gbot.test`, emailVerified: false },
       });
     }
     await prisma.organization.create({
@@ -245,7 +245,7 @@ describePostgres("billing service (PostgreSQL)", () => {
     const createdAt = new Date();
     try {
       await prisma.user.create({
-        data: { id: userId, name: "Member", email: `${userId}@rakazo.test`, emailVerified: true },
+        data: { id: userId, name: "Member", email: `${userId}@gbot.test`, emailVerified: true },
       });
       for (const id of teams) {
         await prisma.organization.create({ data: { id, name: "Team", slug: id, createdAt } });
@@ -278,7 +278,7 @@ describePostgres("billing service (PostgreSQL)", () => {
   async function addTemporaryMember() {
     const userId = `${memberId}-removed`;
     await prisma.user.create({
-      data: { id: userId, name: "Temporary", email: `${userId}@rakazo.test`, emailVerified: true },
+      data: { id: userId, name: "Temporary", email: `${userId}@gbot.test`, emailVerified: true },
     });
     await prisma.member.create({
       data: { id: `m-${userId}`, userId, organizationId, role: "member", createdAt: new Date() },
@@ -363,7 +363,7 @@ describePostgres("billing service (PostgreSQL)", () => {
     // A member joined, and the recount after it never ran.
     const joinedId = `${memberId}-unrecounted`;
     await prisma.user.create({
-      data: { id: joinedId, name: "Late", email: `${joinedId}@rakazo.test`, emailVerified: false },
+      data: { id: joinedId, name: "Late", email: `${joinedId}@gbot.test`, emailVerified: false },
     });
     await prisma.member.create({
       data: {
@@ -571,7 +571,7 @@ describePostgres("billing service (PostgreSQL)", () => {
       data: {
         id: inviteeId,
         name: "Invitee",
-        email: `${inviteeId}@rakazo.test`,
+        email: `${inviteeId}@gbot.test`,
         emailVerified: true,
       },
     });
@@ -590,7 +590,7 @@ describePostgres("billing service (PostgreSQL)", () => {
       const actor = {
         ...owner,
         userId: inviteeId,
-        email: `${inviteeId}@rakazo.test`,
+        email: `${inviteeId}@gbot.test`,
         spaceId: invited,
       };
       await billing.claimReferral(actor, `ref-${suffix}`);
@@ -615,7 +615,7 @@ describePostgres("billing service (PostgreSQL)", () => {
         data: {
           id: blockedOwnerId,
           name: "Blocked Card Owner",
-          email: `${blockedOwnerId}@rakazo.test`,
+          email: `${blockedOwnerId}@gbot.test`,
           emailVerified: false,
         },
       });
@@ -643,7 +643,7 @@ describePostgres("billing service (PostgreSQL)", () => {
       const actor = {
         ...owner,
         userId: blockedOwnerId,
-        email: `${blockedOwnerId}@rakazo.test`,
+        email: `${blockedOwnerId}@gbot.test`,
         spaceId: blockedOrg,
       };
       await guarded.checkout(actor);

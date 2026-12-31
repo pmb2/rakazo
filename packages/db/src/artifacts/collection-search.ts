@@ -1,5 +1,5 @@
-import type { CollectionField, CollectionRecord } from "@rakazo/contracts";
-import { matchesSearchQuery } from "@rakazo/core";
+import type { CollectionField, CollectionRecord } from "@g-bot/contracts";
+import { matchesSearchQuery } from "@g-bot/core";
 
 /** The choices a query names by label; a record stores only their ids. */
 export function matchingChoices(fields: readonly CollectionField[], query: string) {

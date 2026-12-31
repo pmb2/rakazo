@@ -1,6 +1,6 @@
 import { streamToEventIterator } from "@orpc/client";
-import type { ProductEvent, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
-import { deferred, flush } from "@rakazo/core/test-async";
+import type { ProductEvent, ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
+import { deferred, flush } from "@g-bot/core/test-async";
 import { expect, it, vi } from "vitest";
 import { createMiniRpc } from "./rpc.js";
 import type { MiniRpc } from "./thread.js";

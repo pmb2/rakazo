@@ -1,4 +1,4 @@
-import { errorStatus, retry } from "@rakazo/core";
+import { errorStatus, retry } from "@g-bot/core";
 import type { SMTPTransportOptions } from "nodemailer";
 import { providerHttpJson } from "../../../network/provider-http.js";
 

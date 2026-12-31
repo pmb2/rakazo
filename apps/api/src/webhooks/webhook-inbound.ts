@@ -1,6 +1,6 @@
-import type { JobPublisher, SecretStore } from "@rakazo/adapter-kit";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import type { InboundSource } from "@rakazo/adapters";
+import type { JobPublisher, SecretStore } from "@g-bot/adapter-kit";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import type { InboundSource } from "@g-bot/adapters";
 import {
   inboundDeliveryClientNonce,
   inboundRoutineModelPin,
@@ -12,18 +12,18 @@ import {
   OwnerChatMovedError,
   ownerChatThreadId,
   wakeRun,
-} from "@rakazo/adapters";
-import type { MessageBlock, RoutineEmailSenders } from "@rakazo/contracts";
-import type { RoutineEvent } from "@rakazo/core";
-import { inboundRoutineBlock, jsonEventField } from "@rakazo/core";
-import type { Prisma, PrismaClient, SendUserMessageInput } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { MessageBlock, RoutineEmailSenders } from "@g-bot/contracts";
+import type { RoutineEvent } from "@g-bot/core";
+import { inboundRoutineBlock, jsonEventField } from "@g-bot/core";
+import type { Prisma, PrismaClient, SendUserMessageInput } from "@g-bot/db";
 import {
   accountDeactivated,
   ChatMovedError,
   isPrivateBot,
   SpaceDeletionInProgressError,
   spacePaused,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { Context } from "hono";
 import { readBoundedBytes } from "../http/http-body.js";
 

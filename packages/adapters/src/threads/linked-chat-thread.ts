@@ -1,11 +1,11 @@
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   ChatMovedError,
   ensureMemberThread,
   isOwnerRole,
   isPrivateBot,
   spaceMemberRole,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 /**
  * The chat a person's own outside messages reach on their bot: its shared chat, or their own

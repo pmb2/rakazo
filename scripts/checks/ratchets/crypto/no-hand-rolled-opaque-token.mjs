@@ -1,5 +1,5 @@
 export const message =
-  "Do not mint or hash a bearer token by hand. Use mintToken(prefix?), hashToken and tokenMatches from @rakazo/core/node/opaque-token, and sha256Hex for any other hex digest.";
+  "Do not mint or hash a bearer token by hand. Use mintToken(prefix?), hashToken and tokenMatches from @g-bot/core/node/opaque-token, and sha256Hex for any other hex digest.";
 
 export const include = ["{apps,packages,infra}/**/*.{ts,tsx,mts}"];
 

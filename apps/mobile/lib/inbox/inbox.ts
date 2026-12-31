@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { DAY_MS, formatShortHistoryDate, searchKey, snoozeWakeDay } from "@rakazo/core";
+import { DAY_MS, formatShortHistoryDate, searchKey, snoozeWakeDay } from "@g-bot/core";
 import { dateLocaleForUi } from "../i18n/i18n";
 
 export function filterBots<T extends { name: string; preview: string }>(

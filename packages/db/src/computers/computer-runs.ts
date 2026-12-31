@@ -1,4 +1,4 @@
-import { getLogger } from "@rakazo/logging";
+import { getLogger } from "@g-bot/logging";
 import type { ComputerTime } from "../billing/computer-holds.js";
 import {
   computerTimeLeft,
@@ -63,7 +63,7 @@ export async function recordComputerRunStart(
   startedAt: Date,
   previousEnd: ComputerRunEnd = "reconciled",
 ): Promise<ComputerTime | null> {
-  // Host computers run on the user's own machine, and Electron, not Rakazo, sees them stop.
+  // Host computers run on the user's own machine, and Electron, not GBot, sees them stop.
   if (computer.kind === "desktop") return null;
   let started = false;
   try {

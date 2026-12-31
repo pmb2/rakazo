@@ -1,9 +1,9 @@
-import type { MessagingInboundMessage } from "@rakazo/adapter-kit";
+import type { MessagingInboundMessage } from "@g-bot/adapter-kit";
 import {
   MESSAGING_INBOUND_SETTLE_MAX_ATTACHMENTS,
   messagingInboundSettleJobKey,
   messagingInboundSettleQueue,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import {
   filesNotReceivedReply,
   inboundArrivalTime,
@@ -16,21 +16,21 @@ import {
   sealSettleText,
   stoppedSince,
   wakeRun,
-} from "@rakazo/adapters";
-import { ATTACHMENT_MAX_COUNT } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import { ATTACHMENT_MAX_COUNT } from "@g-bot/contracts";
 import {
   messageBlockForArtifact,
   parseMessagingCommand,
   promptTextForAttachments,
-} from "@rakazo/core";
-import type { ProvisionedMessagingIdentity } from "@rakazo/db";
+} from "@g-bot/core";
+import type { ProvisionedMessagingIdentity } from "@g-bot/db";
 import {
   accountDeactivated,
   advanceLastInboundAt,
   SpaceDeletionInProgressError,
   spacePaused,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { storeInboundAttachments, transcribeStoredAttachments } from "../inbound-attachments.js";
 import type { MessagingInboundDeps } from "../messaging-inbound.js";
 import {

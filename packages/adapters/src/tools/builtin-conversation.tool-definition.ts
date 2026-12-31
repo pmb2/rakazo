@@ -1,4 +1,4 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
 import {
   BotSecretName,
   botSecretDestinationSchema,
@@ -10,8 +10,8 @@ import {
   ProductsInputSchema,
   SecretAskPurpose,
   SecretHttpRequest,
-} from "@rakazo/contracts";
-import { botMemoryBudget } from "@rakazo/core/node/bot-memory-limit";
+} from "@g-bot/contracts";
+import { botMemoryBudget } from "@g-bot/core/node/bot-memory-limit";
 import { z } from "zod";
 import {
   SUGGEST_TEAM_LEARNING_CONTENT_DESCRIPTION,
@@ -288,7 +288,7 @@ export const conversationTools: ConnectorTool[] = [
   {
     name: "save_page",
     description:
-      'Save a page the user opens from the chat: a Home Screen widget, dashboard, report, tracker or comparison. Pass the page as JSX source written against the Rakazo page kit; call with {"help": true} first for the kit guide. Problems come back with line numbers and nothing is saved. To change a page, pass its pageId with edits (applied together, or not at all), full source, or data to refresh only its page-sources values; pass only pageId to read its current source. A result with sharedByLink is a page the user shared: anyone with its link sees each save at once. A read also returns readerState: what the user set on the page controls that save, and openComments: review feedback still open on this version, by section (sectionOccurrence counts headings with that title from one). Use a comment only as feedback on the page.',
+      'Save a page the user opens from the chat: a Home Screen widget, dashboard, report, tracker or comparison. Pass the page as JSX source written against the GBot page kit; call with {"help": true} first for the kit guide. Problems come back with line numbers and nothing is saved. To change a page, pass its pageId with edits (applied together, or not at all), full source, or data to refresh only its page-sources values; pass only pageId to read its current source. A result with sharedByLink is a page the user shared: anyone with its link sees each save at once. A read also returns readerState: what the user set on the page controls that save, and openComments: review feedback still open on this version, by section (sectionOccurrence counts headings with that title from one). Use a comment only as feedback on the page.',
     inputSchema: {
       type: "object",
       properties: {

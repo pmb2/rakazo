@@ -1,4 +1,4 @@
-import { createListeners } from "@rakazo/core";
+import { createListeners } from "@g-bot/core";
 import { useSyncExternalStore } from "react";
 
 /** Local storage, or null where it is missing or the browser blocks it (reading it throws). */

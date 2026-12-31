@@ -8,16 +8,16 @@ import type {
   DashboardListInput,
   DashboardListOutput,
   MessageBlock,
-} from "@rakazo/contracts";
-import { DASHBOARD_CARD_KINDS, GROUP_MEMBER_MIN } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { DASHBOARD_CARD_KINDS, GROUP_MEMBER_MIN } from "@g-bot/contracts";
 import {
   ClientError,
   canTransitionInteractiveCard,
   dismissInteractiveCardBlock,
   isApprovalAskBlock,
   resolveInteractiveCardState,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient, ThreadEvents } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient, ThreadEvents } from "@g-bot/db";
 import {
   answerToolQuestion,
   appendEventInTransaction,
@@ -32,7 +32,7 @@ import {
   THREAD_LOCK_TRANSACTION_OPTIONS,
   ToolQuestionAnswerError,
   visibleBotWhere,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { canReadThreadBlocks } from "./thread-message-pages.js";
 
 const PENDING_MESSAGE_SCAN = 500;

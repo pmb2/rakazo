@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
-contextBridge.exposeInMainWorld("rakazoPointOverlay", {
+contextBridge.exposeInMainWorld("gbotPointOverlay", {
   pointer: (x, y, add) => ipcRenderer.invoke("desktop.pointOverlay.pointer", x, y, add),
   region: (x, y, width, height, add) =>
     ipcRenderer.invoke("desktop.pointOverlay.region", x, y, width, height, add),

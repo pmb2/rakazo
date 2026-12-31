@@ -1,11 +1,11 @@
-import { createListeners } from "@rakazo/core";
-import type { AppearancePreference, ResolvedAppearance, UiThemeId } from "@rakazo/ui-tokens";
+import { createListeners } from "@g-bot/core";
+import type { AppearancePreference, ResolvedAppearance, UiThemeId } from "@g-bot/ui-tokens";
 import {
   normalizeAppearancePreference,
   resolveAppearance,
   tokensForTheme,
   UI_APPEARANCE_STORAGE_KEY,
-} from "@rakazo/ui-tokens";
+} from "@g-bot/ui-tokens";
 import * as SecureStore from "expo-secure-store";
 import type { ColorSchemeName } from "react-native";
 import { Appearance } from "react-native";

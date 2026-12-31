@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
-import type { Actor, AgentImportGroupsInput, Group } from "@rakazo/contracts";
-import { GROUP_MEMBER_MAX, GROUP_MEMBER_MIN } from "@rakazo/contracts";
+import type { Actor, AgentImportGroupsInput, Group } from "@g-bot/contracts";
+import { GROUP_MEMBER_MAX, GROUP_MEMBER_MIN } from "@g-bot/contracts";
 import type { AgentImportServices } from "./agent-import.js";
 import { importItemRefusal } from "./agent-import.js";
 

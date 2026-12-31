@@ -5,9 +5,9 @@ import type {
   ByokTier,
   ComputerSize,
   DevSandboxSize,
-} from "@rakazo/contracts";
-import { BillingConfigurationSchema, ByokTierSchema } from "@rakazo/contracts";
-import { createCachedJsonParser } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { BillingConfigurationSchema, ByokTierSchema } from "@g-bot/contracts";
+import { createCachedJsonParser } from "@g-bot/core";
 
 const parseBillingConfiguration = createCachedJsonParser("BILLING_CONFIGURATION", (value) =>
   BillingConfigurationSchema.parse(value),

@@ -1,5 +1,5 @@
-import type { ThreadSnapshot } from "@rakazo/contracts";
-import { foldPeerReplies } from "@rakazo/core";
+import type { ThreadSnapshot } from "@g-bot/contracts";
+import { foldPeerReplies } from "@g-bot/core";
 import type { ComponentProps } from "react";
 import { memo, useMemo, useSyncExternalStore } from "react";
 import { Transcript } from "./transcript";

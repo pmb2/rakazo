@@ -1,4 +1,4 @@
-import { createListeners } from "@rakazo/core";
+import { createListeners } from "@g-bot/core";
 
 let cachedUserId: string | null | undefined;
 const listeners = createListeners<string | null>();
@@ -18,7 +18,7 @@ export function notifyQueryUserChange(userId: string | null): number {
   cachedUserId = userId;
   if (!userId && typeof window !== "undefined") {
     try {
-      window.localStorage.removeItem("rakazo:billing-open-user");
+      window.localStorage.removeItem("gbot:billing-open-user");
     } catch {
       // Ignore storage failures in private mode.
     }

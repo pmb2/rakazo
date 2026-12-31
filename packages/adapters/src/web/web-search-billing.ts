@@ -1,18 +1,18 @@
 import { createHash } from "node:crypto";
-import type { AdapterContext, WebSearchProvider } from "@rakazo/adapter-kit";
+import type { AdapterContext, WebSearchProvider } from "@g-bot/adapter-kit";
 import {
   BillingKindLimitError,
   MODEL_CREDIT_CAP_REACHED_ERROR,
   MODEL_CREDITS_EXHAUSTED_ERROR,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   billingConfiguration,
   organizationForMember,
   reserveWebSearch,
   settleWebSearch,
-} from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { webSearchFromTool } from "./web-tools.js";
 
 const CREDITS_REFUSAL = "Not enough credits for web search. Add credits in Billing.";

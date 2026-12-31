@@ -24,7 +24,7 @@ test("desktop can reopen checkout and return from a signed-out browser", async (
   });
   await page.addInitScript(() => {
     let first = true;
-    Object.defineProperty(window, "rakazoDesktop", {
+    Object.defineProperty(window, "gbotDesktop", {
       value: {
         platform: "darwin",
         openCheckout: async () => {
@@ -35,7 +35,7 @@ test("desktop can reopen checkout and return from a signed-out browser", async (
       },
     });
   });
-  await signup(page, `handoff-${Date.now()}@rakazo.test`, "password12", "Demo Customer");
+  await signup(page, `handoff-${Date.now()}@gbot.test`, "password12", "Demo Customer");
   await expect(page.getByRole("heading", { name: "Meet your AI team" })).toBeVisible();
   await expect(page.getByTestId("billing-paywall")).toHaveCount(0);
   await captureScreenshot(page, testInfo, "plan-intro-team");
@@ -55,9 +55,9 @@ test("desktop can reopen checkout and return from a signed-out browser", async (
   const tab = await browser.newPage();
   try {
     await tab.goto(new URL("/integrations/callback?checkout=success", page.url()).href);
-    await expect(tab.getByRole("link", { name: "Open Rakazo" })).toHaveAttribute(
+    await expect(tab.getByRole("link", { name: "Open GBot" })).toHaveAttribute(
       "href",
-      "rakazo://billing",
+      "gbot://billing",
     );
     await captureScreenshot(tab, testInfo, "desktop-checkout-return");
   } finally {

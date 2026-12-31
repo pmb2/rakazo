@@ -1,4 +1,4 @@
-import { localDateOfDay } from "@rakazo/core";
+import { localDateOfDay } from "@g-bot/core";
 
 export function dayOfUtcDate(date: Date): string {
   return date.toISOString().slice(0, 10);

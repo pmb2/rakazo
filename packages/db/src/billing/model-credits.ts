@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import type { AgentUsage, BillingCreditPurchase } from "@rakazo/adapter-kit";
-import type { BillingKind } from "@rakazo/contracts";
-import { BillingKindSchema } from "@rakazo/contracts";
+import type { AgentUsage, BillingCreditPurchase } from "@g-bot/adapter-kit";
+import type { BillingKind } from "@g-bot/contracts";
+import { BillingKindSchema } from "@g-bot/contracts";
 import {
   BillingKindLimitError,
   MODEL_CREDITS_EXHAUSTED_ERROR,
   MODEL_UNPRICED_FOR_CREDITS_ERROR,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { PrismaClient } from "../database/client.js";
 import { isUniqueViolation } from "../database/prisma-errors.js";
 import { lockRows } from "../database/row-locks.js";

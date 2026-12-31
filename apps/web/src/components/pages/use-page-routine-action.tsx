@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { usePageRoutineConfirmation } from "@rakazo/chat-ui/hooks";
-import { toast } from "@rakazo/ui-web";
+import { usePageRoutineConfirmation } from "@g-bot/chat-ui/hooks";
+import { toast } from "@g-bot/ui-web";
 import { useEffect, useRef } from "react";
 import type { RpcClient } from "../../lib/query/rpc";
 import { errorText } from "../../lib/query/user-error";

@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { pageRevisionJob } from "@rakazo/adapters";
-import type { AiConsentStatus, PageDetail, PageReview } from "@rakazo/contracts";
-import { MAX_SIDEBAR_PINS, SHARED_PAGE_PATH_PREFIX } from "@rakazo/contracts";
-import { deferred } from "@rakazo/core/test-async";
-import { pageRevisionPendingCutoff } from "@rakazo/db";
-import { pageViewerCode } from "@rakazo/page-kit/compile";
+import { pageRevisionJob } from "@g-bot/adapters";
+import type { AiConsentStatus, PageDetail, PageReview } from "@g-bot/contracts";
+import { MAX_SIDEBAR_PINS, SHARED_PAGE_PATH_PREFIX } from "@g-bot/contracts";
+import { deferred } from "@g-bot/core/test-async";
+import { pageRevisionPendingCutoff } from "@g-bot/db";
+import { pageViewerCode } from "@g-bot/page-kit/compile";
 import { expect, it, vi } from "vitest";
 import type { App, PagesHandles } from "./pages-harness.js";
 import { describePages, me, page, raw, signup, usePagesHarness } from "./pages-harness.js";
@@ -902,7 +902,7 @@ describePages("pages", () => {
   });
 
   it("rolls back a page save when the requested sidebar pin would exceed capacity", async () => {
-    const cookie = await signup(app, `page-capacity-${stamp}@rakazo.test`, "Page Owner");
+    const cookie = await signup(app, `page-capacity-${stamp}@gbot.test`, "Page Owner");
     const bot = await createBot(app, cookie, "Builder");
     const scope = await db().bot.findUniqueOrThrow({
       where: { id: bot.id },

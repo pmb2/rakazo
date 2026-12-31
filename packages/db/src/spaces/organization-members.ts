@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import type { OrganizationMember, OrganizationRole } from "@rakazo/contracts";
+import type { OrganizationMember, OrganizationRole } from "@g-bot/contracts";
 import {
   ClientError,
   DAY_MS,
   emailMatchesAllowedDomains,
   MAX_ORGANIZATION_ALLOWED_DOMAINS,
   normalizeAllowedDomain,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { AuditEventInput, AuditEventTx } from "../account/audit-events.js";
 import {
   bootstrapUserSpace,

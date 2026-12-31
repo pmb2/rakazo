@@ -1,9 +1,9 @@
-import type { MessageBlock } from "@rakazo/contracts";
+import type { MessageBlock } from "@g-bot/contracts";
 import {
   RoutineSubscriptionsSchema,
   SPACE_EVENT_MAX_BYTES,
   SpaceEventTopicSchema,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   botMessageHopExhausted,
   containsSecret,
@@ -12,8 +12,8 @@ import {
   jsonRoutineEvent,
   nextBotMessageHop,
   routinesMatchingSpaceEvent,
-} from "@rakazo/core";
-import type { CollectionRecordChange } from "@rakazo/db";
+} from "@g-bot/core";
+import type { CollectionRecordChange } from "@g-bot/db";
 import {
   appendEventInTransaction,
   createThreadMessageInTransaction,
@@ -21,7 +21,7 @@ import {
   spacePaused,
   THREAD_LOCK_TRANSACTION_OPTIONS,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { currentBotMessageHop } from "../messaging/bot-messages.js";
 import { inboundRoutineModelPin } from "../models/model-selection.js";
 import type { ExecutorDeps } from "../runs/executor/executor-deps.js";

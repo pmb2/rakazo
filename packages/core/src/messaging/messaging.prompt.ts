@@ -1,4 +1,4 @@
-import type { MessageBlock, TeamChatAccess } from "@rakazo/contracts";
+import type { MessageBlock, TeamChatAccess } from "@g-bot/contracts";
 import { productTextLines } from "../messages/product-text.js";
 import { stripDirectionalControls } from "../messages/text-safety.js";
 

@@ -3,7 +3,7 @@ import type {
   SemanticMemoryProvider,
   SemanticMemoryResponse,
   SemanticMemoryResult,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import { z } from "zod";
 import { memoryHttpRequest } from "../../../memory/memory-http.js";
 import type { MemoryProviderDefinition } from "../../../memory/memory-provider-descriptor.js";
@@ -82,7 +82,7 @@ async function request(
 // Each bot and each shared Space gets a private Caura identity, even on a common tenant.
 function agent(spaceId: string, botId?: string) {
   return (
-    "rakazo-" +
+    "gbot-" +
     createHash("sha256")
       .update(JSON.stringify([spaceId, botId]))
       .digest("hex")
@@ -210,7 +210,7 @@ export const cauraMemory: MemoryProviderDefinition = {
     const pin = await pinLocalServiceHost(config.baseUrl, { ...options, signal });
     const probe = await search(
       { ...config, ...pin },
-      "rakazo-probe",
+      "gbot-probe",
       "connection check",
       1,
       signal,

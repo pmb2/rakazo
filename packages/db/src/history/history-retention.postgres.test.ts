@@ -1,4 +1,4 @@
-import { DAY_MS } from "@rakazo/core";
+import { DAY_MS } from "@g-bot/core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { createDb } from "../database/client.js";

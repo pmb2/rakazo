@@ -1,5 +1,5 @@
 export const message =
-  "Run Serializable transactions with `transaction(prisma, fn, { serializable: true })` from @rakazo/db (packages/db/src/database/transaction-retry.ts) so 40001 serialization conflicts are always retried.";
+  "Run Serializable transactions with `transaction(prisma, fn, { serializable: true })` from @g-bot/db (packages/db/src/database/transaction-retry.ts) so 40001 serialization conflicts are always retried.";
 
 export const include = ["{apps,packages}/*/src/**/*.{ts,tsx,mts,cts}"];
 

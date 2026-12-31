@@ -1,5 +1,5 @@
-import { ACTIVE_RUN_STATUSES } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
+import { ACTIVE_RUN_STATUSES } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
 
 /**
  * Loads active runs for a bot thread and fetches routine `inChat` flags only when at least one

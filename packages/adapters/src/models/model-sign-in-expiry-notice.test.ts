@@ -1,6 +1,6 @@
-import type { NotificationMessage, NotificationProvider, SecretStore } from "@rakazo/adapter-kit";
-import { DAY_MS } from "@rakazo/core";
-import type { PrismaClient, ThreadEvents } from "@rakazo/db";
+import type { NotificationMessage, NotificationProvider, SecretStore } from "@g-bot/adapter-kit";
+import { DAY_MS } from "@g-bot/core";
+import type { PrismaClient, ThreadEvents } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { expiringModelSignInAt } from "./model-connect.js";
 import { parseModelSecret, serializeModelSecret } from "./model-secret.js";

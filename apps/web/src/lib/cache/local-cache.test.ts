@@ -1,6 +1,6 @@
-import type { AppBootstrap, ThreadSnapshot } from "@rakazo/contracts";
-import { modelGraph } from "@rakazo/core/node/test-model";
-import { deferred } from "@rakazo/core/test-async";
+import type { AppBootstrap, ThreadSnapshot } from "@g-bot/contracts";
+import { modelGraph } from "@g-bot/core/node/test-model";
+import { deferred } from "@g-bot/core/test-async";
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 import { spaceQueries, spaceSeedKey } from "../query/query";

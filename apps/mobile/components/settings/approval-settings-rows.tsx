@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ApprovalMode } from "@rakazo/contracts";
-import { awayModeChoices, effectiveAwayMode } from "@rakazo/core";
+import type { ApprovalMode } from "@g-bot/contracts";
+import { awayModeChoices, effectiveAwayMode } from "@g-bot/core";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { native } from "../../lib/native/native";

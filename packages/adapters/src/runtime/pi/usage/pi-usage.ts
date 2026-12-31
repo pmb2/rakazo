@@ -15,9 +15,9 @@ import type {
   ModelBilling,
   ModelCallObserver,
   UsageOperationKind,
-} from "@rakazo/adapter-kit";
-import { errorMessage, providerRejection } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { errorMessage, providerRejection } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { withDataRetentionPayload } from "../../../models/endpoints/data-retention.js";
 import { withCyberAccessProgramPayload } from "../../../models/endpoints/daybreak.js";
 import { withGoogleToolHistory } from "../../../models/endpoints/google-tool-history.js";

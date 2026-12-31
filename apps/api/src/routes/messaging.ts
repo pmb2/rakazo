@@ -1,7 +1,7 @@
-import { createAdapterContext, MessagingInstallRefusedError } from "@rakazo/adapter-kit";
-import { deploymentMessagingDescriptor } from "@rakazo/adapters";
-import { ClientError, displayName, messagingProviderName } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import { createAdapterContext, MessagingInstallRefusedError } from "@g-bot/adapter-kit";
+import { deploymentMessagingDescriptor } from "@g-bot/adapters";
+import { ClientError, displayName, messagingProviderName } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   assertCanChangeBot,
   canViewBot,
@@ -15,7 +15,7 @@ import {
   runAsSystem,
   sharedBotMessagingIdentity,
   spaceIsShared,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { ZodError } from "zod";
 import { adminSelect, isVerifiedAdmin } from "../auth/admins.js";
 import type { RouterContext } from "./context.js";

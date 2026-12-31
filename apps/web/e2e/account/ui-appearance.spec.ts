@@ -11,7 +11,7 @@ test("sidebar list fades above the transparent footer and keeps the last row rea
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await signup(page, `footer-scroll-${Date.now()}@rakazo.test`, "password12", "Demo User");
+  await signup(page, `footer-scroll-${Date.now()}@gbot.test`, "password12", "Demo User");
   await completeOnboarding(page);
   for (let index = 0; index < 20; index++) {
     await rpc(page, "bots/create", {
@@ -28,7 +28,7 @@ test("sidebar list fades above the transparent footer and keeps the last row rea
   const lastRow = list.getByRole("button", { name: /^Demo chat 19/ }).first();
   await expect(lastRow).toHaveCount(1);
   for (const theme of ["light", "dark"]) {
-    await page.evaluate((theme) => localStorage.setItem("rakazo.uiAppearance", theme), theme);
+    await page.evaluate((theme) => localStorage.setItem("gbot.uiAppearance", theme), theme);
     await page.reload();
     await expect(lastRow).toHaveCount(1);
     // This card loads after the list and shortens it, which would move a list scrolled to its end.
@@ -69,7 +69,7 @@ test("switching built-in themes updates colors and corner radius and persists ac
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await signup(page, `ui-theme-${Date.now()}@rakazo.test`, "password12", "Demo User");
+  await signup(page, `ui-theme-${Date.now()}@gbot.test`, "password12", "Demo User");
   await completeOnboarding(page);
 
   await openUserSettings(page);

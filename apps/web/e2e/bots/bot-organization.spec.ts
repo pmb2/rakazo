@@ -10,17 +10,17 @@ import {
 
 test("pinned bots and sidebar sections persist", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `bot-organize-${stamp}@rakazo.test`, "password12", "Test User");
+  await signup(page, `bot-organize-${stamp}@gbot.test`, "password12", "Test User");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
 
   const sidebar = page.locator("aside").first();
-  const bot = sidebar.getByRole("button", { name: /^Rakazo/ });
+  const bot = sidebar.getByRole("button", { name: /^GBot/ });
 
   await bot.click({ button: "right" });
   await page.getByRole("menuitem", { name: "Pin", exact: true }).click();
-  await expect(sidebar.locator('[data-sidebar-group="pinned"]')).toContainText("Rakazo");
+  await expect(sidebar.locator('[data-sidebar-group="pinned"]')).toContainText("GBot");
   await captureScreenshot(page, testInfo, "pinned-bots");
 
   await bot.click({ button: "right" });
@@ -39,12 +39,12 @@ test("pinned bots and sidebar sections persist", async ({ page }, testInfo) => {
 
   const projects = sidebar.locator('[data-sidebar-group^="section:"]');
   await expect(projects).toContainText("Projects");
-  await expect(projects).toContainText("Rakazo");
+  await expect(projects).toContainText("GBot");
   await captureScreenshot(page, testInfo, "bot-sections");
 
   await page.reload();
   await expect(projects).toContainText("Projects");
-  await expect(projects).toContainText("Rakazo");
+  await expect(projects).toContainText("GBot");
 
   await bot.click({ button: "right" });
   await page.getByRole("menuitem", { name: "Move to", exact: true }).hover();
@@ -65,11 +65,11 @@ test("pinned bots and sidebar sections persist", async ({ page }, testInfo) => {
     .getByRole("menu", { name: "Move to", exact: true })
     .getByRole("menuitem", { name: "Unassigned", exact: true })
     .click();
-  await expect(sidebar.locator('[data-sidebar-group="unassigned"]')).toContainText("Rakazo");
+  await expect(sidebar.locator('[data-sidebar-group="unassigned"]')).toContainText("GBot");
 });
 
 test("deleting a section keeps its bots and groups", async ({ page }, testInfo) => {
-  await signup(page, `section-delete-${Date.now()}@rakazo.test`, "password12", "Section Delete");
+  await signup(page, `section-delete-${Date.now()}@gbot.test`, "password12", "Section Delete");
   await completeOnboarding(page);
   const firstBotId = await createSpaceBot(page, "Planner");
   const alphaId = await createSpaceBot(page, "Alpha");
@@ -108,7 +108,7 @@ test("deleting a section keeps its bots and groups", async ({ page }, testInfo) 
 });
 test("bots can be reordered by drag or keyboard and keep that order", async ({ page }) => {
   const stamp = Date.now();
-  await signup(page, `bot-reorder-${stamp}@rakazo.test`, "password12", "Bot Order");
+  await signup(page, `bot-reorder-${stamp}@gbot.test`, "password12", "Bot Order");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
@@ -222,7 +222,7 @@ test("bots can be reordered by drag or keyboard and keep that order", async ({ p
 
 test("dragging a bot near the sidebar edge scrolls to an off-screen section", async ({ page }) => {
   const stamp = Date.now();
-  await signup(page, `bot-edge-scroll-${stamp}@rakazo.test`, "password12", "Edge Scroll");
+  await signup(page, `bot-edge-scroll-${stamp}@gbot.test`, "password12", "Edge Scroll");
   await completeOnboarding(page);
   await page.setViewportSize({ width: 1280, height: 640 });
   await page.goto("/app");
@@ -308,16 +308,16 @@ test("dragging a bot near the sidebar edge scrolls to an off-screen section", as
 
 test("chat composer controls are vertically centered", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `composer-layout-${stamp}@rakazo.test`, "password12", "Composer Layout");
+  await signup(page, `composer-layout-${stamp}@gbot.test`, "password12", "Composer Layout");
   await completeOnboarding(page);
 
   const bar = page.getByTestId("composer-bar");
-  const composer = page.getByRole("combobox", { name: "Message Rakazo" });
+  const composer = page.getByRole("combobox", { name: "Message GBot" });
   await expect(bar.getByTestId("call-button")).toBeVisible();
   await captureScreenshot(page, testInfo, "composer-voice-chat");
   await composer.fill("Short note");
   const centers = await bar.evaluate((composerBar) =>
-    ["Attach file", "Message Rakazo", "Hold to talk", "Send"].map((label) => {
+    ["Attach file", "Message GBot", "Hold to talk", "Send"].map((label) => {
       const element = composerBar.querySelector<HTMLElement>(`[aria-label="${label}"]`);
       if (!element) throw new Error(`Missing composer control: ${label}`);
       const box = element.getBoundingClientRect();
@@ -381,7 +381,7 @@ test("chat composer controls are vertically centered", async ({ page }, testInfo
 
 test("group chats share every context-menu action", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `group-organize-${stamp}@rakazo.test`, "password12", "Group Menu");
+  await signup(page, `group-organize-${stamp}@gbot.test`, "password12", "Group Menu");
   await completeOnboarding(page);
   const firstBotId = await createSpaceBot(page, "Planner");
   const partnerId = await createSpaceBot(page, "Partner");
@@ -480,13 +480,13 @@ test("group chats share every context-menu action", async ({ page }, testInfo) =
 
 test("a snoozed bot leaves the list until it is unsnoozed", async ({ page }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `bot-snooze-${stamp}@rakazo.test`, "password12", "Test User");
+  await signup(page, `bot-snooze-${stamp}@gbot.test`, "password12", "Test User");
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
 
   const sidebar = page.locator("aside").first();
-  const bot = sidebar.getByRole("button", { name: /^Rakazo/ });
+  const bot = sidebar.getByRole("button", { name: /^GBot/ });
 
   await bot.click({ button: "right" });
   await page.getByRole("menuitem", { name: "Snooze", exact: true }).hover();
@@ -505,7 +505,7 @@ test("a snoozed bot leaves the list until it is unsnoozed", async ({ page }, tes
   await shelf.click();
   await captureScreenshot(page, testInfo, "snoozed-shelf");
   // Shown on hover or keyboard focus.
-  await sidebar.getByRole("button", { name: "Unsnooze Rakazo" }).focus();
+  await sidebar.getByRole("button", { name: "Unsnooze GBot" }).focus();
   await page.keyboard.press("Enter");
   await expect(bot).toBeVisible();
   await expect(shelf).toHaveCount(0);

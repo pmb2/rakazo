@@ -3,8 +3,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import type { AgentRunRequest, JobPublisher } from "@rakazo/adapter-kit";
-import { computerControlExpireJobKey, runJobKey } from "@rakazo/adapter-kit";
+import type { AgentRunRequest, JobPublisher } from "@g-bot/adapter-kit";
+import { computerControlExpireJobKey, runJobKey } from "@g-bot/adapter-kit";
 import {
   acquireComputerExecutionLease,
   ComputerBusyError,
@@ -17,14 +17,14 @@ import {
   ScriptedAgentRuntime,
   screenLeaseIdForRun,
   updateFleetGroup,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
 import {
   stuckWorkStatusMessage,
   TAKEOVER_COMPUTER_PENDING_STATE,
   TAKEOVER_WAIT_EXPIRE_AFTER_MS,
-} from "@rakazo/core";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 import {
   asSystem,
   createDb,
@@ -33,8 +33,8 @@ import {
   expireStuckRun,
   runAsSystem,
   runAsTenant,
-} from "@rakazo/db";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@g-bot/db";
+import { MarkdownMemoryStore } from "@g-bot/memory";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";

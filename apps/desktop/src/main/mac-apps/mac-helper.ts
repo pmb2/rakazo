@@ -28,7 +28,7 @@ export const macScript = (script: string) => (args: string[]) =>
     timeout: MAC_HELPER_TIMEOUT_MS,
   });
 
-/** Runs `rakazo-mac-apps <app> <command>` with `input` on stdin and reads its one JSON line. */
+/** Runs `gbot-mac-apps <app> <command>` with `input` on stdin and reads its one JSON line. */
 export function runMacHelper(
   spawnHelper: (args: string[]) => ChildProcessWithoutNullStreams,
   app: string,

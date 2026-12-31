@@ -5,9 +5,9 @@ import type {
   IntegrationCatalogResult,
   IntegrationCatalogSurface,
   McpSourcePreset,
-} from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@rakazo/contracts";
-import type { CatalogMcpServer, connectedAppMarks } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED, mcpServerConnection } from "@g-bot/contracts";
+import type { CatalogMcpServer, connectedAppMarks } from "@g-bot/core";
 import {
   addedMcpEndpoints,
   CONNECTION_CATALOG_PAGE_SIZE,
@@ -19,7 +19,7 @@ import {
   managedAppFor,
   organizationOfSpace,
   presetsOutsideCatalog,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Button,
   Dialog,
@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
   Input,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";

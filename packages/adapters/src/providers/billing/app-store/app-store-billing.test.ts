@@ -1,5 +1,5 @@
-import { DAY_MS } from "@rakazo/core";
-import { isUnifiedPlanPrice } from "@rakazo/db";
+import { DAY_MS } from "@g-bot/core";
+import { isUnifiedPlanPrice } from "@g-bot/db";
 import { describe, expect, it } from "vitest";
 import { AppStoreBillingProvider, appStoreBillingConfigFromEnv } from "./app-store-billing.js";
 import { AppStoreEmulator } from "./app-store-emulator.js";

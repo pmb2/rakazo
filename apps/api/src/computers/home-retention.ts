@@ -1,11 +1,11 @@
-import type { TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { EmailRecipientRejectedError } from "@rakazo/adapter-kit";
-import type { RemoteDiskAgentHomeStore } from "@rakazo/adapters";
-import { EMPTY_SAVED_HOME, sandboxKindsWhere } from "@rakazo/adapters";
-import type { HomeDeletionReason } from "@rakazo/auth";
-import { emailLocale, homeDeletionEmail } from "@rakazo/auth";
-import { DAY_MS } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+import type { TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { EmailRecipientRejectedError } from "@g-bot/adapter-kit";
+import type { RemoteDiskAgentHomeStore } from "@g-bot/adapters";
+import { EMPTY_SAVED_HOME, sandboxKindsWhere } from "@g-bot/adapters";
+import type { HomeDeletionReason } from "@g-bot/auth";
+import { emailLocale, homeDeletionEmail } from "@g-bot/auth";
+import { DAY_MS } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   assertLeaseHeld,
   hasModelAccess,
@@ -15,8 +15,8 @@ import {
   Prisma,
   runAsSystem,
   withLease,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 
 const PLAN_ENDED_DAYS = 30;
 const UNUSED_DAYS = 90;

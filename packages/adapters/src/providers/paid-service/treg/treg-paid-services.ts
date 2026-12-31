@@ -6,9 +6,9 @@ import type {
   PaidServiceInput,
   PaidServiceParam,
   PaidServiceProvider,
-} from "@rakazo/adapter-kit";
-import { asRecord, cancelResponseBody, deadlineSignal } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { asRecord, cancelResponseBody, deadlineSignal } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import { readBoundedText } from "../../../integrations/connector-http.js";
 

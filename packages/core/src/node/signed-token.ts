@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 
 /**
  * A key for one purpose: HMAC-SHA256 of `label` under `root`. The label is used exactly as given,

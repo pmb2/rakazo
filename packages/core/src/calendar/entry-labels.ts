@@ -1,4 +1,4 @@
-import type { CalendarEntry } from "@rakazo/contracts";
+import type { CalendarEntry } from "@g-bot/contracts";
 import { entryLastDay, startOfDayLocal } from "./local-day.js";
 
 type EntryTimes = Pick<CalendarEntry, "startsAt" | "endsAt" | "allDay">;

@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type { AssistantMessage, Message, ToolCall } from "@earendil-works/pi-ai";
-import type { AgentRunRequest, AgentSteeringMessage } from "@rakazo/adapter-kit";
-import { renamedBuiltinToolName } from "@rakazo/contracts";
-import { TOOL_STEP_CALLS_KEPT, toolStepOutcomeText } from "@rakazo/core";
+import type { AgentRunRequest, AgentSteeringMessage } from "@g-bot/adapter-kit";
+import { renamedBuiltinToolName } from "@g-bot/contracts";
+import { TOOL_STEP_CALLS_KEPT, toolStepOutcomeText } from "@g-bot/core";
 import {
   bounded,
   IMAGE_NOT_KEPT,
@@ -47,8 +47,8 @@ export const HISTORY_FORMAT_VERSION = 12;
  * replays them as plain text from another model: no signatures or reasoning, same on every provider.
  */
 export const HISTORY_ASSISTANT = {
-  api: "rakazo-history",
-  provider: "rakazo-history",
+  api: "gbot-history",
+  provider: "gbot-history",
   model: "history",
 };
 export const NO_USAGE = {
@@ -61,9 +61,9 @@ export const NO_USAGE = {
 };
 
 type HistoryMessage = Message & {
-  rakazoHistory: true;
-  rakazoMessageId?: string;
-  rakazoCreatedAt?: string;
+  gbotHistory: true;
+  gbotMessageId?: string;
+  gbotCreatedAt?: string;
 };
 
 type HistoryEntry = AgentRunRequest["history"][number];
@@ -73,7 +73,7 @@ type HistoryStep = Extract<
 >["steps"][number];
 type HistoryCommon = Pick<
   HistoryMessage,
-  "timestamp" | "rakazoHistory" | "rakazoMessageId" | "rakazoCreatedAt"
+  "timestamp" | "gbotHistory" | "gbotMessageId" | "gbotCreatedAt"
 >;
 
 /** The bot's words before a step, capped as the text form caps step notes. */
@@ -597,9 +597,9 @@ export function toHistory(
     const common = {
       ...(miss ? { [turnCacheMiss]: miss } : {}),
       timestamp: Number.isNaN(created) ? 0 : created,
-      rakazoHistory: true as const,
-      rakazoMessageId: m.id,
-      rakazoCreatedAt: m.createdAt,
+      gbotHistory: true as const,
+      gbotMessageId: m.id,
+      gbotCreatedAt: m.createdAt,
     };
     const turn = stored.turns.get(index);
     if (turn) {
@@ -615,7 +615,7 @@ export function toHistory(
             ...(message.role === "assistant" ? { usage: NO_USAGE } : {}),
             ...common,
             ...(turn.cache && at === turn.messages.length - 1 ? { [turnCache]: turn.cache } : {}),
-            ...(prompt && at === prompt.at ? { rakazoMessageId: prompt.id } : {}),
+            ...(prompt && at === prompt.at ? { gbotMessageId: prompt.id } : {}),
           }) as HistoryMessage,
       );
     }
@@ -674,7 +674,7 @@ export function toHistory(
 export function isHistoryReply(message: Message | undefined): boolean {
   return (
     (message?.role === "assistant" || message?.role === "toolResult") &&
-    Boolean((message as Message & { rakazoHistory?: true }).rakazoHistory)
+    Boolean((message as Message & { gbotHistory?: true }).gbotHistory)
   );
 }
 

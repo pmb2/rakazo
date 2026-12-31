@@ -1,8 +1,8 @@
 import { Trans } from "@lingui/react/macro";
-import type { SignupWalkthroughStep } from "@rakazo/contracts";
-import { signupWalkthrough } from "@rakazo/contracts";
-import { bestEffort } from "@rakazo/logging/best-effort";
-import { Button, SectionHeading } from "@rakazo/ui-web";
+import type { SignupWalkthroughStep } from "@g-bot/contracts";
+import { signupWalkthrough } from "@g-bot/contracts";
+import { bestEffort } from "@g-bot/logging/best-effort";
+import { Button, SectionHeading } from "@g-bot/ui-web";
 import { useEffect, useState } from "react";
 import { analyticsSurface } from "../../lib/platform/desktop";
 import { rpc } from "../../lib/query/rpc";

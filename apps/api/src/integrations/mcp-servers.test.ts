@@ -1,6 +1,6 @@
-import { mcpOAuthRequirementMessage } from "@rakazo/adapters";
-import { MCP_OAUTH_CLIENT_REQUIRED, McpServerSchema, mcpServerConnection } from "@rakazo/contracts";
-import { pluginServerSetup } from "@rakazo/core";
+import { mcpOAuthRequirementMessage } from "@g-bot/adapters";
+import { MCP_OAUTH_CLIENT_REQUIRED, McpServerSchema, mcpServerConnection } from "@g-bot/contracts";
+import { pluginServerSetup } from "@g-bot/core";
 import { describe, expect, it } from "vitest";
 import { assertMcpRemoteEndpoint, filterValidMcpServerDtos, mcpServerDto } from "./mcp-servers.js";
 

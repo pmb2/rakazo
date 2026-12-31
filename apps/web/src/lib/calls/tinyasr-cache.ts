@@ -3,10 +3,10 @@ import {
   TINYASR_VAD_FILE,
   tinyAsrModelArtifact,
   tinyAsrModelUrl,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 
-const CACHE_NAME = "rakazo-tinyasr-v1";
+const CACHE_NAME = "gbot-tinyasr-v1";
 
 type TinyAsrDownloadProgress = {
   loaded: number;

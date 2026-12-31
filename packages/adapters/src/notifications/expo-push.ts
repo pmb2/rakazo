@@ -6,16 +6,16 @@ import type {
   JobPublisher,
   NotificationMessage,
   NotificationProvider,
-} from "@rakazo/adapter-kit";
-import { pushReceiptJob } from "@rakazo/adapter-kit";
-import { chatAlertNeedsAttention } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import { pushReceiptJob } from "@g-bot/adapter-kit";
+import { chatAlertNeedsAttention } from "@g-bot/contracts";
 import {
   errorMessage,
   ResponseTooLargeError,
   readResponseWithin,
   settleWithTimeout,
-} from "@rakazo/core";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/core";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import type { IncomingCallPush, VoipPushProvider } from "../calls/apns-voip.js";
 import { combineSignals } from "../integrations/connector-safety.js";
 import { credentialDigest } from "../secrets/credential-digest.js";
@@ -259,7 +259,7 @@ export class ExpoPushProvider implements NotificationProvider {
 
   async incomingCall(userId: string, incoming: IncomingCallPush): Promise<void> {
     // The apps show this name themselves when a call comes without one.
-    const call = this.previews ? incoming : { ...incoming, botName: "Rakazo" };
+    const call = this.previews ? incoming : { ...incoming, botName: "GBot" };
     const devices = (await this.tokens.devices?.(userId)) ?? [];
     await Promise.allSettled(
       devices.map(async (device) => {

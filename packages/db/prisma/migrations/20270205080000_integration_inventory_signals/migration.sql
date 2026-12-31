@@ -7,7 +7,7 @@ SET LOCAL lock_timeout = '5s';
 -- NOTIFY coalesces identical envelopes in a transaction.
 CREATE FUNCTION signal_integration_inventory(team text) RETURNS void
 LANGUAGE sql STRICT SET search_path = pg_catalog, public, pg_temp AS $$
-  SELECT pg_notify('rakazo_events', json_build_object(
+  SELECT pg_notify('gbot_events', json_build_object(
     'topic', 'space-changes:inventory:' || "userId", 'payload', 'integrationInventory'
   )::text)
   FROM "member"
@@ -94,7 +94,7 @@ BEGIN
   PERFORM signal_integration_inventory(team)
   FROM (SELECT DISTINCT "organizationId" AS team FROM changed_members) affected;
   -- A membership change can supply or remove the only usable landing Space.
-  PERFORM pg_notify('rakazo_events', json_build_object(
+  PERFORM pg_notify('gbot_events', json_build_object(
     'topic', 'organization-changes:' || "userId", 'payload', ''
   )::text)
   FROM (SELECT DISTINCT "userId" FROM changed_members) affected;
@@ -138,7 +138,7 @@ EXECUTE FUNCTION signal_inventory_organization();
 CREATE FUNCTION signal_landing_space_change() RETURNS trigger
 LANGUAGE plpgsql SET search_path = pg_catalog, public, pg_temp AS $$
 BEGIN
-  PERFORM pg_notify('rakazo_events', json_build_object(
+  PERFORM pg_notify('gbot_events', json_build_object(
     'topic', prefix || "userId", 'payload', ''
   )::text)
   FROM space_members CROSS JOIN (VALUES ('organization-changes:'), ('incoming-calls:')) AS topics(prefix)

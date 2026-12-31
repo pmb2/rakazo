@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { asSystem, createDb } from "@rakazo/db";
+import { asSystem, createDb } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { runBotEmailPolicy } from "./bot-email-policy.js";
 

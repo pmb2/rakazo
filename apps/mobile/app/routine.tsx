@@ -1,7 +1,7 @@
 import { ph } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import type { Routine } from "@rakazo/contracts";
-import { ROUTINE_NAME_MAX_LENGTH } from "@rakazo/contracts";
+import type { Routine } from "@g-bot/contracts";
+import { ROUTINE_NAME_MAX_LENGTH } from "@g-bot/contracts";
 import {
   botChatApps,
   chatConnections,
@@ -16,8 +16,8 @@ import {
   routineCopy,
   routineMessagingApp,
   wallClock,
-} from "@rakazo/core";
-import { routineMessageTriggerLabel } from "@rakazo/i18n/routine-event";
+} from "@g-bot/core";
+import { routineMessageTriggerLabel } from "@g-bot/i18n/routine-event";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Alert, BackHandler, ScrollView, Text, View } from "react-native";

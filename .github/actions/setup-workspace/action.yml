@@ -18,7 +18,7 @@ inputs:
     required: false
     default: "none"
   filter:
-    description: Optional pnpm --filter argument (for example @rakazo/desktop...).
+    description: Optional pnpm --filter argument (for example @g-bot/desktop...).
     required: false
     default: ""
 outputs:
@@ -154,7 +154,7 @@ runs:
         fi
         filter_args=()
         if [[ -n "${SETUP_FILTER}" ]]; then
-          filter_args=(--filter "${SETUP_FILTER}" --filter rakazo)
+          filter_args=(--filter "${SETUP_FILTER}" --filter gbot)
         fi
         # macOS's bash 3.2 treats an empty array as unset under `set -u`.
         pnpm install --frozen-lockfile ${arch_args[@]+"${arch_args[@]}"} ${filter_args[@]+"${filter_args[@]}"}
@@ -207,7 +207,7 @@ runs:
         set -euo pipefail
         export electron_config_cache="${RUNNER_TEMP}/electron-cache"
         mkdir -p "$electron_config_cache"
-        install_js="$(pnpm --filter @rakazo/desktop exec node -p "require('path').join(require('path').dirname(require.resolve('electron/package.json')), 'install.js')")"
+        install_js="$(pnpm --filter @g-bot/desktop exec node -p "require('path').join(require('path').dirname(require.resolve('electron/package.json')), 'install.js')")"
         if [[ -z "$install_js" ]]; then
           echo "electron/install.js not found after pnpm install" >&2
           exit 1

@@ -4,13 +4,13 @@ import type {
   MeetingCalendarEvent,
   MeetingCalendarProvider,
   MeetingJoinRequest,
-} from "@rakazo/adapter-kit";
-import { MeetingCalendarScheduleRejected, RetryJobLaterError } from "@rakazo/adapter-kit";
-import type { Actor, MeetingCalendarUpcoming } from "@rakazo/contracts";
-import type { MeetingCalendarAction } from "@rakazo/core";
-import { ClientError, deadlineSignal } from "@rakazo/core";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
-import type { HeldLease, Prisma, PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { MeetingCalendarScheduleRejected, RetryJobLaterError } from "@g-bot/adapter-kit";
+import type { Actor, MeetingCalendarUpcoming } from "@g-bot/contracts";
+import type { MeetingCalendarAction } from "@g-bot/core";
+import { ClientError, deadlineSignal } from "@g-bot/core";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
+import type { HeldLease, Prisma, PrismaClient } from "@g-bot/db";
 import {
   assertLeaseHeld,
   isSpaceMember,
@@ -18,8 +18,8 @@ import {
   lockRows,
   runAsSystem,
   withLease,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import {
   countSpaceMeetingsForDay,
   MEETING_DAILY_LIMIT,
@@ -553,7 +553,7 @@ export class MeetingCalendarService {
                 sessionId,
                 meetingUrl: link.url,
                 platform: link.platform,
-                botName: `${bot.name.slice(0, 88)} · Rakazo`,
+                botName: `${bot.name.slice(0, 88)} · GBot`,
                 expiresAt,
               });
               const requested = await selectedCalendarRule(prisma, connection, event);

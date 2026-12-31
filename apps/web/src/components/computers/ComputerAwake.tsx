@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { AwakeHours } from "@rakazo/contracts";
-import { awakeChoices } from "@rakazo/i18n/computer-usage";
-import { OptionSelect, toast } from "@rakazo/ui-web";
+import { useTimeout } from "@g-bot/chat-ui/hooks";
+import type { AwakeHours } from "@g-bot/contracts";
+import { awakeChoices } from "@g-bot/i18n/computer-usage";
+import { OptionSelect, toast } from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { computerUpdates } from "../../lib/computers/computer-updates";

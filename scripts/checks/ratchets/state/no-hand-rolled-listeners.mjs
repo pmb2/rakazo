@@ -1,5 +1,5 @@
 export const message =
-  "Do not hand-roll a listener Set (`new Set<(...) => void>()`). Use createListeners() from @rakazo/core (or @rakazo/core/listeners in startup-budgeted bundles).";
+  "Do not hand-roll a listener Set (`new Set<(...) => void>()`). Use createListeners() from @g-bot/core (or @g-bot/core/listeners in startup-budgeted bundles).";
 
 export const include = ["{packages,apps}/**/*.{ts,tsx}"];
 

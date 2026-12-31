@@ -1,7 +1,7 @@
-import type { SandboxProvider } from "@rakazo/adapter-kit";
-import { deadlineSignal, retry } from "@rakazo/core";
-import type { Pool, PoolClient, Prisma, PrismaClient } from "@rakazo/db";
-import { homeCacheLockKey, runAsSystem, tryAdvisoryLockSql } from "@rakazo/db";
+import type { SandboxProvider } from "@g-bot/adapter-kit";
+import { deadlineSignal, retry } from "@g-bot/core";
+import type { Pool, PoolClient, Prisma, PrismaClient } from "@g-bot/db";
+import { homeCacheLockKey, runAsSystem, tryAdvisoryLockSql } from "@g-bot/db";
 import { sandboxKindCapabilities } from "../computers/sandbox/sandbox-kind-capabilities.js";
 
 export interface HomeCacheState {

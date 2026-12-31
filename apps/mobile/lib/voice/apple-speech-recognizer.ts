@@ -17,7 +17,7 @@ type ExpoGlobal = typeof globalThis & {
 };
 
 function getNativeAppleSpeech(): NativeAppleSpeechModule | null {
-  return (globalThis as ExpoGlobal).expo?.modules?.RakazoAppleSpeech ?? null;
+  return (globalThis as ExpoGlobal).expo?.modules?.GBotAppleSpeech ?? null;
 }
 
 export async function isAppleSpeechAnalyzerAvailable(lang: string): Promise<boolean> {
@@ -46,7 +46,7 @@ type ListenerMap = {
 let sharedRecognizer: SpeechRecognizer | null = null;
 
 /**
- * Adapts iOS 26+ `RakazoAppleSpeech` (`SpeechAnalyzer`) to the `SpeechRecognizer`
+ * Adapts iOS 26+ `GBotAppleSpeech` (`SpeechAnalyzer`) to the `SpeechRecognizer`
  * interface used by `dictation.ts`.
  */
 export function getAppleSpeechRecognizer(): SpeechRecognizer {

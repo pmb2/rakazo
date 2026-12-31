@@ -1,4 +1,4 @@
-import type { Actor } from "@rakazo/contracts";
+import type { Actor } from "@g-bot/contracts";
 import { isOwnerRole } from "../billing/billing.js";
 import { advisoryLock, memorySuggestionLock } from "../database/advisory-locks.js";
 import type { Prisma, PrismaClient } from "../database/client.js";

@@ -1,8 +1,8 @@
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { ClientError, retry } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { transaction } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { AdapterContext, SecretStore } from "@g-bot/adapter-kit";
+import { ClientError, retry } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { transaction } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { credentialDigest } from "../secrets/credential-digest.js";
 import { matchesSecretRef } from "../secrets/secret-changes.js";
 import type { SecretCleanup, SecretCleanupDeps } from "../secrets/secret-cleanup.js";

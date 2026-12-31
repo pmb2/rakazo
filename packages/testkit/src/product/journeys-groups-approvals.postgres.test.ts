@@ -1,7 +1,7 @@
-import { runJobKey } from "@rakazo/adapter-kit";
-import { handoffToGroupBot, organizeBot } from "@rakazo/adapters";
-import type { MessageBlock } from "@rakazo/contracts";
-import { createThreadEvents, createThreadMessage, runAsSystem } from "@rakazo/db";
+import { runJobKey } from "@g-bot/adapter-kit";
+import { handoffToGroupBot, organizeBot } from "@g-bot/adapters";
+import type { MessageBlock } from "@g-bot/contracts";
+import { createThreadEvents, createThreadMessage, runAsSystem } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import type { App, Bot, JourneysHandles, Me, Snap } from "./journeys-harness.js";
 import {
@@ -26,7 +26,7 @@ describeJourneys(
       });
 
     it("54: group chats share one transcript with mentions and handoffs", async () => {
-      const ada = await signup(app, `ada-g-${stamp}@rakazo.test`, "Ada Groups");
+      const ada = await signup(app, `ada-g-${stamp}@gbot.test`, "Ada Groups");
       const adaMe = await rpc<Me>(app, ada, "me");
       const botA = await rpc<Bot>(app, ada, "bots/create", {
         name: "BotA",
@@ -479,7 +479,7 @@ describeJourneys(
     });
 
     it("17: teach a task end to end", async () => {
-      const cookie = await signup(app, `teach-j-${stamp}@rakazo.test`, "Teach Ada");
+      const cookie = await signup(app, `teach-j-${stamp}@gbot.test`, "Teach Ada");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Teacher",
         title: "",
@@ -568,7 +568,7 @@ describeJourneys(
 
     it("18: teaching expiry auto-stops recording", async () => {
       vi.stubEnv("TEACH_RECORDING_TTL_MS", "1000");
-      const cookie = await signup(app, `teach-exp-j-${stamp}@rakazo.test`, "Teach Exp Ada");
+      const cookie = await signup(app, `teach-exp-j-${stamp}@gbot.test`, "Teach Exp Ada");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Timer",
         title: "",
@@ -594,7 +594,7 @@ describeJourneys(
     });
 
     it("18b: closing the screen mid-teaching hands back control and saves the recording", async () => {
-      const cookie = await signup(app, `teach-close-j-${stamp}@rakazo.test`, "Teach Close");
+      const cookie = await signup(app, `teach-close-j-${stamp}@gbot.test`, "Teach Close");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Closer",
         title: "",
@@ -624,7 +624,7 @@ describeJourneys(
     });
 
     it("18d: stopping the computer mid-teaching ends control and saves the recording", async () => {
-      const cookie = await signup(app, `teach-stop-j-${stamp}@rakazo.test`, "Teach Stop");
+      const cookie = await signup(app, `teach-stop-j-${stamp}@gbot.test`, "Teach Stop");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Stopper",
         title: "",
@@ -648,7 +648,7 @@ describeJourneys(
     });
 
     it("18c: a stale lease's expiry leaves a recording bound to another lease alone", async () => {
-      const cookie = await signup(app, `teach-stale-j-${stamp}@rakazo.test`, "Teach Stale");
+      const cookie = await signup(app, `teach-stale-j-${stamp}@gbot.test`, "Teach Stale");
       const writer = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Writer",
         title: "",
@@ -703,7 +703,7 @@ describeJourneys(
     });
 
     it("19: in Ask mode, destination writes pause for approval before side effects", async () => {
-      const cookie = await signup(app, `approval-j-${stamp}@rakazo.test`, "Approval");
+      const cookie = await signup(app, `approval-j-${stamp}@gbot.test`, "Approval");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Chief",
         title: "",
@@ -767,7 +767,7 @@ describeJourneys(
     });
 
     it("19b: stopping a run with an open approval card settles its effect", async () => {
-      const cookie = await signup(app, `approval-stop-j-${stamp}@rakazo.test`, "ApprovalStop");
+      const cookie = await signup(app, `approval-stop-j-${stamp}@gbot.test`, "ApprovalStop");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Chief",
         title: "",
@@ -797,7 +797,7 @@ describeJourneys(
     });
 
     it("20: always allow runs a tool without a card, and a block refuses it in every mode", async () => {
-      const cookie = await signup(app, `always-j-${stamp}@rakazo.test`, "Always");
+      const cookie = await signup(app, `always-j-${stamp}@gbot.test`, "Always");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Chief",
         title: "",
@@ -848,7 +848,7 @@ describeJourneys(
     });
 
     it("20b: allowing a tool replaces its block, and the other way around", async () => {
-      const cookie = await signup(app, `always-replaces-j-${stamp}@rakazo.test`, "Always Replaces");
+      const cookie = await signup(app, `always-replaces-j-${stamp}@gbot.test`, "Always Replaces");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Chief",
         title: "",
@@ -885,7 +885,7 @@ describeJourneys(
     });
 
     it("20c: allow and block saved at once leave one rule per match", async () => {
-      const cookie = await signup(app, `rule-race-j-${stamp}@rakazo.test`, "Rule Race");
+      const cookie = await signup(app, `rule-race-j-${stamp}@gbot.test`, "Rule Race");
       const values = Array.from({ length: 8 }, (_, index) => `race.tool.${index}`);
       await Promise.all(
         values.flatMap((matchValue) =>
@@ -899,7 +899,7 @@ describeJourneys(
     });
 
     it("20d: replacing a rule leaves tools with similar names alone", async () => {
-      const cookie = await signup(app, `rule-literal-j-${stamp}@rakazo.test`, "Rule Literal");
+      const cookie = await signup(app, `rule-literal-j-${stamp}@gbot.test`, "Rule Literal");
       await rpc(app, cookie, "approvalRules/set", {
         effect: "always_allow",
         matchKind: "tool",
@@ -922,7 +922,7 @@ describeJourneys(
     });
 
     it("20e: always allowing a paid request's site stops asking for that site, and only that site", async () => {
-      const cookie = await signup(app, `always-site-j-${stamp}@rakazo.test`, "Always Site");
+      const cookie = await signup(app, `always-site-j-${stamp}@gbot.test`, "Always Site");
       await rpc(app, cookie, "paymentWallet/connect", {});
       await waitForDatabase(async () => {
         const wallet = await rpc<{ status: string }>(app, cookie, "paymentWallet/status", {});
@@ -975,7 +975,7 @@ describeJourneys(
     it("21: in Ask mode, routine destination writes pause on the same approval card", async () => {
       const cookie = await signup(
         app,
-        `routine-approval-j-${stamp}@rakazo.test`,
+        `routine-approval-j-${stamp}@gbot.test`,
         "Routine Approval",
       );
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
@@ -1016,7 +1016,7 @@ describeJourneys(
     });
 
     it("22: a routine schedule with any malformed or mixed one-shot cron is rejected", async () => {
-      const cookie = await signup(app, `routine-crons-j-${stamp}@rakazo.test`, "Routine Crons");
+      const cookie = await signup(app, `routine-crons-j-${stamp}@gbot.test`, "Routine Crons");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Scheduler",
         title: "",
@@ -1047,7 +1047,7 @@ describeJourneys(
     });
 
     it("routine timezone writes reject invalid zones without changing persisted schedules", async () => {
-      const cookie = await signup(app, `routine-zones-j-${stamp}@rakazo.test`, "Routine Zones");
+      const cookie = await signup(app, `routine-zones-j-${stamp}@gbot.test`, "Routine Zones");
       const bot = await rpc<Bot>(app, cookie, "bots/create", { name: "Scheduler" });
       const input = {
         botId: bot.id,
@@ -1108,7 +1108,7 @@ describeJourneys(
     });
 
     it("23: never-run one-shot templates can be armed with a future runAt", async () => {
-      const cookie = await signup(app, `once-arm-j-${stamp}@rakazo.test`, "Once Arm");
+      const cookie = await signup(app, `once-arm-j-${stamp}@gbot.test`, "Once Arm");
       const me = await rpc<Me>(app, cookie, "me");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Once Bot",
@@ -1194,7 +1194,7 @@ describeJourneys(
     });
 
     it("24: chat creates a space only after explicit approval", async () => {
-      const cookie = await signup(app, `space-chat-j-${stamp}@rakazo.test`, "Space Chat");
+      const cookie = await signup(app, `space-chat-j-${stamp}@gbot.test`, "Space Chat");
       const me = await rpc<Me>(app, cookie, "me");
       const bot = await rpc<Bot>(app, cookie, "bots/create", {
         name: "Chief",
@@ -1262,7 +1262,7 @@ describeJourneys(
       async function fleetOwner(label: string) {
         const cookie = await signup(
           app,
-          `bot-management-${label}-${stamp}@rakazo.test`,
+          `bot-management-${label}-${stamp}@gbot.test`,
           "Bot Manager",
         );
         const me = await rpc<Me>(app, cookie, "me");
@@ -1570,7 +1570,7 @@ describeJourneys(
         const { cookie, me, chief } = await fleetOwner("organize");
         const outsider = await signup(
           app,
-          `bot-management-organize-other-${stamp}@rakazo.test`,
+          `bot-management-organize-other-${stamp}@gbot.test`,
           "Other",
         );
         const outsiderMe = await rpc<Me>(app, outsider, "me");

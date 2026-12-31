@@ -1,8 +1,8 @@
 import type { OAuthDiscoveryState } from "@modelcontextprotocol/sdk/client/auth.js";
-import type { McpServerHealth } from "@rakazo/contracts";
-import { MCP_OAUTH_CLIENT_REQUIRED, MCP_OAUTH_METHOD_UNSUPPORTED } from "@rakazo/contracts";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+import type { McpServerHealth } from "@g-bot/contracts";
+import { MCP_OAUTH_CLIENT_REQUIRED, MCP_OAUTH_METHOD_UNSUPPORTED } from "@g-bot/contracts";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 
 const HEALTH_MESSAGE_MAX = 2000;
 
@@ -13,7 +13,7 @@ export const MCP_TOOL_AUTH_FAILURE = "The server rejected the connection credent
 export const MCP_DYNAMIC_REGISTRATION_UNSUPPORTED =
   "Incompatible auth server: does not support dynamic client registration";
 
-/** Why OAuth sign-in needs help. Methods Rakazo cannot perform are named instead of asking for
+/** Why OAuth sign-in needs help. Methods GBot cannot perform are named instead of asking for
  * a client, since one entered by hand could use none of them either. */
 export function mcpOAuthRequirementMessage(unsupportedAuthMethods?: readonly string[]): string {
   return unsupportedAuthMethods?.length

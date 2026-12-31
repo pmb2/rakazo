@@ -1,5 +1,5 @@
-import type { RakazoDesktopDevice } from "@rakazo/contracts";
-import { BrowserEgressHosts, Id } from "@rakazo/contracts";
+import type { GBotDesktopDevice } from "@g-bot/contracts";
+import { BrowserEgressHosts, Id } from "@g-bot/contracts";
 import { dialog } from "electron";
 import { desktop, deviceServerOrigin } from "../desktop-state.js";
 import { t } from "../i18n.js";
@@ -32,7 +32,7 @@ export async function confirmBrowserEgress(
 
 export function registerUserDeviceIpc() {
   const deviceOrigin = (event: IpcCaller) => (sentFrom("app", event) ? deviceServerOrigin() : null);
-  const deviceState = async (origin: string | null): Promise<RakazoDesktopDevice | null> => {
+  const deviceState = async (origin: string | null): Promise<GBotDesktopDevice | null> => {
     const state = origin === null ? null : desktop.userDevices?.state(origin);
     return state ? { ...state, name: await deviceName() } : null;
   };

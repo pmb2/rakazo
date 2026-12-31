@@ -1,5 +1,5 @@
-import { TINYASR_VAD_FILE, tinyAsrModelArtifact, tinyAsrModelUrl } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+import { TINYASR_VAD_FILE, tinyAsrModelArtifact, tinyAsrModelUrl } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 
 type NativeTinyAsrModule = {
   readonly isNativeAvailable: boolean;
@@ -25,7 +25,7 @@ type ExpoGlobal = typeof globalThis & {
 };
 
 export function getNativeTinyAsrModule(): NativeTinyAsrModule | null {
-  const mod = (globalThis as ExpoGlobal).expo?.modules?.RakazoTinyAsr;
+  const mod = (globalThis as ExpoGlobal).expo?.modules?.GBotTinyAsr;
   return mod ?? null;
 }
 

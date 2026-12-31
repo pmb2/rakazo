@@ -7,12 +7,12 @@ import type {
   ArtifactStore,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { LocalAgentHomeStore } from "@rakazo/adapters";
-import type { AccountExportRecord, Actor } from "@rakazo/contracts";
-import { PAGE_SOURCE_MAX_BYTES } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, botChatMutedFor, createDb, createOrganizationForUser } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { LocalAgentHomeStore } from "@g-bot/adapters";
+import type { AccountExportRecord, Actor } from "@g-bot/contracts";
+import { PAGE_SOURCE_MAX_BYTES } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { asSystem, botChatMutedFor, createDb, createOrganizationForUser } from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { importAccount } from "./account-import.js";
 import {
@@ -55,7 +55,7 @@ function sourceRecords(): AccountExportRecord[] {
       thinkingLevel: null,
       disabledBuiltinTools: ["browser"],
       allSkills: false,
-      allowedSkillIds: ["src-skill", "builtin:Rakazo", "src-plugin-skill"],
+      allowedSkillIds: ["src-skill", "builtin:GBot", "src-plugin-skill"],
       teamChatAmbientEnabled: false,
       teamChatRules: "",
       crossSpaceCommunication: false,
@@ -71,7 +71,7 @@ function sourceRecords(): AccountExportRecord[] {
       description: "",
       instructions: "",
       color: "#F5A03C",
-      avatarSet: "rakazo",
+      avatarSet: "gbot",
       notifyOnFinish: true,
       // The exporter muted this bot, which must survive as caught-up read state.
       muted: true,
@@ -329,7 +329,7 @@ describePostgres("account import (PostgreSQL)", () => {
   const actor: Actor = {
     userId,
     spaceId: baseSpaceId,
-    email: `${userId}@rakazo.test`,
+    email: `${userId}@gbot.test`,
     isDeploymentOwner: false,
   };
   const stored = new Map<string, Uint8Array>();
@@ -399,7 +399,7 @@ describePostgres("account import (PostgreSQL)", () => {
     db = createDb(databaseUrl!, { encryptContent: true });
     prisma = db.prisma;
     system = asSystem(prisma);
-    root = await mkdtemp(path.join(tmpdir(), "rakazo-account-import-"));
+    root = await mkdtemp(path.join(tmpdir(), "gbot-account-import-"));
     home = new LocalAgentHomeStore(root);
     const now = new Date();
     await system.user.create({
@@ -476,7 +476,7 @@ describePostgres("account import (PostgreSQL)", () => {
       where: { spaceId, name: "triage" },
     });
     expect(child.allSkills).toBe(false);
-    expect(child.allowedSkillIds).toEqual([skill.id, "builtin:Rakazo"]);
+    expect(child.allowedSkillIds).toEqual([skill.id, "builtin:GBot"]);
     // A record without a limit, as in older archives, keeps every skill.
     expect(parent.allSkills).toBe(true);
     const section = await system.botSection.findFirstOrThrow({ where: { spaceId } });

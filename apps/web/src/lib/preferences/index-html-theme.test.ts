@@ -5,7 +5,7 @@ import {
   webDarkTokens,
   webLightTokens,
   webTokensForTheme,
-} from "@rakazo/ui-tokens";
+} from "@g-bot/ui-tokens";
 import { describe, expect, it } from "vitest";
 
 // index.html sets theme-color before any module loads, so it cannot import the
@@ -49,12 +49,12 @@ describe("index.html theme bootstrap", () => {
       return { root, themeColor };
     };
 
-    const paper = runWith({ "rakazo.uiAppearance": "light", "rakazo.uiTheme": "paper" });
+    const paper = runWith({ "gbot.uiAppearance": "light", "gbot.uiTheme": "paper" });
     expect(paper.root.dataset.theme).toBe("light");
     expect(paper.root.dataset.uiTheme).toBe("paper");
     expect(paper.themeColor).toBe(webTokensForTheme("paper", "light").background.toLowerCase());
 
-    const invalid = runWith({ "rakazo.uiTheme": "not-a-theme" });
+    const invalid = runWith({ "gbot.uiTheme": "not-a-theme" });
     expect(invalid.root.dataset.uiTheme).toBeUndefined();
     expect(invalid.themeColor).toBe(webDarkTokens.background.toLowerCase());
   });

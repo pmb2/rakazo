@@ -10,8 +10,8 @@ import type {
   BrowserSnapshotRequest,
   BrowserSnapshotResult,
   ComputerRef,
-} from "@rakazo/adapter-kit";
-import { errorMessage } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { errorMessage } from "@g-bot/core";
 import { fetchSafeWebText } from "../web/web-ssrf.js";
 import { PageBrowserSessionStore, pageBrowserSessionKey } from "./page-browser-session.js";
 

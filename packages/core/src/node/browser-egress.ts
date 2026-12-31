@@ -5,7 +5,7 @@ export const BROWSER_EGRESS_PROXY_CONFIGURED_EXIT = 79;
 
 export function browserEgressPath(screenId: string) {
   const key = createHash("sha256").update(screenId).digest("hex").slice(0, 32);
-  return `/tmp/rakazo/browser-egress-${key}`;
+  return `/tmp/gbot/browser-egress-${key}`;
 }
 
 export function readBrowserEgressLease(screenId: string) {
@@ -23,7 +23,7 @@ export function clearBrowserEgressCommand(screenId: string, keepLease = false) {
       ? `  egress_lease=$(sed -n '1p' ${file}); printf '%s\\n' "$egress_lease" >${file}`
       : `  rm -f -- ${file}`,
     '  if [ -n "$egress_pid" ] && [ -n "$egress_instance" ]; then',
-    '    rakazo-browser-egress --stop "$egress_pid" "$egress_instance" 2>/dev/null || true',
+    '    gbot-browser-egress --stop "$egress_pid" "$egress_instance" 2>/dev/null || true',
     "  fi",
     "fi",
   ].join("\n");
@@ -31,12 +31,12 @@ export function clearBrowserEgressCommand(screenId: string, keepLease = false) {
 
 export function stopAllBrowserEgressLines() {
   return [
-    "for egress_file in /tmp/rakazo/browser-egress-*; do",
+    "for egress_file in /tmp/gbot/browser-egress-*; do",
     '  [ -f "$egress_file" ] || continue',
     '  egress_pid=$(sed -n "2p" "$egress_file")',
     '  egress_instance=$(sed -n "4p" "$egress_file")',
     '  if [ -n "$egress_pid" ] && [ -n "$egress_instance" ]; then',
-    '    rakazo-browser-egress --stop "$egress_pid" "$egress_instance" 2>/dev/null || true',
+    '    gbot-browser-egress --stop "$egress_pid" "$egress_instance" 2>/dev/null || true',
     "  fi",
     "done",
   ];
@@ -65,12 +65,12 @@ export function acceptLeaseCommand(
 export function installBrowserEgressBody(screenId: string, stopBrowser: string) {
   const marker = shellQuote(browserEgressPath(screenId));
   return [
-    `if [ -n "\${RAKAZO_BROWSER_PROXY_PAC_URL:-}" ]; then exit ${BROWSER_EGRESS_PROXY_CONFIGURED_EXIT}; fi`,
-    "command -v rakazo-browser >/dev/null && command -v rakazo-browser-egress >/dev/null || exit 78",
+    `if [ -n "\${GBOT_BROWSER_PROXY_PAC_URL:-}" ]; then exit ${BROWSER_EGRESS_PROXY_CONFIGURED_EXIT}; fi`,
+    "command -v gbot-browser >/dev/null && command -v gbot-browser-egress >/dev/null || exit 78",
     clearBrowserEgressCommand(screenId, true),
     stopBrowser,
     `rm -f -- ${marker}`,
-    `exec rakazo-browser-egress ${marker}`,
+    `exec gbot-browser-egress ${marker}`,
   ];
 }
 

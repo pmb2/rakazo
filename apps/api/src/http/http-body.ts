@@ -1,4 +1,4 @@
-import { readRequestBodyBytes, readRequestBodyText } from "@rakazo/core";
+import { readRequestBodyBytes, readRequestBodyText } from "@g-bot/core";
 
 /** Reads a request body without buffering more than maxBytes. */
 export function readBoundedBody(request: Request, maxBytes: number): Promise<string | null> {

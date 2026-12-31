@@ -10,7 +10,7 @@ test("focus choice suggests apps and preserves a completed connection", async ({
   page,
 }, testInfo) => {
   const stamp = Date.now();
-  await signup(page, `onboarding-${stamp}@rakazo.test`, "password12", "Robin");
+  await signup(page, `onboarding-${stamp}@gbot.test`, "password12", "Robin");
   await completeOnboarding(page);
 
   await expect(page.getByText("What do you want me on first?", { exact: true })).toBeVisible();
@@ -23,8 +23,8 @@ test("focus choice suggests apps and preserves a completed connection", async ({
 
   await page.getByRole("button", { name: /Day-to-day work/ }).click();
   // Choosing a focus suggests apps but preserves the first bot’s name.
-  await expect(page.locator("main").getByText("Rakazo", { exact: true })).toBeVisible();
-  await expect(page.getByPlaceholder("Message Rakazo")).toBeVisible();
+  await expect(page.locator("main").getByText("GBot", { exact: true })).toBeVisible();
+  await expect(page.getByPlaceholder("Message GBot")).toBeVisible();
   await expect(page.getByText("Slack", { exact: true })).toBeVisible();
   await expect(page.getByText("Gmail", { exact: true })).toBeVisible();
   const connectionCards = page.getByRole("group", { name: / connection$/ });
@@ -80,7 +80,7 @@ test("focus choice suggests apps and preserves a completed connection", async ({
 test("choice refresh failures leave options available for retry", { tag: "@nightly" }, async ({
   page,
 }) => {
-  await signup(page, `choice-refresh-${Date.now()}@rakazo.test`, "password12", "Choice Retry");
+  await signup(page, `choice-refresh-${Date.now()}@gbot.test`, "password12", "Choice Retry");
   await completeOnboarding(page);
   const choice = page.getByRole("button", { name: /Day-to-day work/ });
   await expect(choice).toBeEnabled();

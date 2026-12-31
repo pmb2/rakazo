@@ -1,5 +1,5 @@
-import type { ComputerUpdate } from "@rakazo/contracts";
-import { COMPUTER_UPDATE_STAGES } from "@rakazo/contracts";
+import type { ComputerUpdate } from "@g-bot/contracts";
+import { COMPUTER_UPDATE_STAGES } from "@g-bot/contracts";
 import { createListeners } from "../primitives/listeners.js";
 import { isRetryableError, retryDelayMs } from "../primitives/retry-policy.js";
 

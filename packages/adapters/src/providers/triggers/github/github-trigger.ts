@@ -6,9 +6,9 @@ import type {
   AppTriggerSubscriptionResult,
   AppTriggerUnsubscribeInput,
   AppTriggerWebhookOutcome,
-} from "@rakazo/adapter-kit";
-import { ClientError, cancelResponseBody, isRecord } from "@rakazo/core";
-import { verifyHexHmac } from "@rakazo/core/node/secret-equals";
+} from "@g-bot/adapter-kit";
+import { ClientError, cancelResponseBody, isRecord } from "@g-bot/core";
+import { verifyHexHmac } from "@g-bot/core/node/secret-equals";
 import type {
   StoredTriggerAccount,
   VerifyWebhookInput,

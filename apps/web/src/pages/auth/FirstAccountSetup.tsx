@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { MAX_PASSWORD_LENGTH, MIN_FIRST_ACCOUNT_PASSWORD_LENGTH } from "@rakazo/core";
+import { MAX_PASSWORD_LENGTH, MIN_FIRST_ACCOUNT_PASSWORD_LENGTH } from "@g-bot/core";
 import {
   Button,
   Field,
@@ -8,7 +8,7 @@ import {
   FieldGroup,
   FieldLabel,
   Input,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import type { ReactNode } from "react";
 
 export function FirstAccountSetupFields({
@@ -44,7 +44,7 @@ export function FirstAccountSetupFields({
         )}
         <a
           className="text-body text-muted-foreground underline"
-          href="https://github.com/elie222/rakazo/blob/main/docs/self-host-accounts.md#first-account-setup-link"
+          href="https://github.com/elie222/gbot/blob/main/docs/self-host-accounts.md#first-account-setup-link"
         >
           <Trans>Get a setup link</Trans>
         </a>

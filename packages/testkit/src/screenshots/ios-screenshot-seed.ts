@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
-import type { BotSecretDestination, MessageBlock } from "@rakazo/contracts";
-import { encodeCardSecret, encodeContactSecret, encodeLoginSecret } from "@rakazo/contracts";
-import { createDb, createThreadMessage } from "@rakazo/db";
-import { pageViewerCode } from "@rakazo/page-kit/compile";
+import type { BotSecretDestination, MessageBlock } from "@g-bot/contracts";
+import { encodeCardSecret, encodeContactSecret, encodeLoginSecret } from "@g-bot/contracts";
+import { createDb, createThreadMessage } from "@g-bot/db";
+import { pageViewerCode } from "@g-bot/page-kit/compile";
 import { PNG } from "pngjs";
 import { sessionCookieHeader } from "../index.js";
 import { ensureMcpServer } from "./mcp-server-fixture.js";
@@ -898,7 +898,7 @@ export async function ensureUser(apiUrl: string, email: string, password: string
     headers: {
       authorization: `Bearer ${session.token}`,
       cookie: session.cookie,
-      origin: "rakazo://",
+      origin: "gbot://",
     },
   };
 }
@@ -910,7 +910,7 @@ async function postAuth(
 ) {
   const response = await fetch(`${apiUrl}/api/auth/${action}/email`, {
     method: "POST",
-    headers: { "content-type": "application/json", origin: "rakazo://" },
+    headers: { "content-type": "application/json", origin: "gbot://" },
     body: JSON.stringify(body),
   });
   const text = await response.text();

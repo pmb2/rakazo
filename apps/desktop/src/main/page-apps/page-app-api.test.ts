@@ -12,7 +12,7 @@ describe("createPageAppApi.followSource", () => {
       },
     });
     const api = createPageAppApi(
-      "https://rakazo.example.test",
+      "https://gbot.example.test",
       "token-1",
       async () => new Response(stream, { status: 200 }),
     );

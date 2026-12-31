@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { PageIcon } from "@rakazo/chat-ui/web";
-import type { PageSectionAnchor, PageState } from "@rakazo/contracts";
-import { PAGE_TITLE_MAX_LENGTH } from "@rakazo/contracts";
-import type { PageSelection } from "@rakazo/core";
+import { PageIcon } from "@g-bot/chat-ui/web";
+import type { PageSectionAnchor, PageState } from "@g-bot/contracts";
+import { PAGE_TITLE_MAX_LENGTH } from "@g-bot/contracts";
+import type { PageSelection } from "@g-bot/core";
 import {
   Button,
   cn,
@@ -11,7 +11,7 @@ import {
   DialogContent,
   DialogTitle,
   TooltipProvider,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { Pencil, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { useRef, useState } from "react";

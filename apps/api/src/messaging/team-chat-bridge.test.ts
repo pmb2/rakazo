@@ -4,8 +4,8 @@ import type {
   JobTransaction,
   SandboxProvider,
   TeamChatInboundMessage,
-} from "@rakazo/adapter-kit";
-import { teamChatEngageJobKey } from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
+import { teamChatEngageJobKey } from "@g-bot/adapter-kit";
 import {
   TEAM_CHAT_ENGAGE_BACKUP_MS,
   TEAM_CHAT_ROUTING_MS,
@@ -13,12 +13,12 @@ import {
   teamChatAttachmentNonce,
   teamChatMirrorLeaseKey,
   updateUnderLease,
-} from "@rakazo/adapters";
-import type { MessageBlock } from "@rakazo/contracts";
-import { promptTextForAttachments, userTurnMessageForRun } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
-import type { Prisma, PrismaClient, SendUserMessageInput, SendUserMessageResult } from "@rakazo/db";
-import { LeaseLostError, SendClaimLostError, withLease } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { MessageBlock } from "@g-bot/contracts";
+import { promptTextForAttachments, userTurnMessageForRun } from "@g-bot/core";
+import { deferred } from "@g-bot/core/test-async";
+import type { Prisma, PrismaClient, SendUserMessageInput, SendUserMessageResult } from "@g-bot/db";
+import { LeaseLostError, SendClaimLostError, withLease } from "@g-bot/db";
 import { describe, expect, it, vi } from "vitest";
 import { materializeCurrentTurnFiles } from "../../../../packages/adapters/src/storage/thread-artifacts.js";
 import type { InboundAttachmentStore, InboundVoiceTranscriber } from "./inbound-attachments.js";

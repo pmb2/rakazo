@@ -1,4 +1,4 @@
-import type { MeetingJoinRequest, MeetingProvider } from "@rakazo/adapter-kit";
+import type { MeetingJoinRequest, MeetingProvider } from "@g-bot/adapter-kit";
 
 export class MeetingEmulator implements MeetingProvider {
   describe() {

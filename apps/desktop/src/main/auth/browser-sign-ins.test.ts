@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import type { DesktopSetup } from "@rakazo/contracts";
+import type { DesktopSetup } from "@g-bot/contracts";
 import type { App, BrowserWindow, WebContents } from "electron";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 

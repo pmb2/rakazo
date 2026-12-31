@@ -4,18 +4,18 @@ import type {
   AppTriggerDescriptor,
   AppTriggerProvider,
   NormalizedAppTriggerEvent,
-} from "@rakazo/adapter-kit";
-import type { AppTriggerRoutineSubscription } from "@rakazo/contracts";
+} from "@g-bot/adapter-kit";
+import type { AppTriggerRoutineSubscription } from "@g-bot/contracts";
 import {
   AppTriggerConfigSchema,
   appTriggerConfigHash,
   RoutineSubscriptionsSchema,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { deriveKey, signedToken } from "@rakazo/core/node/signed-token";
-import type { Prisma, PrismaClient } from "@rakazo/db";
-import { isSpaceMember, readJsonColumn, runAsSystem, runAsTenant } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { deriveKey, signedToken } from "@g-bot/core/node/signed-token";
+import type { Prisma, PrismaClient } from "@g-bot/db";
+import { isSpaceMember, readJsonColumn, runAsSystem, runAsTenant } from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import type { AppTriggerRegistry } from "../providers/triggers/configured.js";
 import { EncryptedSecretStore } from "../secrets/secrets.js";
@@ -30,7 +30,7 @@ const OAuthState = z.object({
 });
 const oauthStates = (encryptionKey: string) =>
   signedToken(
-    deriveKey(encryptionKey, "rakazo:app-trigger-oauth-state:v1"),
+    deriveKey(encryptionKey, "gbot:app-trigger-oauth-state:v1"),
     OAuthState,
     (state) => state.exp,
   );

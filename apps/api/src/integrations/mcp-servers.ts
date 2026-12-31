@@ -5,7 +5,7 @@ import type {
   McpServerHealthUpdate,
   McpServerProbe,
   McpStdioPolicy,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import {
   assertNoMcpEndpointCredential,
   assertSafeRemoteUrl,
@@ -17,14 +17,14 @@ import {
   recordMcpServerHealth,
   removeMcpServersInTransaction,
   writeMcpServerHealth,
-} from "@rakazo/adapters";
+} from "@g-bot/adapters";
 import type {
   Actor,
   McpServer,
   McpServerConfigInput,
   RpcInput,
   SpaceAvailability,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ConnectionSetupError,
   MCP_OAUTH_CLIENT_REQUIRED,
@@ -32,7 +32,7 @@ import {
   McpServerSchema,
   McpToolNamesSchema,
   mcpOAuthEnvReferences,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   ClientError,
   canReuseMcpOAuthClient,
@@ -40,8 +40,8 @@ import {
   mcpEndpointRequiresOAuthClient,
   mcpPresetLogo,
   sharedGoogleClientSource,
-} from "@rakazo/core";
-import type { McpServer as McpServerRow } from "@rakazo/db";
+} from "@g-bot/core";
+import type { McpServer as McpServerRow } from "@g-bot/db";
 import {
   assertMcpConnectionAllowed,
   assertNameFreeWhereAvailable,
@@ -57,9 +57,9 @@ import {
   serverSecretIn,
   spaceAvailability,
   ToolNotAllowedError,
-} from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
-import { markExpectedFailure } from "@rakazo/logging/hono";
+} from "@g-bot/db";
+import { bestEffort, getLogger } from "@g-bot/logging";
+import { markExpectedFailure } from "@g-bot/logging/hono";
 import { isAdmin } from "../auth/admins.js";
 import type { RouterDeps } from "../router.js";
 import { computerContext } from "../routes/shared.js";

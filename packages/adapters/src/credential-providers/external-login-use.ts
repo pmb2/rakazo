@@ -1,15 +1,15 @@
 import { randomBytes } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import type { SecretStore } from "@rakazo/adapter-kit";
-import type { ExternalLoginReference, ProviderCatalogItem } from "@rakazo/contracts";
+import type { SecretStore } from "@g-bot/adapter-kit";
+import type { ExternalLoginReference, ProviderCatalogItem } from "@g-bot/contracts";
 import {
   ProviderCatalogItem as ProviderCatalogItemSchema,
   ProviderSharing,
   parseExternalLoginReference,
-} from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
-import { recordSecurityEvent, settingsTarget } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
+import { recordSecurityEvent, settingsTarget } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { z } from "zod";
 import { detectPurchase } from "../payments/purchase-gate.js";
 import type { RunContext } from "../runs/assembly/run-context.js";

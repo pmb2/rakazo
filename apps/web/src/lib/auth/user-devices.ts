@@ -1,11 +1,11 @@
 import { t } from "@lingui/core/macro";
-import type { UserDeviceRequest } from "@rakazo/core";
+import type { UserDeviceRequest } from "@g-bot/core";
 import {
   cancelResponseBody,
   listPairedDevicesWith,
   readBoundedJsonResponse,
   removeUserDeviceWith,
-} from "@rakazo/core";
+} from "@g-bot/core";
 
 const request: UserDeviceRequest = async (path, method) => {
   const response = await fetch(path, {

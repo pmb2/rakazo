@@ -1,6 +1,6 @@
-import type { RpcInput } from "@rakazo/contracts";
-import { LEGACY_RPC_ATTACHMENT_MAX_BYTES } from "@rakazo/contracts";
-import type { ArtifactUploadSource, ArtifactUploadTransport } from "@rakazo/core";
+import type { RpcInput } from "@g-bot/contracts";
+import { LEGACY_RPC_ATTACHMENT_MAX_BYTES } from "@g-bot/contracts";
+import type { ArtifactUploadSource, ArtifactUploadTransport } from "@g-bot/core";
 import {
   aiDataUsesForProcedure,
   isServerUnreachable,
@@ -8,8 +8,8 @@ import {
   readBoundedJsonResponse,
   uploadArtifactBytes,
   withAbort,
-} from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging/best-effort";
+} from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging/best-effort";
 import type { ApiRequestContext } from "../api/api";
 import {
   aiConsentCoalesceKey,
@@ -108,7 +108,7 @@ function transport(context: ApiRequestContext, missingRoute: Error): ArtifactUpl
             `${context.apiBase}${path}`,
             {
               ...init,
-              headers: { origin: "rakazo://", ...context.headers, ...init.headers },
+              headers: { origin: "gbot://", ...context.headers, ...init.headers },
               signal,
             },
             context.apiBase,

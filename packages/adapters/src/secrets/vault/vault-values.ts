@@ -1,7 +1,7 @@
-import type { AdapterContext, SecretStore } from "@rakazo/adapter-kit";
-import { SecretNotFoundError, SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { withAbort } from "@rakazo/core";
-import type { ContentLocation, PrismaClient } from "@rakazo/db";
+import type { AdapterContext, SecretStore } from "@g-bot/adapter-kit";
+import { SecretNotFoundError, SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import { withAbort } from "@g-bot/core";
+import type { ContentLocation, PrismaClient } from "@g-bot/db";
 import {
   CIPHERTEXT_PREFIX,
   ContentDecryptionError,
@@ -10,7 +10,7 @@ import {
   decryptText,
   encryptText,
   VaultKeyOwnerGoneError,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { INFISICAL_REF_PREFIX } from "../../providers/secret-store/infisical/infisical-secret-store.js";
 import { isPermanentDecryptFailure } from "../secrets.js";
 

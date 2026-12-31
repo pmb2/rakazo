@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { AI_CONSENT_REQUIRED } from "@rakazo/contracts";
+import { AI_CONSENT_REQUIRED } from "@g-bot/contracts";
 import {
   abortableDelay,
   anySignal,
@@ -7,7 +7,7 @@ import {
   MAX_TRANSCRIPTION_RESPONSE_BYTES,
   readJsonObjectWithin,
   recognitionLocaleTag,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import type { AudioRecorder } from "expo-audio";
 import { File } from "expo-file-system";
 import { Platform } from "react-native";
@@ -180,7 +180,7 @@ export async function transcribeClip(
     `${apiBase}/api/voice/transcribe`,
     {
       method: "POST",
-      headers: { "content-type": "application/json", origin: "rakazo://", ...headers },
+      headers: { "content-type": "application/json", origin: "gbot://", ...headers },
       body: JSON.stringify({
         audioBase64: clip.base64,
         mimeType: clip.mimeType,

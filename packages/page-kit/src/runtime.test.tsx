@@ -1,5 +1,5 @@
 // @vitest-environment ctrl-dom
-import { flush } from "@rakazo/core/test-async";
+import { flush } from "@g-bot/core/test-async";
 import { act } from "react";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { pageViewerCode } from "./compile.js";
@@ -33,7 +33,7 @@ it("mounts a page and reports its height where the browser has no ResizeObserver
   const code = pageViewerCode(
     `const App = () => (\n  <Page title="Hello">\n    <Text>Drawn</Text>\n  </Page>\n);\nexport default App;\n`,
   );
-  const page = (window as unknown as { RakazoPage: { mount: (boot: object) => void } }).RakazoPage;
+  const page = (window as unknown as { GBotPage: { mount: (boot: object) => void } }).GBotPage;
   await act(async () => {
     page.mount({ code, theme: "light", errorTitle: "This page couldn't be shown." });
     await flush();
@@ -42,7 +42,7 @@ it("mounts a page and reports its height where the browser has no ResizeObserver
   // that mounting got that far instead of throwing before anything drew.
   expect(document.body.textContent).toContain("This page couldn't be shown.");
   await vi.waitFor(() =>
-    expect(posted).toContainEqual(expect.objectContaining({ type: "rakazo-page:height" })),
+    expect(posted).toContainEqual(expect.objectContaining({ type: "gbot-page:height" })),
   );
 });
 
@@ -71,7 +71,7 @@ it("reports overflow changes even when the body box stays the same size", async 
   await import("./runtime.js");
   runInlineScripts();
   await act(async () => {
-    window.RakazoPage!.mount({
+    window.GBotPage!.mount({
       code: pageViewerCode(`
         export default function Report() {
           return <div style={{ position: "relative", height: 100 }}>
@@ -86,7 +86,7 @@ it("reports overflow changes even when the body box stays the same size", async 
   });
   for (const report of frames.splice(0)) report(0);
   expect(posted).toHaveBeenCalledWith(
-    { type: "rakazo-page:height", height: 121, scrollHeight: 400 },
+    { type: "gbot-page:height", height: 121, scrollHeight: 400 },
     "*",
   );
   readHeight.mockClear();
@@ -101,7 +101,7 @@ it("reports overflow changes even when the body box stays the same size", async 
   expect(frames).toHaveLength(1);
   frames.shift()!(0);
   expect(readHeight).toHaveBeenCalledTimes(1);
-  const dimensions = { type: "rakazo-page:height", height: 121, scrollHeight: 903 };
+  const dimensions = { type: "gbot-page:height", height: 121, scrollHeight: 903 };
   expect(posted).toHaveBeenCalledExactlyOnceWith(dimensions, "*");
 
   lastLine.style.color = "blue";
@@ -128,7 +128,7 @@ it("runs a saved page that declares its own component under a kit component's na
   );
   if (!checked.ok) throw new Error(checked.errors.join("\n"));
   document.body.replaceChildren();
-  const page = (window as unknown as { RakazoPage: { mount: (boot: object) => void } }).RakazoPage;
+  const page = (window as unknown as { GBotPage: { mount: (boot: object) => void } }).GBotPage;
   await act(async () => {
     page.mount({ code: checked.code, theme: "light", errorTitle: "This page couldn't be shown." });
     await flush();
@@ -149,7 +149,7 @@ it("reports repeated headings separately and finds a pending anchor after a reve
   const posted = vi.spyOn(window.parent, "postMessage").mockImplementation(() => {});
   document.body.replaceChildren();
   await act(async () => {
-    window.RakazoPage!.mount({
+    window.GBotPage!.mount({
       code: pageViewerCode(`
         export default function Report() {
           return <section>
@@ -173,7 +173,7 @@ it("reports repeated headings separately and finds a pending anchor after a reve
   second!.scrollIntoView = () => scrolled(second);
   const firstAnchor = { section: "Timeline", sectionOccurrence: 0 };
   expect(posted).toHaveBeenCalledWith(
-    { type: "rakazo-page:sections", sections: ["Timeline"], anchors: [firstAnchor] },
+    { type: "gbot-page:sections", sections: ["Timeline"], anchors: [firstAnchor] },
     "*",
   );
   expect(scrolled).not.toHaveBeenCalled();
@@ -192,7 +192,7 @@ it("reports repeated headings separately and finds a pending anchor after a reve
   expect(scrolled).toHaveBeenCalledExactlyOnceWith(second);
   expect(posted).toHaveBeenCalledWith(
     {
-      type: "rakazo-page:sections",
+      type: "gbot-page:sections",
       sections: ["Timeline", "Timeline"],
       anchors: [firstAnchor, { section: "Timeline", sectionOccurrence: 1 }],
     },
@@ -214,12 +214,12 @@ it("reports repeated headings separately and finds a pending anchor after a reve
 
   selectText(wrapper.querySelector("p")!, 10, "August");
   expect(posted).toHaveBeenLastCalledWith(
-    { type: "rakazo-page:comment", text: "August", section: "Timeline", sectionOccurrence: 1 },
+    { type: "gbot-page:comment", text: "August", section: "Timeline", sectionOccurrence: 1 },
     "*",
   );
   selectText(wrapper.nextElementSibling!, 0, "Overall schedule");
   expect(posted).toHaveBeenLastCalledWith(
-    { type: "rakazo-page:comment", text: "Overall schedule", ...firstAnchor },
+    { type: "gbot-page:comment", text: "Overall schedule", ...firstAnchor },
     "*",
   );
 });
@@ -255,7 +255,7 @@ it.each([
         <a id="control" href="https://example.com/control"><button>Control</button></a>
         <a id="data" href="data:text/html,hi">Data</a>
         <a id="file" href="file:///etc/passwd">File</a>
-        <a id="app" href="rakazo:///account">App</a>
+        <a id="app" href="gbot:///account">App</a>
         <a id="relative" href="/account">Relative</a>
       </Page>;
     }
@@ -263,7 +263,7 @@ it.each([
   if (!checked.ok) throw new Error(checked.errors.join("\n"));
   document.body.replaceChildren();
   await act(async () => {
-    window.RakazoPage!.mount({ code: checked.code, theme: "light", errorTitle: "Page error" });
+    window.GBotPage!.mount({ code: checked.code, theme: "light", errorTitle: "Page error" });
     await flush();
   });
   const opened = (selector: string) => {
@@ -272,7 +272,7 @@ it.each([
     act(() => void document.querySelector(selector)!.dispatchEvent(click));
     const urls = posted.mock.calls
       .map(([message]) => message as { type: string; url?: string })
-      .filter(({ type }) => type === "rakazo-page:open-link")
+      .filter(({ type }) => type === "gbot-page:open-link")
       .map(({ url }) => url);
     // What the host opens, the frame must not also try to load.
     if (urls.length > 0) expect(click.defaultPrevented).toBe(true);

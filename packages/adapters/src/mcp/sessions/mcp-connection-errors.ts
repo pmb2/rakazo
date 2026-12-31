@@ -8,8 +8,8 @@ import {
   TooManyRequestsError,
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
 import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
-import { SecretStoreUnavailableError } from "@rakazo/adapter-kit";
-import { isDatabaseUnavailable } from "@rakazo/db";
+import { SecretStoreUnavailableError } from "@g-bot/adapter-kit";
+import { isDatabaseUnavailable } from "@g-bot/db";
 import { needsMcpOAuthClient } from "../mcp-server-health.js";
 import type { McpSession } from "../mcp-transport.js";
 import {

@@ -1,6 +1,6 @@
-import { isRecord } from "@rakazo/core";
-import type { SecurityEventInput, SecurityEventType } from "@rakazo/db";
-import { recordSecurityEvent } from "@rakazo/db";
+import { isRecord } from "@g-bot/core";
+import type { SecurityEventInput, SecurityEventType } from "@g-bot/db";
+import { recordSecurityEvent } from "@g-bot/db";
 
 type AuditedProcedure = {
   type: SecurityEventType;

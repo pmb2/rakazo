@@ -1,4 +1,4 @@
-import { createListeners } from "@rakazo/core";
+import { createListeners } from "@g-bot/core";
 
 /**
  * Lightweight bridge so entry modules (app shell, auth, updates) do not statically pull in
@@ -12,7 +12,7 @@ interface CallRuntimeHooks {
   sessionChangedUnderPage?: () => boolean;
 }
 
-const SIGNED_IN_USER_KEY = "rakazo.signedInUser";
+const SIGNED_IN_USER_KEY = "gbot.signedInUser";
 const hooks: CallRuntimeHooks = {};
 let activeCall = false;
 const activeCallListeners = createListeners();

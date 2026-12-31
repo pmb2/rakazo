@@ -1,5 +1,5 @@
-import type { ConnectorTool } from "@rakazo/adapter-kit";
-import { LocationActions } from "@rakazo/contracts";
+import type { ConnectorTool } from "@g-bot/adapter-kit";
+import { LocationActions } from "@g-bot/contracts";
 import * as z from "zod";
 
 export const personalLocationTools: ConnectorTool[] = [

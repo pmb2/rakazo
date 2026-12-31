@@ -5,9 +5,9 @@ import type {
   ConnectorCall,
   ConnectorEvent,
   ConnectorTool,
-} from "@rakazo/adapter-kit";
-import { connectorToolApprovalIdentity, resolveActionApprovalDetail } from "@rakazo/core";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { connectorToolApprovalIdentity, resolveActionApprovalDetail } from "@g-bot/core";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { collectPages, filterCatalog } from "../../../integrations/connector-catalog.js";
 import { ConnectorRegistry } from "../../../integrations/connector-registry.js";
@@ -528,7 +528,7 @@ describe("composio tool mapping", () => {
     } as never;
     const connector = new ConnectorRegistry([destination, failing]);
     const sink = createTestSink();
-    installLogger(createLogger({ service: "rakazo-api", sinks: [sink] }));
+    installLogger(createLogger({ service: "gbot-api", sinks: [sink] }));
 
     try {
       await expect(connector.discoverTools({ userId: "u" } as AdapterContext)).resolves.toEqual([
@@ -542,7 +542,7 @@ describe("composio tool mapping", () => {
       expect(logged).toContain("[redacted]");
       expect(logged).not.toContain("ak_secretvaluehere");
     } finally {
-      installLogger(createLogger({ service: "rakazo-api", level: "off", sinks: [] }));
+      installLogger(createLogger({ service: "gbot-api", level: "off", sinks: [] }));
     }
   });
 
@@ -762,7 +762,7 @@ describe("composio tool mapping", () => {
         expect(list).not.toHaveBeenCalled();
         expect(composioSdkState.rawToolQueries).toHaveLength(before);
         expect(composioSdkState.created.map(({ userId }) => userId)).toEqual([
-          "__rakazo_catalog__",
+          "__gbot_catalog__",
         ]);
         const scoped = tools.find(({ name }) => name === "composio_search_account_tools")!;
         expect(
@@ -1096,7 +1096,7 @@ describe("composio tool mapping", () => {
         "connection-personal",
         "connection-work",
       ]);
-      expect(composioSdkState.created.map(({ userId }) => userId)).toEqual(["__rakazo_catalog__"]);
+      expect(composioSdkState.created.map(({ userId }) => userId)).toEqual(["__gbot_catalog__"]);
 
       const work = tools[1]!;
       const events = [];
@@ -1513,7 +1513,7 @@ describe("composio tool mapping", () => {
         sessionPreset: config.sessionPreset,
       })),
     ).toEqual([
-      { userId: "__rakazo_catalog__", toolkits: undefined, sessionPreset: undefined },
+      { userId: "__gbot_catalog__", toolkits: undefined, sessionPreset: undefined },
       { userId: "user-1", toolkits: ["GITHUB"], sessionPreset: undefined },
     ]);
 
@@ -2339,7 +2339,7 @@ describe("composio tool mapping", () => {
     ).toEqual(["first"]);
   });
 
-  it("only fetches live Composio slugs when a Rakazo row is still pending or errored", () => {
+  it("only fetches live Composio slugs when a GBot row is still pending or errored", () => {
     expect(needsLivePluginSync([{ status: "connected" }, { status: "revoked" }])).toBe(false);
     expect(needsLivePluginSync([{ status: "pending" }])).toBe(true);
     expect(needsLivePluginSync([{ status: "error" }])).toBe(true);
@@ -2354,7 +2354,7 @@ describe("composio tool mapping", () => {
     ).toEqual([{ provider: "github", displayName: "GitHub" }]);
   });
 
-  it("plans DB sync when Composio is connected but Rakazo is still pending", () => {
+  it("plans DB sync when Composio is connected but GBot is still pending", () => {
     expect(
       planLiveConnectionSync(
         [

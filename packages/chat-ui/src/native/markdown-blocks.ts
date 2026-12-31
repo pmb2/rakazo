@@ -1,4 +1,4 @@
-import { chatParser } from "@rakazo/core/user-markdown";
+import { chatParser } from "@g-bot/core/user-markdown";
 import { createMarkdownIt } from "@ronradtke/react-native-markdown-display";
 import { linkifyExplicitUrls } from "../markdown";
 import { containsRtlLetter, isRtlText, majorityDirection } from "../text-direction";

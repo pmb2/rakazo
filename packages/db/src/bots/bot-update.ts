@@ -1,6 +1,6 @@
-import type { Actor } from "@rakazo/contracts";
-import { ClientError, displayName } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { Actor } from "@g-bot/contracts";
+import { ClientError, displayName } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import { personalOrganizationSlug } from "../account/bootstrap-user.js";
 import { advisoryLock, botSettingsLock, primaryBotLock } from "../database/advisory-locks.js";
 import type { Bot, Prisma, PrismaClient } from "../database/client.js";

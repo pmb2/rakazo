@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { ThreadSnapshot } from "@rakazo/contracts";
-import { foldPeerReplies } from "@rakazo/core";
+import type { ThreadSnapshot } from "@g-bot/contracts";
+import { foldPeerReplies } from "@g-bot/core";
 import type { ComponentProps } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

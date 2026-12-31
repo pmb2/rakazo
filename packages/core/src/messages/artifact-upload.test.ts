@@ -58,7 +58,7 @@ describe("uploadArtifactBytes", () => {
         path: "/api/artifacts?botId=bot-1&mimeType=application%2Fpdf&clientNonce=nonce-1",
         headers: {
           "content-type": "application/octet-stream",
-          "x-rakazo-file-name": "quarter%20report.pdf",
+          "x-gbot-file-name": "quarter%20report.pdf",
         },
         body: `0-${50 * MIB}`,
       },
@@ -96,7 +96,7 @@ describe("uploadArtifactBytes", () => {
       uploadArtifactBytes({ botId: "bot-1" }, source(51 * MIB), meta, transport),
     ).rejects.toThrow("refused 502");
     expect(requests(sent).at(-1)).toBe("DELETE /api/artifacts/uploads/up-1");
-    expect(sent.at(-1)!.headers["x-rakazo-upload-token"]).toBe("token");
+    expect(sent.at(-1)!.headers["x-gbot-upload-token"]).toBe("token");
     expect(JSON.parse(String(sent.at(-1)!.body))).toEqual({ receipts: ["receipt-1"] });
   });
 });

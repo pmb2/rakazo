@@ -1,10 +1,10 @@
-import type { ApprovalMode, EffectiveApprovalTarget, SettingsScope } from "@rakazo/contracts";
+import type { ApprovalMode, EffectiveApprovalTarget, SettingsScope } from "@g-bot/contracts";
 import {
   ANY_SITE_RULE_VALUE,
   APPROVAL_RULES_CHANGED,
   connectionToolRuleValue,
   ScopedBatchAction,
-} from "@rakazo/contracts";
+} from "@g-bot/contracts";
 import {
   approvalRuleTargetKey,
   ClientError,
@@ -12,7 +12,7 @@ import {
   normalizeCommandRuleValue,
   parseStoredApprovalMode,
   toolAllowsStandingApproval,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import * as z from "zod";
 import { advisoryLock, approvalAccountLock, approvalRuleLock } from "../database/advisory-locks.js";
 import type { Prisma, PrismaClient } from "../database/client.js";

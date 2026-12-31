@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
-import type { MessagingOutboundStatus } from "@rakazo/adapter-kit";
-import { asRecord } from "@rakazo/core";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
+import type { MessagingOutboundStatus } from "@g-bot/adapter-kit";
+import { asRecord } from "@g-bot/core";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
 import { stringField } from "../../../messaging/messaging-platform-descriptor.js";
 import { normalizeWhatsAppE164 } from "./linq-whatsapp-eligibility.js";
 

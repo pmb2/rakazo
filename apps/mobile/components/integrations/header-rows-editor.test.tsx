@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import type { ModelHeaderRow } from "@rakazo/contracts";
+import type { ModelHeaderRow } from "@g-bot/contracts";
 import type { ReactNode } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";

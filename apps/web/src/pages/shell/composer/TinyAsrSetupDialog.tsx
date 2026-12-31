@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Button, FormActions } from "@rakazo/ui-web";
+import { Button, FormActions } from "@g-bot/ui-web";
 import { useEffect, useRef, useState } from "react";
 import { Notice } from "../../../components/Notice";
 import { OverlayDialog } from "../../../components/OverlayDialog";

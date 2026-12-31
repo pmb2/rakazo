@@ -1,7 +1,7 @@
-import type { AppBootstrap, LabFeature, Me } from "@rakazo/contracts";
-import { ATTACHMENT_MAX_BYTES, attachmentMaxBytes, parseLabs } from "@rakazo/contracts";
-import { createListeners, displayIdentityResult } from "@rakazo/core";
-import { identityLabels } from "@rakazo/i18n/identity-display";
+import type { AppBootstrap, LabFeature, Me } from "@g-bot/contracts";
+import { ATTACHMENT_MAX_BYTES, attachmentMaxBytes, parseLabs } from "@g-bot/contracts";
+import { createListeners, displayIdentityResult } from "@g-bot/core";
+import { identityLabels } from "@g-bot/i18n/identity-display";
 import { hasSignedInBefore } from "./auth/returning-user";
 import { initialBootstrapTarget } from "./bootstrap-target";
 import { markOnce } from "./platform/performance";
@@ -43,7 +43,7 @@ let primedBootstrap: {
 reopenLastChat();
 const initialTarget = initialBootstrapTarget(
   window.location.pathname,
-  Boolean(window.rakazoDesktop),
+  Boolean(window.gbotDesktop),
   hasSignedInBefore(),
 );
 if (initialTarget) {

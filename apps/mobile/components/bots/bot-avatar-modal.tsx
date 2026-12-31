@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { BotAvatarSet } from "@rakazo/contracts";
-import { parseWardrobe } from "@rakazo/contracts";
-import { botLookState } from "@rakazo/core";
+import type { BotAvatarSet } from "@g-bot/contracts";
+import { parseWardrobe } from "@g-bot/contracts";
+import { botLookState } from "@g-bot/core";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { useSheetPadding } from "../../lib/layout/side-insets";
 import { useMobileTokens } from "../../lib/native/native";

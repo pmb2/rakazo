@@ -1,4 +1,4 @@
-import { displayName, requestDeadline, withAbort } from "@rakazo/core";
+import { displayName, requestDeadline, withAbort } from "@g-bot/core";
 export type VoiceCallStatus = {
   ready: boolean;
   transcribe: boolean;

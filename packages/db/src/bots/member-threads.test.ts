@@ -1,4 +1,4 @@
-import { ClientError, WAITING_ON_USER_RUN_STATUSES, WORKING_RUN_STATUSES } from "@rakazo/core";
+import { ClientError, WAITING_ON_USER_RUN_STATUSES, WORKING_RUN_STATUSES } from "@g-bot/core";
 import { describe, expect, it, vi } from "vitest";
 import { assertBotIdleForModeSwitch } from "./member-threads.js";
 

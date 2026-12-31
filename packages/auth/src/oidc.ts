@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { requestDeadline, withAbort } from "@rakazo/core";
+import { requestDeadline, withAbort } from "@g-bot/core";
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, getOAuthState } from "better-auth/api";
 import { genericOAuth } from "better-auth/plugins";

@@ -6,8 +6,8 @@ import {
   createObjectStorage,
   restoreObjects,
   unwrapEnvFromKeyManager,
-} from "@rakazo/adapters";
-import { createDb } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { createDb } from "@g-bot/db";
 
 await unwrapEnvFromKeyManager();
 const storage = createObjectStorage();
@@ -17,12 +17,12 @@ if (mode === "backup") {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required");
   const { prisma, pool, contentKeys } = createDb(process.env.DATABASE_URL, {
     keyProvider: contentKeyProviderFromEnv(),
-    applicationName: "rakazo-backup",
+    applicationName: "gbot-backup",
   });
   try {
     const keys = await backupKeys(prisma, contentKeys, storage);
     const digest = await backupObjects(storage, keys, "/snapshot");
-    await writeFile("/snapshot/header", `-- rakazo-objects ${digest}\n`, {
+    await writeFile("/snapshot/header", `-- gbot-objects ${digest}\n`, {
       flag: "wx",
       mode: 0o600,
     });

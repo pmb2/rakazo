@@ -6,8 +6,8 @@ import type {
   ExternalConversation,
   ExternalConversationPolicy,
   TeamChatAccess,
-} from "@rakazo/contracts";
-import type { ListenMode } from "@rakazo/core";
+} from "@g-bot/contracts";
+import type { ListenMode } from "@g-bot/core";
 import {
   AUTOMATED_SENDER_MODES,
   ambientValue,
@@ -16,7 +16,7 @@ import {
   senderPolicy,
   withRollupHours,
   withSenderMode,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Button,
   Field,
@@ -33,7 +33,7 @@ import {
   SelectValue,
   Textarea,
   toast,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { RotateCcw } from "lucide-react";
 import { useId, useMemo, useRef, useState } from "react";
 import { useSave } from "../../lib/query/query";

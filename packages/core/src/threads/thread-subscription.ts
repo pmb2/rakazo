@@ -1,4 +1,4 @@
-import type { ProductEvent } from "@rakazo/contracts";
+import type { ProductEvent } from "@g-bot/contracts";
 import { abortableDelay, requestDeadline, withAbort } from "../primitives/async.js";
 import {
   readWhenSpaceAvailable,

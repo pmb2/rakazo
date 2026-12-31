@@ -1,5 +1,5 @@
-import { AES_GCM_OVERHEAD_BYTES, openAesGcm, sealAesGcm } from "@rakazo/core/node/aes-gcm";
-import { deriveKey } from "@rakazo/core/node/signed-token";
+import { AES_GCM_OVERHEAD_BYTES, openAesGcm, sealAesGcm } from "@g-bot/core/node/aes-gcm";
+import { deriveKey } from "@g-bot/core/node/signed-token";
 
 const MAX_CONTEXT_BYTES = 1_600;
 const MAX_TOKEN_LENGTH = Math.ceil(((MAX_CONTEXT_BYTES + AES_GCM_OVERHEAD_BYTES) * 4) / 3);

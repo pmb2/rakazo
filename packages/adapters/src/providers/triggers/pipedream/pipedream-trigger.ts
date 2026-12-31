@@ -5,9 +5,9 @@ import type {
   AppTriggerSubscriptionResult,
   AppTriggerUnsubscribeInput,
   AppTriggerWebhookOutcome,
-} from "@rakazo/adapter-kit";
-import { isRecord } from "@rakazo/core";
-import { secretEquals, verifyHexHmac } from "@rakazo/core/node/secret-equals";
+} from "@g-bot/adapter-kit";
+import { isRecord } from "@g-bot/core";
+import { secretEquals, verifyHexHmac } from "@g-bot/core/node/secret-equals";
 import { connectorActorId } from "../../../integrations/connector-accounts.js";
 import { ProviderHttpError, providerHttpJson } from "../../../network/provider-http.js";
 import type { VerifyWebhookInput } from "../../../triggers/trigger-helpers.js";

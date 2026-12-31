@@ -1,4 +1,4 @@
-import { cancelResponseBody, deadlineSignal, readResponseWithin } from "@rakazo/core";
+import { cancelResponseBody, deadlineSignal, readResponseWithin } from "@g-bot/core";
 import type { LocalServiceConnection } from "../network/local-service-endpoint.js";
 import { fetchLocalService } from "../network/local-service-endpoint.js";
 

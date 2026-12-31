@@ -1,13 +1,13 @@
-import type { JobPublisher, PhoneCallObservation, TelephonyProvider } from "@rakazo/adapter-kit";
+import type { JobPublisher, PhoneCallObservation, TelephonyProvider } from "@g-bot/adapter-kit";
 import {
   phoneCallHangupJob,
   phoneCallHangupJobKey,
   phoneCallRecoverJob,
-} from "@rakazo/adapter-kit";
-import type { PhoneCallEndReason } from "@rakazo/contracts";
-import { retry } from "@rakazo/core";
-import type { HeldLease, PrismaClient } from "@rakazo/db";
-import { LeaseHeldError, runAsSystem, withLease } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import type { PhoneCallEndReason } from "@g-bot/contracts";
+import { retry } from "@g-bot/core";
+import type { HeldLease, PrismaClient } from "@g-bot/db";
+import { LeaseHeldError, runAsSystem, withLease } from "@g-bot/db";
 
 export const ENDED_BY: Record<
   Exclude<PhoneCallObservation["status"], "ringing" | "answered">,

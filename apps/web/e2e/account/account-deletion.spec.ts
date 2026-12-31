@@ -11,7 +11,7 @@ test("linked social accounts use a supported deletion confirmation method", asyn
 }, testInfo) => {
   await signup(
     page,
-    `social-confirmation-${Date.now()}@rakazo.test`,
+    `social-confirmation-${Date.now()}@gbot.test`,
     "password12",
     "Confirmation QA",
   );

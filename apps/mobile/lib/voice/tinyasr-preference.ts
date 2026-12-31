@@ -1,4 +1,4 @@
-import { localTranscriptionPreference, localTranscriptionPromptedPreference } from "@rakazo/core";
+import { localTranscriptionPreference, localTranscriptionPromptedPreference } from "@g-bot/core";
 import * as SecureStore from "expo-secure-store";
 
 export async function loadTinyAsrEnabled(): Promise<boolean> {

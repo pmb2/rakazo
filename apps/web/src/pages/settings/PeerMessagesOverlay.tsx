@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ChatMarkdown } from "@rakazo/chat-ui/web";
-import type { BotAvatarSet } from "@rakazo/contracts";
+import { ChatMarkdown } from "@g-bot/chat-ui/web";
+import type { BotAvatarSet } from "@g-bot/contracts";
 import {
   botNameColor,
   loadPeerHistory,
@@ -8,8 +8,8 @@ import {
   pageCardSuperseded,
   peerConversations,
   resolvePersonaColorDef,
-} from "@rakazo/core";
-import { webTokensForAppearance } from "@rakazo/ui-tokens";
+} from "@g-bot/core";
+import { webTokensForAppearance } from "@g-bot/ui-tokens";
 import {
   BotAvatar,
   Button,
@@ -18,7 +18,7 @@ import {
   DialogContent,
   DialogTitle,
   Spinner,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { XIcon } from "lucide-react";
 import { useCallback, useMemo, useRef } from "react";

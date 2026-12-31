@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 
 const start = readFileSync(path.resolve(import.meta.dirname, "../../computer/start.sh"), "utf8");
 const wait = start.match(
-  /^if \[\[ -n "\$\{RAKAZO_NETWORK_CHECK:-\}" \]\]; then\n[\s\S]*?\n^fi\n/m,
+  /^if \[\[ -n "\$\{GBOT_NETWORK_CHECK:-\}" \]\]; then\n[\s\S]*?\n^fi\n/m,
 )?.[0];
 
 async function listen() {
@@ -21,7 +21,7 @@ async function listen() {
 /** `elapsed` is where the script's own clock starts; it gives up at 60. */
 function run(check: string, elapsed: number) {
   const child = spawn("bash", ["--norc", "-uc", `SECONDS=${elapsed}\n${wait}\necho started`], {
-    env: { PATH: process.env.PATH ?? "/usr/bin:/bin", RAKAZO_NETWORK_CHECK: check },
+    env: { PATH: process.env.PATH ?? "/usr/bin:/bin", GBOT_NETWORK_CHECK: check },
     stdio: ["ignore", "pipe", "pipe"],
   });
   let output = "";

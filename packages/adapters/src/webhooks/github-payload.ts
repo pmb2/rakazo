@@ -1,4 +1,4 @@
-import { asRecord } from "@rakazo/core";
+import { asRecord } from "@g-bot/core";
 
 export function githubSafeInteger(value: unknown): number | undefined {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : undefined;

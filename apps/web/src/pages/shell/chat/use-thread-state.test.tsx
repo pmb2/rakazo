@@ -1,6 +1,6 @@
 // @vitest-environment ctrl-dom
 
-import type { ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
+import type { ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
 import { act, useSyncExternalStore } from "react";
 import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";

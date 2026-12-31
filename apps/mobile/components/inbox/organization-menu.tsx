@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { OrganizationList } from "@rakazo/contracts";
-import type { inboxView } from "@rakazo/core";
-import { inboxFilterPicker } from "@rakazo/core";
+import type { OrganizationList } from "@g-bot/contracts";
+import type { inboxView } from "@g-bot/core";
+import { inboxFilterPicker } from "@g-bot/core";
 import type { ReactNode } from "react";
 import { Alert, Text, View } from "react-native";
 import { useThemedStyles } from "../../lib/native/native";

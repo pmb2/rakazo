@@ -1,13 +1,13 @@
-import type { PrismaPushTokenStore } from "@rakazo/adapters";
-import { ExpoPushProvider } from "@rakazo/adapters";
-import type { RpcOutput, Space, SpaceNavigation } from "@rakazo/contracts";
-import { APPROVAL_RULES_CHANGED } from "@rakazo/contracts";
+import type { PrismaPushTokenStore } from "@g-bot/adapters";
+import { ExpoPushProvider } from "@g-bot/adapters";
+import type { RpcOutput, Space, SpaceNavigation } from "@g-bot/contracts";
+import { APPROVAL_RULES_CHANGED } from "@g-bot/contracts";
 import {
   claimSpaceDeletionForMember,
   pushSessionExpiresAt,
   runAsTenant,
   setSpaceSettingOverride,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { expect, it, vi } from "vitest";
 import { sessionCookieHeader } from "../index.js";
 import { asSystem } from "../system-db.js";
@@ -40,14 +40,14 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("accepts only signed bearer tokens, and every sign-in hands one out", async () => {
-    const email = `phone-signed-${stamp}@rakazo.test`;
+    const email = `phone-signed-${stamp}@gbot.test`;
     const phone = await phoneSession(app, email);
     const me = async (token: string) =>
       (
         await app.request("/rpc/me", {
           method: "POST",
           headers: {
-            origin: "rakazo://",
+            origin: "gbot://",
             authorization: `Bearer ${token}`,
             "content-type": "application/json",
           },
@@ -58,7 +58,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
       const response = await app.request(`/api/auth${path}`, {
         method: "POST",
         headers: {
-          origin: "rakazo://",
+          origin: "gbot://",
           "content-type": "application/json",
           ...(token ? { authorization: `Bearer ${token}` } : {}),
         },
@@ -83,7 +83,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
     expect(await me(stored.token)).toBe(401);
     expect(await me(`${stored.token}.${"A".repeat(43)}=`)).toBe(401);
     const rawSession = await app.request("/api/auth/get-session", {
-      headers: { origin: "rakazo://", authorization: `Bearer ${stored.token}` },
+      headers: { origin: "gbot://", authorization: `Bearer ${stored.token}` },
     });
     expect(await rawSession.json()).toBeNull();
 
@@ -102,7 +102,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("drops a push token when the session that registered it is revoked", async () => {
-    const email = `push-sessions-${stamp}@rakazo.test`;
+    const email = `push-sessions-${stamp}@gbot.test`;
     const phone = await signup(app, email, "Push Sessions");
     const userId = (await rpc<Actor>(app, phone, "me")).userId;
     const token = "ExponentPushToken[phone]";
@@ -144,7 +144,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("does not deliver a push token after its session expires without a request", async () => {
-    const email = `push-expired-${stamp}@rakazo.test`;
+    const email = `push-expired-${stamp}@gbot.test`;
     const phone = await signup(app, email, "Push Expired");
     const userId = (await rpc<Actor>(app, phone, "me")).userId;
     const token = "ExponentPushToken[expired-session]";
@@ -179,8 +179,8 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("keeps approval rules private to each user in a shared Space", async () => {
-    const owner = await signup(app, `approval-owner-${stamp}@rakazo.test`, "Approval Owner");
-    const member = await signup(app, `approval-member-${stamp}@rakazo.test`, "Approval Member");
+    const owner = await signup(app, `approval-owner-${stamp}@gbot.test`, "Approval Owner");
+    const member = await signup(app, `approval-member-${stamp}@gbot.test`, "Approval Member");
     const ownerActor = await rpc<Actor>(app, owner, "me");
     const memberActor = await rpc<Actor>(app, member, "me");
 
@@ -222,7 +222,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("saves an approval rule whose match value holds a NUL byte, by the value its row stores", async () => {
-    const owner = await signup(app, `approval-nul-${stamp}@rakazo.test`, "Approval NUL Owner");
+    const owner = await signup(app, `approval-nul-${stamp}@gbot.test`, "Approval NUL Owner");
     const matchKind = "tool";
 
     const saved = await rpc<RpcOutput<"approvalRules/set">>(app, owner, "approvalRules/set", {
@@ -245,7 +245,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("rejects a rule edit after a Space stops following the displayed Account copy", async () => {
-    const cookie = await signup(app, `approval-target-${stamp}@rakazo.test`, "Approval Target");
+    const cookie = await signup(app, `approval-target-${stamp}@gbot.test`, "Approval Target");
     const { spaceId } = await rpc<Actor>(app, cookie, "me");
     const rule = { effect: "deny", matchKind: "tool", matchValue: "example_send" };
     const accountRule = await rpc<RpcOutput<"approvalRules/set">>(
@@ -301,7 +301,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("keeps space data and computers behind the selected space boundary", async () => {
-    const cookie = await signup(app, `spaces-${stamp}@rakazo.test`, "Space Owner");
+    const cookie = await signup(app, `spaces-${stamp}@gbot.test`, "Space Owner");
     const original = await rpc<Actor>(app, cookie, "me");
     const originalBot = await rpc<Bot>(app, cookie, "bots/create", botInput("Open source"));
     const support = await rpc<Space>(app, cookie, "spaces/create", {
@@ -433,12 +433,12 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
     expect(storedSupport?.spaceId).toBe(support.id);
     expect(storedOriginal?.computerId).not.toBe(storedSupport?.computerId);
 
-    const intruder = await signup(app, `spaces-intruder-${stamp}@rakazo.test`, "Intruder");
+    const intruder = await signup(app, `spaces-intruder-${stamp}@gbot.test`, "Intruder");
     await expectDenied(app, intruder, "bots/list", {}, support.id);
   });
 
   it("enforces the space limit across concurrent creation requests", async () => {
-    const cookie = await signup(app, `space-limit-${stamp}@rakazo.test`, "Space Limit");
+    const cookie = await signup(app, `space-limit-${stamp}@gbot.test`, "Space Limit");
     const actor = await rpc<Actor>(app, cookie, "me");
     const currentSpace = await handles.prisma.space.findUniqueOrThrow({
       where: { id: actor.spaceId },
@@ -476,7 +476,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("reuses provider credentials and selections in a new Space", async () => {
-    const cookie = await signup(app, `space-provider-copy-${stamp}@rakazo.test`, "Provider Copy");
+    const cookie = await signup(app, `space-provider-copy-${stamp}@gbot.test`, "Provider Copy");
     const actor = await rpc<Actor>(app, cookie, "me");
     const model = await rpc<ModelCredential>(app, cookie, "models/connect", {
       provider: "copy-provider",
@@ -556,7 +556,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("shares model credentials and the main model across spaces until one customizes it", async () => {
-    const cookie = await signup(app, `model-defaults-${stamp}@rakazo.test`, "Model Defaults");
+    const cookie = await signup(app, `model-defaults-${stamp}@gbot.test`, "Model Defaults");
     const actor = await rpc<Actor>(app, cookie, "me");
     const support = await rpc<Space>(app, cookie, "spaces/create", { name: "Support models" });
     const expectSpaceModelDefault = async (spaceId: string, provider: string, modelId: string) => {
@@ -699,7 +699,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("deletes an owned non-default space with all of its content", async () => {
-    const cookie = await signup(app, `space-delete-${stamp}@rakazo.test`, "Space Delete");
+    const cookie = await signup(app, `space-delete-${stamp}@gbot.test`, "Space Delete");
     const actor = await rpc<Actor>(app, cookie, "me");
     const keepBot = await rpc<Bot>(app, cookie, "bots/create", botInput("Keep bot"));
     const keepRoutine = await rpc<{ id: string }>(
@@ -760,7 +760,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
       raw(app, cookie, "spaces/remove", { spaceId: "missing-space" }),
     ).resolves.toMatchObject({ status: 404 });
 
-    const intruder = await signup(app, `space-delete-intruder-${stamp}@rakazo.test`, "Intruder");
+    const intruder = await signup(app, `space-delete-intruder-${stamp}@gbot.test`, "Intruder");
     await expect(raw(app, intruder, "spaces/remove", { spaceId: busy.id })).resolves.toMatchObject({
       status: 404,
     });
@@ -802,7 +802,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("lets only the owner rename or delete a shared space, removing its members", async () => {
-    const cookie = await signup(app, `space-shared-${stamp}@rakazo.test`, "Space Owner");
+    const cookie = await signup(app, `space-shared-${stamp}@gbot.test`, "Space Owner");
     const shared = await rpc<Space>(app, cookie, "spaces/create", { name: "Shared" });
     const ownerBot = await rpc<Bot>(app, cookie, "bots/create", botInput("Shared bot"), shared.id);
     const sharedRow = await handles.prisma.space.findUniqueOrThrow({
@@ -811,7 +811,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
     });
     const memberCookie = await signup(
       app,
-      `space-shared-member-${stamp}@rakazo.test`,
+      `space-shared-member-${stamp}@gbot.test`,
       "Space Member",
     );
     const memberActor = await rpc<Actor>(app, memberCookie, "me");
@@ -896,7 +896,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("keeps a bot's sandbox handle when its teardown fails, and finishes on retry", async () => {
-    const cookie = await signup(app, `space-strict-${stamp}@rakazo.test`, "Strict Teardown");
+    const cookie = await signup(app, `space-strict-${stamp}@gbot.test`, "Strict Teardown");
     const actor = await rpc<Actor>(app, cookie, "me");
     const space = await rpc<Space>(app, cookie, "spaces/create", { name: "Strict" });
     const bot = await rpc<Bot>(app, cookie, "bots/create", botInput("Sandboxed"), space.id);
@@ -954,7 +954,7 @@ describeAuthorization("API authorization: sessions, approvals, and spaces", () =
   });
 
   it("resumes a stale space deletion and rejects one still in progress", async () => {
-    const cookie = await signup(app, `space-resume-${stamp}@rakazo.test`, "Space Resume");
+    const cookie = await signup(app, `space-resume-${stamp}@gbot.test`, "Space Resume");
     const actor = await rpc<Actor>(app, cookie, "me");
     const space = await rpc<Space>(app, cookie, "spaces/create", { name: "Resume" });
     const bot = await rpc<Bot>(app, cookie, "bots/create", botInput("Resume bot"), space.id);

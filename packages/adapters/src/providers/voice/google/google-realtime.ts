@@ -4,8 +4,8 @@ import type {
   RealtimeVoiceEvent,
   RealtimeVoiceSession,
   RealtimeVoiceSessionRequest,
-} from "@rakazo/adapter-kit";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { getLogger } from "@g-bot/logging";
 import { openRealtimeSocket } from "../../../voice/realtime-ws.js";
 import { pcm16ToUlaw, resamplePcm16, ulawToPcm16 } from "./google-audio.js";
 import { DUPLEX_MODEL, openGoogleDuplex } from "./google-duplex.js";

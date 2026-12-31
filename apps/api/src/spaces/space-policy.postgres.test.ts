@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
-import type { JobPublisher } from "@rakazo/adapter-kit";
+import type { JobPublisher } from "@g-bot/adapter-kit";
 import {
   checkRoutineWatch,
   EncryptedSecretStore,
@@ -14,10 +14,10 @@ import {
   RoutineWatchToolFailure,
   spawnBot,
   T3CodeConnections,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { RoutineWatchStateSchema, SPACE_ALLOWED_TOOLS_MAX } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { RoutineWatchStateSchema, SPACE_ALLOWED_TOOLS_MAX } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   allowedCapabilityInstallWhere,
   asSystem,
@@ -29,7 +29,7 @@ import {
   ModelLockedError,
   runAsTenant,
   usableMcpServerIn,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { RouterDeps } from "../router.js";
 import { createRouter } from "../router.js";
@@ -168,7 +168,7 @@ describePostgres("Space policies (PostgreSQL)", () => {
         screenProxySecret: "fake-test-secret",
         sandboxProvider: "fake",
       },
-      dataDir: "/tmp/rakazo-space-policy-test",
+      dataDir: "/tmp/gbot-space-policy-test",
     } as unknown as RouterDeps;
     handler = new RPCHandler(createRouter(deps), {
       clientInterceptors: [

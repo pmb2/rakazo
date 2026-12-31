@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
-import type { SandboxProvider } from "@rakazo/adapter-kit";
+import type { SandboxProvider } from "@g-bot/adapter-kit";
 import {
   asSystem,
   createDb,
   creditAccount,
   reconcileCreditPurchase,
   runAsTenant,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { describe, expect, it } from "vitest";
 import { computerTimeLimit } from "./computer-time-limit.js";
 

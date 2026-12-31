@@ -1,6 +1,6 @@
-import type { AdapterContext, GeneratedMedia, MediaSourceImage } from "@rakazo/adapter-kit";
-import { MediaGenerationError } from "@rakazo/adapter-kit";
-import { cancelResponseBody, deadlineSignal, ResponseTooLargeError } from "@rakazo/core";
+import type { AdapterContext, GeneratedMedia, MediaSourceImage } from "@g-bot/adapter-kit";
+import { MediaGenerationError } from "@g-bot/adapter-kit";
+import { cancelResponseBody, deadlineSignal, ResponseTooLargeError } from "@g-bot/core";
 import { z } from "zod";
 import type { ResolveHostname } from "../web/web-ssrf.js";
 import { fetchSafeWebBytes, readBodyCapped } from "../web/web-ssrf.js";

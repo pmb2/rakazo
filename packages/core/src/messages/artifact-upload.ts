@@ -1,4 +1,4 @@
-import { ATTACHMENT_SINGLE_UPLOAD_MAX_BYTES } from "@rakazo/contracts";
+import { ATTACHMENT_SINGLE_UPLOAD_MAX_BYTES } from "@g-bot/contracts";
 import { retry } from "../primitives/retry.js";
 
 // A stalled upload fails rather than holding its send open; the deadline grows with the file, so
@@ -31,7 +31,7 @@ export type ArtifactUploadTransport = {
   ): Promise<Response>;
   /** The JSON of an ok answer; throws the platform's own error for a refusal. */
   read(response: Response): Promise<unknown>;
-  /** `bestEffort` from @rakazo/logging, which core does not import. */
+  /** `bestEffort` from @g-bot/logging, which core does not import. */
   bestEffort(operation: string, work: Promise<unknown>): Promise<unknown>;
 };
 
@@ -59,7 +59,7 @@ export async function uploadArtifactBytes(
         method: "POST",
         headers: {
           "content-type": "application/octet-stream",
-          "x-rakazo-file-name": encodeURIComponent(name),
+          "x-gbot-file-name": encodeURIComponent(name),
         },
         body: source.slice(0, source.size),
       },
@@ -97,7 +97,7 @@ async function uploadArtifactBytesChunked(
   const uploadPath = `/api/artifacts/uploads/${encodeURIComponent(init.uploadId)}`;
   const jsonHeaders = {
     "content-type": "application/json",
-    "x-rakazo-upload-token": init.uploadToken,
+    "x-gbot-upload-token": init.uploadToken,
   };
   const uploadedParts: Array<{ partNumber: number; receipt: string }> = [];
   try {
@@ -113,7 +113,7 @@ async function uploadArtifactBytesChunked(
               method: "PUT",
               headers: {
                 "content-type": "application/octet-stream",
-                "x-rakazo-upload-token": init.uploadToken,
+                "x-gbot-upload-token": init.uploadToken,
               },
               body: chunk,
             },

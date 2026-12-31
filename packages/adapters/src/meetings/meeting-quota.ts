@@ -1,6 +1,6 @@
-import { DAY_MS } from "@rakazo/core";
-import type { Prisma } from "@rakazo/db";
-import { runAsSystemInTransaction } from "@rakazo/db";
+import { DAY_MS } from "@g-bot/core";
+import type { Prisma } from "@g-bot/db";
+import { runAsSystemInTransaction } from "@g-bot/db";
 
 export const MEETING_DAILY_LIMIT = 20;
 

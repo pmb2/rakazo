@@ -15,7 +15,7 @@ the pinned runtime and images. Ask the user to choose local hosting first.
    including `stack/.env.images.example`, to the native app's
    `Contents/Resources/native-host/`.
 3. Bundle the signed arm64 Node 24 executable and required runtime libraries.
-   Put the executable at `Contents/MacOS/rakazo-node`. Sign the nested binaries
+   Put the executable at `Contents/MacOS/gbot-node`. Sign the nested binaries
    with the app's hardened runtime settings and seal the resources when signing
    the outer bundle. A release without all these resources must hide hosting.
 

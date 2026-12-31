@@ -1,6 +1,6 @@
-import { uiThemeChoices, uiThemeLabel } from "@rakazo/i18n/ui-theme";
-import type { UiThemeId } from "@rakazo/ui-tokens";
-import { isUiThemeId, tokensForTheme } from "@rakazo/ui-tokens";
+import { uiThemeChoices, uiThemeLabel } from "@g-bot/i18n/ui-theme";
+import type { UiThemeId } from "@g-bot/ui-tokens";
+import { isUiThemeId, tokensForTheme } from "@g-bot/ui-tokens";
 import { Text, View } from "react-native";
 import { useMobileTokens, useResolvedAppearance } from "../../lib/native/native";
 import { NativeSymbol } from "../native/native-symbol";

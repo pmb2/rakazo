@@ -1,4 +1,4 @@
-import { urlLinkParts } from "@rakazo/core/user-markdown";
+import { urlLinkParts } from "@g-bot/core/user-markdown";
 import { useMemo } from "react";
 
 function escapeHtml(text: string): string {

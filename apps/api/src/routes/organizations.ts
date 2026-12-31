@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
-import { organizationInvitationEmail } from "@rakazo/auth";
-import { InvitationEmailSchema } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
+import { organizationInvitationEmail } from "@g-bot/auth";
+import { InvitationEmailSchema } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
 import {
   acceptOrganizationInvitation,
   addOrganizationAllowedDomain,
@@ -27,8 +27,8 @@ import {
   setMemberBudget,
   setOrganizationMemberRole,
   setOrganizationPolicy,
-} from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { deleteOrganization } from "../account/account-deletion.js";
 import { invitationRecipientKey, sendInvitationEmail } from "../email/invitation-email.js";
 import type { RouterDeps } from "../router.js";

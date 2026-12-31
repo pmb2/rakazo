@@ -4,10 +4,10 @@ import {
   createScheduleFromTool,
   DesktopSandboxProvider,
   FakeSandboxProvider,
-} from "@rakazo/adapters";
-import { ACTIVE_RUN_STATUSES, ONCE_ROUTINE_CRON } from "@rakazo/core";
-import { deferred } from "@rakazo/core/test-async";
-import { appendEvent, createThreadEvents, createThreadMessage, runAsSystem } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { ACTIVE_RUN_STATUSES, ONCE_ROUTINE_CRON } from "@g-bot/core";
+import { deferred } from "@g-bot/core/test-async";
+import { appendEvent, createThreadEvents, createThreadMessage, runAsSystem } from "@g-bot/db";
 import { expect, it } from "vitest";
 import type { App, Bot, JourneysHandles, Me, Snap } from "./journeys-harness.js";
 import {
@@ -33,7 +33,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   );
 
   it("4c: a takeover authorizes input only on the controlled bot screen", async () => {
-    const cookie = await signup(app, `takeover-scope-j-${stamp}@rakazo.test`, "Takeover Scope");
+    const cookie = await signup(app, `takeover-scope-j-${stamp}@gbot.test`, "Takeover Scope");
     const writer = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Writer",
       title: "",
@@ -66,7 +66,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   it("4d: a stale Team release cannot clear a newer bot takeover", async () => {
     const cookie = await signup(
       app,
-      `takeover-release-fence-j-${stamp}@rakazo.test`,
+      `takeover-release-fence-j-${stamp}@gbot.test`,
       "Release Fence",
     );
     const writer = await rpc<Bot>(app, cookie, "bots/create", {
@@ -215,7 +215,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   it("4e: concurrent Team takeovers never return another bot's lease", async () => {
     const cookie = await signup(
       app,
-      `takeover-owner-race-j-${stamp}@rakazo.test`,
+      `takeover-owner-race-j-${stamp}@gbot.test`,
       "Takeover Owner Race",
     );
     const writer = await rpc<Bot>(app, cookie, "bots/create", {
@@ -285,7 +285,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("5: a routine wakes the bot and posts into the existing thread", async () => {
-    const cookie = await signup(app, `routine-j-${stamp}@rakazo.test`, "Routine");
+    const cookie = await signup(app, `routine-j-${stamp}@gbot.test`, "Routine");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -368,7 +368,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("5b: tool-created schedules wake in the creating group or 1:1 thread", async () => {
-    const cookie = await signup(app, `schedule-dest-j-${stamp}@rakazo.test`, "Schedule Dest");
+    const cookie = await signup(app, `schedule-dest-j-${stamp}@gbot.test`, "Schedule Dest");
     const me = await rpc<Me>(app, cookie, "me");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Scheduler",
@@ -497,7 +497,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("allocates event and message cursors atomically under concurrent writes", async () => {
-    const cookie = await signup(app, `sequence-j-${stamp}@rakazo.test`, "Sequence");
+    const cookie = await signup(app, `sequence-j-${stamp}@gbot.test`, "Sequence");
     const actor = await rpc<Me>(app, cookie, "me");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Sequencer",
@@ -565,7 +565,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("7: destination write is independently inspectable and credentials stay out of the thread", async () => {
-    const cookie = await signup(app, `dest-j-${stamp}@rakazo.test`, "Dest");
+    const cookie = await signup(app, `dest-j-${stamp}@gbot.test`, "Dest");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -589,7 +589,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("keeps the zero data retention choice across a key replacement until it is turned off", async () => {
-    const cookie = await signup(app, `zdr-j-${stamp}@rakazo.test`, "Retention");
+    const cookie = await signup(app, `zdr-j-${stamp}@gbot.test`, "Retention");
     const connect = (extra: Record<string, unknown>) =>
       rpc<{ id: string; zeroDataRetention?: boolean }>(app, cookie, "models/connect", {
         provider: "openrouter",
@@ -623,7 +623,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("8: retrying a completed effect does not duplicate the destination write", async () => {
-    const cookie = await signup(app, `crash-j-${stamp}@rakazo.test`, "Crash");
+    const cookie = await signup(app, `crash-j-${stamp}@gbot.test`, "Crash");
     await runWithoutAsking(cookie);
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
@@ -656,7 +656,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("9: export includes memory and the bot's own files but not secrets or browser sessions", async () => {
-    const cookie = await signup(app, `export-j-${stamp}@rakazo.test`, "Export");
+    const cookie = await signup(app, `export-j-${stamp}@gbot.test`, "Export");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -703,8 +703,8 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("10: bots can be archived safely and deleted with or without their memories", async () => {
-    const ada = await signup(app, `delete-j-${stamp}@rakazo.test`, "Delete Ada");
-    const bob = await signup(app, `delete-bob-j-${stamp}@rakazo.test`, "Delete Bob");
+    const ada = await signup(app, `delete-j-${stamp}@gbot.test`, "Delete Ada");
+    const bob = await signup(app, `delete-bob-j-${stamp}@gbot.test`, "Delete Bob");
     const keep = await rpc<Bot>(app, ada, "bots/create", {
       name: "Keep",
       title: "",
@@ -815,7 +815,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("11: deleting an account removes the user and personal workspace data", async () => {
-    const email = `account-delete-j-${stamp}@rakazo.test`;
+    const email = `account-delete-j-${stamp}@gbot.test`;
     const cookie = await signup(app, email, "Delete Account");
     const me = await rpc<Me>(app, cookie, "me");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
@@ -844,7 +844,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("12: a bot can spawn a regular bot and must confirm the name to delete it", async () => {
-    const cookie = await signup(app, `spawn-j-${stamp}@rakazo.test`, "Spawn");
+    const cookie = await signup(app, `spawn-j-${stamp}@gbot.test`, "Spawn");
     await runWithoutAsking(cookie);
     const parent = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
@@ -899,7 +899,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("duplicating a bot uses the new-bot management default", async () => {
-    const cookie = await signup(app, `bot-management-dup-j-${stamp}@rakazo.test`, "Bot Manager");
+    const cookie = await signup(app, `bot-management-dup-j-${stamp}@gbot.test`, "Bot Manager");
     const source = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -918,7 +918,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("a bot_message run cannot rewrite a child's instructions without the owner", async () => {
-    const cookie = await signup(app, `bot-management-trust-j-${stamp}@rakazo.test`, "Bot Manager");
+    const cookie = await signup(app, `bot-management-trust-j-${stamp}@gbot.test`, "Bot Manager");
     const parent = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",
@@ -970,7 +970,7 @@ describeJourneys("required product journeys: lifecycle and routines", () => {
   });
 
   it("12b: a bot can silence and resume its own finish notifications", async () => {
-    const cookie = await signup(app, `notify-finish-j-${stamp}@rakazo.test`, "Notify");
+    const cookie = await signup(app, `notify-finish-j-${stamp}@gbot.test`, "Notify");
     const bot = await rpc<Bot>(app, cookie, "bots/create", {
       name: "Chief",
       title: "",

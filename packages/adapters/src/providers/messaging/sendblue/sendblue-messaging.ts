@@ -1,5 +1,5 @@
-import type { MessagingOutboundStatus } from "@rakazo/adapter-kit";
-import { asRecord } from "@rakazo/core";
+import type { MessagingOutboundStatus } from "@g-bot/adapter-kit";
+import { asRecord } from "@g-bot/core";
 import type { SendblueAdapterConfig, SendblueThreadId } from "chat-adapter-sendblue";
 import { isPermanentHttpSendError } from "../../../messaging/http-send-error.js";
 import {

@@ -1,4 +1,4 @@
-import { MOBILE_MCP_OAUTH_CALLBACK_URL } from "@rakazo/contracts";
+import { MOBILE_MCP_OAUTH_CALLBACK_URL } from "@g-bot/contracts";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { SystemAuthBrowser } from "../platform/browser-auth";
 import type { SaveSend } from "../query/query";
@@ -73,7 +73,7 @@ const signIn = () =>
 it("opens the system browser and finishes once the callback deep link arrives", async () => {
   openURL.mockImplementationOnce(async () => {
     // Unrelated deep links should be ignored while waiting for the OAuth callback.
-    emitUrl("rakazo://thread/123");
+    emitUrl("gbot://thread/123");
     emitUrl(`${MOBILE_MCP_OAUTH_CALLBACK_URL}?code=code-1&state=${SESSION}`);
   });
 

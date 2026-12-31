@@ -1,12 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ComputerMode, ConversationMode, ThinkingLevel } from "@rakazo/contracts";
+import type { ComputerMode, ConversationMode, ThinkingLevel } from "@g-bot/contracts";
 import {
   BOT_COMPUTER_MODES,
   BOT_DESCRIPTION_MAX_LENGTH,
   BUILTIN_TOOL_NAMES,
-} from "@rakazo/contracts";
-import type { ChatModelChoice, ConnectableCliProvider } from "@rakazo/core";
-import { thinkingLevelLabel } from "@rakazo/i18n/thinking-level";
+} from "@g-bot/contracts";
+import type { ChatModelChoice, ConnectableCliProvider } from "@g-bot/core";
+import { thinkingLevelLabel } from "@g-bot/i18n/thinking-level";
 import {
   Button,
   Field,
@@ -16,7 +16,7 @@ import {
   Switch,
   Textarea,
   Toggle,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { X } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import { useState } from "react";

@@ -5,9 +5,9 @@ import {
   saveConnection,
   storeBotSecret,
   vaultProvider,
-} from "@rakazo/adapters";
-import type { Actor } from "@rakazo/contracts";
-import { encodeExternalLoginReference, IDENTITY_CONFIRMATION_REQUIRED } from "@rakazo/contracts";
+} from "@g-bot/adapters";
+import type { Actor } from "@g-bot/contracts";
+import { encodeExternalLoginReference, IDENTITY_CONFIRMATION_REQUIRED } from "@g-bot/contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   fakeCredentialProvider,
@@ -38,7 +38,7 @@ function setup(options: { confirmed?: boolean; origins?: string } = {}) {
   const db = providerDatabase();
   const secrets = new EncryptedSecretStore("test-only-encryption-key");
   if (options.origins !== undefined)
-    vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", options.origins);
+    vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", options.origins);
   const prisma = db.prisma as unknown as Record<string, unknown>;
   prisma.user = {
     findUniqueOrThrow: vi.fn(async () => ({ email: "user@example.test" })),
@@ -134,7 +134,7 @@ describe("credential provider settings", () => {
     );
     const id = { connectionId: connection.id };
     await expect(api.createPairing(id)).rejects.toMatchObject({ code: "BAD_REQUEST" });
-    vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", "1password@user_b");
+    vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", "1password@user_b");
     await expect(api.sync(id)).rejects.toMatchObject({ code: "NOT_FOUND" });
     expect(await api.status()).toMatchObject({
       available: true,
@@ -235,7 +235,7 @@ describe("credential provider settings", () => {
     const provider = await fakeCredentialProvider(advertised);
     closers.push(provider.close);
     await saveConnection(store, actor, { ...stored, origin: provider.origin });
-    vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", `${provider.origin}@user_a`);
+    vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", `${provider.origin}@user_a`);
     expect((await rpc.sync({ connectionId })).sharing).toEqual(advertised.sharing);
     const grant = { collectionId: choice.id, bots: ["bot-1"] };
     confirmation.confirmed = false;
@@ -301,7 +301,7 @@ describe("credential provider settings", () => {
     });
     closers.push(provider.close);
     await saveConnection(store, actor, { ...stored, origin: provider.origin });
-    vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", `${provider.origin}@user_a`);
+    vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", `${provider.origin}@user_a`);
     provider.control.behavior = "bad_signature";
     await expect(
       client.credentialProviders.sync({ connectionId: connection.id }),
@@ -329,7 +329,7 @@ describe("credential provider settings", () => {
     });
     closers.push(repairedProvider.close);
     await saveConnection(store, actor, { ...rekeyed, origin: repairedProvider.origin });
-    vi.stubEnv("RAKAZO_CREDENTIAL_PROVIDER_ORIGINS", `${repairedProvider.origin}@user_a`);
+    vi.stubEnv("GBOT_CREDENTIAL_PROVIDER_ORIGINS", `${repairedProvider.origin}@user_a`);
     expect((await client.credentialProviders.sync({ connectionId: connection.id })).items).toEqual(
       catalog,
     );

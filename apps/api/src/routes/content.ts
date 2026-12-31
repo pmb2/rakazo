@@ -1,12 +1,12 @@
-import { planLimitsReader, readMemberPlanLimits } from "@rakazo/adapters";
-import type { UsageRecord } from "@rakazo/contracts";
+import { planLimitsReader, readMemberPlanLimits } from "@g-bot/adapters";
+import type { UsageRecord } from "@g-bot/contracts";
 import {
   ACCOUNT_EXPORT_PAGE_PATH,
   ACCOUNT_IMPORT_PAGE_PATH,
   attachmentMaxBytes,
   attachmentMaxCount,
-} from "@rakazo/contracts";
-import { AttachmentValidationError, ClientError } from "@rakazo/core";
+} from "@g-bot/contracts";
+import { AttachmentValidationError, ClientError } from "@g-bot/core";
 import {
   IsolationError,
   knownFigures,
@@ -15,7 +15,7 @@ import {
   memberVisibleWhere,
   readUsageBreakdown,
   runAsSystem,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { requireIdentityConfirmation } from "../auth/identity-confirmation.js";
 import { exportBotManifest } from "../bots/bot-export.js";
 import { markUpArtifact } from "../content/artifact-markup.js";

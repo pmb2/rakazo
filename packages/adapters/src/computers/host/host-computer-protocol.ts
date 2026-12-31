@@ -2,8 +2,8 @@ import {
   BrowserEgressConsentProof,
   BrowserEgressHost,
   BrowserEgressHosts,
-} from "@rakazo/contracts";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+} from "@g-bot/contracts";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
 import { z } from "zod";
 import { hostScreenMethods, hostWireActions, screenDestination } from "../screens/host-screen.js";
 

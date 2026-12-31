@@ -1,12 +1,12 @@
 import { setTimeout as sleep } from "node:timers/promises";
-import type { JobPublisher, JobQueueOrder, JobWorkerHost } from "@rakazo/adapter-kit";
-import { liveModelCatalogEnabled, unwrapEnvFromKeyManager } from "@rakazo/adapters";
-import { loadRootEnv } from "@rakazo/core/node/load-root-env";
+import type { JobPublisher, JobQueueOrder, JobWorkerHost } from "@g-bot/adapter-kit";
+import { liveModelCatalogEnabled, unwrapEnvFromKeyManager } from "@g-bot/adapters";
+import { loadRootEnv } from "@g-bot/core/node/load-root-env";
 import {
   exitOnShutdownSignalsDuringStartup,
   STOP_WITH_COMPUTERS_SIGNAL,
   stopOnShutdownSignals,
-} from "@rakazo/core/node/shutdown-signals";
+} from "@g-bot/core/node/shutdown-signals";
 import { startWorkerHealth, watchWorkerMemory } from "./health.js";
 
 exitOnShutdownSignalsDuringStartup();
@@ -69,15 +69,15 @@ import {
   userDeviceForwardSecret,
   withHostComputerScreen,
   withRunWorker,
-} from "@rakazo/adapters";
-import { emailCopyAvailable } from "@rakazo/auth/email-copy";
-import { LIFECYCLE_EMAIL_KINDS } from "@rakazo/contracts";
-import { settleWithTimeout } from "@rakazo/core";
+} from "@g-bot/adapters";
+import { emailCopyAvailable } from "@g-bot/auth/email-copy";
+import { LIFECYCLE_EMAIL_KINDS } from "@g-bot/contracts";
+import { settleWithTimeout } from "@g-bot/core";
 import {
   MAX_SANDBOX_COMMAND_TIMEOUT_MS,
   sandboxCommandTimeoutExceedsMax,
-} from "@rakazo/core/node/sandbox-command";
-import { resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
+} from "@g-bot/core/node/sandbox-command";
+import { resolveSupervisorToken } from "@g-bot/core/node/secrets-guard";
 import {
   createDb,
   databaseCapacityBackoffMs,
@@ -86,11 +86,11 @@ import {
   parsePositiveInteger,
   requireBillingConfiguration,
   runAsSystem,
-} from "@rakazo/db";
-import { bestEffort, SERVICE_NAMES } from "@rakazo/logging";
-import { createRootLogger } from "@rakazo/logging/axiom";
-import { watchEventLoopStalls } from "@rakazo/logging/event-loop";
-import { MarkdownMemoryStore } from "@rakazo/memory";
+} from "@g-bot/db";
+import { bestEffort, SERVICE_NAMES } from "@g-bot/logging";
+import { createRootLogger } from "@g-bot/logging/axiom";
+import { watchEventLoopStalls } from "@g-bot/logging/event-loop";
+import { MarkdownMemoryStore } from "@g-bot/memory";
 
 const logger = await createRootLogger(SERVICE_NAMES.worker);
 
@@ -115,7 +115,7 @@ async function main() {
   const created = createDb(databaseUrl, {
     poolMax,
     idleTimeoutMillis: parsePositiveInteger(process.env.DB_POOL_IDLE_MS, 0),
-    applicationName: "rakazo-worker",
+    applicationName: "gbot-worker",
     keyProvider: contentKeyProviderFromEnv(),
   });
   const { pool } = created;
@@ -134,7 +134,7 @@ async function main() {
     let locked = false;
     try {
       await client.query(
-        "SELECT pg_advisory_lock(hashtext('rakazo:migrate-boards-to-collections'))",
+        "SELECT pg_advisory_lock(hashtext('gbot:migrate-boards-to-collections'))",
       );
       locked = true;
       const result = await runAsSystem("migrate boards to collections", () =>
@@ -148,7 +148,7 @@ async function main() {
         await bestEffort(
           "unlock legacy board migration advisory lock",
           client.query(
-            "SELECT pg_advisory_unlock(hashtext('rakazo:migrate-boards-to-collections'))",
+            "SELECT pg_advisory_unlock(hashtext('gbot:migrate-boards-to-collections'))",
           ),
         );
       }

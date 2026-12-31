@@ -1,7 +1,7 @@
 // @vitest-environment ctrl-dom
 
 import { i18n } from "@lingui/core";
-import type { BillingStatus } from "@rakazo/contracts";
+import type { BillingStatus } from "@g-bot/contracts";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { beforeEach, expect, it, vi } from "vitest";
@@ -60,7 +60,7 @@ async function renderRunError(onOpenBilling: () => void) {
 it.each([
   [
     { state: "active", funding: "credits", balanceUsd: 0 } as Partial<BillingStatus>,
-    "You're out of Rakazo credits, which pay for computer time.",
+    "You're out of GBot credits, which pay for computer time.",
     "Add credits",
   ],
   [

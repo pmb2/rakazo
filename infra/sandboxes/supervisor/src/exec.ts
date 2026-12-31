@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { deadlineSignal, withAbort } from "@rakazo/core";
-import { BoundedCommandOutput } from "@rakazo/core/node/sandbox-command";
+import { deadlineSignal, withAbort } from "@g-bot/core";
+import { BoundedCommandOutput } from "@g-bot/core/node/sandbox-command";
 import type Docker from "dockerode";
 import type { z } from "zod";
 import { warnNearLimits } from "./computer-limits.js";
@@ -60,7 +60,7 @@ async function execContainerCommand(
   signal?.throwIfAborted();
   const timeoutMs = options.timeoutMs;
   const completionMarker = timeoutMs
-    ? `/tmp/rakazo-command-${randomUUID()}.completed-124`
+    ? `/tmp/gbot-command-${randomUUID()}.completed-124`
     : undefined;
   const command =
     completionMarker && timeoutMs !== undefined
@@ -72,10 +72,10 @@ async function execContainerCommand(
     AttachStdout: true,
     AttachStderr: true,
     ...(options.signal ? { AttachStdin: true } : {}),
-    WorkingDir: options.workingDir ?? "/home/rakazo",
+    WorkingDir: options.workingDir ?? "/home/gbot",
     Env: options.env ?? [
       "DISPLAY=:1",
-      "HOME=/home/rakazo",
+      "HOME=/home/gbot",
       "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
     ],
   });

@@ -1,5 +1,5 @@
-import { bestEffort } from "@rakazo/logging/best-effort";
-import type { AppearancePreference, ResolvedAppearance, UiThemeId } from "@rakazo/ui-tokens";
+import { bestEffort } from "@g-bot/logging/best-effort";
+import type { AppearancePreference, ResolvedAppearance, UiThemeId } from "@g-bot/ui-tokens";
 import {
   normalizeAppearancePreference,
   normalizeUiThemeId,
@@ -7,7 +7,7 @@ import {
   UI_APPEARANCE_STORAGE_KEY,
   UI_THEME_STORAGE_KEY,
   webTokensForTheme,
-} from "@rakazo/ui-tokens";
+} from "@g-bot/ui-tokens";
 import { createStoredPreference } from "./stored-preference";
 
 export type { AppearancePreference, ResolvedAppearance, UiThemeId };
@@ -58,7 +58,7 @@ export function applyResolvedAppearance(
 
 function syncDesktopAppearance(preference: AppearancePreference): void {
   if (typeof window === "undefined") return;
-  const set = window.rakazoDesktop?.appearance?.set;
+  const set = window.gbotDesktop?.appearance?.set;
   if (!set) return;
   void bestEffort("sync desktop window appearance", set(preference));
 }

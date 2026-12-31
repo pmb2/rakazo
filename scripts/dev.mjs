@@ -8,7 +8,7 @@
 //
 // The database is `.env`'s DATABASE_URL when it is set: it must accept a
 // connection, or startup fails rather than falling back to a different one.
-// With no DATABASE_URL, a local Postgres container (`rakazo-dev-postgres`) is
+// With no DATABASE_URL, a local Postgres container (`gbot-dev-postgres`) is
 // started and reused by every checkout. Without Docker, a Postgres cluster run
 // with locally installed Postgres (on PATH or from Homebrew) takes its place,
 // kept in the user's data directory and likewise shared by every checkout.
@@ -16,7 +16,7 @@
 // DATA_DIR resolves in the main checkout, so checkouts sharing the database share its files.
 // Branch databases, and their copied files, are dropped once the branch is deleted or merged.
 //
-// RAKAZO_DEV_TAILNET=1 also serves the web app over HTTPS to your other Tailscale devices, at
+// GBOT_DEV_TAILNET=1 also serves the web app over HTTPS to your other Tailscale devices, at
 // https://<this machine>.<tailnet>.ts.net:<web port>. Everything still listens on loopback; the
 // Tailscale daemon forwards to it, so only devices signed in to your tailnet can reach it.
 import { execFileSync, spawn } from "node:child_process";
@@ -57,14 +57,14 @@ const dotenv = require("dotenv");
 const DEFAULT_PORTS = { web: 5173, api: 3100, supervisor: 7091 };
 const PORT_STEP = 10;
 const MANAGED = {
-  container: "rakazo-dev-postgres",
+  container: "gbot-dev-postgres",
   image: "postgres:18",
   port: 54318,
   // Apart from the container's, so starting Docker later never collides with a running cluster.
   localPort: 54319,
-  owner: "rakazo",
-  runtime: "rakazo_dev",
-  database: "rakazo",
+  owner: "gbot",
+  runtime: "gbot_dev",
+  database: "gbot",
 };
 const TAILSCALE_APP_CLI = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
 const DEV_WATCH = path.join(root, "scripts/dev-watch.mjs");
@@ -107,18 +107,18 @@ const log = (message) => process.stdout.write(`[dev] ${message}\n`);
 
 // A command that runs another with secrets added to its environment, such as a secrets manager's
 // `run --`. Values it adds win over `.env`.
-const runWith = setting("RAKAZO_DEV_RUN_WITH")?.trim();
-if (runWith && !setting("RAKAZO_DEV_RUNNING_WITH")) {
+const runWith = setting("GBOT_DEV_RUN_WITH")?.trim();
+if (runWith && !setting("GBOT_DEV_RUNNING_WITH")) {
   const [command, ...args] = runWith.split(/\s+/);
   const self = [process.execPath, fileURLToPath(import.meta.url), ...process.argv.slice(2)];
   const wrapper = spawn(command, [...args, ...self], {
     stdio: "inherit",
-    env: { ...process.env, RAKAZO_DEV_RUNNING_WITH: "1" },
+    env: { ...process.env, GBOT_DEV_RUNNING_WITH: "1" },
   });
   for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => wrapper.kill(signal));
   const [code, signal] = await new Promise((resolve, reject) => {
     wrapper.once("error", (error) =>
-      reject(new Error(`RAKAZO_DEV_RUN_WITH could not start ${command}`, { cause: error })),
+      reject(new Error(`GBOT_DEV_RUN_WITH could not start ${command}`, { cause: error })),
     );
     wrapper.once("exit", (...outcome) => resolve(outcome));
   });
@@ -427,7 +427,7 @@ function currentBranch() {
 
 /** A branch database's files, kept apart so deleting one never removes a file main still uses. */
 function branchDataDir(sharedDataDir, name) {
-  return path.join(path.dirname(sharedDataDir), ".rakazo-dev-branches", name, "data");
+  return path.join(path.dirname(sharedDataDir), ".gbot-dev-branches", name, "data");
 }
 
 async function branchDatabase(shared, sharedDataDir) {
@@ -536,7 +536,7 @@ function tailscaleCli() {
       return cli;
     } catch {}
   }
-  throw new Error("RAKAZO_DEV_TAILNET is set, but the tailscale CLI was not found.");
+  throw new Error("GBOT_DEV_TAILNET is set, but the tailscale CLI was not found.");
 }
 
 /** Serve the loopback web port to the tailnet over HTTPS on the same port number. */
@@ -563,12 +563,12 @@ function shareOnTailnet(webPort) {
 
 function nodeCompileCacheDir() {
   if (process.platform === "darwin")
-    return path.join(os.homedir(), "Library", "Caches", "rakazo-dev", "node-compile-cache");
+    return path.join(os.homedir(), "Library", "Caches", "gbot-dev", "node-compile-cache");
   if (process.platform === "win32")
-    return path.join(process.env.LOCALAPPDATA || os.tmpdir(), "rakazo-dev", "node-compile-cache");
+    return path.join(process.env.LOCALAPPDATA || os.tmpdir(), "gbot-dev", "node-compile-cache");
   return path.join(
     process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache"),
-    "rakazo-dev",
+    "gbot-dev",
     "node-compile-cache",
   );
 }
@@ -627,7 +627,7 @@ async function databaseReady(database, localMigrations) {
     const separate = ownerCreds.user !== runtimeCreds.user;
     const bypassKey =
       separate && runtimeCreds.password
-        ? createHmac("sha256", runtimeCreds.password).update("rakazo rls bypass").digest("hex")
+        ? createHmac("sha256", runtimeCreds.password).update("gbot rls bypass").digest("hex")
         : "";
 
     const { rows } = await owner.query(
@@ -681,7 +681,7 @@ function generateClientIfStale(env, mainCheckout) {
   if (existsSync(client) && statSync(client).mtimeMs >= statSync(schema).mtimeMs) return;
   if (copyPrismaClientFromMain(mainCheckout, root)) return;
   log("Generating the Prisma client");
-  runPnpm(["--filter", "@rakazo/db", "generate"], {
+  runPnpm(["--filter", "@g-bot/db", "generate"], {
     cwd: root,
     env,
     stdio: "inherit",
@@ -751,7 +751,7 @@ if (!(await databaseReady(database, localMigrations))) {
   const migrationLock = new Client({ connectionString: shared.migrationUrl });
   await migrationLock.connect();
   try {
-    await migrationLock.query("SELECT pg_advisory_lock(hashtext('rakazo dev migrate'))");
+    await migrationLock.query("SELECT pg_advisory_lock(hashtext('gbot dev migrate'))");
     if (!(await databaseReady(database, localMigrations))) {
       runPnpm(["db:migrate"], { cwd: root, env, stdio: "inherit" });
     }
@@ -761,11 +761,11 @@ if (!(await databaseReady(database, localMigrations))) {
 }
 
 let tailnet = null;
-if (/^(1|true)$/i.test(setting("RAKAZO_DEV_TAILNET") ?? "")) {
+if (/^(1|true)$/i.test(setting("GBOT_DEV_TAILNET") ?? "")) {
   // The emulator's inbox has no sign-in check; it is safe only while nothing but this machine
   // can reach the web server.
   if (setting("EMAIL_EMULATOR") === "true") {
-    throw new Error("RAKAZO_DEV_TAILNET cannot be used with EMAIL_EMULATOR=true.");
+    throw new Error("GBOT_DEV_TAILNET cannot be used with EMAIL_EMULATOR=true.");
   }
   tailnet = shareOnTailnet(Number(env.WEB_PORT ?? setting("WEB_PORT") ?? 5173));
   // Every way this process ends, including a failed launch, turns sharing off.
@@ -773,7 +773,7 @@ if (/^(1|true)$/i.test(setting("RAKAZO_DEV_TAILNET") ?? "")) {
   // Sign-in cookies and links follow this origin, so use the tailnet URL on this machine too.
   env.WEB_ORIGIN = tailnet.origin;
   env.BETTER_AUTH_URL = tailnet.origin;
-  env.RAKAZO_ALLOWED_HOSTS = [setting("RAKAZO_ALLOWED_HOSTS"), tailnet.host]
+  env.GBOT_ALLOWED_HOSTS = [setting("GBOT_ALLOWED_HOSTS"), tailnet.host]
     .filter(Boolean)
     .join(",");
 }

@@ -3,9 +3,9 @@ import { rename, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { getHeapStatistics } from "node:v8";
-import { bestEffort, getLogger, logSinkHealth } from "@rakazo/logging";
+import { bestEffort, getLogger, logSinkHealth } from "@g-bot/logging";
 
-export const WORKER_HEALTH_FILE = join(tmpdir(), "rakazo-worker-health.json");
+export const WORKER_HEALTH_FILE = join(tmpdir(), "gbot-worker-health.json");
 
 // A fatal allocation can kill the process before a stall monitor gets another turn.
 // Keep a baseline per boot and report pressure even while jobs are draining.

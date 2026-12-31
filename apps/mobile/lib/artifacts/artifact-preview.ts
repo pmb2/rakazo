@@ -1,5 +1,5 @@
-import { artifactPreviewKind } from "@rakazo/contracts";
-import { truncatePlainText } from "@rakazo/core";
+import { artifactPreviewKind } from "@g-bot/contracts";
+import { truncatePlainText } from "@g-bot/core";
 import type { File } from "expo-file-system";
 import { FileMode } from "expo-file-system";
 

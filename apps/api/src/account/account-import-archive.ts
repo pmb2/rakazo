@@ -3,7 +3,7 @@ import type { FileHandle } from "node:fs/promises";
 import { open, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { AccountExportManifest, AccountExportRecord } from "@rakazo/contracts";
+import type { AccountExportManifest, AccountExportRecord } from "@g-bot/contracts";
 import {
   ACCOUNT_EXPORT_FORMAT,
   ACCOUNT_EXPORT_MANIFEST_PATH,
@@ -13,9 +13,9 @@ import {
   AccountExportManifestSchema,
   AccountExportRecordSchema,
   attachmentSizeLabel,
-} from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { bestEffort } from "@g-bot/logging";
 import { isAccountHomePath } from "./account-home-path.js";
 import { inflateEntry, parseZipArchive, readExact, ZipFormatError } from "./account-zip-reader.js";
 
@@ -32,7 +32,7 @@ export const ACCOUNT_IMPORT_LIMITS = {
 type ArchiveLimits = typeof ACCOUNT_IMPORT_LIMITS & { artifactBytes: number };
 
 /** Prefix of the private spool files, exposed so tests can assert cleanup. */
-export const SPOOL_PREFIX = "rakazo-account-import-archive-";
+export const SPOOL_PREFIX = "gbot-account-import-archive-";
 
 const READ_SPILL_BYTES = 16 * 1024;
 
@@ -46,7 +46,7 @@ export class AccountImportError extends ClientError {
   }
 }
 
-export const unreadable = () => new AccountImportError("The file is not a readable Rakazo export.");
+export const unreadable = () => new AccountImportError("The file is not a readable GBot export.");
 export const invalidEntry = () => new AccountImportError("The export contains an unexpected file.");
 export const tooLarge = () => new AccountImportError("The export is too large.", 413);
 
@@ -235,7 +235,7 @@ export function parseManifest(bytes: Uint8Array): AccountExportManifest {
   const manifest = AccountExportManifestSchema.safeParse(parsed);
   if (manifest.success) return manifest.data;
   if (version !== ACCOUNT_EXPORT_VERSION)
-    throw new AccountImportError("This export is from a newer version of Rakazo.");
+    throw new AccountImportError("This export is from a newer version of GBot.");
   throw unreadable();
 }
 

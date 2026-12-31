@@ -1,8 +1,8 @@
 import { realpathSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { errorMessage } from "@rakazo/core";
-import type { Pool, PrismaClient } from "@rakazo/db";
+import { errorMessage } from "@g-bot/core";
+import type { Pool, PrismaClient } from "@g-bot/db";
 
 export type CliRunResult = { status: number; stdout: string; stderr: string };
 

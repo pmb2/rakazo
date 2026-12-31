@@ -1,8 +1,8 @@
-import { isPrivateNetworkAddress } from "@rakazo/contracts/network-host";
-import { requestDeadline, withAbort } from "@rakazo/core";
-import type { DatabaseOutage, PrismaClient } from "@rakazo/db";
-import { databaseOutage, isLocalPoolWaitTimeout } from "@rakazo/db";
-import { logSinkHealth } from "@rakazo/logging";
+import { isPrivateNetworkAddress } from "@g-bot/contracts/network-host";
+import { requestDeadline, withAbort } from "@g-bot/core";
+import type { DatabaseOutage, PrismaClient } from "@g-bot/db";
+import { databaseOutage, isLocalPoolWaitTimeout } from "@g-bot/db";
+import { logSinkHealth } from "@g-bot/logging";
 import { Hono } from "hono";
 import { socketPeer } from "./socket-peer.js";
 

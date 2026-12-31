@@ -1,4 +1,4 @@
-import type { BackgroundJob, BackgroundJobPayloads } from "@rakazo/adapter-kit";
+import type { BackgroundJob, BackgroundJobPayloads } from "@g-bot/adapter-kit";
 import {
   BillingEmulator,
   createLifecycleEmailSender,
@@ -6,13 +6,13 @@ import {
   GooglePlayBillingProvider,
   GooglePlayEmulator,
   QUIET_AFTER_MS,
-} from "@rakazo/adapters";
-import { writeEmailCopyDir } from "@rakazo/auth/test-email-copy";
-import type { Actor, LifecycleEmailKind } from "@rakazo/contracts";
-import { LIFECYCLE_EMAIL_KINDS } from "@rakazo/contracts";
-import { DAY_MS, HOUR_MS } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { asSystem, billingAccountForOrganization, createDb } from "@rakazo/db";
+} from "@g-bot/adapters";
+import { writeEmailCopyDir } from "@g-bot/auth/test-email-copy";
+import type { Actor, LifecycleEmailKind } from "@g-bot/contracts";
+import { LIFECYCLE_EMAIL_KINDS } from "@g-bot/contracts";
+import { DAY_MS, HOUR_MS } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { asSystem, billingAccountForOrganization, createDb } from "@g-bot/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createBillingService } from "../billing/billing.js";
 import {

@@ -1,5 +1,5 @@
-import { BrowserEgressApproval, Id } from "@rakazo/contracts";
-import { deriveKey, signedToken } from "@rakazo/core/node/signed-token";
+import { BrowserEgressApproval, Id } from "@g-bot/contracts";
+import { deriveKey, signedToken } from "@g-bot/core/node/signed-token";
 import { z } from "zod";
 
 const browserTicket = BrowserEgressApproval.extend({
@@ -26,7 +26,7 @@ export const BROWSER_EGRESS_SETUP_MS = 12_000;
 
 export function browserEgressTickets(secret: string) {
   const tickets = signedToken(
-    deriveKey(secret, "rakazo:paired-browser-egress:v1"),
+    deriveKey(secret, "gbot:paired-browser-egress:v1"),
     ticketSchema,
     (ticket) => (ticket.kind === "desktop" ? ticket.expiresAt : undefined),
   );

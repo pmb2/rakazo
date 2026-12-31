@@ -4,8 +4,8 @@ import type {
   RunActivityRow,
   RunStatus,
   RunTrigger,
-} from "@rakazo/contracts";
-import { MessageBlock } from "@rakazo/contracts";
+} from "@g-bot/contracts";
+import { MessageBlock } from "@g-bot/contracts";
 import {
   ACTIVE_RUN_STATUSES,
   BACKGROUND_HELPER_TRIGGER,
@@ -17,8 +17,8 @@ import {
   plainTextFromMarkdown,
   recordedSpeech,
   truncatePlainText,
-} from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
 import {
   businessVisibleSql,
   businessVisibleWhere,
@@ -30,7 +30,7 @@ import {
   visibleBotSql,
   visibleBotWhere,
   waitingCardMessages,
-} from "@rakazo/db";
+} from "@g-bot/db";
 
 const RECENT_LIMIT = 20;
 // Background ticket work belongs on the board, not in the activity list. A background helper and

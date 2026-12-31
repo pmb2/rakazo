@@ -1,4 +1,4 @@
-import { buildSkillMd, formatSkillsCatalogInstruction, parseSkillMd } from "@rakazo/core";
+import { buildSkillMd, formatSkillsCatalogInstruction, parseSkillMd } from "@g-bot/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { builtinAgentTools } from "./builtin.tool-definition.js";
 import { BUILTIN_AGENT_SKILLS } from "./builtin-skills.prompt.js";
@@ -844,7 +844,7 @@ describe("skill tools", () => {
       await skillReadFromTool(prisma as never, owner, { name: "Deploy" }, undefined, scoped),
     ).toEqual({ error: "Skill not found." });
     expect(
-      await skillReadFromTool(prisma as never, owner, { name: "Rakazo" }, undefined, scoped),
+      await skillReadFromTool(prisma as never, owner, { name: "GBot" }, undefined, scoped),
     ).toEqual({ error: "Skill not found." });
     expect(
       await skillReadFromTool(prisma as never, owner, { name: "Deploy" }, undefined, {

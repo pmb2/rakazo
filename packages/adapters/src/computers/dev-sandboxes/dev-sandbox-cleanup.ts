@@ -3,17 +3,17 @@ import type {
   DevSandboxTemplateTarget,
   JobPublisher,
   SandboxProvider,
-} from "@rakazo/adapter-kit";
-import { DEV_SANDBOX_IDLE_TTL_SECONDS, devSandboxCleanupJob } from "@rakazo/adapter-kit";
-import { DevSandboxSizeSchema } from "@rakazo/contracts";
-import type { PrismaClient } from "@rakazo/db";
+} from "@g-bot/adapter-kit";
+import { DEV_SANDBOX_IDLE_TTL_SECONDS, devSandboxCleanupJob } from "@g-bot/adapter-kit";
+import { DevSandboxSizeSchema } from "@g-bot/contracts";
+import type { PrismaClient } from "@g-bot/db";
 import {
   advisoryLock,
   devTemplateLock,
   recordComputerRunEnd,
   runAsSystem,
   withTransactionRetry,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import { DEV_SANDBOX_PROVISION_TIMEOUT_MS } from "./dev-sandbox-service.js";
 
 const CLEANUP_ATTEMPT_MS = 30_000;

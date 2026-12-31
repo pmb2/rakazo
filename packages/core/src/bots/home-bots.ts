@@ -1,5 +1,5 @@
-import type { SpaceNavigation } from "@rakazo/contracts";
-import { parseBotAvatarValue } from "@rakazo/contracts";
+import type { SpaceNavigation } from "@g-bot/contracts";
+import { parseBotAvatarValue } from "@g-bot/contracts";
 import { expandHex, resolvePersonaColorDef } from "../avatars/bot-avatar-colors.js";
 import { logoAvatarTraits } from "../avatars/logo-avatar-traits.js";
 import { notificationAvatarSource } from "../avatars/notification-avatar.js";
@@ -24,7 +24,7 @@ export function homeBots({ current, spaces }: SpaceNavigation) {
       const avatar = parseBotAvatarValue(bot.color);
       const status = bot.threadStatus ?? bot.status;
       const color =
-        bot.avatarSet === "rakazo"
+        bot.avatarSet === "gbot"
           ? logoAvatarTraits(bot.id, bot.color).color
           : avatar.kind === "shape" || avatar.kind === "color"
             ? resolvePersonaColorDef("preview", avatar.color).hex

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { requestDeadline, withAbort } from "@rakazo/core";
-import { getLogger, serializeError } from "@rakazo/logging";
+import { requestDeadline, withAbort } from "@g-bot/core";
+import { getLogger, serializeError } from "@g-bot/logging";
 import type { Criterion, EvalCase, Evidence } from "./cases.js";
 import type { EvalJudge } from "./judge.js";
 import type { FailureCategory, TrialResult } from "./report.js";

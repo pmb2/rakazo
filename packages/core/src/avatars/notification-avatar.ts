@@ -1,5 +1,5 @@
-import { BotAvatarValueSchema, botAvatarPhoto, parseBotAvatarValue } from "@rakazo/contracts";
-import { tokensForAppearance } from "@rakazo/ui-tokens";
+import { BotAvatarValueSchema, botAvatarPhoto, parseBotAvatarValue } from "@g-bot/contracts";
+import { tokensForAppearance } from "@g-bot/ui-tokens";
 import type { AvatarEyes } from "./avatar-shape.js";
 import {
   avatarEyeRects,
@@ -50,7 +50,7 @@ export function notificationAvatarSource(
   if (parsed?.kind === "shape") {
     viewBox = SHIPPED_BOT_AVATAR_VIEWBOX;
     body = `<path d="${shippedBotAvatarShapePath(parsed.shapeIndex)}" fill="${color}"/>${barEyes(SHIPPED_BOT_AVATAR_EYES, botEyeInk(color, tokens))}`;
-  } else if (bot.avatarSet === "rakazo") {
+  } else if (bot.avatarSet === "gbot") {
     const fill = logoAvatarTraits(bot.id, color).color;
     const { width, height, leftCx, rightCx, cy } = LOGO_AVATAR_EYES;
     const eyes = [leftCx, rightCx]

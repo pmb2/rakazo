@@ -1,5 +1,5 @@
 export const message =
-  "Do not call response.body?.cancel() directly. Use cancelResponseBody(response) from @rakazo/core: it cancels best-effort without awaiting a stalled stream or leaking rejections.";
+  "Do not call response.body?.cancel() directly. Use cancelResponseBody(response) from @g-bot/core: it cancels best-effort without awaiting a stalled stream or leaking rejections.";
 
 export const include = ["{apps,packages,infra}/**/*.{ts,tsx,mts,cts,js,mjs,cjs}"];
 

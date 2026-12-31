@@ -1,6 +1,6 @@
 import type { KeyObject } from "node:crypto";
 import { createPublicKey, verify } from "node:crypto";
-import { cancelResponseBody, readBoundedJsonResponse } from "@rakazo/core";
+import { cancelResponseBody, readBoundedJsonResponse } from "@g-bot/core";
 import { z } from "zod";
 
 const CLOCK_SKEW_MS = 5 * 60 * 1000;

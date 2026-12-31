@@ -95,7 +95,7 @@ suite("computer holds (PostgreSQL)", () => {
     await system.space.create({ data: { id: spaceId, organizationId, name: "General" } });
     const userId = `${organizationId}-user`;
     await system.user.create({
-      data: { id: userId, name: "Hold", email: `${userId}@rakazo.test`, emailVerified: true },
+      data: { id: userId, name: "Hold", email: `${userId}@gbot.test`, emailVerified: true },
     });
     await system.computer.create({
       data: {

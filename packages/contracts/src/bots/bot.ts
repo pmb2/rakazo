@@ -6,7 +6,7 @@ import { BotAvatarSetSchema, BotAvatarValueSchema } from "./bot-avatar.js";
 import { MemoryScopeSchema } from "./bot-memory.js";
 
 /** The spawn key of the bot a new account starts with. */
-export const FIRST_BOT_SPAWN_KEY = "onboarding:rakazo";
+export const FIRST_BOT_SPAWN_KEY = "onboarding:gbot";
 
 export const AgentSecretSchema = z.object({
   id: Id,

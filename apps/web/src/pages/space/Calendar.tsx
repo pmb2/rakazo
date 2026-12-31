@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { CalendarEntry, CalendarEntryStatus } from "@rakazo/contracts";
+import type { CalendarEntry, CalendarEntryStatus } from "@g-bot/contracts";
 import {
   addDaysLocal,
   ClientError,
@@ -11,7 +11,7 @@ import {
   localDateKey,
   monthGridDays,
   startOfDayLocal,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   Badge,
   Button,
@@ -39,7 +39,7 @@ import {
   ToggleGroupItem,
   toast,
   WorkspaceAppIllustration,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";

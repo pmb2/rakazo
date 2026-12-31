@@ -1,4 +1,4 @@
-import { isVitestRuntime } from "@rakazo/core/node/test-runtime";
+import { isVitestRuntime } from "@g-bot/core/node/test-runtime";
 import { Prisma } from "./client.js";
 
 /**

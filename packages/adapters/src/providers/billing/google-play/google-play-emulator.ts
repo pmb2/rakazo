@@ -1,7 +1,7 @@
 import type { KeyObject } from "node:crypto";
 import { createSign, generateKeyPairSync, verify } from "node:crypto";
-import type { StorePlanGeneration } from "@rakazo/contracts";
-import { GOOGLE_PLAY_OWN_KEY } from "@rakazo/contracts";
+import type { StorePlanGeneration } from "@g-bot/contracts";
+import { GOOGLE_PLAY_OWN_KEY } from "@g-bot/contracts";
 import type { GooglePlayBillingConfig } from "./google-play-billing.js";
 
 const API_PATH = /^\/androidpublisher\/v3\/applications\/([^/]+)\/(purchases|orders)\/(.+)$/;

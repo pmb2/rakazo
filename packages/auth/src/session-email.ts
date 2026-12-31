@@ -1,5 +1,5 @@
-import type { TransactionalEmail, TransactionalEmailProvider } from "@rakazo/adapter-kit";
-import { EmailRecipientRejectedError } from "@rakazo/adapter-kit";
+import type { TransactionalEmail, TransactionalEmailProvider } from "@g-bot/adapter-kit";
+import { EmailRecipientRejectedError } from "@g-bot/adapter-kit";
 import { APIError } from "better-auth/api";
 import type { EmailLocaleOf } from "./email.js";
 

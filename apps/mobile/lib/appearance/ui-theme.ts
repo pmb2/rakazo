@@ -1,6 +1,6 @@
-import { createListeners } from "@rakazo/core";
-import type { MobileRadiusScale, UiThemeId } from "@rakazo/ui-tokens";
-import { mobileRadiusForTheme, normalizeUiThemeId, UI_THEME_STORAGE_KEY } from "@rakazo/ui-tokens";
+import { createListeners } from "@g-bot/core";
+import type { MobileRadiusScale, UiThemeId } from "@g-bot/ui-tokens";
+import { mobileRadiusForTheme, normalizeUiThemeId, UI_THEME_STORAGE_KEY } from "@g-bot/ui-tokens";
 import * as SecureStore from "expo-secure-store";
 
 export type { MobileRadiusScale, UiThemeId };

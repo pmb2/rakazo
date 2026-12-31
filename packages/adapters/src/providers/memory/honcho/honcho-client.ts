@@ -1,4 +1,4 @@
-import { sliceWellFormed, truncateUtf8 } from "@rakazo/core";
+import { sliceWellFormed, truncateUtf8 } from "@g-bot/core";
 import { memoryServiceRequest } from "../../../memory/memory-http.js";
 import type { LocalServiceConnection } from "../../../network/local-service-endpoint.js";
 

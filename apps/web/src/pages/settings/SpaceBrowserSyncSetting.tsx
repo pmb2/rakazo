@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { BrowserSyncConnectResult } from "@rakazo/contracts";
+import type { BrowserSyncConnectResult } from "@g-bot/contracts";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,7 +16,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Check, Copy, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -244,9 +244,9 @@ export function SpaceBrowserSyncSetting() {
             </DialogTitle>
             <DialogDescription>
               <Trans>
-                Paste this secret code in the Rakazo Browser Sync extension in Chrome. Nothing is
+                Paste this secret code in the GBot Browser Sync extension in Chrome. Nothing is
                 uploaded until you choose sites in Chrome. Synced sessions are available only on
-                your personal Rakazo computers.
+                your personal GBot computers.
               </Trans>
             </DialogDescription>
           </DialogHeader>

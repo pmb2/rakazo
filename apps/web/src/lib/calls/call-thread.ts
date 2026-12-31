@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import type { ProductEvent, ThreadMessage, ThreadSnapshot } from "@rakazo/contracts";
+import type { ProductEvent, ThreadMessage, ThreadSnapshot } from "@g-bot/contracts";
 import {
   answerableAskMessageIds,
   callRunStatus,
@@ -11,7 +11,7 @@ import {
   isThreadSnapshotEvent,
   reduceThreadSnapshot,
   runThreadSubscription,
-} from "@rakazo/core";
+} from "@g-bot/core";
 import {
   newLogoAvatarActivitySource,
   openLogoAvatarActivityFeed,

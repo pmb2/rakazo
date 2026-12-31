@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { TelegramAdapter, TelegramFormatConverter } from "@chat-adapter/telegram";
-import type { MessagingOutbound } from "@rakazo/adapter-kit";
-import { asRecord, deadlineSignal, withAbort } from "@rakazo/core";
-import { getLogger } from "@rakazo/logging";
+import type { MessagingOutbound } from "@g-bot/adapter-kit";
+import { asRecord, deadlineSignal, withAbort } from "@g-bot/core";
+import { getLogger } from "@g-bot/logging";
 import type { AdapterPostableMessage, CardElement, Root } from "chat";
 import {
   convertEmojiPlaceholders,
@@ -80,7 +80,7 @@ const TELEGRAM_NAMED_TOKEN = /^TELEGRAM_BOT_TOKEN_([A-Z0-9]+)$/;
 /**
  * Extra Telegram bots from TELEGRAM_BOT_TOKEN_<NAME> plus
  * TELEGRAM_WEBHOOK_SECRET_TOKEN_<NAME>. Each is its own Telegram bot (own
- * token, own getUpdates slot), so one person can link a different Rakazo bot
+ * token, own getUpdates slot), so one person can link a different GBot bot
  * — typically one per space — to each. <NAME> is letters and digits only and
  * becomes the provider id `telegram-<name>` (lowercased), which also names
  * its webhook route. A name with no secret is skipped, like the default bot.
@@ -257,7 +257,7 @@ class TelegramAdapterWithLinkAddresses extends TelegramAdapter {
   }
 
   /**
-   * Rakazo handles no commands, so each reaches the bot as a message, a deep link's
+   * GBot handles no commands, so each reaches the bot as a message, a deep link's
    * "/start <code>" included. A bare "/start" only opens the chat, so it stays unanswered.
    */
   protected override parseSlashCommand(

@@ -1,4 +1,4 @@
-import { createListeners } from "@rakazo/core";
+import { createListeners } from "@g-bot/core";
 import type { Href } from "expo-router";
 
 const listeners = createListeners();

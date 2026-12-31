@@ -1,6 +1,6 @@
-import type { BillingSubscriptionSnapshot, ProductAnalytics } from "@rakazo/adapter-kit";
-import type { BillingAccount } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { BillingSubscriptionSnapshot, ProductAnalytics } from "@g-bot/adapter-kit";
+import type { BillingAccount } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { planTerms, subscriptionStarted } from "./byok-terms.js";
 import { trialOutcome } from "./trial-outcome.js";
 

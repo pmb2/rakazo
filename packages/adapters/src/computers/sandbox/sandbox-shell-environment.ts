@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { AdapterContext, CommandRequest } from "@rakazo/adapter-kit";
-import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
+import type { AdapterContext, CommandRequest } from "@g-bot/adapter-kit";
+import { boundedSandboxCommandTimeoutMs } from "@g-bot/core/node/sandbox-command";
 import { shellQuote } from "../screens/computer-support.js";
 import { onBotScreen } from "../screens/linux-desktop.js";
 import { sandboxCommandArgv } from "./sandbox-command-environment.js";

@@ -5,9 +5,9 @@ import type {
   WebProvider,
   WebSearchHit,
   WebSearchRequest,
-} from "@rakazo/adapter-kit";
-import { WebProviderBusyError } from "@rakazo/adapter-kit";
-import { withAbort } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { WebProviderBusyError } from "@g-bot/adapter-kit";
+import { withAbort } from "@g-bot/core";
 import { z } from "zod";
 import type { RemoteTransportDependencies } from "../../../mcp/remote-mcp.js";
 import { callRemoteMcpTool } from "../../../mcp/remote-mcp.js";
@@ -138,7 +138,7 @@ export class KeenableWebProvider implements WebProvider {
     signal.throwIfAborted();
     const headers: Record<string, string> = {
       "User-Agent": MCP_WEB_USER_AGENT,
-      "X-Keenable-Title": "rakazo",
+      "X-Keenable-Title": "gbot",
     };
     if (this.apiKey) headers["X-API-Key"] = this.apiKey;
     const raw = await withAbort(

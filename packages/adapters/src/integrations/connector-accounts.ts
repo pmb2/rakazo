@@ -8,7 +8,7 @@ import type {
   ConnectorRoute,
   ConnectorTool,
   ManagedConnectorProvider,
-} from "@rakazo/adapter-kit";
+} from "@g-bot/adapter-kit";
 import { catalogToolPrefix } from "../approvals/approval-effect.js";
 import {
   CATALOG_EXECUTE,

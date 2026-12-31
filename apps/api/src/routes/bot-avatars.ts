@@ -1,7 +1,7 @@
-import { avatarDesignerRefusal, imageGenerationAvailable } from "@rakazo/adapters";
-import { AVATAR_DESIGNER_PREFIX } from "@rakazo/contracts";
-import { ClientError } from "@rakazo/core";
-import { mayCreateBots } from "@rakazo/db";
+import { avatarDesignerRefusal, imageGenerationAvailable } from "@g-bot/adapters";
+import { AVATAR_DESIGNER_PREFIX } from "@g-bot/contracts";
+import { ClientError } from "@g-bot/core";
+import { mayCreateBots } from "@g-bot/db";
 import type { RouterContext } from "./context.js";
 
 class DesignerConflictError extends ClientError {

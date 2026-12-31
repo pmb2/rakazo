@@ -1,4 +1,4 @@
-import type { SecretChangeListener } from "@rakazo/adapter-kit";
+import type { SecretChangeListener } from "@g-bot/adapter-kit";
 import { credentialDigest } from "./credential-digest.js";
 
 const SECRET_REF_DIGEST_PREFIX = "sha256:";

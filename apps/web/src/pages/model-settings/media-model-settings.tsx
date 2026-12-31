@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useImageModelPicker } from "@rakazo/chat-ui/settings";
-import type { MediaModelOption, MediaModelRole, SettingsScope } from "@rakazo/contracts";
+import { useImageModelPicker } from "@g-bot/chat-ui/settings";
+import type { MediaModelOption, MediaModelRole, SettingsScope } from "@g-bot/contracts";
 import {
   Button,
   DropdownMenu,
@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
   Input,
   Label,
-} from "@rakazo/ui-web";
+} from "@g-bot/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal } from "lucide-react";
 import { SettingsGroup } from "../../components/settings/SettingsRows";

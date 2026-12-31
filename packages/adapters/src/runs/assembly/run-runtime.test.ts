@@ -34,7 +34,7 @@ describe("runRuntimeEnvFromProcess", () => {
     expect(
       runRuntimeEnvFromProcess({
         NODE_ENV: "test",
-        DATA_DIR: "/var/rakazo",
+        DATA_DIR: "/var/gbot",
         ENCRYPTION_KEY: "offline-encryption-key-at-least-32-chars",
         COMPOSIO_API_KEY: " composio-key ",
         CURSOR_API_KEY: " cursor-key ",
@@ -69,7 +69,7 @@ describe("runRuntimeEnvFromProcess", () => {
         MESSAGING_OPEN_SIGNUP: "true",
       }),
     ).toMatchObject({
-      dataDir: "/var/rakazo",
+      dataDir: "/var/gbot",
       composioApiKey: "composio-key",
       cursorApiKey: "cursor-key",
       deploymentModelKey: "openrouter-key",

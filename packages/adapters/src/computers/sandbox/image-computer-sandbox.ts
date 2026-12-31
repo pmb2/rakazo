@@ -10,8 +10,8 @@ import type {
   SandboxCapabilities,
   SandboxProvider,
   TerminalRequest,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
+} from "@g-bot/adapter-kit";
+import { deadlineSignal } from "@g-bot/core";
 import { LinuxDesktop, LinuxDesktopSandbox, onBotScreen } from "../screens/linux-desktop.js";
 import type { RawExec } from "./exec-computer.js";
 import { ExecComputer, COMPUTER_IMAGE_WORKSPACE as WORKSPACE } from "./exec-computer.js";

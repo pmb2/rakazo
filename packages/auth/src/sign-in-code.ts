@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { GenericEndpointContext } from "@better-auth/core";
-import { secretEquals } from "@rakazo/core/node/secret-equals";
-import { getLogger } from "@rakazo/logging";
+import { secretEquals } from "@g-bot/core/node/secret-equals";
+import { getLogger } from "@g-bot/logging";
 import { APIError } from "better-auth/api";
 
 export const CODE_EXPIRES_MS = 5 * 60_000;

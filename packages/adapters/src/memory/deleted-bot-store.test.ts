@@ -21,24 +21,24 @@ const fixtures: Record<MemoryProviderId, StoreFixture> = {
     settings: { mode: "cloud" },
     credentials: key,
     stores: {
-      bot: "https://api.supermemory.ai/ns/rakazo%3Abot-1",
-      space: "https://api.supermemory.ai/ns/rakazo%3Aworkspace%3Aspace-1",
+      bot: "https://api.supermemory.ai/ns/gbot%3Abot-1",
+      space: "https://api.supermemory.ai/ns/gbot%3Aworkspace%3Aspace-1",
     },
   },
   hindsight: {
     settings: { mode: "cloud" },
     credentials: key,
     stores: {
-      bot: `${hindsightBanks}/rakazo-${sha256("space-1")}-${sha256("bot-1")}`,
-      space: `${hindsightBanks}/rakazo-${sha256("space-1")}`,
+      bot: `${hindsightBanks}/gbot-${sha256("space-1")}-${sha256("bot-1")}`,
+      space: `${hindsightBanks}/gbot-${sha256("space-1")}`,
     },
   },
   mnemoverse: {
     settings: {},
     credentials: key,
     stores: {
-      bot: "https://core.mnemoverse.com/api/v1/memory/domain/rakazo%3Abot%3Abot-1",
-      space: "https://core.mnemoverse.com/api/v1/memory/domain/rakazo%3Aspace%3Aspace-1",
+      bot: "https://core.mnemoverse.com/api/v1/memory/domain/gbot%3Abot%3Abot-1",
+      space: "https://core.mnemoverse.com/api/v1/memory/domain/gbot%3Aspace%3Aspace-1",
     },
   },
   honcho: { settings: { mode: "cloud", workspaceId: "workspace-1" }, credentials: key },

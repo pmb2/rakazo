@@ -1,4 +1,4 @@
-import { DAY_MS, wallClock } from "@rakazo/core";
+import { DAY_MS, wallClock } from "@g-bot/core";
 
 const RELATIVE_DAY = /^\{\{today(?:([+-])(\d{1,3})d)?\}\}$/;
 /** Tool arguments are a few levels deep; anything nested further is sent as saved. */

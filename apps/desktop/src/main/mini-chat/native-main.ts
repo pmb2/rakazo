@@ -1,11 +1,11 @@
 import path from "node:path";
-import { privatePipe } from "@rakazo/core/node/node-process";
+import { privatePipe } from "@g-bot/core/node/node-process";
 import { nativeMenuChat } from "./native.js";
 import { startMiniChat } from "./panel.js";
 
 if (process.argv.length !== 2 || !privatePipe(0, process.stdin) || !privatePipe(1, process.stdout))
   process.exit(1);
-const binary = path.join(__dirname, "..", "MacOS", "rakazo-menu-chat");
+const binary = path.join(__dirname, "..", "MacOS", "gbot-menu-chat");
 const chat = nativeMenuChat(
   startMiniChat.bind(null, binary),
   (event) => {

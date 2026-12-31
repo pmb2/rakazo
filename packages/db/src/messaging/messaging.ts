@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomInt } from "node:crypto";
-import type { TeamChatAccess } from "@rakazo/contracts";
-import { TeamChatAccessSchema } from "@rakazo/contracts";
-import { displayName } from "@rakazo/core";
+import type { TeamChatAccess } from "@g-bot/contracts";
+import { TeamChatAccessSchema } from "@g-bot/contracts";
+import { displayName } from "@g-bot/core";
 import { bootstrapSessionSpace } from "../account/bootstrap-user.js";
 import { isOwnerRole } from "../billing/billing.js";
 import { createRepos } from "../bots/bot-repository.js";

@@ -83,10 +83,10 @@ describe("deployment email copy", () => {
     vi.stubEnv("EMAIL_COPY_DIR", copyDir({ welcome: { en } }));
     const previous = await render();
     expect(previous.text).toContain("Test closing");
-    expect(previous.html).not.toContain("https://rakazo.com/services/");
+    expect(previous.html).not.toContain("https://gbot.backus.agency/services/");
 
     vi.stubEnv("EMAIL_COPY_DIR", copyDir({ welcome: true }));
-    expect((await render()).html).toContain("https://rakazo.com/services/");
+    expect((await render()).html).toContain("https://gbot.backus.agency/services/");
   });
 
   it("falls back to the file's English string by string and names each problem", () => {

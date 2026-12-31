@@ -1,5 +1,5 @@
-import { deferred } from "@rakazo/core/test-async";
-import type { Prisma, PrismaClient } from "@rakazo/db";
+import { deferred } from "@g-bot/core/test-async";
+import type { Prisma, PrismaClient } from "@g-bot/db";
 
 type Queries = Pick<PrismaClient, "$executeRaw">;
 

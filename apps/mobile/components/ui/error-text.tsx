@@ -1,4 +1,4 @@
-import { typeScale } from "@rakazo/ui-tokens";
+import { typeScale } from "@g-bot/ui-tokens";
 import type { ReactNode } from "react";
 import type { StyleProp, TextProps, TextStyle } from "react-native";
 import { Text } from "react-native";

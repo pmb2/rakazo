@@ -40,7 +40,7 @@ async function readEmulatorStats(page: Page): Promise<EmulatorStats> {
 
 /**
  * Routes only the external provider browser origins to the harness's local OAuth emulator.
- * All Rakazo RPCs (`beginOAuth`, `submitOAuthCode`, `completeOAuth`, `finishOAuth`) hit
+ * All GBot RPCs (`beginOAuth`, `submitOAuthCode`, `completeOAuth`, `finishOAuth`) hit
  * the real API server and real Postgres database unmocked.
  */
 async function attachOAuthEmulatorBrowserRoutes(context: BrowserContext) {
@@ -122,7 +122,7 @@ test("Claude subscription sign-in works end-to-end through the interactive OAuth
 
   const before = await readEmulatorStats(page);
   const stamp = Date.now();
-  await signup(page, `claude-oauth-${stamp}@rakazo.test`, "password12", "Claude OAuth");
+  await signup(page, `claude-oauth-${stamp}@gbot.test`, "password12", "Claude OAuth");
 
   await expect(page.getByRole("heading", { name: "Connect a model" })).toBeVisible();
   await page.getByRole("button", { name: "Claude subscription", exact: true }).click();
@@ -156,7 +156,7 @@ test("Claude subscription sign-in works end-to-end through the interactive OAuth
   await captureScreenshot(providerTab, testInfo, "claude-emulator-copy-code");
   await providerTab.close();
 
-  // Return to Rakazo, paste from the real browser clipboard, and submit.
+  // Return to GBot, paste from the real browser clipboard, and submit.
   await page.bringToFront();
   await codeInput.click();
   await page.keyboard.press("ControlOrMeta+V");
@@ -190,7 +190,7 @@ test("Claude sign-in recovers after denial and an invalid code using Start over"
   await requireOnboardingModelStep(page);
 
   const stamp = Date.now();
-  await signup(page, `claude-recover-${stamp}@rakazo.test`, "password12", "Claude Recover");
+  await signup(page, `claude-recover-${stamp}@gbot.test`, "password12", "Claude Recover");
 
   await page.getByRole("button", { name: "Claude subscription", exact: true }).click();
   await page.getByRole("button", { name: "Sign in with Claude", exact: true }).click();
@@ -240,7 +240,7 @@ test("ChatGPT device-code sign-in works end-to-end through the interactive OAuth
 
   const before = await readEmulatorStats(page);
   const stamp = Date.now();
-  await signup(page, `chatgpt-oauth-${stamp}@rakazo.test`, "password12", "ChatGPT OAuth");
+  await signup(page, `chatgpt-oauth-${stamp}@gbot.test`, "password12", "ChatGPT OAuth");
 
   await page.getByRole("button", { name: "Sign in with ChatGPT", exact: true }).click();
   await page.getByRole("button", { name: "Get code", exact: true }).click();

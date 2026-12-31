@@ -10,10 +10,10 @@ import { readFileSync } from "node:fs";
 import { lstat, mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { spawnOwnedCommand } from "@rakazo/adapters/desktop-process-tree";
-import { removeOwnedWorkspaceChildren } from "@rakazo/adapters/desktop-workspace-cleanup";
-import type { NodeProcess } from "@rakazo/core/node/node-process";
-import { forkNode, nodeExit, setForkNode } from "@rakazo/core/node/node-process";
+import { spawnOwnedCommand } from "@g-bot/adapters/desktop-process-tree";
+import { removeOwnedWorkspaceChildren } from "@g-bot/adapters/desktop-workspace-cleanup";
+import type { NodeProcess } from "@g-bot/core/node/node-process";
+import { forkNode, nodeExit, setForkNode } from "@g-bot/core/node/node-process";
 import { app } from "electron";
 import { forkUtility } from "../src/main/system/utility-process.js";
 import { runNode } from "../src/main/this-computer/native-stack-processes.js";
@@ -49,7 +49,7 @@ async function check() {
     ...(process.platform === "win32"
       ? { SystemRoot: process.env.SystemRoot ?? "", TEMP: process.env.TEMP ?? "" }
       : { HOME: process.env.HOME ?? "", TMPDIR: process.env.TMPDIR ?? "" }),
-    RAKAZO_ENV_FILE: "none",
+    GBOT_ENV_FILE: "none",
     NODE_ENV: "production",
   };
   const migrated = await runNode(
@@ -62,7 +62,7 @@ async function check() {
         ...base,
         DATABASE_URL: env("CHECK_APP_URL"),
         DATABASE_MIGRATION_URL: env("CHECK_OWNER_URL"),
-        RAKAZO_DB_PACKAGE_DIR: path.join(dir, "packages", "db"),
+        GBOT_DB_PACKAGE_DIR: path.join(dir, "packages", "db"),
       },
     },
     {
@@ -89,7 +89,7 @@ async function check() {
     WEB_ORIGIN: web,
     API_URL: web,
     SCREEN_PROXY_SECRET: "c9d0e1f2".repeat(8),
-    RAKAZO_DESKTOP_STACK_TOKEN: "check-token",
+    GBOT_DESKTOP_STACK_TOKEN: "check-token",
   };
   const services: Record<string, NodeProcess> = {
     api: forkNode({
@@ -115,8 +115,8 @@ async function check() {
         SCREEN_PROXY_SECRET: appEnv.SCREEN_PROXY_SECRET,
         WEB_HOST: "127.0.0.1",
         WEB_PORT: String(WEB_PORT),
-        RAKAZO_DESKTOP_STACK_TOKEN: appEnv.RAKAZO_DESKTOP_STACK_TOKEN,
-        RAKAZO_IMAGE_TAG: "check",
+        GBOT_DESKTOP_STACK_TOKEN: appEnv.GBOT_DESKTOP_STACK_TOKEN,
+        GBOT_IMAGE_TAG: "check",
       },
     }),
   };

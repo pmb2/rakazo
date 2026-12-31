@@ -1,4 +1,4 @@
-import { ResponseTooLargeError } from "@rakazo/core";
+import { ResponseTooLargeError } from "@g-bot/core";
 import { describe, expect, it, vi } from "vitest";
 import { ProviderHttpError, providerHttp, providerHttpJson } from "./provider-http.js";
 

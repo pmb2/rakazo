@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { ClientError } from "@rakazo/core";
+import { ClientError } from "@g-bot/core";
 import { accountSetupLock, advisoryLock } from "../database/advisory-locks.js";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";

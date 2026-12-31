@@ -1,4 +1,4 @@
-import type { AdapterContext, ComputerRef } from "@rakazo/adapter-kit";
+import type { AdapterContext, ComputerRef } from "@g-bot/adapter-kit";
 import {
   clearRunningSpaceBrowsers,
   createBrowserSyncConnection,
@@ -7,10 +7,10 @@ import {
   readBrowserSyncStatus,
   removeBrowserSyncSite,
   updateBrowserSyncConnection,
-} from "@rakazo/adapters";
-import { ClientError } from "@rakazo/core";
-import { isSpaceOwner } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+} from "@g-bot/adapters";
+import { ClientError } from "@g-bot/core";
+import { isSpaceOwner } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import type { RouterContext } from "./context.js";
 
 export async function hydrateComputerBrowserSync(

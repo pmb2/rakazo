@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { BackgroundJob } from "@rakazo/adapter-kit";
-import { deferred } from "@rakazo/core/test-async";
-import { createLogger, createTestSink, installLogger } from "@rakazo/logging";
+import type { BackgroundJob } from "@g-bot/adapter-kit";
+import { deferred } from "@g-bot/core/test-async";
+import { createLogger, createTestSink, installLogger } from "@g-bot/logging";
 import { describe, expect, it, vi } from "vitest";
 import { createHindsightProvider } from "../providers/memory/hindsight/hindsight-memory-provider.js";
 import {

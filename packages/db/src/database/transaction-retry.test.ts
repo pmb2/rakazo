@@ -1,5 +1,5 @@
-import { ClientError } from "@rakazo/core";
-import { createLogger, createTestSink, getLogger, installLogger } from "@rakazo/logging";
+import { ClientError } from "@g-bot/core";
+import { createLogger, createTestSink, getLogger, installLogger } from "@g-bot/logging";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { Prisma } from "../generated/prisma/client.js";
 import {

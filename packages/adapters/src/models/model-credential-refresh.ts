@@ -3,11 +3,11 @@ import type {
   ModelCredentialFailedState,
   ModelCredentialRetireReason,
   SecretStore,
-} from "@rakazo/adapter-kit";
-import { deadlineSignal } from "@rakazo/core";
-import type { PrismaClient } from "@rakazo/db";
-import { advisoryLock, modelCredentialLock, Prisma, retireModelCredential } from "@rakazo/db";
-import { getLogger } from "@rakazo/logging";
+} from "@g-bot/adapter-kit";
+import { deadlineSignal } from "@g-bot/core";
+import type { PrismaClient } from "@g-bot/db";
+import { advisoryLock, modelCredentialLock, Prisma, retireModelCredential } from "@g-bot/db";
+import { getLogger } from "@g-bot/logging";
 import { REFRESH_REQUEST_TIMEOUT_MS, withRefreshLock } from "../locks/refresh-lock.js";
 import { toOAuthCredential } from "../runtime/pi/models/pi-credentials.js";
 import type { ResolveModelOpts } from "../runtime/pi/models/pi-oauth.js";

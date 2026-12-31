@@ -1,7 +1,7 @@
-import type { ConnectorCall, ConnectorTool } from "@rakazo/adapter-kit";
-import { BotSecretAuth, OneTimeCodeTarget } from "@rakazo/contracts";
-import { approvalCardExpires, textEditsGiven } from "@rakazo/core";
-import { runLoginKind } from "@rakazo/db";
+import type { ConnectorCall, ConnectorTool } from "@g-bot/adapter-kit";
+import { BotSecretAuth, OneTimeCodeTarget } from "@g-bot/contracts";
+import { approvalCardExpires, textEditsGiven } from "@g-bot/core";
+import { runLoginKind } from "@g-bot/db";
 import type { FleetCardSummary } from "../../approvals/approval-ask.js";
 import type { TerminatingToolResult } from "../../approvals/approval-effect.js";
 import {

@@ -1,4 +1,4 @@
-import { emitCollectionRecordChanges } from "@rakazo/adapters";
+import { emitCollectionRecordChanges } from "@g-bot/adapters";
 import {
   archiveCollection,
   archiveCollectionRecord,
@@ -11,7 +11,7 @@ import {
   requireSpaceMember,
   saveCollectionRecord,
   updateCollection,
-} from "@rakazo/db";
+} from "@g-bot/db";
 import type { RouterContext } from "./context.js";
 
 export function collectionsRoutes(ctx: RouterContext) {

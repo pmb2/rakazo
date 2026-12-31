@@ -1,6 +1,6 @@
-import type { AdapterContext, SandboxProvider } from "@rakazo/adapter-kit";
-import type { PrismaClient } from "@rakazo/db";
-import { bestEffort } from "@rakazo/logging";
+import type { AdapterContext, SandboxProvider } from "@g-bot/adapter-kit";
+import type { PrismaClient } from "@g-bot/db";
+import { bestEffort } from "@g-bot/logging";
 import { BACKGROUND_WORK_MARKER_PREFIX, cancelComputerRunWork } from "./computer-idle.js";
 import { withCleanupDeadline } from "./computer-workspace.js";
 import { LINUX_BACKGROUND_HOLDERS } from "./linux-background-holders.js";
@@ -70,7 +70,7 @@ async function stopOnComputer(
   const ref = toComputerRef(computer);
   // The provider may have put it to sleep since, and a command would wake it.
   if (!(await deps.sandbox.isRunning?.(ref, context))) return;
-  const argv = ["bash", "-c", LIST_BACKGROUND_WORK, "rakazo-list-background-work", computer.id];
+  const argv = ["bash", "-c", LIST_BACKGROUND_WORK, "gbot-list-background-work", computer.id];
   let markers = "";
   for await (const event of deps.sandbox.execute(ref, { argv, timeoutMs: 5_000 }, context)) {
     if (event.type === "stdout") markers += event.data;
