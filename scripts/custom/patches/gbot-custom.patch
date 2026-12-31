@@ -834,7 +834,7 @@ index 76a18dba12..c450b079d7 100644
        ),
        activity: authed.vault.activity.handler(async ({ context, input }) => {
 diff --git a/apps/api/src/routes/models.ts b/apps/api/src/routes/models.ts
-index 059a6b48fc..8eb4efff8c 100644
+index 4696567cc3..03fbdf1ac8 100644
 --- a/apps/api/src/routes/models.ts
 +++ b/apps/api/src/routes/models.ts
 @@ -1,5 +1,10 @@
@@ -848,7 +848,7 @@ index 059a6b48fc..8eb4efff8c 100644
    isSignInRetryRequest,
    isTransientModelError,
    SecretStoreUnavailableError,
-@@ -202,16 +207,31 @@ export function modelsRoutes(ctx: RouterContext) {
+@@ -203,16 +208,31 @@ export function modelsRoutes(ctx: RouterContext) {
          throw error;
        }
      };
@@ -884,7 +884,7 @@ index 059a6b48fc..8eb4efff8c 100644
        credentials: authed.models.credentials.handler(async ({ context }) => {
          try {
            return await listModelCredentials(
-@@ -222,11 +242,15 @@ export function modelsRoutes(ctx: RouterContext) {
+@@ -223,11 +243,15 @@ export function modelsRoutes(ctx: RouterContext) {
          } catch (error) {
            throw secretStoreOutage(error);
          }
@@ -1032,12 +1032,12 @@ index b90083633f..fc665724b9 100644
        ? botModelState({
            credentials: credentials.data,
 diff --git a/apps/mobile/app/chat-model.tsx b/apps/mobile/app/chat-model.tsx
-index 25ea14c19d..3990374b57 100644
+index 5e739fc810..9205e24c7f 100644
 --- a/apps/mobile/app/chat-model.tsx
 +++ b/apps/mobile/app/chat-model.tsx
 @@ -19,12 +19,20 @@ export default function ChatModelScreen() {
    const router = useRouter();
-   const { botId } = useLocalSearchParams<{ botId: string }>();
+   const { botId, lastReplyAt } = useLocalSearchParams<{ botId: string; lastReplyAt?: string }>();
    const botRead = rpcQuery("bots/get", { botId });
    const bot = useScreenQuery(botRead);
    const me = useScreenQuery(rpcQuery("me"));
@@ -1054,10 +1054,10 @@ index 25ea14c19d..3990374b57 100644
 +    staleTime: 10_000,
 +  });
    const save = useSave({
-     // A model pick also resets thinking; a thinking pick sends only the level.
-     save: (patch: { modelKey?: string; thinkingLevel: ThinkingLevel | null }, send) =>
-       send("bots/update", {
-         botId,
+     // A model pick also resets thinking unless restoring a previous model; a thinking pick sends only the level.
+     save: (
+       patch: {
+         modelKey?: string;
 diff --git a/apps/mobile/components/cards/chat-surface-card.tsx b/apps/mobile/components/cards/chat-surface-card.tsx
 new file mode 100644
 index 0000000000..b223261702
@@ -1115,10 +1115,10 @@ index 6b027eb827..2c59c46575 100644
  import { Pressable, StyleSheet, View } from "react-native";
  import { useSafeAreaInsets } from "react-native-safe-area-context";
 diff --git a/apps/mobile/components/models/model-picker-list.tsx b/apps/mobile/components/models/model-picker-list.tsx
-index cdca7ccb57..57da09ccae 100644
+index 413c77c50c..259be75880 100644
 --- a/apps/mobile/components/models/model-picker-list.tsx
 +++ b/apps/mobile/components/models/model-picker-list.tsx
-@@ -269,10 +269,11 @@ export function ModelPickerList({
+@@ -272,10 +272,11 @@ export function ModelPickerList({
      },
      [],
    );
@@ -1130,7 +1130,7 @@ index cdca7ccb57..57da09ccae 100644
    // The search field keeps focus, so tell screen readers once when the results run out.
    useEffect(() => {
      if (noMatches) AccessibilityInfo.announceForAccessibility(noMatchesMessage);
-@@ -367,27 +368,44 @@ export function ModelPickerList({
+@@ -371,24 +372,41 @@ export function ModelPickerList({
                />
              </View>
            );
@@ -1171,6 +1171,15 @@ index cdca7ccb57..57da09ccae 100644
 +              onPress={() => {
 +                if (!exhausted) onSelect(item);
 +              }}
+               leading={
+                 !section.heading && item.provider ? (
+                   <ModelMarkIcon
+                     mark={modelMark({ provider: item.provider, providerName: item.label })}
+                     size={18}
+@@ -396,11 +414,11 @@ export function ModelPickerList({
+                   />
+                 ) : undefined
+               }
                title={item.title ?? item.label}
                detail={item.detail}
 -              value={section.connect ? t`Connect` : undefined}
@@ -1181,10 +1190,10 @@ index cdca7ccb57..57da09ccae 100644
                    <View style={styles.trailing}>
                      {item.images === false ? <TextOnlyMark /> : null}
 diff --git a/apps/mobile/components/models/model-role-settings.tsx b/apps/mobile/components/models/model-role-settings.tsx
-index 9976040ab7..cf2061bcaf 100644
+index 73cf8c356c..127c3c0bb5 100644
 --- a/apps/mobile/components/models/model-role-settings.tsx
 +++ b/apps/mobile/components/models/model-role-settings.tsx
-@@ -295,10 +295,11 @@ export function ModelRoleSettings({
+@@ -296,10 +296,11 @@ export function ModelRoleSettings({
              : (pool.find((option) => backupChoiceKey(option) === backupChoiceKey(current)) ??
                  current),
          )
@@ -1196,7 +1205,7 @@ index 9976040ab7..cf2061bcaf 100644
        connectionNotice: narrowed ? t`Provider connected. Choose a model.` : undefined,
        selectedKey:
          offerOrganization && organizationId
-@@ -317,21 +318,28 @@ export function ModelRoleSettings({
+@@ -318,21 +319,28 @@ export function ModelRoleSettings({
                },
              ]
            : []),
@@ -1461,21 +1470,21 @@ index 0000000000..b1d0ac738a
 +  );
 +}
 diff --git a/apps/mobile/components/thread/message-bubble.tsx b/apps/mobile/components/thread/message-bubble.tsx
-index 37c63dea3f..4fa4aae2d4 100644
+index 4814bcfa2b..6f64c37f16 100644
 --- a/apps/mobile/components/thread/message-bubble.tsx
 +++ b/apps/mobile/components/thread/message-bubble.tsx
-@@ -17,10 +17,11 @@ import { fontWeight, typeScale } from "@g-bot/ui-tokens";
- import type { ComponentProps, ReactNode } from "react";
- import { memo, useCallback, useMemo, useState } from "react";
- import type { PressableProps, TextProps } from "react-native";
- import { Alert, Pressable, Text, View } from "react-native";
- import type { MobileBot, MobileMessage, MobileSnapshot } from "../../lib/api/mobile-types";
+@@ -41,10 +41,11 @@ import { PageCard } from "../../lib/pages/page-card";
+ import { botDisplayName, speakerColorFor } from "../../lib/thread/thread-message-text";
+ import { AppConnectCard } from "../cards/AppConnectCard";
+ import { AskActions } from "../cards/AskActions";
+ import { AskTitle } from "../cards/AskTitle";
+ import { AskReceiptView } from "../cards/ask-receipt";
 +import { ChatSurfaceCard } from "../cards/chat-surface-card";
- import { blockText } from "../../lib/api/mobile-types";
- import { errorText } from "../../lib/api/user-error";
- import { mobileTokens } from "../../lib/appearance/appearance";
- import type { MobileArtifactTarget } from "../../lib/artifacts/artifact-open";
- import { openMobileArtifact } from "../../lib/artifacts/artifact-open";
+ import { ChoiceCard } from "../cards/ChoiceCard";
+ import { ComputerCard } from "../cards/ComputerCard";
+ import { ChangeUndo, isUndoableChange } from "../cards/change-undo";
+ import { FeedbackReceiptCard } from "../cards/feedback-receipt-card";
+ import { ImportSetupCard } from "../cards/ImportSetupCard";
 @@ -144,10 +145,11 @@ function MessageBubbleWithMentions({
  function isOwnCardBlock(block: MessageBlock): boolean {
    return (
@@ -2007,10 +2016,10 @@ index 1d24879809..4aa56463f0 100644
      const settings = queryClient.getQueryData(settingsKey);
      const catalog = queryClient.getQueryData(catalogQuery.queryKey);
 diff --git a/apps/web/src/pages/model-settings/list-search.test.tsx b/apps/web/src/pages/model-settings/list-search.test.tsx
-index ce55c8c36d..66b65c4079 100644
+index 7c849633ab..b644f987ce 100644
 --- a/apps/web/src/pages/model-settings/list-search.test.tsx
 +++ b/apps/web/src/pages/model-settings/list-search.test.tsx
-@@ -277,10 +277,62 @@ it("does not mark or pick a connection of your own when the included model is in
+@@ -325,10 +325,62 @@ it("does not mark or pick a connection of your own when the included model is in
        .dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
    );
    expect(onPick).toHaveBeenCalledWith(null);
@@ -2074,10 +2083,10 @@ index ce55c8c36d..66b65c4079 100644
      root.render(
        <RoleModelPicker
 diff --git a/apps/web/src/pages/model-settings/role-model-picker.tsx b/apps/web/src/pages/model-settings/role-model-picker.tsx
-index 4f0aefad0e..75016dd07f 100644
+index 292d60cb33..22fa4fd368 100644
 --- a/apps/web/src/pages/model-settings/role-model-picker.tsx
 +++ b/apps/web/src/pages/model-settings/role-model-picker.tsx
-@@ -280,24 +280,54 @@ export function RoleModelPicker({
+@@ -283,24 +283,54 @@ export function RoleModelPicker({
                  </CommandItem>
                </CommandGroup>
              ) : null}
@@ -2496,7 +2505,7 @@ index 22d242cec4..297ea242b0 100644
      spacePolicy: {
        get: vi.fn(async () => ({
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
-index 9225b5d9b1..84eb83cced 100644
+index 9225b5d9b1..bf1d62dff1 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.test.tsx
 @@ -1,7 +1,8 @@
@@ -2532,7 +2541,7 @@ index 9225b5d9b1..84eb83cced 100644
    const search = (text: string) =>
      act(() => {
        const input = document.querySelector<HTMLInputElement>('input[aria-label="Search models"]')!;
-@@ -287,10 +296,70 @@ describe("ChatModelPicker", () => {
+@@ -287,10 +296,73 @@ describe("ChatModelPicker", () => {
      expect(options()).toHaveLength(0);
      expect(document.querySelector("[cmdk-group-heading]")).toBeNull();
      expect(document.body.textContent).toContain("No matching models");
@@ -2562,14 +2571,17 @@ index 9225b5d9b1..84eb83cced 100644
 +    render(choices(11), "openrouter::vendor/model-2b", suggested);
 +    act(() => container.querySelector<HTMLButtonElement>("button#model")!.click());
 +
-+    // Every choice is still listed once: the shortcut row replaces the copies.
-+    expect(options()).toHaveLength(12);
 +    const headings = [...document.querySelectorAll("[cmdk-group-heading]")].map(
 +      (node) => node.textContent,
 +    );
 +    expect(headings[0]).toBe("Suggested");
 +    expect(options()[0]?.getAttribute("aria-label")).toBe("Model 7 (OpenRouter)");
 +    expect(options()[1]?.getAttribute("aria-label")).toBe("Model 2 (OpenRouter)");
++    // The shortcut rows replace the copies below, and Show more keeps the rest available.
++    act(() =>
++      (options().find((option) => option.textContent === "Show more") as HTMLElement).click(),
++    );
++    expect(options()).toHaveLength(12);
 +
 +    // A search still finds every model, suggestions included.
 +    search("MODEL 7");
@@ -2604,7 +2616,7 @@ index 9225b5d9b1..84eb83cced 100644
      expect(popoverProps.mock.lastCall?.[0]).toMatchObject({
        side: "bottom",
 diff --git a/apps/web/src/pages/shell/chat/chat-model-picker.tsx b/apps/web/src/pages/shell/chat/chat-model-picker.tsx
-index 46bf533c1e..9e62c2142f 100644
+index 803c0573f8..7a43d61c9b 100644
 --- a/apps/web/src/pages/shell/chat/chat-model-picker.tsx
 +++ b/apps/web/src/pages/shell/chat/chat-model-picker.tsx
 @@ -1,16 +1,18 @@
@@ -2651,7 +2663,7 @@ index 46bf533c1e..9e62c2142f 100644
   * A bot's model as one settings row, or as a small button in the message box (`compact`): either
   * names the model in use and opens the list.
   */
-@@ -52,10 +66,11 @@ export function ChatModelPicker({
+@@ -53,10 +67,11 @@ export function ChatModelPicker({
    open: openProp,
    onOpenChange,
    hint,
@@ -2663,7 +2675,7 @@ index 46bf533c1e..9e62c2142f 100644
    choices: readonly ChatModelChoice[];
    value: string;
    onChange: (key: string) => void;
-@@ -83,10 +98,12 @@ export function ChatModelPicker({
+@@ -86,10 +101,12 @@ export function ChatModelPicker({
    hint?: ReactNode;
    /** The compact button's shortcuts, in `aria-keyshortcuts` form. */
    keyShortcuts?: string;
@@ -2676,7 +2688,7 @@ index 46bf533c1e..9e62c2142f 100644
    const imagesHintId = useId();
    const [openState, setOpen] = useState(false);
    const open = openProp ?? openState;
-@@ -114,36 +131,78 @@ export function ChatModelPicker({
+@@ -117,36 +134,78 @@ export function ChatModelPicker({
    // Older versions and excess models wait behind Show more, one provider at a time;
    // long-tail aggregator vendors wait behind More providers. Searching reveals all matches.
    const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
@@ -2761,7 +2773,7 @@ index 46bf533c1e..9e62c2142f 100644
    // A list closed by its owner (a keyboard shortcut) starts unfiltered next time too.
    if (!open && query) setQuery("");
    if (!open && expanded.size) setExpanded(new Set());
-@@ -157,18 +216,22 @@ export function ChatModelPicker({
+@@ -160,18 +219,22 @@ export function ChatModelPicker({
    const compactTrigger = (
      <PopoverTrigger
        id={id}
@@ -2786,7 +2798,7 @@ index 46bf533c1e..9e62c2142f 100644
    );
  
    return (
-@@ -186,19 +249,23 @@ export function ChatModelPicker({
+@@ -189,19 +252,23 @@ export function ChatModelPicker({
          )
        ) : (
          <PopoverTrigger
@@ -2812,7 +2824,7 @@ index 46bf533c1e..9e62c2142f 100644
          </PopoverTrigger>
        )}
        {open ? (
-@@ -264,32 +331,75 @@ export function ChatModelPicker({
+@@ -267,32 +334,75 @@ export function ChatModelPicker({
                          {section.heading}
                        </span>
                      ) : undefined
@@ -2895,7 +2907,7 @@ index 46bf533c1e..9e62c2142f 100644
                        className="text-muted-foreground"
                        onSelect={() => setExpanded(new Set(expanded).add(section.key))}
 diff --git a/apps/web/src/pages/shell/chat/message-view.tsx b/apps/web/src/pages/shell/chat/message-view.tsx
-index 2b2447c0ec..d0bfa88799 100644
+index 260bb94cdc..91d129d9c3 100644
 --- a/apps/web/src/pages/shell/chat/message-view.tsx
 +++ b/apps/web/src/pages/shell/chat/message-view.tsx
 @@ -9,11 +9,11 @@ import type {
@@ -2911,7 +2923,7 @@ index 2b2447c0ec..d0bfa88799 100644
    accountDisplay,
    blocksWithoutQuoteComments,
    botNameColor,
-@@ -834,10 +834,29 @@ export const MessageView = memo(function MessageView({
+@@ -837,10 +837,29 @@ export const MessageView = memo(function MessageView({
                  </ChatBubble>
                  {i === hoverAnchorIndex ? hoverActions : null}
                </div>
@@ -2942,7 +2954,7 @@ index 2b2447c0ec..d0bfa88799 100644
                  <div className="flex flex-col gap-2 rounded-2xl bg-muted px-5 py-4">
                    {block.lines.map((line) => (
 diff --git a/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx b/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
-index b6588993bf..8ac8987800 100644
+index f8e0cbee9f..5f480e8fe2 100644
 --- a/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
 +++ b/apps/web/src/pages/shell/composer/composer-model-picker.test.tsx
 @@ -12,10 +12,11 @@ import type { ComposerModelKeys } from "./composer-model-picker";
@@ -2958,10 +2970,10 @@ index b6588993bf..8ac8987800 100644
          { provider: "acme", id: "steady", label: "Steady", thinkingLevels: ["medium"] },
          { provider: "acme", id: "deep", label: "Deep", thinkingLevels: ["low", "medium", "high"] },
 diff --git a/apps/web/src/pages/shell/composer/composer-model-picker.tsx b/apps/web/src/pages/shell/composer/composer-model-picker.tsx
-index 516be11789..78209de634 100644
+index 6325790f81..e7addf74bc 100644
 --- a/apps/web/src/pages/shell/composer/composer-model-picker.tsx
 +++ b/apps/web/src/pages/shell/composer/composer-model-picker.tsx
-@@ -57,12 +57,22 @@ export function ComposerModelPicker({
+@@ -66,12 +66,22 @@ export function ComposerModelPicker({
     */
    onKeysChange?: (keys: ComposerModelKeys | null) => void;
  }) {
@@ -2985,8 +2997,8 @@ index 516be11789..78209de634 100644
    // A model the Space locks is not the chat's to change.
    const locked = Boolean(useMemberLimits().model);
    const onFailed = (error: Error) => toast.error(errorText(error, t`Could not change the model`));
-   const saveModel = useSave({
-@@ -149,10 +159,11 @@ export function ComposerModelPicker({
+   const pendingUndo = useRef<{ key: string; thinkingLevel: ThinkingLevel | null } | null>(null);
+@@ -192,10 +202,11 @@ export function ComposerModelPicker({
    return (
      <ChatModelPicker
        compact
@@ -3177,10 +3189,10 @@ index 0000000000..5a6fd2b085
 +
 +Web and desktop lay out rows within the chat column and stack them when space runs out. Mobile rows wrap within their parent, allowing for the system font scale. Colors follow the active app theme.
 diff --git a/infra/compose/docker-compose.yml b/infra/compose/docker-compose.yml
-index d0eee70d82..1deb9f47e4 100644
+index cfc7b13ce7..d9c43afa9d 100644
 --- a/infra/compose/docker-compose.yml
 +++ b/infra/compose/docker-compose.yml
-@@ -513,11 +513,14 @@ services:
+@@ -512,11 +512,14 @@ services:
        SENTRY_DSN: ${SENTRY_DSN:-}
        SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-}
        SENTRY_RELEASE: ${SENTRY_RELEASE:-}
@@ -3390,7 +3402,7 @@ index c7f37ad97f..aa172e5836 100644
        modelId,
        credential: { userId: actor.userId, provider },
 diff --git a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts
-index 28f5e3512e..9c717ed0f2 100644
+index 1f001df7b1..62a331f48c 100644
 --- a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts
 +++ b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.test.ts
 @@ -15,13 +15,20 @@ import {
@@ -3414,11 +3426,11 @@ index 28f5e3512e..9c717ed0f2 100644
  const ctx: AdapterContext = {
    operationId: "1",
    traceId: "1",
-@@ -508,10 +515,191 @@ describe("keyless HTTP web provider", () => {
-     const html = Array.from({ length: 12 }, (_, i) => {
-       return `<div class="result"><a class="result__a" href="https://example.test/${i}">T${i}</a><div class="result__snippet">S${i}</div></div>`;
-     }).join("");
-     expect(await parseDuckDuckGoResults(html, 3)).toHaveLength(3);
+@@ -560,10 +567,191 @@ describe("keyless HTTP web provider", () => {
+     `;
+     expect(await parseDuckDuckGoResults(html, 1)).toEqual([
+       { title: "Alpha", url: "https://example.test/a", snippet: "Snippet A" },
+     ]);
    });
 +
 +  it("parses MediaWiki search results into article links", () => {
@@ -3607,7 +3619,7 @@ index 28f5e3512e..9c717ed0f2 100644
    const png = () =>
      sharp({ create: { width: 30, height: 20, channels: 3, background: "#204080" } })
 diff --git a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.ts b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.ts
-index 262acc7fa5..83ef9a0b37 100644
+index 0e206340b9..77805e139d 100644
 --- a/packages/adapters/src/providers/web/keyless-http/keyless-http-web.ts
 +++ b/packages/adapters/src/providers/web/keyless-http/keyless-http-web.ts
 @@ -34,17 +34,24 @@ const DEFAULT_SEARCH_ENDPOINT = "https://html.duckduckgo.com/html/";
@@ -3636,7 +3648,7 @@ index 262acc7fa5..83ef9a0b37 100644
    maxBufferBytes?: number;
    userAgent?: string;
  };
-@@ -58,25 +65,169 @@ export const duckDuckGoHtmlSearchBackend: KeylessHtmlSearchBackend = {
+@@ -82,25 +89,169 @@ const AS_WRITTEN_NAMES = /^text\/x-(?!.*html)|\+(?:json|yaml)$/;
  
  /** Every PDF starts with `%PDF-`, whatever type the server labels it. */
  function isPdf(body: Uint8Array): boolean {
@@ -3808,7 +3820,7 @@ index 262acc7fa5..83ef9a0b37 100644
      this.maxBufferBytes = options.maxBufferBytes ?? 5 * 1024 * 1024;
      this.userAgent =
        options.userAgent ?? "GBot/0.1 (+https://github.com/elie222/gbot; web tools)";
-@@ -99,22 +250,67 @@ export class KeylessHttpWebProvider implements WebProvider {
+@@ -123,22 +274,67 @@ export class KeylessHttpWebProvider implements WebProvider {
  
    async search(request: WebSearchRequest, context: AdapterContext): Promise<WebSearchHit[]> {
      const query = request.query.trim();
@@ -3888,7 +3900,7 @@ index 262acc7fa5..83ef9a0b37 100644
    async fetch(request: WebFetchRequest, context: AdapterContext): Promise<WebFetchResult> {
      const maxChars = clampMaxChars(request.maxChars);
      const offset = clampOffset(request.offset);
-@@ -185,10 +381,162 @@ export async function parseDuckDuckGoResults(
+@@ -210,10 +406,162 @@ export async function parseDuckDuckGoResults(
      throw new WebProviderBusyError(SEARCH_UNAVAILABLE);
    }
    return results;
@@ -5301,7 +5313,7 @@ index 04bdb92d62..9534010164 100644
      /** A peer turn's reply the person needs to see in their own chat. */
      peerInline: z.literal(true).optional(),
 diff --git a/packages/core/package.json b/packages/core/package.json
-index 5950e82a49..c8308bd919 100644
+index 47c2dbffc3..6912b30b78 100644
 --- a/packages/core/package.json
 +++ b/packages/core/package.json
 @@ -313,10 +313,15 @@
@@ -5321,10 +5333,10 @@ index 5950e82a49..c8308bd919 100644
        "default": "./src/computers/screen-reconnect.ts"
      },
 diff --git a/packages/core/src/index.ts b/packages/core/src/index.ts
-index 52e94818d0..1311f02321 100644
+index 9c2cd2fd53..f2a87f19ee 100644
 --- a/packages/core/src/index.ts
 +++ b/packages/core/src/index.ts
-@@ -152,10 +152,11 @@ export * from "./messages/unread-divider.js";
+@@ -154,10 +154,11 @@ export * from "./messages/unread-divider.js";
  export * from "./messaging/messaging.prompt.js";
  export * from "./messaging/messaging-commands.js";
  export * from "./messaging/messaging-link-guard.js";
@@ -5365,10 +5377,10 @@ index 90a260717f..4e3f67b5f7 100644
        return block.question.source;
      case "feedback_receipt":
 diff --git a/packages/core/src/models/model-providers.test.ts b/packages/core/src/models/model-providers.test.ts
-index f1c4231f47..49020191bf 100644
+index 0e4f3e43d7..8ff47b726a 100644
 --- a/packages/core/src/models/model-providers.test.ts
 +++ b/packages/core/src/models/model-providers.test.ts
-@@ -403,10 +403,66 @@ describe("connected model choices", () => {
+@@ -472,10 +472,66 @@ describe("connected model choices", () => {
          modelLabel: id,
        })),
      );
@@ -5436,10 +5448,10 @@ index f1c4231f47..49020191bf 100644
        label: "Local server",
        modelId: "alpha",
 diff --git a/packages/core/src/models/model-providers.ts b/packages/core/src/models/model-providers.ts
-index 812263f069..bcd2d6162c 100644
+index e7953693d3..a3e71563c9 100644
 --- a/packages/core/src/models/model-providers.ts
 +++ b/packages/core/src/models/model-providers.ts
-@@ -182,10 +182,15 @@ export type ConnectedModelChoice = {
+@@ -285,10 +285,15 @@ export type ConnectedModelChoice = {
    label: string;
    providerLabel?: string;
    modelLabel?: string;
@@ -5455,7 +5467,7 @@ index 812263f069..bcd2d6162c 100644
  type CatalogModelRef = {
    managed?: boolean;
    provider: string;
-@@ -196,10 +201,14 @@ type CatalogModelRef = {
+@@ -299,10 +304,14 @@ type CatalogModelRef = {
    auth?: ModelCatalogEntry["auth"];
    placeholder?: boolean;
    images?: boolean;
@@ -5470,7 +5482,7 @@ index 812263f069..bcd2d6162c 100644
  type CredentialModelRef = {
    preserveModelOrder?: boolean;
    id?: string;
-@@ -310,10 +319,22 @@ function freeFormChoice(credential: CredentialModelRef, modelId: string): Connec
+@@ -413,10 +422,22 @@ function freeFormChoice(credential: CredentialModelRef, modelId: string): Connec
      providerLabel: credential.label,
      modelLabel,
    };
@@ -5493,7 +5505,7 @@ index 812263f069..bcd2d6162c 100644
    preserveModelOrder?: boolean,
  ): ConnectedModelChoice[] {
    return providerModels.map((entry) => {
-@@ -325,10 +346,11 @@ function catalogChoices(
+@@ -428,10 +449,11 @@ function catalogChoices(
        modelId,
        label: withConnectionName(entry.label, entry.providerName ?? entry.provider),
        providerLabel: entry.providerName ?? entry.provider,
@@ -5505,7 +5517,7 @@ index 812263f069..bcd2d6162c 100644
  }
  
  /** The connected credential that runs `modelId`: an enabled id or the connection default. */
-@@ -517,27 +539,55 @@ export function connectedModelChoices(
+@@ -620,27 +642,55 @@ export function connectedModelChoices(
        options.legacyModels?.get(credential.id ?? "") ??
        []
      )
@@ -5578,7 +5590,7 @@ index 812263f069..bcd2d6162c 100644
      choices.push(
        ...(ownRows(credential)
          ? next.map((choice) => ({
-@@ -705,10 +755,14 @@ export type ChatModelChoice = {
+@@ -808,10 +858,14 @@ export type ChatModelChoice = {
    providerLabel?: string;
    modelLabel?: string;
    title?: string;
@@ -5593,7 +5605,7 @@ index 812263f069..bcd2d6162c 100644
  function modelHeading(choice: ChatModelChoice) {
    // The catalog has no vendor field. Its display convention is "Vendor: Model".
    const vendor =
-@@ -746,11 +800,15 @@ export function groupModelChoices(choices: readonly ChatModelChoice[], query: st
+@@ -849,11 +903,15 @@ export function groupModelChoices(choices: readonly ChatModelChoice[], query: st
      const others = newestModelsFirst(
        section.data
          .filter((c) => !c.preserveModelOrder)
@@ -6048,10 +6060,10 @@ index 0000000000..a3bbb2e39d
 @@ -0,0 +1 @@
 +ALTER TABLE "bots" ADD COLUMN "shareConversationContext" BOOLEAN;
 diff --git a/packages/db/prisma/schema.prisma b/packages/db/prisma/schema.prisma
-index e1179f98a4..03bf4ff865 100644
+index 373c03e158..6b2103e5d8 100644
 --- a/packages/db/prisma/schema.prisma
 +++ b/packages/db/prisma/schema.prisma
-@@ -1394,10 +1394,12 @@ model Bot {
+@@ -1398,10 +1398,12 @@ model Bot {
    instructionHistory Json @default("[]")
    color             String
    avatarSet         String            @default("organic")
