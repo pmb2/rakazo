@@ -74,6 +74,7 @@ describe("built-in tool bridge", () => {
       "scratchpad_update",
       "search_history",
       "shell",
+      "show_chat_surface",
       "skill_read",
       "task_catalog",
       "use_tool",
@@ -86,7 +87,7 @@ describe("built-in tool bridge", () => {
       ownerChat,
       hostFor(async () => ({ ok: true })),
     ).map(({ name, description, parameters }) => ({ name, description, parameters }));
-    expect(Buffer.byteLength(JSON.stringify(definitions))).toBeLessThanOrEqual(20_000);
+    expect(Buffer.byteLength(JSON.stringify(definitions))).toBeLessThanOrEqual(21_000);
     expect(deferred.map((tool) => tool.name)).toEqual(
       expect.arrayContaining([
         "diagnose",

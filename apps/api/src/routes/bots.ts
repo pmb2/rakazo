@@ -19,7 +19,6 @@ import {
   relabelVaultItem,
   releaseCalendarAutoJoin,
   resumeQuotaWait,
-  revealBotSecret,
   SpaceVaultNotInUseError,
   stopCancelledGroupRuns,
   storeBotSecret,
@@ -908,29 +907,9 @@ export function botsRoutes(ctx: RouterContext) {
       put: authed.vault.put.handler(({ context, input }) =>
         saveVaultCredential(deps, vaultScope(context.actor, input.scope, input.everySpace), input),
       ),
-      reveal: authed.vault.reveal.handler(async ({ context, input }) => {
-        await requireIdentityConfirmation(deps.auth, context);
-        // Resolved here, so the event names the vault that was read even when scope is omitted.
-        const scope = await settingsTarget(deps.prisma, context.actor, "credentials", input.scope);
-        const revealed = await revealBotSecret({
-          prisma: deps.prisma,
-          secretStore: deps.secrets,
-          scope: vaultScope(context.actor, scope),
-          name: input.name,
-        });
-        if (!revealed) throw new ORPCError("NOT_FOUND", { message: "Credential not found" });
-        await recordSecurityEvent({
-          type: "credential.revealed",
-          userId: context.actor.userId,
-          spaceId: context.actor.spaceId,
-          metadata: {
-            procedure: "vault.reveal",
-            kind: "vault_credential",
-            scope,
-            name: input.name,
-          },
-        });
-        return revealed;
+      // Vault values are write-only: bots use them, nobody reads them back.
+      reveal: authed.vault.reveal.handler(() => {
+        throw new ORPCError("FORBIDDEN", { message: "Vault values cannot be revealed." });
       }),
       import: authed.vault.import.handler(({ context, input }) =>
         importVaultLogins(deps, context.actor, input),

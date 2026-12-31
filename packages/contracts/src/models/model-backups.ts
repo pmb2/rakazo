@@ -342,8 +342,11 @@ export function connectedBackupOptions(
       (c) => [c.id, connectionDisplayName(c, compatibleName)] as const,
     ),
   );
+  const compatibleModels = catalog.filter(
+    (entry) => entry.provider === compatible && !entry.placeholder,
+  );
   for (const credential of credentials) {
-    const isCompatible = credential.provider === OPENAI_COMPATIBLE_PROVIDER_ID;
+    const isCompatible = credential.provider === compatible;
     const isCli = credential.authKind === "cli";
     if (!isCompatible && (!isCli || !includeCli || computerUse)) continue;
     if (
@@ -354,7 +357,22 @@ export function connectedBackupOptions(
     )
       continue;
     const seen = new Set<string>();
-    for (const raw of credential.enabledModelIds ?? [credential.modelId ?? ""]) {
+    // Live models a compatible endpoint serves appear beside its saved enabled ids,
+    // so newly published provider models are selectable without editing the connection.
+    const servedLive = isCompatible
+      ? compatibleModels.filter(
+          (entry) =>
+            entry.live === true &&
+            (!entry.credentialIds || entry.credentialIds.includes(credential.id)),
+        )
+      : [];
+    const ids = [
+      ...new Set([
+        ...(credential.enabledModelIds ?? [credential.modelId ?? ""]),
+        ...servedLive.map((entry) => entry.id),
+      ]),
+    ];
+    for (const raw of ids) {
       const modelId = raw.trim();
       if (!modelId || modelId === credential.displayOnlyModelId || seen.has(modelId)) continue;
       if (isCompatible && computerUse && !credential.visionModelIds?.includes(modelId)) continue;

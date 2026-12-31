@@ -127,6 +127,7 @@ export * from "./text/markdown-text.js";
 export * from "./text/prompt-data.js";
 export * from "./text/trim-chars.js";
 export * from "./text/try-parse-url.js";
+export { ChatSurface, chatSurfaceLayout } from "./threads/a2ui.js";
 export * from "./threads/attachments.js";
 export * from "./threads/chart-limits.js";
 export * from "./threads/code-mode.js";

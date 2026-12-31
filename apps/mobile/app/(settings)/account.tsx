@@ -40,6 +40,7 @@ import { OrganizationRowMenu } from "../../components/inbox/organization-menu";
 import { ServerRowMenu } from "../../components/inbox/server-menu";
 import { NativeActionButton } from "../../components/native/native-action-button";
 import { NativeSymbol } from "../../components/native/native-symbol";
+import { AppUpdateSection, UpdateRing } from "../../components/settings/app-update-section";
 import {
   ApprovalModeRow,
   ApprovalRulesRow,
@@ -439,8 +440,9 @@ export default function Account() {
           </>
         ) : null}
         <SettingsGroup>
-          <RowMenu
-            key="profile"
+          <UpdateRing>
+            <RowMenu
+              key="profile"
             actions={[
               { id: ACCOUNT_SETTINGS_ACTION, title: t`Account settings`, image: "gearshape" },
               addAccountAction(t`Add account…`),
@@ -465,7 +467,8 @@ export default function Account() {
               }
               title={account.label}
             />
-          </RowMenu>
+            </RowMenu>
+          </UpdateRing>
           {others.map((other) => (
             <SettingsRow
               key={`${other.apiBase}\n${other.userId}`}
@@ -733,6 +736,7 @@ export default function Account() {
           {signOutError ? <ErrorText style={styles.error}>{signOutError}</ErrorText> : null}
         </View>
 
+        <AppUpdateSection />
         <View style={styles.about}>
           <AppMark />
           {versionInfo.nativeLabel || updateLabel ? (

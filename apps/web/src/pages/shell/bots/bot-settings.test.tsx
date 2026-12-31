@@ -42,6 +42,7 @@ vi.mock("../../../lib/query/rpc", () => {
     voice: { voices: vi.fn(async () => []) },
     models: {
       credentials: vi.fn(async () => []),
+      suggested: vi.fn(async () => ({ checkedAt: "", windowDays: 14, suggestions: [] })),
       list: vi.fn(async () => []),
     },
     me: vi.fn(async () => ({})),

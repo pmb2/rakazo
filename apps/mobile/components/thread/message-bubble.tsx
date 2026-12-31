@@ -43,6 +43,7 @@ import { AppConnectCard } from "../cards/AppConnectCard";
 import { AskActions } from "../cards/AskActions";
 import { AskTitle } from "../cards/AskTitle";
 import { AskReceiptView } from "../cards/ask-receipt";
+import { ChatSurfaceCard } from "../cards/chat-surface-card";
 import { ChoiceCard } from "../cards/ChoiceCard";
 import { ComputerCard } from "../cards/ComputerCard";
 import { ChangeUndo, isUndoableChange } from "../cards/change-undo";
@@ -146,6 +147,7 @@ function isOwnCardBlock(block: MessageBlock): boolean {
     isSpecialMessageBlock(block) ||
     block.kind === "page" ||
     block.kind === "products" ||
+    block.kind === "a2ui" ||
     block.kind === "app" ||
     block.kind === "feedback_receipt" ||
     block.kind === "tool_question"
@@ -183,6 +185,7 @@ function MessageBubbleBody(props: ComponentProps<typeof MessageBubbleContent>) {
   const firstContent = pieces.findIndex(pieceShowsSender);
   const content = pieces.map((blocks, index) => {
     const first = blocks[0]!;
+    if (first.kind === "a2ui") return <ChatSurfaceCard key={index} surface={first.surface} />;
     if (first.kind === "page")
       return <PageCard key={`page-${index}`} block={first} messageId={message.id} />;
     if (first.kind === "feedback_receipt")

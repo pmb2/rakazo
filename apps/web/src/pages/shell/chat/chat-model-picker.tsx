@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useListSearch } from "@g-bot/chat-ui/hooks";
+import type { ModelSuggestion } from "@g-bot/contracts";
 import type { ChatModelChoice, ConnectableCliProvider, ModelMark } from "@g-bot/core";
 import {
   collapseOlderModels,
@@ -9,6 +10,7 @@ import {
   groupModelChoices,
   modelChoiceSearchText,
   modelMark,
+  modelOptionKey,
 } from "@g-bot/core";
 import {
   Command,
@@ -27,8 +29,20 @@ import {
 import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useId, useMemo, useState } from "react";
+import { BridgedImageMark } from "../../../components/models/BridgedImageMark";
 import { ModelMarkIcon } from "../../../components/models/ModelMarkIcon";
 import { TextOnlyMark } from "../../../components/models/TextOnlyMark";
+import {
+  isVisionBridgedChoice,
+  resolveVisionBridgeModel,
+} from "../../../lib/models/vision-bridge";
+
+/** A model row's provider/model identity, ignoring which connection serves it. */
+function choiceModelKey(choice: ChatModelChoice): string {
+  return choice.provider && choice.modelId
+    ? modelOptionKey(choice.provider, choice.modelId)
+    : choice.key;
+}
 
 /**
  * A bot's model as one settings row, or as a small button in the message box (`compact`): either
@@ -55,6 +69,7 @@ export function ChatModelPicker({
   hint,
   keyShortcuts,
   recommended,
+  suggestions,
 }: {
   id?: string;
   choices: readonly ChatModelChoice[];
@@ -88,6 +103,8 @@ export function ChatModelPicker({
   keyShortcuts?: string;
   /** Choices listed first under Recommended, in this order, until a search narrows the list. */
   recommended?: readonly string[];
+  /** Live usage ranking. Shown as a Suggested section and removed from the rest of the list. */
+  suggestions?: readonly ModelSuggestion[];
 }) {
   const { t } = useLingui();
   const imagesHintId = useId();
@@ -119,11 +136,46 @@ export function ChatModelPicker({
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const [showAllProviders, setShowAllProviders] = useState(false);
   const searching = Boolean(query.trim());
+  const suggestedModelKeys = useMemo(
+    () => new Set((suggestions ?? []).map((entry) => modelOptionKey(entry.provider, entry.modelId))),
+    [suggestions],
+  );
+  const suggestionByKey = useMemo(
+    () =>
+      new Map(
+        (suggestions ?? []).map((entry) => [
+          modelOptionKey(entry.provider, entry.modelId),
+          entry,
+        ]),
+      ),
+    [suggestions],
+  );
+  const suggestedChoices = useMemo(() => {
+    if (!suggestions?.length) return [];
+    const byModel = new Map<string, ChatModelChoice[]>();
+    for (const choice of choices) {
+      const key = choiceModelKey(choice);
+      const rowsForModel = byModel.get(key) ?? [];
+      rowsForModel.push(choice);
+      byModel.set(key, rowsForModel);
+    }
+    const seen = new Set<string>();
+    const out: ChatModelChoice[] = [];
+    for (const entry of suggestions) {
+      for (const choice of byModel.get(modelOptionKey(entry.provider, entry.modelId)) ?? []) {
+        if (seen.has(choice.key)) continue;
+        seen.add(choice.key);
+        out.push(choice);
+      }
+    }
+    return out;
+  }, [choices, suggestions]);
   const { sections, hasMoreProviders } = useMemo(() => {
-    const grouped = groupModelChoices(
-      visible.flatMap((row) => (row.connect ? [] : [row.choice])),
-      "",
-    );
+    const rows = visible.flatMap((row) => (row.connect ? [] : [row.choice]));
+    const rest = searching
+      ? rows
+      : rows.filter((choice) => !suggestedModelKeys.has(choiceModelKey(choice)));
+    const grouped = groupModelChoices(rest, "");
     if (searching) {
       return {
         sections: grouped.map((section) => ({ ...section, collapsed: false })),
@@ -131,11 +183,16 @@ export function ChatModelPicker({
       };
     }
     const vendorSections = collapseVendorSections(grouped, value, showAllProviders);
+    const collapsed = collapseOlderModels(vendorSections.sections, value, expanded);
+    const withSuggested =
+      suggestedChoices.length > 0
+        ? [{ key: "suggested", heading: t`Suggested`, data: suggestedChoices, collapsed: false }, ...collapsed]
+        : collapsed;
     return {
-      sections: collapseOlderModels(vendorSections.sections, value, expanded),
+      sections: withSuggested,
       hasMoreProviders: vendorSections.collapsed,
     };
-  }, [visible, value, expanded, showAllProviders, searching]);
+  }, [visible, value, expanded, showAllProviders, searching, suggestedModelKeys, suggestedChoices, t]);
   const recommendedChoices = searching
     ? []
     : (recommended ?? []).flatMap((key) => choices.find((choice) => choice.key === key) ?? []);
@@ -144,7 +201,9 @@ export function ChatModelPicker({
     [visible],
   );
   const selected = choices.find((choice) => choice.key === value);
+  const bridgeModel = useMemo(() => resolveVisionBridgeModel(choices), [choices]);
   const textOnly = selected?.images === false;
+  const bridged = isVisionBridgedChoice(selected, bridgeModel);
   const model = selectedLabel ?? selected?.label ?? t`Choose a model`;
 
   // A list closed by its owner (a keyboard shortcut) starts unfiltered next time too.
@@ -162,14 +221,18 @@ export function ChatModelPicker({
       id={id}
       disabled={disabled}
       aria-label={detail ? t`Model: ${model}, ${detail}` : t`Model: ${model}`}
-      aria-describedby={textOnly ? imagesHintId : undefined}
+      aria-describedby={textOnly && !bridged ? imagesHintId : undefined}
       aria-keyshortcuts={keyShortcuts}
       className="flex h-8 min-w-0 max-w-64 items-center gap-1.5 rounded-full px-2.5 text-body-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
     >
       <ModelMarkIcon mark={mark} className="size-3.5 shrink-0 text-foreground" />
       <span className="min-w-0 truncate text-foreground">{model}</span>
       {detail ? <span className="shrink-0 whitespace-nowrap">{detail}</span> : null}
-      {textOnly ? <TextOnlyMark /> : null}
+      {bridged && bridgeModel ? (
+        <BridgedImageMark bridgeModel={bridgeModel} />
+      ) : textOnly ? (
+        <TextOnlyMark />
+      ) : null}
       <ChevronDownIcon className="size-3.5 shrink-0" aria-hidden="true" />
     </PopoverTrigger>
   );
@@ -191,7 +254,7 @@ export function ChatModelPicker({
         <PopoverTrigger
           id={id}
           disabled={disabled}
-          aria-describedby={textOnly ? imagesHintId : undefined}
+          aria-describedby={textOnly && !bridged ? imagesHintId : undefined}
           className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-body text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="shrink-0 whitespace-nowrap">
@@ -199,7 +262,11 @@ export function ChatModelPicker({
           </span>
           <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
             <span className="min-w-0 wrap-anywhere">{model}</span>
-            {textOnly ? <TextOnlyMark /> : null}
+            {bridged && bridgeModel ? (
+              <BridgedImageMark bridgeModel={bridgeModel} />
+            ) : textOnly ? (
+              <TextOnlyMark />
+            ) : null}
             <ChevronRightIcon className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
           </span>
         </PopoverTrigger>
@@ -269,28 +336,71 @@ export function ChatModelPicker({
                     ) : undefined
                   }
                 >
-                  {section.data.map((choice) => (
+                  {section.data.map((choice) => {
+                    const suggestion = suggestionByKey.get(choiceModelKey(choice));
+                    const exhausted =
+                      choice.status === "exhausted" || suggestion?.status === "exhausted";
+                    const recommended =
+                      choice.recommended === true ||
+                      suggestion?.recommended === true ||
+                      suggestion?.reason === "new-aligned";
+                    // The full catalog marks every never-used live model as new;
+                    // only the curated Suggested rows should badge them.
+                    const isNew = suggestion?.isNew === true;
+                    const badge = exhausted
+                      ? t`Exhausted`
+                      : recommended
+                        ? t`Recommended`
+                        : isNew
+                          ? t`New`
+                          : null;
+                    return (
                     <CommandItem
                       key={choice.key}
                       aria-label={choice.label}
                       value={choice.key || "space-default"}
                       data-checked={choice.key === value}
                       aria-describedby={choice.images === false ? imagesHintId : undefined}
+                      disabled={exhausted}
                       onSelect={() => {
+                        if (exhausted) return;
                         onChange(choice.key);
                         if (!staysOpen?.(choice.key)) openChange(false);
                       }}
                     >
-                      <span className="min-w-0 flex-1 wrap-anywhere">
+                      <span
+                        title={
+                          exhausted
+                            ? (suggestion?.exhaustedReason ?? choice.exhaustedReason)
+                            : undefined
+                        }
+                        className={`min-w-0 flex-1 wrap-anywhere ${
+                          exhausted ? "text-muted-foreground line-through opacity-60" : ""
+                        }`}
+                      >
                         {choice.title ?? choice.label}
                       </span>
-                      {choice.images === false ? (
-                        <span className="shrink-0 text-muted-foreground">
-                          <TextOnlyMark />
+                      {badge ? (
+                        <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
+                          exhausted
+                            ? "bg-muted text-muted-foreground"
+                            : "bg-primary/10 text-primary"
+                        }`}>
+                          {badge}
                         </span>
                       ) : null}
+                      {choice.images === false ? (
+                        bridgeModel ? (
+                          <BridgedImageMark bridgeModel={bridgeModel} />
+                        ) : (
+                          <span className="shrink-0 text-muted-foreground">
+                            <TextOnlyMark />
+                          </span>
+                        )
+                      ) : null}
                     </CommandItem>
-                  ))}
+                    );
+                  })}
                   {section.collapsed ? (
                     <CommandItem
                       value={`more:${section.key}`}

@@ -285,20 +285,50 @@ export function RoleModelPicker({
             ) : null}
             {sections.map((section) => (
               <CommandGroup key={section.key} heading={section.heading}>
-                {section.entries.map(({ option, title }) => (
-                  <CommandItem
-                    key={optionValue(option)}
-                    value={optionValue(option)}
-                    data-checked={optionValue(option) === currentValue}
-                    onSelect={() => {
-                      // The model in use is already saved; picking it again changes nothing.
-                      if (optionValue(option) !== currentValue) onPick(option);
-                      close();
-                    }}
-                  >
-                    <span className="min-w-0 wrap-anywhere">{title}</span>
-                  </CommandItem>
-                ))}
+                {[...section.entries]
+                  .sort((a, b) => {
+                    const rank = (o: typeof a.option) =>
+                      o.status === "exhausted" ? 3 : o.recommended ? 0 : o.isNew ? 1 : 2;
+                    return rank(a.option) - rank(b.option);
+                  })
+                  .map(({ option, title }) => {
+                  const exhausted = option.status === "exhausted";
+                  const badge = exhausted
+                    ? t`Exhausted`
+                    : option.recommended
+                      ? t`Recommended`
+                      : option.isNew
+                        ? t`New`
+                        : null;
+                  return (
+                    <CommandItem
+                      key={optionValue(option)}
+                      value={optionValue(option)}
+                      data-checked={optionValue(option) === currentValue}
+                      disabled={exhausted}
+                      onSelect={() => {
+                        if (exhausted) return;
+                        // The model in use is already saved; picking it again changes nothing.
+                        if (optionValue(option) !== currentValue) onPick(option);
+                        close();
+                      }}
+                    >
+                      <span
+                        title={exhausted ? option.exhaustedReason : undefined}
+                        className={`min-w-0 wrap-anywhere ${exhausted ? "text-muted-foreground line-through opacity-60" : ""}`}
+                      >
+                        {title}
+                      </span>
+                      {badge ? (
+                        <span
+                          className={`ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${exhausted ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary"}`}
+                        >
+                          {badge}
+                        </span>
+                      ) : null}
+                    </CommandItem>
+                  );
+                })}
                 {section.collapsed ? (
                   <CommandItem
                     value={`more:${section.key}`}

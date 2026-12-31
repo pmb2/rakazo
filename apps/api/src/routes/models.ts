@@ -1,3 +1,8 @@
+import {
+  buildModelSuggestions,
+  SUGGESTION_WINDOW_DAYS,
+  withModelAvailability,
+} from "../models/model-suggestions.js";
 import { ORPCError } from "@orpc/server";
 import {
   isSignInRetryRequest,
@@ -205,12 +210,27 @@ export function modelsRoutes(ctx: RouterContext) {
     };
   return {
     models: {
+      suggested: authed.models.suggested.handler(async ({ context }) =>
+        buildModelSuggestions(
+          deps.prisma,
+          context.actor.userId,
+          await chatCatalog(context.actor, "display"),
+        ).then((suggestions) => ({
+          checkedAt: new Date().toISOString(),
+          windowDays: SUGGESTION_WINDOW_DAYS,
+          suggestions,
+        })),
+      ),
       organizationConnections: organizationModelConnectionRoutes(ctx),
       list: authed.models.list.handler(async ({ context }) =>
-        withServingConnections(
-          context.actor,
-          await chatCatalog(context.actor, "display"),
-          "display",
+        withModelAvailability(
+          deps.prisma,
+          context.actor.userId,
+          await withServingConnections(
+            context.actor,
+            await chatCatalog(context.actor, "display"),
+            "display",
+          ),
         ),
       ),
       credentials: authed.models.credentials.handler(async ({ context }) => {
@@ -225,7 +245,11 @@ export function modelsRoutes(ctx: RouterContext) {
         }
       }),
       forRole: authed.models.forRole.handler(async ({ context, input }) =>
-        modelRoleCatalog(context.actor, input.role, "display"),
+        withModelAvailability(
+          deps.prisma,
+          context.actor.userId,
+          await modelRoleCatalog(context.actor, input.role, "display"),
+        ),
       ),
       role: authed.models.role.handler(async ({ context, input }) => {
         if (input.expectedUserId && input.expectedUserId !== context.actor.userId)

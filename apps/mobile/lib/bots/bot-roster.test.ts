@@ -11,6 +11,7 @@ function bot(id = "bot-1"): Bot {
     title: "",
     color: "gray",
     notifyOnFinish: true,
+    shareConversationContext: null,
     threadId: `thread-${id}`,
     pinned: false,
     status: "idle",

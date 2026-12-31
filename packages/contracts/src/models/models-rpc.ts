@@ -23,6 +23,7 @@ import {
   modelChoiceListSchema,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   OrganizationModelConnectInputSchema,
+  ModelSuggestionsSchema,
 } from "./model-connections.js";
 import { ModelHeadersSchema } from "./model-headers.js";
 import {
@@ -120,6 +121,7 @@ export const modelsRpc = {
           }),
       )
       .output(MediaModelsViewSchema),
+    suggested: oc.output(ModelSuggestionsSchema),
     list: oc.output(z.array(ModelCatalogEntrySchema)),
     credentials: oc.output(z.array(ModelCredentialSchema)),
     backups: oc.output(z.array(ModelRoleChoiceSchema)),
@@ -360,3 +362,4 @@ export const modelsRpc = {
       .output(z.object({ ready: z.boolean(), utterances: z.array(z.string()) })),
   },
 };
+

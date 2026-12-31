@@ -108,6 +108,8 @@ export const BotSchema = z.object({
   notifyOnFinish: z.boolean(),
   /** The viewer muted this bot's chat: no pushes or alerts for its news. */
   muted: z.boolean().optional(),
+  /** null = auto: share the conversation only with local models. */
+  shareConversationContext: z.boolean().nullable(),
   pinned: z.boolean(),
   sectionId: Id.nullable(),
   archivedAt: z.string().nullable(),

@@ -75,6 +75,7 @@ function inboxBot(): Bot {
     instructions: "File routine mail. Ask before sending anything.",
     color: "ink",
     notifyOnFinish: true,
+    shareConversationContext: null,
     pinned: false,
     sectionId: null,
     archivedAt: null,

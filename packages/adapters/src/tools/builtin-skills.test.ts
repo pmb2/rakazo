@@ -17,10 +17,17 @@ describe("GBot skill", () => {
       const slug =
         url === "https://gbot.backus.agency/docs.md"
           ? publishedSlugs[0]
-          : /^https:\/\/gbot\.com\/docs\/([\w-]+)\.md$/.exec(url)?.[1];
+          : /^https:\/\/(?:gbot\.com|gbot\.backus\.agency)\/docs\/([\w-]+)\.md$/.exec(url)?.[1];
       expect(publishedSlugs, url).toContain(slug);
       expect(existsSync(repoFile(`docs/${slug}.md`)), url).toBe(true);
     }
+  });
+
+  it("ships the Google Sign-In skill", () => {
+    const skill = BUILTIN_AGENT_SKILLS.find((s) => s.name === "Google Sign-In")!;
+    expect(skill.description).toContain("Google");
+    expect(skill.content).toContain("https://accounts.google.com");
+    expect(skill.content).toContain("Continue with Google");
   });
 
   it("links the release notes the site serves from the repository's changelog", () => {
